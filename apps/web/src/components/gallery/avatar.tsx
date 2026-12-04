@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef } from 'react';
 import { useFrame } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
+import { footPose } from '@/lib/avatar-gait';
 import type { RuntimeRef } from './types';
 import { gaitIntensity, strideLength } from '@/lib/scene-motion';
 
@@ -24,20 +25,6 @@ function sleeveWeights(rest: Float32Array, view: number) {
     weights[i] = influence * (weight(right) - weight(left));
   }
   return weights;
-}
-
-// During support, the boot travels backwards by exactly the distance the body advances.
-// Swing uses a smooth return curve with the same endpoint velocity as support.
-function footPose(phase: number, pace: number) {
-  const stance = .53 - .06 * pace;
-  if (phase < stance) return { reach: stance / 2 - phase, lift: 0, pitch: 0 };
-  const t = (phase - stance) / (1 - stance);
-  const arc = Math.sin(Math.PI * t);
-  return {
-    reach: -stance / 2 + t * t * (3 - 2 * t) - (1 - stance) * t,
-    lift: (.033 + .014 * pace) * arc * arc,
-    pitch: -.14 * Math.sin(2 * Math.PI * t) * arc,
-  };
 }
 
 export function Avatar({ runtime, reduced }: {

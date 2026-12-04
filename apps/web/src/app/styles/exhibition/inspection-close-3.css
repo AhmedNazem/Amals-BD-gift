@@ -1,0 +1,116 @@
+.inspection-close {
+  position: fixed;
+  z-index: 3;
+  right: 4%;
+  top: 4%;
+  padding: 9px 0;
+  background: #e7e7e9cc;
+}
+.inspection-wall {
+  position: relative;
+  min-height: 100%;
+  display: grid;
+  grid-template-columns: minmax(145px, 20vw) minmax(0, 1fr) minmax(145px, 20vw);
+  align-items: center;
+  padding: 8vh 3vw;
+  gap: 2vw;
+}
+.mount {
+  grid-column: 2;
+  grid-row: 1;
+  justify-self: center;
+  min-width: 0;
+  margin: 0;
+  border: clamp(4px, 0.58vw, 9px) solid #3c383a;
+  padding: clamp(12px, 2.25vw, 36px);
+  background: #f3f1ee;
+  box-shadow:
+    0 2px 2px #302c302a,
+    4px 7px 13px #312b3219;
+  animation: wet-mount 0.86s both;
+}
+.mount img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 69dvh;
+  object-fit: contain;
+  display: block;
+  outline: 1px solid #89838356;
+}
+.water-filter {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+@keyframes wet-mount {
+  0% {
+    opacity: 0.2;
+    filter: url(#wet-paper) blur(2px);
+    transform: translateX(14px);
+  }
+  85% {
+    filter: url(#wet-paper);
+  }
+  100% {
+    opacity: 1;
+    filter: none;
+    transform: none;
+  }
+}
+.museum-label {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: start;
+  max-width: 245px;
+  margin-top: 5vh;
+  animation: folio-settle 0.6s 0.2s both;
+}
+.museum-label h1 {
+  font: 400 clamp(22px, 2.3vw, 38px)/1.12 var(--display);
+  letter-spacing: -0.045em;
+  margin-bottom: 18px;
+}
+.museum-label p,
+.museum-label strong,
+.museum-label small,
+.museum-label .enquiry-block {
+  font: 13px/1.55 var(--body);
+  margin: 7px 0;
+}
+.museum-label small {
+  display: block;
+  font-size: 10px;
+  color: #635c62;
+}
+.museum-label .label-story {
+  margin: 22px 0;
+  color: #595459;
+}
+.museum-label .enquiry-block {
+  margin-top: 25px;
+}
+.museum-label .enquiry-block .button {
+  border: 0;
+  background: none;
+  color: #373038;
+  padding: 4px 0;
+  min-height: 24px;
+  justify-content: start;
+  font: italic 16px var(--display);
+}
+.museum-label .fine-print {
+  display: none;
+}
+.inspection-neighbors {
+  position: fixed;
+  inset: auto auto 4% 3vw;
+  display: flex;
+  gap: 18px;
+  font: 12px var(--body);
+}
+.inspection-neighbors button {
+  padding: 9px 0;
+  border-bottom: 1px solid #9e9699;
+}

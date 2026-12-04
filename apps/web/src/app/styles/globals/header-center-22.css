@@ -1,0 +1,63 @@
+@media (max-width: 1100px) {
+  .header-center {
+    display: none;
+  }
+  .catalog-heading {
+    grid-template-columns: 1.7fr 0.4fr 1fr;
+  }
+  .catalog-heading > svg {
+    width: 50px;
+  }
+  .catalog-grid {
+    gap: 40px 25px;
+  }
+  .catalog-image {
+    padding: 18px;
+    min-height: 260px;
+  }
+  .catalog-image > a,
+  .catalog-image > button {
+    min-height: 220px;
+  }
+  .catalog-work-label {
+    flex-direction: column;
+    gap: 8px;
+  }
+  .catalog-work-label h2 {
+    font-size: 22px;
+  }
+  .menu-content {
+    grid-template-columns: 1fr 1.25fr 1.7fr;
+    gap: 15px;
+  }
+  .menu-works {
+    padding-inline-start: 18px;
+  }
+  .menu-main-links > button {
+    font-size: 28px;
+  }
+  .menu-works li button {
+    font-size: 22px;
+  }
+  .artwork-detail {
+    grid-template-columns: minmax(0, 1fr) 330px;
+  }
+  .detail-visual {
+    padding: 70px 40px;
+  }
+  .detail-label {
+    padding: 45px 25px 25px;
+  }
+  .detail-label h1 {
+    font-size: 39px;
+  }
+  .room-note {
+    bottom: 160px;
+  }
+  .room-note p {
+    font-size: 16px;
+  }
+  .room-note > svg {
+    width: 30px;
+  }
+}

@@ -1,0 +1,135 @@
+.accessible-artworks button {
+  padding: 10px;
+  text-align: start;
+}
+.gallery-pagination {
+  position: absolute;
+  top: 165px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  z-index: 4;
+}
+.gallery-pagination > span {
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+.gallery-pagination .circle-button {
+  width: 35px;
+  height: 35px;
+  background: transparent;
+}
+.wall-brand {
+  color: #48454c;
+  text-align: center;
+  white-space: nowrap;
+  min-width: 450px;
+  pointer-events: none;
+}
+.wall-brand > span {
+  font-family: var(--display);
+  font-size: 86px;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+.wall-brand > b {
+  font-family: var(--arabic);
+  font-size: 64px;
+  line-height: 1;
+  padding-left: 18px;
+  margin-left: 18px;
+  border-left: 1px solid #aaa5af;
+  font-weight: 400;
+}
+.wall-brand p {
+  font-size: 8px;
+  letter-spacing: 0.2em;
+  margin-top: 22px;
+}
+.wall-brand p:lang(ar) {
+  font-size: 18px;
+  font-family: var(--arabic);
+  letter-spacing: 0;
+  margin-top: 2px;
+}
+.door-sign {
+  text-align: center;
+  color: #ece9ee;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  min-width: 150px;
+}
+.door-sign span {
+  display: block;
+  font-size: 35px;
+  font-family: var(--display);
+  margin-top: 10px;
+}
+.door-sign small {
+  display: block;
+  font-size: 18px;
+  letter-spacing: 0;
+  font-family: var(--arabic);
+}
+.gallery-wall-label {
+  font-size: 14px;
+  color: #59545f;
+  white-space: nowrap;
+}
+.gallery-wall-label small {
+  display: block;
+  font-size: 20px;
+  font-family: var(--arabic);
+  text-align: center;
+  margin-top: 12px;
+}
+.room-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: var(--ink);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s var(--ease);
+}
+.room-cover.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transition-duration: 0.25s;
+}
+.entrance-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: oklch(14% 0.008 300);
+  color: var(--paper);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: fade-in 0.15s;
+}
+.entrance-flower {
+  width: 95px;
+  opacity: 0.32;
+}
+.entrance-flower svg {
+  width: 100%;
+  animation: slow-turn 35s linear infinite;
+}
+.entrance-bottom {
+  position: absolute;
+  bottom: 14%;
+  left: 4.5%;
+  right: 4.5%;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 5.5%;
+}
+.entrance-progress > div {
+  height: 1px;
+  background: #54505a;
+  overflow: hidden;
+}

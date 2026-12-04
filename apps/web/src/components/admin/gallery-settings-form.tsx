@@ -1,0 +1,116 @@
+'use client';
+import { useState, type FormEvent } from 'react';
+import { ArrowUpRight } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n';
+import { request } from './api';
+import type { GallerySettings } from '@amal/shared';
+
+export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySettings; onSaved: () => void }) {
+  const { t } = useLanguage();
+  const [form, setForm] = useState({
+    ...settings,
+    email: settings.email || '',
+    whatsapp: settings.whatsapp || '',
+    instagram: settings.instagram || '',
+  });
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
+  const submit = async (e: FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError('');
+    try {
+      await request('settings', 'PATCH', form);
+      onSaved();
+    } catch (err) {
+      setError(err instanceof Error ? err.message : 'Please try again.');
+    }
+    setBusy(false);
+  };
+  return (
+    <section className="settings-admin">
+      <header className="section-heading">
+        <div>
+          <p className="eyebrow">{t('THE LITTLE DETAILS', 'التفاصيل الصغيرة')}</p>
+          <h1>{t('Make it yours.', 'اجعليه لكِ.')}</h1>
+          <p>{t('Your words, your gallery, your way to connect.', 'كلماتكِ ومعرضكِ وطريقتكِ للتواصل.')}</p>
+        </div>
+      </header>
+      <form onSubmit={submit} className="settings-form">
+        <div className="settings-section">
+          <span>01</span>
+          <div>
+            <h2>{t('The gallery', 'المعرض')}</h2>
+            <div className="field-pair">
+              <label>
+                {t('Exhibition title', 'اسم المعرض · إنجليزي')}
+                <input
+                  required
+                  value={form.title}
+                  onChange={(e) => setForm({ ...form, title: e.target.value })}
+                />
+              </label>
+            </div>
+            <label>
+              {t('Artist statement', 'نبذة الفنانة · إنجليزي')}
+              <textarea
+                aria-label={t('Artist statement', 'نبذة الفنانة · إنجليزي')}
+                value={form.statement}
+                onChange={(e) => setForm({ ...form, statement: e.target.value })}
+              />
+            </label>
+          </div>
+        </div>
+        <div className="settings-section">
+          <span>02</span>
+          <div>
+            <h2>{t('An open conversation', 'باب للتواصل')}</h2>
+            <p>
+              {t(
+                'Leave a channel empty to keep it hidden. Visitors send their own enquiries.',
+                'اتركي أي وسيلة فارغة لإخفائها. يرسل الزوار استفساراتهم بأنفسهم.',
+              )}
+            </p>
+            <label>
+              {t('Email', 'البريد الإلكتروني')}
+              <input
+                type="email"
+                placeholder="Your preferred enquiry email"
+                value={form.email}
+                onChange={(e) => setForm({ ...form, email: e.target.value })}
+              />
+            </label>
+            <label>
+              {t('WhatsApp · international number', 'واتساب · الرقم الدولي')}
+              <input
+                type="tel"
+                placeholder="+964 …"
+                value={form.whatsapp}
+                onChange={(e) => setForm({ ...form, whatsapp: e.target.value })}
+              />
+            </label>
+            <label>
+              Instagram
+              <input
+                type="url"
+                placeholder="https://instagram.com/…"
+                value={form.instagram}
+                onChange={(e) => setForm({ ...form, instagram: e.target.value })}
+              />
+            </label>
+          </div>
+        </div>
+        {error && (
+          <p role="alert" className="form-error">
+            {error}
+          </p>
+        )}
+        <button className="button dark" disabled={busy} type="submit">
+          {busy ? t('Saving…', 'جارٍ الحفظ…') : t('Save gallery details', 'احفظي التفاصيل')}
+          <ArrowUpRight size={16} />
+        </button>
+      </form>
+    </section>
+  );
+}
+

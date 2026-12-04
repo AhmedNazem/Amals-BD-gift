@@ -1,0 +1,42 @@
+import { BadRequestException } from '@nestjs/common';
+import { z } from 'zod';
+export const fields = z.object({
+  title: z.string().trim().min(1).max(160),
+  titleAr: z.string().max(160).default(''),
+  alt: z.string().trim().min(1).max(400),
+  altAr: z.string().max(400).default(''),
+  description: z.string().max(6000).default(''),
+  descriptionAr: z.string().max(6000).default(''),
+  medium: z.string().max(200).default(''),
+  mediumAr: z.string().max(200).default(''),
+  sizeOptions:z.array(z.object({dimensions:z.string().trim().min(1).max(100),price:z.string()})).max(20).optional(),
+  dimensions: z.string().max(200).default(''),
+  price: z.string(),
+  currency: z.string().length(3),
+  motif: z.enum(['rose', 'leaf', 'music']).default('rose'),
+  imageId: z.string().uuid().nullable().optional(),
+  revision: z.number().int().positive().optional(),
+});
+export const settingsSchema = z.object({
+  title: z.string().trim().min(1).max(200),
+  titleAr: z.string().max(200),
+  statement: z.string().max(3000),
+  statementAr: z.string().max(3000),
+  email: z.union([z.email(), z.literal('')]).transform((v) => v || null),
+  whatsapp: z
+    .string()
+    .regex(/^\+?[\d\s]{7,20}$|^$/)
+    .transform((v) => v.replace(/\s/g, '') || null),
+  instagram: z
+    .union([z.url().refine((v) => /^https:\/\/(www\.)?instagram\.com\//.test(v)), z.literal('')])
+    .transform((v) => v || null),
+  revision: z.number().int().positive(),
+});
+export function parseGalleryInput<T>(schema: z.ZodType<T>, body: unknown): T {
+  const result = schema.safeParse(body);
+  if (!result.success)
+    throw new BadRequestException(
+      result.error.issues.map((i) => `${i.path.join('.')}: ${i.message}`).join('; '),
+    );
+  return result.data;
+}

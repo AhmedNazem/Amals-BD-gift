@@ -1,0 +1,135 @@
+@media (max-width: 767px) {
+  .section-heading .button {
+    padding: 11px 13px;
+    font-size: 9px;
+    gap: 8px;
+    white-space: nowrap;
+    min-height: 45px;
+  }
+  .admin-list-heading {
+    padding-bottom: 9px;
+  }
+  .admin-list-heading nav {
+    gap: 23px;
+  }
+  .admin-list-heading nav > button {
+    font-size: 9px;
+    gap: 6px;
+    min-height: 44px;
+  }
+  .admin-list-heading > span {
+    display: none;
+  }
+  .admin-artwork-row {
+    grid-template-columns: 55px minmax(0, 1fr) auto;
+    gap: 12px;
+    padding: 23px 0;
+    position: relative;
+  }
+  .admin-thumbnail {
+    width: 55px;
+    height: 70px;
+    align-self: start;
+  }
+  .admin-artwork-info h2 {
+    font-size: 22px;
+  }
+  .admin-artwork-info > p {
+    font-size: 7px;
+    max-width: 28ch;
+  }
+  .publication-status {
+    font-size: 7px;
+    line-height: 1.7;
+    margin-top: 7px;
+  }
+  .publication-status em {
+    font-size: 7px;
+  }
+  .admin-price {
+    grid-column: 3;
+    grid-row: 1;
+    font-size: 10px;
+    align-self: start;
+    margin-top: 5px;
+  }
+  .row-actions {
+    grid-column: 2/-1;
+    justify-content: flex-start;
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+  .icon-action {
+    height: 44px;
+    width: 32px;
+  }
+  .row-order {
+    display: flex;
+    grid-column: 1;
+    grid-row: 2;
+    flex-direction: row;
+    gap: 4px;
+    position: relative;
+  }
+  .row-order button {
+    min-width: 27px;
+    min-height: 40px;
+  }
+  .publication-button {
+    font-size: 8px;
+    min-height: 40px;
+    padding: 10px 15px;
+    min-width: 100px;
+  }
+  .row-number {
+    display: none;
+  }
+  .admin-collection-note {
+    font-size: 8px;
+    align-items: flex-start;
+  }
+  .admin-message {
+    font-size: 9px;
+    flex-wrap: wrap;
+    gap: 8px 15px;
+  }
+  .admin-message > button {
+    min-height: 36px;
+  }
+  .editor-grid {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .editor-page > .section-heading {
+    align-items: center;
+  }
+  .editor-page > .section-heading h1 {
+    font-size: 40px;
+  }
+  .editor-page > .section-heading .text-link {
+    font-size: 8px;
+    white-space: nowrap;
+    gap: 5px;
+  }
+  .upload-surface {
+    height: 330px;
+    padding: 25px;
+  }
+  .upload-surface.has-image {
+    min-height: 330px;
+  }
+  .upload-surface img {
+    max-height: 280px;
+  }
+  .upload-surface h2 {
+    font-size: 32px;
+  }
+  .editor-media > .fine-print {
+    font-size: 9px;
+  }
+  .editor-fields label,
+  .settings-form label,
+  .letter-paper label {
+    font-size: 10px;
+  }
+}

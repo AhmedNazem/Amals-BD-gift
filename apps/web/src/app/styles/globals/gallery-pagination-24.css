@@ -1,0 +1,135 @@
+@media (max-width: 767px) {
+  .gallery-pagination > span {
+    font-size: 8px;
+  }
+  .room-gallery .view-context {
+    max-width: 155px;
+  }
+  .room-gallery .gallery-pagination {
+    top: auto;
+    bottom: 235px;
+  }
+  .room-gallery .movement-hint {
+    bottom: 130px;
+  }
+  .room-gallery .approach-button {
+    bottom: 292px;
+  }
+  .room-gallery .room-note {
+    display: none;
+  }
+  .entrance-bottom {
+    left: 7%;
+    right: 7%;
+    bottom: 14%;
+    grid-template-columns: 1fr;
+    gap: 55px;
+  }
+  .entrance-brand {
+    grid-row: 1;
+    align-items: flex-start;
+  }
+  .entrance-brand .brand-en {
+    font-size: 95px;
+  }
+  .entrance-brand .brand-ar {
+    font-size: 55px;
+  }
+  .entrance-progress small span {
+    font-size: 5px;
+    max-width: 190px;
+    text-align: end;
+    line-height: 1.9;
+  }
+  .entrance-flower {
+    position: absolute;
+    top: 20%;
+    right: 12%;
+    width: 65px;
+  }
+  .menu-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding: 20px 6% 35px;
+    min-height: 0;
+  }
+  .menu-main-links {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 18px;
+  }
+  .menu-main-links > button {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+  .menu-main-links > button svg {
+    width: 14px;
+  }
+  .menu-link-note {
+    display: none;
+  }
+  .menu-works {
+    padding: 0;
+    border: 0;
+    z-index: 1;
+  }
+  .menu-search {
+    max-width: 100%;
+    padding-bottom: 5px;
+  }
+  .menu-works ol {
+    padding-top: 15px;
+  }
+  .menu-works li button {
+    font-size: 27px;
+    padding: 8px 0;
+  }
+  .menu-hint {
+    font-size: 7px;
+    margin-top: 15px;
+    max-width: none;
+  }
+  .ink-preview {
+    height: auto;
+  }
+  .ink-preview > svg {
+    max-width: 300px;
+    margin-top: -25px;
+  }
+  .preview-label {
+    margin-top: -35px;
+  }
+  .preview-label > span {
+    font-size: 5px;
+  }
+  .preview-label h2 {
+    font-size: 25px;
+  }
+  .menu-footer {
+    padding: 20px 6% 30px;
+    font-size: 7px;
+    flex-wrap: wrap;
+  }
+  .menu-footer > div {
+    gap: 25px;
+  }
+  .wardrobe {
+    width: min(345px, 88vw);
+    padding: 22px 25px;
+  }
+  .wardrobe h2 {
+    font-size: 45px;
+    margin-top: 20px;
+  }
+  .wardrobe fieldset {
+    margin: 18px 0;
+  }
+  .wardrobe .costume-options button {
+    min-height: 44px;
+  }
+  .artwork-detail {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+}

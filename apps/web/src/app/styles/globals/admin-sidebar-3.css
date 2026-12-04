@@ -1,0 +1,135 @@
+.admin-sidebar nav button.active > svg:first-child {
+  color: var(--rose);
+}
+.admin-sidebar nav button > svg:last-child:not(:first-child) {
+  margin-inline-start: auto;
+}
+.sidebar-bottom {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 13px;
+}
+.sidebar-bottom .language-switch {
+  font-size: 11px;
+}
+.signed-in-email {
+  font-size: 8px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.admin-main {
+  min-width: 0;
+  padding: 0 5.2% 60px;
+}
+.admin-topbar {
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  gap: 20px;
+  color: var(--muted);
+  font-size: 9px;
+}
+.admin-topbar > span:last-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 8px;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 50px 0 40px;
+}
+.section-heading h1 {
+  font-family: var(--display);
+  font-size: clamp(40px, 4.5vw, 65px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  margin-top: 14px;
+}
+.section-heading p:not(.eyebrow) {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+.section-heading .button {
+  font-size: 10px;
+  gap: 12px;
+  min-height: 45px;
+}
+.admin-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 10px;
+}
+.admin-list-heading nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+.admin-list-heading nav > button {
+  font-size: 10px;
+  min-height: 40px;
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: relative;
+}
+.admin-list-heading nav > button.active {
+  color: var(--ink);
+}
+.admin-list-heading nav > button.active:after {
+  content: '';
+  position: absolute;
+  bottom: -11px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--ink);
+}
+.admin-list-heading nav > button span {
+  font-size: 8px;
+  color: var(--muted);
+}
+.admin-list-heading > span {
+  font-size: 8px;
+  color: var(--muted);
+}
+.admin-artwork-row {
+  display: grid;
+  grid-template-columns: 20px 70px minmax(130px, 1fr) 80px 28px auto;
+  gap: 20px;
+  align-items: center;
+  padding: 25px 0;
+  border-bottom: 1px solid var(--line);
+}
+.row-number {
+  font-size: 8px;
+  color: var(--muted);
+}
+.admin-thumbnail {
+  width: 70px;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #e2dfe7;
+}
+.admin-thumbnail img {
+  display: block;
+  max-width: 85%;
+  max-height: 85%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}

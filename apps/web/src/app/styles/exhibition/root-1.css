@@ -1,0 +1,130 @@
+:root {
+  --body: Arial, Helvetica, sans-serif;
+}
+.gallery-experience .gallery-header {
+  position: absolute;
+  inset: 0 0 auto;
+  justify-content: flex-end;
+  background: none;
+  border: 0;
+  padding: clamp(18px, 3.5vw, 46px);
+  pointer-events: none;
+}
+.gallery-header .folio-menu,
+.inspection-close,
+.wall-return,
+.door-letter {
+  font: 500 13px/1.2 var(--body);
+  letter-spacing: 0.055em;
+  background: none;
+  border: 0;
+}
+.gallery-header .folio-menu {
+  pointer-events: auto;
+  padding: 10px 0 10px 14px;
+  color: #232124;
+}
+.atelier-inscription {
+  width: 500px;
+  color: #292625;
+  text-align: left;
+  pointer-events: none;
+}
+.atelier-inscription > span {
+  font: 400 146px/0.98 var(--display);
+  letter-spacing: -0.09em;
+}
+.atelier-inscription h1 {
+  font: 400 22px/1.4 var(--display);
+  margin: 14px 0 8px;
+}
+.atelier-inscription p {
+  font: 400 15px/1.55 var(--body);
+  max-width: 40ch;
+}
+.door-letter,
+.wall-return {
+  font: 400 30px/1.15 var(--display);
+  white-space: nowrap;
+  color: #f4f2ef;
+  padding: 12px;
+}
+.wall-return {
+  color: #373231;
+}
+.work-marker {
+  color: #272322;
+  background: #f3f0ebef;
+  border: 1px solid #736c64;
+  border-radius: 0;
+  white-space: nowrap;
+  padding: 7px 13px;
+  font: italic 15px/1.2 var(--display);
+  animation: folio-settle 0.22s ease-out;
+}
+@keyframes folio-settle {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.entrance-cover {
+  display: grid;
+  place-items: center;
+  background: #151416;
+  color: #edeae4;
+}
+.loading-signature {
+  width: min(80vw, 760px);
+  text-align: right;
+}
+.loading-signature .brand-en {
+  font: italic 400 clamp(65px, 10vw, 132px)/1.05 var(--display);
+  letter-spacing: -0.085em;
+}
+.loading-signature [role='progressbar'] {
+  height: 1px;
+  margin-top: 14px;
+  background: #4c484b;
+  overflow: hidden;
+}
+.loading-signature i {
+  display: block;
+  height: 100%;
+  background: #ddd4d0;
+  transform-origin: right;
+  transition: transform 0.46s ease;
+}
+.loading-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  font: 12px/1 var(--body);
+  letter-spacing: 0.09em;
+}
+.loading-catalog {
+  position: absolute;
+  bottom: 5%;
+  right: 5%;
+  color: #b8b3b5;
+  font-size: 12px;
+}
+.ink-menu {
+  background: #141315;
+  color: #ece8e3;
+}
+.ink-menu .site-header {
+  height: auto;
+  padding: clamp(20px, 3vw, 44px) 4% 0;
+  align-items: center;
+}
+.ink-menu .site-header .brand-en {
+  font-size: 34px;
+}
+.ink-menu .site-header .text-link {
+  font: 13px var(--body);
+}

@@ -1,0 +1,135 @@
+@media (max-width: 767px) and (min-height: 551px) {
+  .gallery-experience .movement-hint {
+    left: 0;
+    transform: none;
+    min-width: 120px;
+    bottom: 100px;
+    align-items: flex-start;
+  }
+  .gallery-experience.room-gallery .movement-hint {
+    bottom: 100px;
+  }
+  .gallery-experience .movement-hint > span {
+    font-size: 7px;
+    text-align: start;
+    max-width: 130px;
+  }
+  .gallery-experience .room-note {
+    display: none;
+  }
+  .gallery-experience.room-gallery .gallery-pagination {
+    bottom: 115px;
+    left: auto;
+    right: 6%;
+    transform: none;
+    gap: 8px;
+  }
+  .gallery-experience .gallery-pagination .circle-button {
+    width: 44px;
+    height: 44px;
+  }
+}
+.wall-brand .wall-exhibition {
+  font-family: var(--display);
+  font-size: 20px;
+  letter-spacing: 0;
+  margin: 16px auto 0;
+  max-width: 370px;
+  white-space: normal;
+  line-height: 1.4;
+}
+.wall-brand .wall-statement {
+  max-width: 390px;
+  font-family: var(--body);
+  font-size: 9px;
+  letter-spacing: 0;
+  white-space: pre-line;
+  margin: 9px auto 0;
+  line-height: 1.9;
+}
+.wall-brand .wall-statement:lang(ar) {
+  font-size: 12px;
+  font-family: var(--body);
+  line-height: 2;
+}
+/* Artist surfaces share the gallery's quiet materials and type. */
+.admin-auth-page {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+.auth-composition {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: calc(100dvh - 200px);
+  margin: 0 7%;
+  border-top: 1px solid var(--line);
+}
+.auth-art {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 25px;
+  padding: 60px 12% 80px 0;
+  border-inline-end: 1px solid var(--line);
+}
+.auth-art > svg {
+  width: 110px;
+  color: var(--rose);
+  margin-bottom: 20px;
+}
+.auth-art > p {
+  font-family: var(--display);
+  font-size: clamp(50px, 6vw, 90px);
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+.auth-art > p em {
+  color: var(--muted);
+}
+.auth-art .eyebrow {
+  font-size: 7px;
+  color: var(--muted);
+}
+.artist-login {
+  max-width: 430px;
+  width: 100%;
+  align-self: center;
+  justify-self: center;
+  padding: 55px 35px;
+}
+.login-icon {
+  margin-bottom: 24px;
+  color: var(--rose);
+}
+.artist-login h1 {
+  font-family: var(--display);
+  font-size: 48px;
+  letter-spacing: -0.045em;
+  line-height: 1.2;
+  margin: 15px 0 20px;
+}
+.login-description {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.9;
+  margin-bottom: 30px;
+  max-width: 40ch;
+}
+.artist-login form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.artist-login label,
+.editor-fields label,
+.settings-form label,
+.letter-paper label {
+  font-size: 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  line-height: 1.7;
+}

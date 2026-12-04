@@ -1,0 +1,47 @@
+@media (max-width: 767px) {
+  .catalog-work-label {
+    flex-direction: row;
+    margin-top: 19px;
+    gap: 18px;
+  }
+  .catalog-work-label h2 {
+    font-size: 25px;
+  }
+  .catalog-work-label > span {
+    font-size: 10px;
+  }
+  .catalog-work-label p {
+    font-size: 8px;
+  }
+  .site-footer {
+    padding: 30px 6%;
+    flex-wrap: wrap;
+    gap: 25px 20px;
+  }
+  .site-footer > p {
+    font-size: 15px;
+    order: 3;
+    width: 100%;
+  }
+  .site-footer > a {
+    font-size: 9px;
+  }
+  .recovery-banner {
+    flex-wrap: wrap;
+    gap: 5px 20px;
+    font-size: 10px;
+    justify-content: space-between;
+  }
+  .recovery-banner > span {
+    width: 100%;
+  }
+  .recovery-page {
+    padding: 9%;
+  }
+  .recovery-page h1 {
+    font-size: 44px;
+  }
+  .recovery-page p {
+    font-size: 12px;
+  }
+}

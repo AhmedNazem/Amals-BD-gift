@@ -1,0 +1,105 @@
+@media (max-width: 767px) {
+  .editor-fields input,
+  .editor-fields select,
+  .settings-form input {
+    font-size: 12px;
+    height: 47px;
+  }
+  .editor-fields textarea,
+  .settings-form textarea {
+    font-size: 12px;
+  }
+  .field-pair {
+    gap: 15px;
+    grid-template-columns: 1fr;
+  }
+  .editor-fields .field-pair:nth-child(2) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .editor-actions {
+    position: sticky;
+    bottom: 85px;
+    background: var(--paper);
+    padding: 15px 0;
+    z-index: 5;
+  }
+  .editor-actions .button {
+    flex: 1;
+  }
+  .settings-section {
+    grid-template-columns: 24px 1fr;
+    gap: 14px;
+    padding-block: 25px;
+  }
+  .settings-section h2 {
+    font-size: 31px;
+  }
+  .settings-section > span {
+    font-size: 8px;
+  }
+  .settings-section > div > p {
+    font-size: 10px;
+  }
+  .settings-form > .button {
+    margin-inline-start: 38px;
+    min-width: 230px;
+  }
+  .letter-admin {
+    margin: 30px 0;
+  }
+  .letter-private-label {
+    font-size: 6px;
+    margin-bottom: 22px;
+  }
+  .letter-paper {
+    padding: 50px 8%;
+  }
+  .letter-paper > h1 {
+    font-size: 48px;
+    margin: 35px 0;
+  }
+  .letter-paper > svg {
+    width: 48px;
+    top: 33px;
+    inset-inline-end: 6%;
+  }
+  .letter-paper > .eyebrow {
+    font-size: 6px;
+  }
+  .letter-body {
+    font-size: 12px;
+    line-height: 2;
+  }
+  .letter-signature {
+    font-size: 24px;
+    margin-top: 35px;
+  }
+  .letter-admin > footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .letter-admin > footer > span {
+    font-size: 8px;
+  }
+  .letter-admin > footer > button {
+    font-size: 10px;
+    min-height: 44px;
+  }
+  .confirmation {
+    padding: 30px 25px;
+  }
+  .confirmation h2 {
+    font-size: 39px;
+  }
+  .confirmation > p:not(.eyebrow) {
+    font-size: 11px;
+  }
+  .confirmation > div {
+    gap: 10px;
+  }
+  .confirmation .button {
+    padding: 12px 15px;
+    font-size: 10px;
+  }
+}

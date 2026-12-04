@@ -1,0 +1,136 @@
+@media (max-width: 767px) {
+  .auth-composition {
+    grid-template-columns: 1fr;
+    margin: 0 6%;
+    min-height: 0;
+  }
+  .auth-art {
+    display: none;
+  }
+  .artist-login {
+    padding: 40px 8px 35px;
+    max-width: 420px;
+  }
+  .artist-login h1 {
+    font-size: 46px;
+  }
+  .artist-login .login-description {
+    font-size: 12px;
+  }
+  .artist-login label {
+    font-size: 10px;
+  }
+  .artist-login input {
+    height: 49px;
+  }
+  .auth-footer {
+    font-size: 8px;
+    flex-wrap: wrap;
+    padding: 25px 7%;
+    margin-top: auto;
+  }
+  .auth-footer > a {
+    min-height: 44px;
+  }
+  .login-note {
+    font-size: 9px;
+  }
+  .admin-shell {
+    display: block;
+    padding-bottom: 90px;
+  }
+  .admin-sidebar {
+    position: relative;
+    height: auto;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 19px 6%;
+    border-inline: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .admin-sidebar .brand-en {
+    font-size: 38px;
+  }
+  .admin-sidebar .brand-ar {
+    font-size: 25px;
+  }
+  .admin-sidebar > .eyebrow {
+    display: none;
+  }
+  .admin-sidebar nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 10px;
+    padding: 10px 4% max(10px, env(safe-area-inset-bottom));
+    margin: 0;
+    background: var(--paper);
+    border-top: 1px solid var(--line);
+  }
+  .admin-sidebar nav button {
+    font-size: 8px;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 85px;
+    min-height: 50px;
+  }
+  .admin-sidebar nav button > svg:last-child:not(:first-child) {
+    display: none;
+  }
+  .sidebar-bottom {
+    margin: 0;
+    flex-direction: row;
+    align-items: center;
+    gap: 15px;
+  }
+  .sidebar-bottom > .signed-in-email,
+  .sidebar-bottom > a {
+    display: none;
+  }
+  .sidebar-bottom .language-switch {
+    font-size: 12px;
+  }
+  .sidebar-bottom .text-link {
+    font-size: 0;
+    gap: 0;
+  }
+  .sidebar-bottom .text-link svg {
+    width: 18px;
+    height: 18px;
+  }
+  .admin-main {
+    padding: 0 6% 30px;
+  }
+  .admin-topbar {
+    min-height: 65px;
+    font-size: 8px;
+    gap: 10px;
+  }
+  .admin-topbar > span:last-child {
+    font-size: 6px;
+    gap: 5px;
+  }
+  .section-heading {
+    padding: 35px 0 30px;
+    gap: 20px;
+    align-items: flex-end;
+  }
+  .section-heading h1 {
+    font-size: 46px;
+    margin-top: 10px;
+  }
+  .section-heading .eyebrow {
+    font-size: 7px;
+  }
+  .section-heading p:not(.eyebrow) {
+    font-size: 9px;
+    max-width: 23ch;
+  }
+}

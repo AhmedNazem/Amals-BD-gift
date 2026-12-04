@@ -1,0 +1,136 @@
+@media (max-width: 767px) {
+  .detail-overlay {
+    overflow-y: auto;
+    height: 100dvh;
+    display: block;
+    overscroll-behavior: contain;
+  }
+  .detail-visual {
+    min-height: 0;
+    height: 49dvh;
+    padding: 65px 35px 45px;
+  }
+  .detail-overlay .detail-art,
+  .detail-art {
+    max-height: calc(49dvh - 108px);
+    max-width: calc(100% - 20px);
+    outline-width: 7px;
+  }
+  .detail-back {
+    top: 20px;
+    inset-inline-start: 22px;
+  }
+  .detail-back .circle-button {
+    width: 42px;
+    height: 42px;
+  }
+  .art-caption {
+    bottom: 18px;
+    left: 25px;
+    right: 25px;
+    font-size: 6px;
+    gap: 10px;
+  }
+  .detail-label {
+    padding: 30px 7% max(24px, env(safe-area-inset-bottom));
+    overflow-y: visible;
+    justify-content: flex-start;
+  }
+  .detail-label h1 {
+    font-size: 40px;
+    margin: 16px 0;
+  }
+  .detail-label .eyebrow {
+    font-size: 8px;
+  }
+  .art-medium {
+    font-size: 10px;
+  }
+  .art-description {
+    font-size: 11px;
+    margin: 18px 0 25px;
+    max-width: none;
+  }
+  .price-line {
+    padding-top: 17px;
+  }
+  .price-line strong {
+    font-size: 29px;
+  }
+  .enquiry-block {
+    margin-top: 20px;
+  }
+  .enquiry-block .button {
+    min-height: 50px;
+    font-size: 11px;
+  }
+  .work-neighbors {
+    margin-top: 20px;
+    padding-top: 10px;
+  }
+  .work-neighbors button,
+  .work-neighbors a {
+    font-size: 9px;
+    min-height: 44px;
+  }
+  .catalog-heading {
+    padding: 45px 6% 40px;
+    grid-template-columns: 1fr 50px;
+    gap: 30px 15px;
+  }
+  .catalog-heading .eyebrow {
+    font-size: 7px;
+  }
+  .catalog-heading h1 {
+    font-size: 62px;
+    margin-top: 17px;
+  }
+  .catalog-heading > svg {
+    width: 42px;
+  }
+  .catalog-heading > p {
+    grid-column: 1/-1;
+    font-size: 11px;
+    max-width: 35ch;
+  }
+  .catalog-toolbar {
+    margin-inline: 6%;
+    padding: 16px 0;
+    gap: 12px;
+  }
+  .catalog-toolbar > span {
+    font-size: 8px;
+  }
+  .search-field {
+    gap: 7px;
+  }
+  .search-field svg {
+    width: 14px;
+  }
+  .search-field input {
+    font-size: 9px;
+    width: 155px;
+    min-height: 40px;
+  }
+  .catalog-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    padding: 35px 6% 65px;
+  }
+  .catalog-work.work-1,
+  .catalog-work.work-2 {
+    padding-top: 0;
+  }
+  .catalog-image {
+    min-height: 340px;
+    padding: 30px;
+  }
+  .catalog-image > a,
+  .catalog-image > button {
+    min-height: 280px;
+  }
+  .catalog-image img {
+    max-height: 410px;
+    max-width: 100%;
+  }
+}

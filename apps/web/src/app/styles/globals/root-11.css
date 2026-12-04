@@ -1,0 +1,133 @@
+:root {
+  --paper: oklch(95% 0.003 300);
+  --plaster: oklch(91.6% 0.005 300);
+  --ink: oklch(23% 0.01 300);
+  --muted: oklch(52% 0.014 300);
+  --line: oklch(76% 0.009 300 / 0.48);
+  --rose: oklch(66% 0.047 352);
+  --display: 'Bodoni Moda', Georgia, serif;
+  --arabic: 'Aref Ruqaa', serif;
+  --body: 'Noto Sans Arabic', Arial, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+body,
+input,
+button,
+textarea,
+select {
+  font-family: var(--body);
+  font-size: 13px;
+}
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+button,
+a {
+  touch-action: manipulation;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+  background: none;
+  font-weight: 400;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+  opacity: 0.48;
+}
+input,
+textarea,
+select {
+  color: var(--ink);
+  border: 1px solid var(--line);
+  background: transparent;
+  border-radius: 0;
+  max-width: 100%;
+}
+input,
+textarea {
+  padding: 12px 14px;
+}
+textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--rose);
+  outline-offset: 5px;
+}
+::selection {
+  background: #bba4b4;
+  color: #212026;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+p {
+  line-height: 1.9;
+}
+svg {
+  flex-shrink: 0;
+}
+em {
+  font-family: var(--display);
+  font-weight: 400;
+}
+[dir='rtl'] em {
+  font-family: var(--arabic);
+  font-style: normal;
+}
+[lang='ar'] .eyebrow,
+[lang='ar'] .header-center,
+[lang='ar'] .movement-hint,
+[lang='ar'] .art-caption,
+[lang='ar'] .entrance-brand > span {
+  letter-spacing: 0;
+}
+[dir='rtl'] h1,
+[dir='rtl'] h2,
+[dir='rtl'] .brand-ar {
+  font-family: var(--arabic);
+  line-height: 1.65;
+}
+[dir='rtl'] .wordmark,
+[dir='rtl'] .gallery-footer,
+[dir='rtl'] .key-controls,
+[dir='rtl'] .scene-surface {
+  direction: ltr;
+}
+[dir='rtl'] .wordmark {
+  font-family: var(--display);
+}

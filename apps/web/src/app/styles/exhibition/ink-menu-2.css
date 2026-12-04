@@ -1,0 +1,135 @@
+.ink-menu .menu-content {
+  grid-template-columns: minmax(130px, 0.6fr) minmax(190px, 0.95fr) 2.4fr;
+  gap: clamp(18px, 2.7vw, 48px);
+  padding: clamp(28px, 5vh, 58px) 4% 3vh;
+  min-height: 77dvh;
+  align-items: start;
+}
+.menu-main-links,
+.menu-works {
+  align-self: start;
+}
+.menu-main-links {
+  align-items: stretch;
+  gap: 3px;
+}
+.menu-main-links > button {
+  font: 400 clamp(17px, 1.6vw, 24px)/1.35 var(--display);
+  min-height: 34px;
+  padding: 2px 0;
+}
+.menu-main-links > button svg {
+  display: none;
+}
+.menu-main-links > button:last-child {
+  font: 12px/1.3 var(--body);
+  color: #c0b9ba;
+  margin-top: 15px;
+}
+.menu-works {
+  padding-inline-start: clamp(15px, 2vw, 29px);
+  min-height: 33vh;
+  border-color: #4c474b;
+}
+.menu-works li button {
+  font: 400 clamp(14px, 1.05vw, 17px)/1.35 var(--body);
+  padding: 8px 0;
+  gap: 10px;
+  color: #bcb6bb;
+  min-height: 32px;
+}
+.menu-works li button.active {
+  color: #fff;
+}
+.menu-works li button.active > svg {
+  width: 13px;
+}
+.menu-work-number {
+  padding: 0;
+  font-size: 9px;
+}
+.menu-search input,
+.preview-label .text-link {
+  font-size: 12px;
+}
+.ink-preview > svg {
+  width: 100%;
+  max-width: min(680px, 65vh);
+  overflow: visible;
+}
+.preview-label h2 {
+  font: italic 23px/1.3 var(--display);
+  margin: 6px auto;
+}
+.ink-menu .menu-footer {
+  justify-content: flex-end;
+  font: 12px var(--body);
+}
+.ink-tide {
+  animation: capillarity 2.3s cubic-bezier(0.17, 0.54, 0.22, 1) 0.48s both;
+}
+@keyframes capillarity {
+  0% {
+    r: 1px;
+  }
+  28% {
+    r: 79px;
+  }
+  58% {
+    r: 184px;
+  }
+  100% {
+    r: 415px;
+  }
+}
+.falling-ink {
+  transform-origin: 302px 330px;
+  animation: ink-impact 0.63s ease-in both;
+}
+@keyframes ink-impact {
+  0% {
+    transform: translateY(-330px) scale(0.52, 0.83);
+    opacity: 0;
+  }
+  16% {
+    opacity: 1;
+  }
+  75% {
+    transform: translateY(-24px) scale(0.75, 1.75);
+    opacity: 1;
+  }
+  88% {
+    transform: translateY(0) scale(1.9, 0.55);
+  }
+  100% {
+    transform: scale(2.5, 0.36);
+    opacity: 0;
+  }
+}
+.ink-bead {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: bead 0.95s ease-out both;
+}
+@keyframes bead {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.gallery-experience .detail-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  background: transparent;
+  animation: none;
+  pointer-events: none;
+}
+.inspection {
+  height: 100dvh;
+  overflow: auto;
+  color: #292529;
+  pointer-events: auto;
+}

@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { useTexture } from '@react-three/drei';
 import type { RoomLayout } from '@amal/shared';
 import { Flowers } from './flowers';
-import { strideLength } from '@/lib/scene-motion';
+import { galleryFrameSpacing, strideLength } from '@/lib/scene-motion';
 import type { RuntimeRef } from './types';
 
 type Finish = 'atelier'|'plaster'|'oak'|'drawers'|'window'|'court'|'stone';
@@ -75,7 +75,7 @@ export function Atrium({ extension,plan }: { extension: number;plan:RoomLayout }
 export function StoneCourt({count,wall}:{count:number;wall:number}) {
   const bays=Math.max(1,count)+12;
   return <group>
-    <Panel p={[wall/2,3.65,-1.47]} s={[bays*4.1,7.3]} finish="court" u={bays}/>
+    <Panel p={[wall/2,3.65,-1.47]} s={[bays * galleryFrameSpacing,7.3]} finish="court" u={bays}/>
     <mesh position={[wall/2,.2,-.99]}><boxGeometry args={[wall+10,.4,.54]}/><FinishMaterial finish="stone" u={(wall+10)/3}/></mesh>
     <Flowers position={[-2.35,.41,-1]} scale={.22} foliage/>
     <Flowers position={[wall+2.25,.41,-1]} scale={.24}/>

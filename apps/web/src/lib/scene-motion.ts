@@ -1,7 +1,8 @@
 import type { Room } from './journey';
+export const galleryFrameSpacing = 4.1;
 export const menuOffset = 4.2;
 export function wallEnd(total: number) {
-  return Math.max(0, (total - 1) * 4.1);
+  return Math.max(0, (total - 1) * galleryFrameSpacing);
 }
 export function isFloorReachable(room: Room, x: number, z: number, count: number) {
   if (!Number.isFinite(x) || !Number.isFinite(z)) return false;

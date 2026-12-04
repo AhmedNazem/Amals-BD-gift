@@ -1,0 +1,135 @@
+.private-preview {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--paper);
+}
+.confirmation-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #211b2870;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 25px;
+}
+.confirmation {
+  background: var(--paper);
+  padding: 40px;
+  max-width: 480px;
+}
+.confirmation h2 {
+  font-family: var(--display);
+  font-size: 40px;
+  line-height: 1.15;
+  letter-spacing: -0.035em;
+  margin: 16px 0 22px;
+}
+.confirmation > p:not(.eyebrow) {
+  font-size: 11px;
+  color: var(--muted);
+  line-height: 1.9;
+}
+.confirmation > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  margin-top: 30px;
+}
+.settings-form {
+  max-width: 850px;
+}
+.settings-section {
+  display: grid;
+  grid-template-columns: 40px 1fr;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 30px 0 35px;
+}
+.settings-section > span {
+  font-size: 9px;
+  color: var(--muted);
+  padding-top: 9px;
+}
+.settings-section > div {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.settings-section h2 {
+  font-family: var(--display);
+  font-size: 33px;
+  letter-spacing: -0.03em;
+  margin-bottom: 10px;
+}
+.settings-section > div > p {
+  font-size: 10px;
+  color: var(--muted);
+  margin-top: -15px;
+  max-width: 60ch;
+}
+.settings-form > .button {
+  margin-inline-start: 60px;
+  min-width: 220px;
+  justify-content: space-between;
+}
+.letter-admin {
+  max-width: 800px;
+  margin: 50px auto;
+}
+.letter-private-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 7px;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  margin-bottom: 30px;
+}
+.letter-paper {
+  position: relative;
+  padding: 70px 11% 70px;
+  background: #eeebf0;
+  border: 1px solid #e0dbe5;
+  box-shadow: 0 15px 55px #3a2a4b06;
+}
+.letter-paper > svg {
+  position: absolute;
+  width: 65px;
+  top: 45px;
+  inset-inline-end: 9%;
+  color: var(--rose);
+}
+.letter-paper > .eyebrow {
+  font-size: 7px;
+  color: var(--muted);
+}
+.letter-paper > h1 {
+  font-family: var(--display);
+  font-size: 64px;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  margin: 45px 0;
+}
+.letter-body {
+  white-space: pre-line;
+  font-size: 12px;
+  line-height: 2.2;
+  max-width: 50ch;
+}
+.letter-signature {
+  font-family: var(--display);
+  font-size: 27px;
+  font-style: italic;
+  display: block;
+  margin-top: 50px;
+}
+.letter-admin > footer {
+  padding-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}

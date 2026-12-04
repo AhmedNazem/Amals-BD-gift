@@ -1,0 +1,134 @@
+.artist-login input {
+  width: 100%;
+  height: 46px;
+  font-size: 12px;
+  background: #e7e4eb44;
+}
+.artist-login form > .button {
+  justify-content: space-between;
+  margin-top: 5px;
+  min-height: 48px;
+}
+.login-note {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 30px;
+  font-size: 8px;
+  color: var(--muted);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.9;
+}
+.auth-footer {
+  margin-top: auto;
+  padding: 20px 7% 30px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 8px;
+  color: var(--muted);
+}
+.auth-footer > a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.auth-signout {
+  margin: 20px 7%;
+}
+.admin-loading {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  font-size: 12px;
+}
+.admin-loading > svg {
+  width: 40px;
+  color: var(--rose);
+}
+.mfa-enrollment {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+}
+.mfa-enrollment details {
+  width: 100%;
+  font-size: 10px;
+  overflow-wrap: anywhere;
+  border-block-end: 1px solid var(--line);
+  padding: 10px 0;
+}
+.mfa-enrollment summary {
+  cursor: pointer;
+  line-height: 1.8;
+}
+.mfa-enrollment code {
+  display: block;
+  margin-top: 15px;
+  word-break: break-all;
+  font-size: 11px;
+}
+.mfa-enrollment pre {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.totp-input {
+  letter-spacing: 0.5em;
+  text-align: center;
+  font-size: 19px !important;
+}
+.form-error {
+  font-size: 11px;
+  color: #964456;
+  line-height: 1.8;
+  padding: 12px 0;
+}
+.admin-shell {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+.admin-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  border-inline-end: 1px solid var(--line);
+  padding: 35px 25px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+}
+.admin-sidebar .brand-en {
+  font-size: 43px;
+}
+.admin-sidebar .brand-ar {
+  font-size: 29px;
+}
+.admin-sidebar > .eyebrow {
+  font-size: 6px;
+  margin-top: 20px;
+  color: var(--muted);
+}
+.admin-sidebar nav {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 58px;
+}
+.admin-sidebar nav button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 0;
+  min-height: 48px;
+  text-align: start;
+  color: var(--muted);
+  font-size: 10px;
+}
+.admin-sidebar nav button.active {
+  color: var(--ink);
+}

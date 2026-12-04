@@ -1,0 +1,101 @@
+.artist-entry.floating-entry{position:fixed;inset:clamp(18px,3.5vw,46px) auto auto clamp(18px,3.5vw,46px);padding:0;background:transparent}
+body:has(.gallery-experience.has-overlay,.entrance-cover,.room-cover.visible) .floating-entry{visibility:hidden}
+body:has(.catalog-page) .floating-entry{position:sticky;inset:0 0 auto;padding-inline:4%;background:#eeedeb}
+.gallery-header .folio-music{pointer-events:auto;font:500 13px/1.2 var(--body);letter-spacing:.04em;color:#393438;padding:10px 12px;border:0;background:none}
+.folio-music[aria-pressed=true]::before{content:'♪ ';color:#72515a}
+/* The portrait shares the artwork layout so it follows the frame when the label scrolls. */
+.inspection-wall::after,
+.standalone-detail .detail-visual::after {
+  content: "";
+  display: block;
+  background: url("/characters/rose-portrait.webp") center bottom / contain no-repeat;
+  aspect-ratio: 280 / 750;
+  pointer-events: none;
+}
+.inspection-wall::after {
+  grid-column: 3;
+  grid-row: 1;
+  align-self: end;
+  justify-self: center;
+  width: min(95%, 11dvh);
+}
+.standalone-detail .detail-visual {
+  --portrait-width: min(13vw, 11dvh);
+  padding-inline-end: calc(var(--portrait-width) + 36px);
+}
+.standalone-detail .detail-visual::after {
+  position: absolute;
+  inset-inline-end: 12px;
+  bottom: 54px;
+  width: var(--portrait-width);
+}
+@media (max-width: 680px) {
+  .inspection-wall {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) min(16vw, 7.6dvh);
+    column-gap: 3vw;
+    align-content: start;
+  }
+  .inspection-wall .mount { grid-column: 1; grid-row: 1; max-width: 100%; }
+  .inspection-wall::after { grid-column: 2; width: 100%; }
+  .inspection-wall .museum-label { grid-column: 1 / -1; grid-row: 2; width: 100%; }
+  .standalone-detail .detail-visual { --portrait-width: min(16vw, 7.6dvh); }
+}
+.room-studio {padding:clamp(20px,4vw,60px);max-width:1050px}
+.room-studio h1 {font:400 clamp(32px,4vw,56px)/1.1 var(--display);margin:0}
+.studio-grid {display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:24px 0}
+.studio-plan {position:relative;background:#c9beb0;border:6px solid #665a50;min-height:270px;cursor:crosshair;touch-action:manipulation}
+.studio-exit,.studio-start,.studio-cabinet {position:absolute;font:12px var(--body)}
+.studio-exit {right:5%;top:4px}
+.studio-start {bottom:7px;left:42%}
+.studio-cabinet {display:grid;place-items:center;transform:translate(-50%,-50%);background:#685043;color:white;font-size:10px;pointer-events:none}
+.studio-cabinet.blocked {background:#923d46}
+.studio-fields,.studio-fields label {display:grid;gap:6px}
+.studio-fields{gap:14px}
+.studio-fields label:has([type=checkbox]){display:block}
+.studio-fields select{padding:9px}
+.studio-actions{display:flex;gap:10px;flex-wrap:wrap}
+.studio-preview{position:fixed;inset:0;background:#ddd;z-index:9999}
+.studio-preview iframe{width:100%;height:100%;border:0}
+.studio-preview>button{position:absolute;left:10px;bottom:12px;background:#fff;color:#332d29}
+@media(max-width:680px){.studio-grid{grid-template-columns:1fr}.studio-plan{min-height:215px}}
+.atelier-inscription {box-sizing:border-box;width:345px;padding:23px 27px;background:#ded2bb;color:#362c24;border:2px solid #8b7965;box-shadow:0 3px 5px #201c1655}
+.atelier-inscription>span {font-size:68px;letter-spacing:-.065em}
+.atelier-inscription h1 {font-size:22px;line-height:1.15;margin:10px 0 5px}
+.atelier-inscription p {font-size:15px;line-height:1.4;margin:0}
+.gallery-experience.room-home .gallery-header .folio-menu,.gallery-experience.room-home .gallery-header .folio-music,
+body:has(.room-home) .artist-entry.floating-entry a {color:#fffaf2;text-shadow:0 1px 4px #21170f,0 0 8px #372c26}
+.door-letter,.wall-return {min-height:44px;font-size:clamp(13px,1.25vw,19px);letter-spacing:.02em;padding:8px;touch-action:manipulation}
+.door-letter {text-shadow:0 1px 5px #201a14}
+.studio-plan.crescent-plan {display:grid;place-items:center;cursor:default;border:1px solid #a69b8b;background:#e6e0d6}
+.crescent-plan svg {width:92%;max-height:300px}
+.crescent-plan text {font:11px var(--body);fill:#423b34}
+.atelier-inscription.crescent-inscription {width:235px;padding:10px 14px;background:#dcd2bd;border:1px solid #998d7e;text-align:left}
+.crescent-inscription>span {font-size:44px}
+.crescent-inscription h1{font-size:19px}
+.inspection, .standalone-detail .detail-visual {
+  color: #332b23;
+  background: radial-gradient(ellipse at 30% -20%, #fff0d4 0%, transparent 64%),
+    linear-gradient(160deg, #d6cbbb, #bcb1a0);
+}
+.inspection .mount {
+  position: relative;
+  border-color: #52483c;
+  background: #eee6d7;
+  box-shadow: inset 0 1px 3px #50453255, 1px 2px 2px #29201555, 5px 9px 17px #392c2030;
+}
+.inspection .mount::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(113deg, transparent 60%, #fff5e118 75%, transparent 83%);
+}
+.inspection-close, .standalone-detail .detail-label { background-color: #f3ece0; color: #332b23; }
+.inspection .museum-label { border-top: 1px solid #897760; padding-top: 12px; }
+.standalone-detail .detail-art {
+  border-color: #7c6851;
+  outline-color: #eee5d4;
+  box-shadow: 0 0 0 14px #52483c, 5px 15px 27px #33271944;
+}
+.plaque-transcript { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

@@ -1,0 +1,131 @@
+.entrance-progress > div span {
+  display: block;
+  height: 1px;
+  background: var(--paper);
+  transform-origin: left;
+  transition: transform 0.45s var(--ease);
+}
+.entrance-progress small {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 13px;
+  font-size: 8px;
+  letter-spacing: 0.2em;
+}
+.entrance-progress small span {
+  font-size: 6px;
+  color: #aaa4b2;
+  letter-spacing: 0.12em;
+}
+.entrance-progress > button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  opacity: 0.6;
+  margin-top: 28px;
+  min-height: 40px;
+}
+.entrance-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 18px;
+}
+.entrance-brand .brand-en {
+  font-size: 85px;
+}
+.entrance-brand .brand-ar {
+  font-size: 50px;
+}
+.entrance-brand > span {
+  font-size: 7px;
+  letter-spacing: 0.4em;
+}
+.recovery-page {
+  min-height: 100dvh;
+  padding: 10%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 30px;
+}
+.recovery-page h1 {
+  font-family: var(--display);
+  font-size: clamp(40px, 6vw, 80px);
+}
+.recovery-page p {
+  max-width: 50ch;
+  color: var(--muted);
+}
+.recovery-banner {
+  position: fixed;
+  z-index: 150;
+  bottom: 16px;
+  left: 16px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  justify-content: center;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 14px 18px;
+  font-size: 11px;
+}
+.recovery-banner button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+}
+.ink-menu {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: oklch(13.5% 0.008 300);
+  color: var(--paper);
+  overflow-y: auto;
+  animation: fade-in 0.35s var(--ease);
+}
+.ink-menu .brand-dot {
+  color: #bea1ae;
+}
+.ink-menu .brand-ar {
+  border-color: #3f3a47;
+}
+.menu-content {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr 2fr;
+  min-height: calc(100dvh - 225px);
+  padding: 20px 4.5% 60px;
+  align-items: center;
+  gap: 25px;
+}
+.menu-main-links {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  align-self: center;
+}
+.menu-main-links > button {
+  font-family: var(--display);
+  font-size: clamp(23px, 2.8vw, 39px);
+  line-height: 1.5;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+  text-align: start;
+}
+.menu-main-links > button:hover {
+  color: #bda4b5;
+}
+.menu-link-note {
+  font-size: 7px;
+  letter-spacing: 0.11em;
+  color: #8f8999;
+  margin-top: 30px;
+}

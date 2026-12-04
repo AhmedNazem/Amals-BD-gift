@@ -1,0 +1,124 @@
+.admin-artwork-info h2 {
+  font-family: var(--display);
+  font-size: 23px;
+  line-height: 1.3;
+  letter-spacing: -0.03em;
+}
+.admin-artwork-info h2 > button {
+  text-align: start;
+  font: inherit;
+}
+.admin-artwork-info > p {
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+.publication-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+  font-size: 7px;
+  margin-top: 9px;
+  color: var(--muted);
+}
+.publication-status > i {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #a3a0aa;
+}
+.publication-status.published > i {
+  background: #797d73;
+}
+.publication-status em {
+  font-family: var(--body);
+  font-size: 7px;
+  color: var(--rose);
+  font-style: normal;
+}
+.admin-price {
+  font-size: 10px;
+  white-space: nowrap;
+}
+.row-order {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+.row-order button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  border: 1px solid var(--line);
+}
+.row-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.icon-action {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 40px;
+  color: var(--muted);
+}
+.icon-action:hover {
+  color: var(--ink);
+}
+.delete-action:hover {
+  color: #964456;
+}
+.publication-button {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid var(--line);
+  font-size: 8px;
+  padding: 8px 10px;
+  min-width: 92px;
+}
+.publication-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.admin-collection-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 8px;
+  color: var(--muted);
+  margin-top: 30px;
+}
+.admin-message {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding: 17px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 10px;
+  line-height: 1.8;
+}
+.admin-message > button {
+  margin-inline-start: auto;
+  text-decoration: underline;
+  font-size: 9px;
+}
+.admin-message.error {
+  color: #964456;
+}
+.editor-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1fr;
+  gap: 45px;
+}
+.editor-media {
+  min-width: 0;
+}

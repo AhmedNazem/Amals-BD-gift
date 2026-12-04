@@ -1,0 +1,94 @@
+.catalog-page > .button {
+  margin: 0 7% 70px;
+}
+.site-footer {
+  padding: 40px 7%;
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+.site-footer .brand-en {
+  font-size: 35px;
+}
+.site-footer .brand-ar {
+  font-size: 25px;
+}
+.site-footer > p {
+  font-family: var(--display);
+  font-size: 18px;
+  font-style: italic;
+  color: var(--muted);
+}
+.site-footer > a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 9px;
+}
+.empty-state {
+  padding: 60px 7%;
+  min-height: 250px;
+}
+.empty-state h2 {
+  font-family: var(--display);
+  font-size: 40px;
+  margin-bottom: 20px;
+}
+@keyframes ink-grow {
+  0% {
+    transform: scale(0.015);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes panel-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+@keyframes detail-enter {
+  0% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes slow-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (min-width: 1600px) {
+  .room-note p {
+    font-size: 26px;
+  }
+  .gallery-header {
+    padding-top: 40px;
+  }
+  .gallery-footer {
+    bottom: 40px;
+  }
+  .detail-label {
+    padding-inline: 45px;
+  }
+}

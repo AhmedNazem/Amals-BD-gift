@@ -9,6 +9,13 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 - [x] Existing size/price options, three generated studies, basic ink preview, ambient music and wall-mounted entrance plaque.
 - [x] Local backup restoration and browser emulation documented. See [verification notes](VERIFICATION.md).
 
+## Engineering checkpoint · Before feature work
+
+- [x] Centralize side-gallery frame spacing and separate backend reading, publication, settings, media setup and enquiry validation.
+- [x] Separate artwork inspection, menu preview and Crescent movement, frame and doorway components. Preserve the stylesheet cascade during extraction.
+- [ ] Complete the file-length cleanup. Run `node scripts/check-file-length.mjs` to list hand-written source files over 150 lines. Generated files, dependencies and build output are outside the check. Historical SQL migrations should stay intact.
+- [ ] Verify the complete visitor and owner workflows on the final refactor before starting Round 1.
+
 ## Round 1 · A continuous visit
 
 - [ ] Replace the corridor image with a real connecting bay and an actual view into the adjacent gallery. Test sideways movement and parallax, a slow crossing, reversing and tapping the far floor.

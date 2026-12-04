@@ -1,55 +1,15 @@
-import { createHash, createHmac, randomBytes, randomInt, randomUUID } from 'node:crypto';
+import { randomBytes, randomInt, randomUUID } from 'node:crypto';
 import {
-  BadRequestException, Body, ConflictException, Controller, Get, HttpException, NotFoundException,
+  Body, ConflictException, Controller, Get, HttpException, NotFoundException,
   Param, Patch, Post, Query, Req, Res, ServiceUnavailableException, UnauthorizedException,
 } from '@nestjs/common';
 import type { Request, Response } from 'express';
-import nodemailer from 'nodemailer';
 import { z } from 'zod';
-import { local } from './config.js';
 import { db } from './db.js';
 import { ownerSession } from './owner.js';
 
-const emailField = z.string().trim().toLowerCase().email().max(254);
-const codeFields = z.object({ email: emailField });
-const verifyFields = codeFields.extend({ code: z.string().regex(/^\d{6}$/) });
-const enquiryFields = z.object({
-  artworkId: z.string().min(1).max(100),
-  dimensions: z.string().max(200).optional(),
-  message: z.string().trim().min(1).max(4000),
-  requestId: z.uuid(),
-  price: z.string().max(32).optional(),
-  currency: z.string().length(3).optional(),
-});
-const option = z.object({ dimensions: z.string(), price: z.string() });
-const snapshotSchema = option.extend({
-  title: z.string(), currency: z.string(), sizeOptions: z.array(option).optional(),
-});
-const cookie = 'amal_customer';
-const cookieOptions = { httpOnly: true, sameSite: 'lax', secure: !local, path: '/' } as const;
-const sessionDays = 14;
-const mail = nodemailer.createTransport({
-  host: local ? '127.0.0.1' : 'smtp.resend.com',
-  port: local ? Number(process.env.SMTP_PORT || 1025) : 465,
-  secure: !local,
-  auth: local ? undefined : { user: 'resend', pass: process.env.RESEND_API_KEY },
-  disableFileAccess: true, disableUrlAccess: true,
-  connectionTimeout: 8000, socketTimeout: 15000,
-});
-function parse<T>(schema: z.ZodType<T>, input: unknown): T {
-  const result = schema.safeParse(input);
-  if (!result.success) throw new BadRequestException('Please check the details and try again.');
-  return result.data;
-}
-function codeDigest(email: string, code: string) {
-  return createHmac('sha256', process.env.BETTER_AUTH_SECRET!).update(['customer-code', email, code].join('\0')).digest('hex');
-}
-function hash(token: string) {
-  return createHash('sha256').update(token).digest('hex');
-}
-function tokenFrom(req: Request) {
-  return req.headers.cookie?.match(/(?:^|;\s*)amal_customer=([a-f0-9]{64})(?:;|$)/)?.[1];
-}
+import { codeFields, verifyFields, enquiryFields, snapshotSchema } from './customer-input.js';
+import { cookie, cookieOptions, sessionDays, mail, parse, codeDigest, hash, tokenFrom } from './customer-session.js';
 
 @Controller('v1')
 export class CustomerController {
@@ -170,5 +130,3 @@ export class CustomerController {
     return { ok: true };
   }
 }
-
-

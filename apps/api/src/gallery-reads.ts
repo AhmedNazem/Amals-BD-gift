@@ -1,0 +1,83 @@
+import { NotFoundException } from '@nestjs/common';
+import { db } from './db.js';
+import { imageInfo } from './media.js';
+import { Prisma } from './generated/prisma/client.js';
+import { publicArtwork } from './policy.js';
+import { siteUrl } from './config.js';
+
+export const publicSettings = (s: {
+  roomLayout?: Prisma.JsonValue;
+  title: string;
+  titleAr: string;
+  statement: string;
+  statementAr: string;
+  email: string | null;
+  whatsapp: string | null;
+  instagram: string | null;
+  revision: number;
+}) => ({
+  roomLayout: s.roomLayout,
+  title: s.title,
+  titleAr: s.titleAr,
+  statement: s.statement,
+  statementAr: s.statementAr,
+  email: s.email,
+  whatsapp: s.whatsapp,
+  instagram: s.instagram,
+  revision: s.revision,
+  siteUrl,
+});
+export async function gallery() {
+  const [settings, items, total] = await Promise.all([
+    db.gallerySettings.findUniqueOrThrow({ where: { id: 'main' } }),
+    db.artwork.findMany({
+      where: { status: 'PUBLISHED' },
+      orderBy: [{ order: 'asc' }, { id: 'asc' }],
+      take: 100,
+    }),
+    db.artwork.count({ where: { status: 'PUBLISHED' } }),
+  ]);
+  return { settings: publicSettings(settings), artworks: items.map(publicArtwork).filter(Boolean), total };
+}
+
+export async function list(offset = 0, limit = 24) {
+  const [items, total] = await Promise.all([
+    db.artwork.findMany({
+      where: { status: 'PUBLISHED' },
+      orderBy: [{ order: 'asc' }, { id: 'asc' }],
+      skip: Math.max(0, offset),
+      take: Math.max(1, Math.min(100, limit)),
+    }),
+    db.artwork.count({ where: { status: 'PUBLISHED' } }),
+  ]);
+  return { items: items.map(publicArtwork).filter(Boolean), total };
+}
+
+export async function published(slug: string) {
+  const item = await db.artwork.findUnique({ where: { slug } });
+  const data = item && publicArtwork(item);
+  if (!data) throw new NotFoundException();
+  return data;
+}
+
+export async function adminList(offset = 0) {
+  const [items, total] = await Promise.all([
+    db.artwork.findMany({
+      include: { image: true },
+      orderBy: [{ order: 'asc' }, { id: 'asc' }],
+      skip: offset,
+      take: 100,
+    }),
+    db.artwork.count(),
+  ]);
+  return {
+    items: items.map((a) => ({
+      ...a,
+      price: a.price.toString(),
+      published: undefined,
+      image: a.image ? imageInfo(a.image, true) : null,
+      hasUnpublishedChanges: a.revision !== a.publishedRevision,
+    })),
+    total,
+  };
+}

@@ -1,0 +1,137 @@
+@media (max-width: 767px) {
+  .site-header {
+    min-height: 90px;
+    padding: 20px 6%;
+    gap: 15px;
+  }
+  .brand-en {
+    font-size: 41px;
+  }
+  .brand-ar {
+    font-size: 28px;
+    padding-inline-start: 12px;
+  }
+  .wordmark {
+    gap: 12px;
+  }
+  .header-actions {
+    gap: 19px;
+  }
+  .menu-toggle {
+    gap: 10px;
+    font-size: 9px;
+  }
+  .menu-toggle svg {
+    width: 18px;
+  }
+  .language-switch {
+    font-size: 9px;
+  }
+  .language-switch:lang(ar) {
+    font-size: 18px;
+  }
+  .view-context {
+    top: 111px;
+    inset-inline-start: 6%;
+    gap: 5px;
+  }
+  .view-context .eyebrow {
+    font-size: 7px;
+  }
+  .view-context > span:last-child {
+    font-size: 16px;
+  }
+  .gallery-footer {
+    left: 6%;
+    right: 6%;
+    bottom: 24px;
+    align-items: flex-end;
+  }
+  .footer-index {
+    min-width: 0;
+  }
+  .footer-index > span {
+    font-size: 10px;
+  }
+  .footer-index small {
+    font-size: 6px;
+    max-width: 60px;
+    line-height: 1.9;
+  }
+  .movement-hint {
+    bottom: 100px;
+    gap: 9px;
+    min-width: 150px;
+  }
+  .movement-hint > span {
+    font-size: 6px;
+  }
+  .movement-hint small {
+    display: none;
+  }
+  .key-controls button {
+    width: 39px;
+    height: 35px;
+  }
+  .room-link {
+    gap: 12px;
+  }
+  .room-link > span:first-child {
+    font-size: 22px;
+  }
+  .room-link small {
+    font-size: 6px;
+    max-width: 90px;
+    line-height: 1.7;
+  }
+  .round-arrow {
+    width: 45px;
+    height: 45px;
+  }
+  .round-arrow svg {
+    width: 20px;
+  }
+  .room-note {
+    bottom: 110px;
+    inset-inline-start: 6%;
+    gap: 10px;
+  }
+  .room-note p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .room-note > svg {
+    width: 28px;
+  }
+  .side-tools {
+    inset-inline-end: 5%;
+    top: 41%;
+    gap: 10px;
+  }
+  .tool-button {
+    width: 40px;
+    height: 40px;
+  }
+  .direct-catalog {
+    bottom: 87px;
+    inset-inline-end: 6%;
+    font-size: 8px;
+    gap: 6px;
+  }
+  .approach-button {
+    bottom: 235px;
+    white-space: nowrap;
+    font-size: 9px;
+  }
+  .approach-button kbd {
+    display: none;
+  }
+  .gallery-pagination {
+    top: 160px;
+    gap: 15px;
+  }
+  .gallery-pagination .circle-button {
+    width: 40px;
+    height: 40px;
+  }
+}
