@@ -1,279 +1,42 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
-import Link from 'next/link';
-import {
-  Plus,
-  ArrowUpRight,
-  ArrowUp,
-  ArrowDown,
-  Pencil,
-  Eye,
-  Trash2,
-  LogOut,
-  LayoutGrid,
-  SlidersHorizontal,
-  Mail,
-  LockKeyhole,
-  Check,
-  X,
-  Flower2,
-} from 'lucide-react';
-import type { AdminArtwork, GallerySettings } from '@amal/shared';
-import { Wordmark, Flower } from '../brand';
-import { useLanguage, money } from '@/lib/i18n';
-import { authClient } from '@/lib/auth-client';
-import { request } from './api';
+import { useState } from 'react';
+import { LockKeyhole, Check, X } from 'lucide-react';
+import dynamic from 'next/dynamic';
+import type { AdminArtwork } from '@amal/shared';
+import { useLanguage } from '@/lib/i18n';
 import { PrivateLetter } from './private-letter';
 import { GallerySettingsForm } from './gallery-settings-form';
-import { ArtistLogin } from './login';
 import { ArtworkEditor } from './artwork-editor';
-import { useModalFocus } from '@/lib/use-modal-focus';
-type Owner = { name: string; email: string; twoFactorEnabled: boolean; role: string };
-import {Inbox} from './inbox';
-import dynamic from 'next/dynamic';
-const RoomStudio=dynamic(()=>import('./room-studio'));
-type Tab = 'studio' | 'inbox' | 'collection' | 'settings' | 'letter';
+import { Inbox } from './inbox';
+import type { Tab } from './dashboard-types';
+import { useDashboardData } from './use-dashboard-data';
+import { useCollectionActions } from './use-collection-actions';
+import { DashboardAuth } from './dashboard-auth';
+import { DashboardSidebar } from './dashboard-sidebar';
+import { DashboardCollection } from './dashboard-collection';
+import { DeleteArtworkDialog } from './delete-artwork-dialog';
+
+const RoomStudio = dynamic(() => import('./room-studio'));
+
 export function ArtistDashboard() {
-  const { lang, t } = useLanguage();
-  const [owner, setOwner] = useState<Owner | null>(null);
-  const [checking, setChecking] = useState(true);
-  const [works, setWorks] = useState<AdminArtwork[]>([]);
-  const [total, setTotal] = useState(0);
-  const [settings, setSettings] = useState<GallerySettings | null>(null);
+  const { t } = useLanguage();
   const [tab, setTab] = useState<Tab>('collection');
   const [editor, setEditor] = useState<AdminArtwork | 'new' | null>(null);
   const [filter, setFilter] = useState('all');
-  const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [busy, setBusy] = useState('');
-  const [deleting, setDeleting] = useState<AdminArtwork | null>(null);
-  useModalFocus(!!deleting, '.confirmation', () => setDeleting(null));
-  const load = useCallback(async () => {
-    setChecking(true);
-    setError('');
-    try {
-      const session = await request<Owner>('session');
-      setOwner(session);
-      if (session.twoFactorEnabled) {
-        const [list, config] = await Promise.all([
-          request<{ items: AdminArtwork[]; total: number }>('artworks'),
-          request<GallerySettings>('settings'),
-        ]);
-        setWorks(list.items);
-        setTotal(list.total);
-        setSettings(config);
-      }
-    } catch (err) {
-      if (owner) setError(err instanceof Error ? err.message : 'Please sign in again.');
-      else setOwner(null);
-    } finally {
-      setChecking(false);
-    }
-  }, [owner]);
-  useEffect(() => {
-    let active = true;
-    async function initial() {
-      try {
-        const session = await request<Owner>('session');
-        if (!active) return;
-        setOwner(session);
-        if (session.twoFactorEnabled) {
-          const [list, config] = await Promise.all([
-            request<{ items: AdminArtwork[]; total: number }>('artworks'),
-            request<GallerySettings>('settings'),
-          ]);
-          if (active) {
-            setWorks(list.items);
-            setTotal(list.total);
-            setSettings(config);
-          }
-        }
-      } catch {
-        if (active) setOwner(null);
-      } finally {
-        if (active) setChecking(false);
-      }
-    }
-    initial();
-    return () => {
-      active = false;
-    };
-  }, []);
-  const signOut = async () => {
-    await authClient.signOut();
-    setOwner(null);
-    setSettings(null);
-    setWorks([]);
-    setTab('collection');
-  };
-  const publication = async (a: AdminArtwork) => {
-    setBusy(a.id);
-    setError('');
-    try {
-      await request(`artworks/${a.id}/publication`, 'POST', {
-        revision: a.revision,
-        publish: a.status !== 'PUBLISHED' || a.hasUnpublishedChanges,
-      });
-      setNotice(t('Your collection is up to date.', 'أعمالكِ محدّثة الآن.'));
-      await load();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Please try again.');
-    }
-    setBusy('');
-  };
-  const unpublish = async (a: AdminArtwork) => {
-    setBusy(a.id);
-    try {
-      await request(`artworks/${a.id}/publication`, 'POST', { revision: a.revision, publish: false });
-      await load();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Please try again.');
-    }
-    setBusy('');
-  };
-  const reorder = async (a: AdminArtwork, direction: number) => {
-    const index = works.findIndex((w) => w.id === a.id);
-    const neighbor = works[index + direction];
-    if (!neighbor) return;
-    setBusy(a.id);
-    setError('');
-    try {
-      await request('reorder', 'POST', [
-        { id: a.id, revision: a.revision, order: neighbor.order },
-        { id: neighbor.id, revision: neighbor.revision, order: a.order },
-      ]);
-      await load();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Please reload.');
-    }
-    setBusy('');
-  };
-  const remove = async () => {
-    if (!deleting) return;
-    setBusy(deleting.id);
-    try {
-      await request(`artworks/${deleting.id}`, 'DELETE', { revision: deleting.revision });
-      setDeleting(null);
-      await load();
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Please try again.');
-    }
-    setBusy('');
-  };
-  const heading = (
-    <header className="site-header admin-mobile-header">
-      <Wordmark />
-      <div className="header-actions">
-        <Link className="text-link" href="/">
-          {t('View gallery', 'المعرض')}
-          <ArrowUpRight size={15} />
-        </Link>
-      </div>
-    </header>
-  );
-  if (checking && !owner)
-    return (
-      <main className="admin-auth-page">
-        {heading}
-        <div className="admin-loading" role="status">
-          <Flower />
-          {t('Opening the artist’s space…', 'جارٍ فتح مساحة الفنانة…')}
-        </div>
-      </main>
-    );
-  if (!owner)
-    return (
-      <main className="admin-auth-page">
-        {heading}
-        <div className="auth-composition">
-          <div className="auth-art">
-            <Flower />
-            <span className="eyebrow">
-              {t('A SMALL SPACE. ENDLESS POSSIBILITIES.', 'مساحة صغيرة. احتمالات لا تنتهي.')}
-            </span>
-            <p>
-              {t('For everything', 'لكل ما')}
-              <br />
-              <em>{t('you’ll create.', 'ستبدعينه.')}</em>
-            </p>
-          </div>
-          <ArtistLogin onSuccess={load} />
-        </div>
-        <footer className="auth-footer">
-          <span>{t('An invitation-only space for the artist.', 'مساحة خاصة بالفنانة المدعوة.')}</span>
-          <Link href="/catalog">
-            {t('Explore the collection', 'اكتشفي الأعمال')}
-            <ArrowUpRight size={13} />
-          </Link>
-        </footer>
-      </main>
-    );
-  if (!owner.twoFactorEnabled)
-    return (
-      <main className="admin-auth-page">
-        {heading}
-        <div className="auth-composition">
-          <div className="auth-art">
-            <Flower />
-            <p>
-              {t('Yours to', 'مساحة')}
-              <br />
-              <em>{t('make & keep.', 'لكِ وحدكِ.')}</em>
-            </p>
-          </div>
-          <ArtistLogin enroll onSuccess={load} />
-        </div>
-        <button className="auth-signout text-link" onClick={signOut}>
-          <LogOut size={15} />
-          {t('Sign out', 'تسجيل الخروج')}
-        </button>
-      </main>
-    );
+  const {owner, checking, works, total, settings, error, setError, load, signOut, loadMore} =
+    useDashboardData(() => setTab('collection'));
+  const {busy, deleting, setDeleting, publication, unpublish, reorder, remove} =
+    useCollectionActions(works, load, setError, setNotice);
+  if (!owner?.twoFactorEnabled) return <DashboardAuth {...{owner, checking, load, signOut}} />;
   return (
     <main className="admin-shell">
-      <aside className="admin-sidebar">
-        <Wordmark />
-        <span className="eyebrow">{t('THE ARTIST’S SPACE', 'مساحة الفنانة')}</span>
-        <nav>
-          {(
-            [
-              ['collection', LayoutGrid, 'Your collection', 'أعمالكِ'],
-              ['inbox',Mail,'Enquiries','Enquiries'],
-              ['studio', LayoutGrid, 'Room Studio', 'تصميم المرسم'],
-              ['settings', SlidersHorizontal, 'Gallery details', 'تفاصيل المعرض'],
-              ['letter', Mail, 'A note for you', 'رسالة لكِ'],
-            ] as const
-          )
-            .filter(([value]) => value !== 'letter' || owner.role === 'artist')
-            .map(([value, Icon, en, ar]) => (
-              <button
-                key={value}
-                className={tab === value && !editor ? 'active' : ''}
-                onClick={() => {
-                  setEditor(null);
-                  setTab(value);
-                  setNotice('');
-                  setError('');
-                }}
-              >
-                <Icon size={17} />
-                {t(en, ar)}
-                {value === 'letter' && <LockKeyhole size={11} />}
-              </button>
-            ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <Link href="/" className="text-link">
-            {t('Visit your gallery', 'زوري معرضكِ')}
-            <ArrowUpRight size={15} />
-          </Link>
-          <span className="signed-in-email">{owner.email}</span>
-          <button className="text-link" onClick={signOut}>
-            <LogOut size={14} />
-            {t('Sign out', 'تسجيل الخروج')}
-          </button>
-        </div>
-      </aside>
+      <DashboardSidebar owner={owner} tab={tab} editing={!!editor} selectTab={(value) => {
+        setEditor(null);
+        setTab(value);
+        setNotice('');
+        setError('');
+      }} signOut={signOut} />
       <section className="admin-main">
         <header className="admin-topbar">
           <span>{t('Hello, Amal. Make something lovely.', 'مرحباً أمل. أبدعي شيئاً جميلاً.')}</span>
@@ -316,160 +79,8 @@ export function ArtistDashboard() {
             }}
           />
         ) : tab === 'collection' ? (
-          <section className="collection-admin">
-            <header className="section-heading">
-              <div>
-                <p className="eyebrow">{t('A LITTLE CARE FOR YOUR ART', 'قليل من العناية بفنكِ')}</p>
-                <h1>{t('Your collection.', 'أعمالكِ.')}</h1>
-                <p>{t('A living wall for everything you make.', 'جدار حي لكل ما تبدعينه.')}</p>
-              </div>
-              <button className="button dark" onClick={() => setEditor('new')}>
-                <Plus size={17} />
-                {t('Add a work', 'أضيفي عملاً')}
-              </button>
-            </header>
-            <div className="admin-list-heading">
-              <nav aria-label={t('Filter artworks', 'تصفية الأعمال')}>
-                {[
-                  ['all', 'All works', 'كل الأعمال'],
-                  ['PUBLISHED', 'On display', 'معروضة'],
-                  ['DRAFT', 'Drafts', 'مسودات'],
-                ].map(([value, en, ar]) => (
-                  <button
-                    key={value}
-                    className={filter === value ? 'active' : ''}
-                    onClick={() => setFilter(value)}
-                  >
-                    {t(en, ar)}
-                    <span>
-                      {value === 'all' ? works.length : works.filter((w) => w.status === value).length}
-                    </span>
-                  </button>
-                ))}
-              </nav>
-              <span>{t('Order sets the gallery wall', 'الترتيب يحدد مواضع اللوحات')}</span>
-            </div>
-            <div className="artwork-list">
-              {works
-                .filter((a) => filter === 'all' || a.status === filter)
-                .map((a, i) => (
-                  <article className="admin-artwork-row" key={a.id}>
-                    <span className="row-number">{(i + 1).toString().padStart(2, '0')}</span>
-                    <button
-                      className="admin-thumbnail"
-                      onClick={() => setEditor(a)}
-                      aria-label={t(`Edit ${a.title}`, `تعديل ${a.titleAr || a.title}`)}
-                    >
-                      {a.image ? (
-                        <>
-                          <img src={a.image.thumbnail} alt={a.alt} />
-                        </>
-                      ) : (
-                        <Flower2 size={24} />
-                      )}
-                    </button>
-                    <div className="admin-artwork-info">
-                      <h2>
-                        <button onClick={() => setEditor(a)}>
-                          {lang === 'ar' && a.titleAr ? a.titleAr : a.title}
-                        </button>
-                      </h2>
-                      <p>{lang === 'ar' && a.mediumAr ? a.mediumAr : a.medium}</p>
-                      <span className={`publication-status ${a.status.toLowerCase()}`}>
-                        <i />
-                        {a.status === 'PUBLISHED'
-                          ? t('On display', 'معروضة')
-                          : t('Private draft', 'مسودة خاصة')}
-                        {a.status === 'PUBLISHED' && a.hasUnpublishedChanges && (
-                          <em>{t('· unpublished edits', '· تعديلات غير منشورة')}</em>
-                        )}
-                      </span>
-                    </div>
-                    <span className="admin-price">
-                      <bdi>{money(a.price, a.currency, lang)}</bdi>
-                    </span>
-                    <div className="row-order">
-                      <button
-                        disabled={i === 0 || !!busy}
-                        onClick={() => reorder(a, -1)}
-                        aria-label={t(`Move ${a.title} earlier`, `تقديم ${a.titleAr || a.title}`)}
-                      >
-                        <ArrowUp size={13} />
-                      </button>
-                      <button
-                        disabled={i === works.length - 1 || !!busy}
-                        onClick={() => reorder(a, 1)}
-                        aria-label={t(`Move ${a.title} later`, `تأخير ${a.titleAr || a.title}`)}
-                      >
-                        <ArrowDown size={13} />
-                      </button>
-                    </div>
-                    <div className="row-actions">
-                      <button
-                        className="icon-action"
-                        onClick={() => setEditor(a)}
-                        aria-label={t('Edit work', 'تعديل العمل')}
-                      >
-                        <Pencil size={15} />
-                      </button>
-                      <button className="publication-button" disabled={!!busy} onClick={() => publication(a)}>
-                        {busy === a.id
-                          ? t('A moment…', 'لحظة…')
-                          : a.status === 'PUBLISHED' && !a.hasUnpublishedChanges
-                            ? t('Unpublish', 'إلغاء النشر')
-                            : a.status === 'PUBLISHED'
-                              ? t('Publish edits', 'نشر التعديلات')
-                              : t('Publish', 'نشر')}
-                        <ArrowUpRight size={12} />
-                      </button>
-                      {a.status === 'PUBLISHED' && a.hasUnpublishedChanges && (
-                        <button
-                          className="icon-action"
-                          onClick={() => unpublish(a)}
-                          aria-label={t('Unpublish work', 'إلغاء نشر العمل')}
-                        >
-                          <Eye size={14} />
-                        </button>
-                      )}
-                      <button
-                        className="icon-action delete-action"
-                        onClick={() => setDeleting(a)}
-                        aria-label={t('Delete work', 'حذف العمل')}
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
-                  </article>
-                ))}
-            </div>
-            {!works.length && (
-              <div className="empty-state">
-                <Flower />
-                <h2>{t('Your first work belongs here.', 'مكان عملكِ الأول هنا.')}</h2>
-                <button className="button outline" onClick={() => setEditor('new')}>
-                  {t('Add your first painting', 'أضيفي لوحتكِ الأولى')}
-                </button>
-              </div>
-            )}
-            {total > works.length && (
-              <button
-                className="button outline"
-                onClick={async () => {
-                  const more = await request<{ items: AdminArtwork[] }>('artworks?offset=' + works.length);
-                  setWorks([...works, ...more.items]);
-                }}
-              >
-                {t('Load more', 'تحميل المزيد')}
-              </button>
-            )}
-            <p className="admin-collection-note">
-              <LockKeyhole size={13} />
-              {t(
-                'Drafts and previews are visible only in your artist space.',
-                'المسودات والمعاينات مرئية فقط في مساحة الفنانة.',
-              )}
-            </p>
-          </section>
+          <DashboardCollection {...{works, total, busy, filter, setFilter, loadMore}}
+            actions={{setEditor, setDeleting, publication, unpublish, reorder}} />
         ) : tab === 'studio' && settings ? <RoomStudio settings={settings} works={works}/> : tab === 'inbox' ? <Inbox/> : tab === 'settings' && settings ? (
           <GallerySettingsForm
             key={settings.revision}
@@ -483,33 +94,7 @@ export function ArtistDashboard() {
           <PrivateLetter onSaved={load} />
         ) : null}
       </section>
-      {deleting && (
-        <div className="confirmation-backdrop">
-          <section
-            className="confirmation"
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="delete-title"
-          >
-            <p className="eyebrow">{t('A PERMANENT CHANGE', 'تغيير دائم')}</p>
-            <h2 id="delete-title">{t('Remove this work?', 'حذف هذا العمل؟')}</h2>
-            <p>
-              {t(
-                `“${deleting.title}” will leave your collection and the gallery. Its old public image link will stop working.`,
-                `ستُحذف «${deleting.titleAr || deleting.title}» من أعمالكِ والمعرض ويتوقف رابط صورتها العام.`,
-              )}
-            </p>
-            <div>
-              <button className="button outline" onClick={() => setDeleting(null)}>
-                {t('Keep it', 'احتفظي به')}
-              </button>
-              <button className="button dark" disabled={!!busy} onClick={remove}>
-                {t('Delete work', 'احذفي العمل')}
-              </button>
-            </div>
-          </section>
-        </div>
-      )}
+      {deleting && <DeleteArtworkDialog {...{deleting, busy, remove}} cancel={() => setDeleting(null)} />}
     </main>
   );
 }

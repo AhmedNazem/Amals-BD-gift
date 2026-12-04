@@ -3,9 +3,11 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { Search, ArrowUpRight, ArrowLeft } from 'lucide-react';
 import type { GalleryData, Artwork } from '@amal/shared';
-import { Wordmark, Flower } from './brand';
+import { Wordmark } from './brand';
 import { CatalogFooter } from './catalog-footer';
 import { useLanguage, money } from '@/lib/i18n';
+import { CatalogHeading } from './catalog-heading';
+
 export function Catalog({
   data,
   onOpen,
@@ -54,18 +56,7 @@ export function Catalog({
           )}
         </div>
       </header>
-      <section className="catalog-heading">
-        <div>
-          <p className="eyebrow">{lang === 'ar' ? data.settings.titleAr : data.settings.title}</p>
-          <h1>
-            {t('Things that', 'أشياء')}
-            <br />
-            <em>{t('stay with you.', 'تبقى معكِ.')}</em>
-          </h1>
-        </div>
-        <Flower />
-        <p>{lang === 'ar' ? data.settings.statementAr : data.settings.statement}</p>
-      </section>
+      <CatalogHeading settings={data.settings} />
       <div className="catalog-toolbar">
         <span>
           {data.total.toString().padStart(2, '0')} {t('works on display', 'أعمال معروضة')}

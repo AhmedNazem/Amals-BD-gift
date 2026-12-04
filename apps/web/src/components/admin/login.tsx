@@ -1,9 +1,11 @@
 'use client';
 import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, LockKeyhole, ShieldCheck, Mail } from 'lucide-react';
+import { LockKeyhole, ShieldCheck, Mail } from 'lucide-react';
 import QRCode from 'qrcode';
 import { authClient } from '@/lib/auth-client';
 import { useLanguage } from '@/lib/i18n';
+import { LoginForm } from './login-form';
+
 export function ArtistLogin({ onSuccess, enroll = false }: { onSuccess: () => void; enroll?: boolean }) {
   const { t } = useLanguage();
   const [stage, setStage] = useState<'password' | 'totp' | 'enroll'>(enroll ? 'enroll' : 'password');
@@ -82,128 +84,23 @@ export function ArtistLogin({ onSuccess, enroll = false }: { onSuccess: () => vo
               )
             : t('Enter the code from your authenticator app.', 'أدخلي الرمز من تطبيق المصادقة.')}
       </p>
-      <form onSubmit={submit}>
-        {stage === 'password' && (
-          <>
-            <label>
-              {t('Email address', 'البريد الإلكتروني')}
-              <input
-                type="email"
-                autoComplete="username"
-                required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
-              />
-            </label>
-            <label>
-              {t('Password', 'كلمة المرور')}
-              <input
-                type="password"
-                minLength={12}
-                autoComplete="current-password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-              />
-            </label>
-          </>
-        )}
-        {stage === 'enroll' && !qr && (
-          <label>
-            {t('Confirm your password', 'أكّدي كلمة المرور')}
-            <input
-              type="password"
-              autoComplete="current-password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-          </label>
-        )}
-        {qr && (
-          <div className="mfa-enrollment">
-            <img
-              src={qr}
-              width="220"
-              height="220"
-              alt={t('Authenticator setup QR code', 'رمز ربط تطبيق المصادقة')}
-            />
-            <details>
-              <summary>{t('Enter the setup key manually', 'إدخال مفتاح الإعداد يدوياً')}</summary>
-              <code>{new URL(secretUri).searchParams.get('secret')}</code>
-            </details>
-            <details>
-              <summary>{t('Save your recovery codes', 'احفظي رموز الاسترداد')}</summary>
-              <p>
-                {t(
-                  'Store these privately. Each code works once.',
-                  'احفظيها في مكان خاص. كل رمز يُستخدم مرة واحدة.',
-                )}
-              </p>
-              <pre>{backupCodes.join('\n')}</pre>
-              <button
-                type="button"
-                className="text-link"
-                onClick={() => {
-                  const blob = new Blob([backupCodes.join('\n')], { type: 'text/plain' });
-                  const link = document.createElement('a');
-                  link.href = URL.createObjectURL(blob);
-                  link.download = 'amal-recovery-codes.txt';
-                  link.click();
-                  URL.revokeObjectURL(link.href);
-                }}
-              >
-                {t('Download recovery codes', 'تنزيل رموز الاسترداد')}
-              </button>
-            </details>
-          </div>
-        )}
-        {(stage === 'totp' || qr) && (
-          <label>
-            {recovery ? t('Recovery code', 'رمز الاسترداد') : t('Authenticator code', 'رمز المصادقة')}
-            <input
-              className="totp-input"
-              type="text"
-              autoComplete="one-time-code"
-              inputMode={recovery ? 'text' : 'numeric'}
-              pattern={recovery ? undefined : '[0-9]{6}'}
-              maxLength={recovery ? 30 : 6}
-              required
-              value={code}
-              onChange={(e) => setCode(e.target.value)}
-              placeholder={recovery ? '' : '000000'}
-            />
-          </label>
-        )}
-        {error && (
-          <p role="alert" className="form-error">
-            {error}
-          </p>
-        )}
-        <button type="submit" className="button dark" disabled={busy}>
-          {busy
-            ? t('A moment…', 'لحظة…')
-            : stage === 'enroll' && !qr
-              ? t('Set up authenticator', 'إعداد المصادقة')
-              : t('Continue to your space', 'تابعي إلى مساحتكِ')}
-          <ArrowUpRight size={17} />
-        </button>
-        {stage === 'totp' && (
-          <button
-            type="button"
-            className="text-link"
-            onClick={() => {
-              setRecovery(!recovery);
-              setCode('');
-            }}
-          >
-            {recovery
-              ? t('Use authenticator instead', 'استخدمي تطبيق المصادقة')
-              : t('Use a recovery code', 'استخدمي رمز استرداد')}
-          </button>
-        )}
-      </form>
+      <LoginForm
+        stage={stage}
+        email={email}
+        setEmail={setEmail}
+        password={password}
+        setPassword={setPassword}
+        qr={qr}
+        secretUri={secretUri}
+        backupCodes={backupCodes}
+        recovery={recovery}
+        setRecovery={setRecovery}
+        code={code}
+        setCode={setCode}
+        error={error}
+        busy={busy}
+        submit={submit}
+      />
       <p className="login-note">
         <Mail size={13} />
         {t(
