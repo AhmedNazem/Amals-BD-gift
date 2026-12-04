@@ -1,0 +1,42 @@
+{
+  "name": "amal-gallery",
+  "private": true,
+  "type": "module",
+  "overrides": {
+    "effect": "3.22.5"
+  },
+  "workspaces": [
+    "apps/web",
+    "apps/api",
+    "packages/shared"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c cyan,magenta \"npm run dev -w @amal/api\" \"npm run dev -w @amal/web\"",
+    "build": "npm run build -w @amal/api && npm run build -w @amal/web",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "eslint apps packages tests",
+    "test": "vitest run",
+    "db:generate": "npm run db:generate -w @amal/api",
+    "db:migrate": "npm run db:migrate -w @amal/api",
+    "seed": "npm run seed -w @amal/api",
+    "owner:provision": "npm run owner:provision -w @amal/api",
+    "setup": "node scripts/setup.mjs",
+    "infra:up": "docker compose up -d",
+    "infra:stop": "docker compose stop",
+    "verify:cms": "npm run owner:reset-test -w @amal/api && node scripts/verify-local.mjs",
+    "verify:visitor": "node scripts/verify-visitor.mjs",
+    "verify:touch": "node scripts/verify-touch.mjs",
+    "format": "prettier --write \"apps/web/src/**/*.{ts,tsx,css}\" \"apps/api/src/**/*.ts\" \"packages/shared/src/**/*.ts\" \"tests/**/*.ts\" \"scripts/*.mjs\""
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^22.0.0",
+    "concurrently": "^9.0.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.10.1",
+    "typescript": "^5.9.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^5.1.2"
+  }
+}

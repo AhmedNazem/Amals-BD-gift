@@ -1,0 +1,9 @@
+import { config } from 'dotenv';
+import path from 'node:path';
+config({ path: path.resolve(process.cwd(), '../../.env'), quiet: true });
+config({ path: path.resolve(process.cwd(), '.env'), quiet: true });
+export const siteUrl = process.env.SITE_URL || 'http://127.0.0.1:3000';
+export const local = siteUrl.startsWith('http://127.0.0.1:') || siteUrl.startsWith('http://localhost:');
+if (!process.env.BETTER_AUTH_SECRET || process.env.BETTER_AUTH_SECRET.length < 32)
+  throw new Error('Run npm run setup or configure BETTER_AUTH_SECRET.');
+export const bucket = process.env.S3_BUCKET || 'amal-private';

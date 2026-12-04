@@ -1,0 +1,59 @@
+# Gallery delivery checklist
+
+Working plan for review, 4 December 2026. See the [product blueprint and 24 reveal presets](superpowers/specs/2026-12-04-gallery-mansion.md). Each round ends with a local review using real interaction. The order below reflects urgency, dependencies and the cost of changing a decision later.
+
+## Existing local foundation
+
+- [x] Walkable Crescent entrance, side-view gallery, HTML catalog and artwork detail routes.
+- [x] Local PostgreSQL, private media pipeline, owner authentication, draft artwork, publication, room preview and enquiry workflow.
+- [x] Existing size/price options, three generated studies, basic ink preview, ambient music and wall-mounted entrance plaque.
+- [x] Local backup restoration and browser emulation documented. See [verification notes](VERIFICATION.md).
+
+## Round 1 · A continuous visit
+
+- [ ] Replace the corridor image with a real connecting bay and an actual view into the adjacent gallery. Test sideways movement and parallax, a slow crossing, reversing and tapping the far floor.
+- [ ] Move the Gallery shortcut to the header. Verify it works by keyboard and touch and no doorway label appears through a wall.
+- [ ] Clarify the stage edge and floor junction. Review from entry, side view and phone height.
+- [ ] Preserve menu search, selection, scroll and focus when returning from a painting. Restore the room or catalog when those were the origins.
+- [ ] Wrap detail navigation in both directions, including swipe, buttons, keyboard and deep links. Cover empty, one-work, two-work, filtered and removed-work cases. Proposed menu behavior follows its filtered results while the unfiltered catalog cycles all published works.
+- [ ] Ease transitions after the next painting decodes. Allow interruption, Back and reduced motion. Walk → inspect → menu → search → inspect three works → Back must restore the original menu state.
+
+## Round 2 · Readability and composition
+
+- [ ] Move the title list left, enlarge the preview and contain the painting at its native aspect ratio. Verify default full-frame and optional 80% minimum coverage on portrait, square and landscape works.
+- [ ] Slow the impact and spread, keep the visible painting steady during quick hover/focus changes and give touch users an immediate Open action.
+- [ ] Remove the catalog header glyph, enlarge the exhibition name and body copy, and give the statement its own row beneath the headline.
+- [ ] Add scroll entrances to the statement and artwork rows. Verify useful content with animation disabled, tablet rotation, short landscape and 200% zoom.
+- [ ] Review one real painting across entrance, menu, details, mobile zoom and enquiry when the artist supplies it.
+
+## Round 3 · Artist controls and backend
+
+- [ ] Let Amal select, order or leave empty each of the three entrance wall positions. Verify draft walkthrough and publication from a phone, preservation of existing featured layouts, withdrawal of an unpublished painting, and independent catalog and side-gallery ordering.
+
+- [ ] Add versioned exhibition and artwork presentation settings, inherited defaults and migration coverage for existing works. Preserve private drafts and publishing revisions.
+- [ ] Extend the phone editor with lore, structured physical dimensions and approved commission sizes. Validate pricing and show a preview of each size and price.
+- [ ] Build the wall preview, size comparison and live reveal player. Support replay, focal point, spread, direction, softness, duration, accent and final coverage.
+- [ ] Deliver four representative reveal presets. Review with the artist before completing the 24-preset library. Verify old works render with an inherited default.
+- [ ] Verify size and price consistency after reload, publish, replacement and unpublish. Test email, WhatsApp and Instagram individually with test contacts.
+- [ ] Add the private first-visit birthday letter and daily welcome notes. Verify unopened, opened and revisit behavior, next-day rotation with an existing session, consistent notes across devices, dismissal, opt-out and denial to visitors and customer accounts. Confirm the letter can always be reopened by the verified artist.
+- [ ] Confirm Gmail-address verification versus Google sign-in before changing owner authentication. Verify real OTP delivery, expiry, retry limits and owner-only birthday-letter access in staging.
+
+## Round 4 · Movement and atmosphere
+
+- [ ] Refine and cache one character gait. Compare foot sliding, turning, stopping, hand movement and dress overlap on desktop and a physical phone.
+- [ ] Prototype Moonlight and three opt-in sound choices. Compare artwork color, label contrast, frame timing and audio behavior after navigation. Approve before expanding.
+- [ ] Add optional close-look points and artist notes. Test whether visitors discover and revisit a detail without instruction.
+
+## Round 5 · Collection scale and launch
+
+- [ ] Seed staging with 100 and 250 sample works. Test indexing, pagination, search, gallery sections, stable ordering, thumbnails, nearby texture loading and memory after repeated room changes.
+- [ ] Test concurrent visits, uploads and publication. Record workload, latency, error rate, transferred bytes and memory. Tune from measurements.
+- [ ] Run the device matrix and motion budgets from the blueprint on physical iPhone, Android and tablet as available. Record untested combinations explicitly.
+- [ ] Configure live mail, private database/media, HTTPS, backups, monitoring and recovery. Verify privacy and publication revocation at the deployed origin and edge.
+- [ ] Replace studies with approved works, real prices and owner-approved contacts. Have Amal complete upload → price → private preview → publish → enquiry on her phone. Reveal the portfolio only after approval.
+
+**First review milestone:** a visitor can walk into Stone Court, inspect past the final work, and return to the exact menu title they selected. This can be approved with the three existing paintings before investing in more content or visual presets.
+
+## Post-launch study · Themed halls
+
+- [ ] Compare Gothic and cyberpunk treatments on the same entrance and side-gallery route. Preview independent room palettes in Room Studio. Review art color, readability and phone performance before deciding whether to build section themes or a site-wide theme.

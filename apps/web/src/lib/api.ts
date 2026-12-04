@@ -1,0 +1,38 @@
+import type { GalleryData, Artwork } from '@amal/shared';
+const internal = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
+export async function getGallery(): Promise<GalleryData | null> {
+  try {
+    const res = await fetch(`${internal}/v1/gallery`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(5000),
+    });
+    if (!res.ok) return null;
+    const gallery: GalleryData = await res.json();
+    let offset = gallery.artworks.length;
+    while (offset < gallery.total) {
+      const response = await fetch(`${internal}/v1/artworks?offset=${offset}&limit=100`, {
+        cache: 'no-store',
+        signal: AbortSignal.timeout(5000),
+      });
+      if (!response.ok) throw new Error('Could not load the exhibition');
+      const page = await response.json();
+      if (!page.items.length) break;
+      gallery.artworks.push(...page.items);
+      offset += page.items.length;
+    }
+    return gallery;
+  } catch {
+    return null;
+  }
+}
+export async function getArtwork(slug: string): Promise<Artwork | null> {
+  try {
+    const res = await fetch(`${internal}/v1/artworks/${encodeURIComponent(slug)}`, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(5000),
+    });
+    return res.ok ? res.json() : null;
+  } catch {
+    return null;
+  }
+}

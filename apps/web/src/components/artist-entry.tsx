@@ -1,0 +1,31 @@
+'use client';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
+export function ArtistEntry() {
+  const pathname = usePathname();
+  const admin = pathname === '/admin' || pathname.startsWith('/admin/');
+  const [canManage, setCanManage] = useState(false);
+  useEffect(() => {
+    if (admin) return;
+    let current: AbortController | undefined;
+    function refresh() {
+      current?.abort();
+      const controller = new AbortController();
+      current = controller;
+      fetch('/artist-status', { cache: 'no-store', signal: controller.signal })
+        .then(async response => response.ok && (await response.json()).canManage === true)
+        .then(allowed => { if (!controller.signal.aborted) setCanManage(allowed); })
+        .catch(() => { if (!controller.signal.aborted) setCanManage(false); });
+    }
+    refresh();
+    window.addEventListener('focus', refresh);
+    window.addEventListener('pageshow', refresh);
+    return () => { current?.abort(); window.removeEventListener('focus', refresh); window.removeEventListener('pageshow', refresh); };
+  }, [pathname, admin]);
+  if (admin) return null;
+  return <nav className={'artist-entry' + (pathname === '/' ? ' floating-entry' : '')} aria-label="Artist access">
+    <Link href="/admin" prefetch={false}>{canManage ? 'Artist CMS' : 'Artist login'}</Link>
+  </nav>;
+}

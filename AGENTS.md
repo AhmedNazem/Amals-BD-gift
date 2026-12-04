@@ -1,0 +1,10 @@
+# Implementation assignment
+
+Build an original artist portfolio given as a private birthday surprise. Visitors move a character through a three-dimensional exhibition, inspect individual paintings, see prices, and contact the artist. The owner manages the exhibition from her phone.
+
+Read Blueprint.md in full for architecture, CMS, privacy, and delivery. Read Motion.md for the final visitor experience. Where earlier navigation proposals differ, prioritize the character-led home room and side-view gallery described in Motion.md. Include a direct, accessible catalog path. Use the reference screenshots as interaction studies and design an original character, identity, floor plan, and interface.
+
+1. Set up a locally runnable Next.js and TypeScript application. Keep interface elements in HTML, and use React Three Fiber, Three.js and Drei for the scene. Use three original sample works with different aspect ratios to exercise the full visitor path.
+2. Implement the continuous journey described in Motion.md. Test restoring position and focus before adding more paintings.
+3. Connect persistent artwork records, owner authentication, image uploads, draft previews, editing, reordering, publishing, and contact settings. Verify changes survive a reload and appear consistently in the room, index and detail route. Keep media and draft routes private before the reveal. Sales end with an enquiry to the artist.
+4. Complete mobile controls, reduced motion, the 2D fallback and error recovery. Run lint, type checks and a production build. Record actual device/browser checks, missing personal assets, and setup steps including migrations and owner provisioning. Deliver a working local preview.

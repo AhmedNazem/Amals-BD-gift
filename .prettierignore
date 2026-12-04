@@ -1,0 +1,11 @@
+**/node_modules
+**/generated
+**/dist
+**/.next
+.data
+.preview-logs
+package-lock.json
+Blueprint.md
+Motion.md
+AGENTS.md
+CLAUDE.md

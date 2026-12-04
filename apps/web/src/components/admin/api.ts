@@ -1,0 +1,15 @@
+export async function request<T>(path: string, method = 'GET', body?: unknown): Promise<T> {
+  const response = await fetch(`/api/v1/admin/${path}`, {
+    method,
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
+    cache: 'no-store',
+  });
+  if (!response.ok) {
+    const data = await response.json().catch(() => ({ message: 'The request could not be completed.' }));
+    throw new Error(
+      Array.isArray(data.message) ? data.message.join(', ') : data.message || 'Please try again.',
+    );
+  }
+  return response.json();
+}

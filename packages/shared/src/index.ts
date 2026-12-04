@@ -1,0 +1,50 @@
+export type Language = 'en' | 'ar';
+export type Motif = 'rose' | 'leaf' | 'music';
+export type Artwork = {
+  id: string;
+  slug: string;
+  title: string;
+  titleAr: string;
+  alt: string;
+  altAr: string;
+  description: string;
+  descriptionAr: string;
+  medium: string;
+  mediumAr: string;
+  sizeOptions?: {dimensions:string;price:string}[];
+  dimensions: string;
+  price: string;
+  currency: string;
+  order: number;
+  motif: Motif;
+  sample: boolean;
+  image: { id: string; width: number; height: number; thumbnail: string; texture: string; detail: string };
+};
+export type RoomLayout = {
+  shape: 'crescent' | 'wide' | 'intimate';
+  cabinetX: number;
+  cabinetZ: number;
+  turned: boolean;
+  roseScale: number;
+  featured: string | null;
+};
+export type GallerySettings = {
+  roomLayout?: RoomLayout | null;
+  title: string;
+  titleAr: string;
+  statement: string;
+  statementAr: string;
+  email: string | null;
+  whatsapp: string | null;
+  instagram: string | null;
+  revision: number;
+  siteUrl?: string;
+};
+export type GalleryData = { settings: GallerySettings; artworks: Artwork[]; total: number };
+export type AdminArtwork = Omit<Artwork, 'image'> & {
+  imageId: string | null;
+  status: 'DRAFT' | 'PUBLISHED';
+  revision: number;
+  image: Artwork['image'] | null;
+  hasUnpublishedChanges: boolean;
+};

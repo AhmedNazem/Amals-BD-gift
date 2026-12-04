@@ -1,0 +1,133 @@
+# Run Amal's gallery
+
+The preview stays on this computer. There is no public deployment. Next.js serves the visitor gallery and artist dashboard; the separate NestJS API owns authentication, publication and media access.
+
+## Requirements
+
+Node.js 22.13 or newer, npm, and Docker Desktop running Linux containers. The automated browser checks use installed Google Chrome on this Windows computer. Font files are bundled locally through Fontsource; visitors make no Google Fonts request.
+
+## Fresh local setup
+
+From the project directory, run these commands in order:
+
+```powershell
+npm ci
+npm run setup
+npm run infra:up
+npm run db:generate
+npm run db:migrate
+npm run seed
+npm run owner:provision
+npm run dev
+```
+
+`setup` generates private database, object storage and authentication secrets in the ignored `.env`. It preserves existing configuration. Docker exposes PostgreSQL, RustFS and Mailpit only on loopback addresses. Both web and API preview servers also bind to loopback.
+
+Open the gallery at `http://127.0.0.1:3000`, catalog at `/catalog`, and artist dashboard at `/admin`. Use `127.0.0.1` consistently because authentication and upload CORS use that exact origin.
+
+PostgreSQL is on port 54329. S3 compatible storage is on port 9000 with its console on 9001. Mailpit's test inbox is `http://127.0.0.1:8025`. Mailpit captures mail locally; no email goes to Amal or another real person.
+
+## Local artist access
+
+The generated test account uses `artist@amal.test`. Its random password is saved only in `.data/owner-access.txt`, which is ignored by Git and Docker. It is not included in public responses or frontend code.
+
+On a fresh setup, sign in, open the verification message in Mailpit, follow its link, and sign in again. Connect an authenticator app by scanning the displayed QR code. Download the recovery codes privately and enter a current authenticator code. CMS operations and the private note remain forbidden until verification and MFA are complete.
+
+The delivery checks have already verified the local email account. They reset their temporary authenticator enrollment at the end, allowing you to enroll your own app. The private note starts with replaceable, respectful sample text. Edit it from **A note for you**. Its contents come from an authenticated API endpoint, never a public page or static asset.
+
+To provision Amal later, use a fresh production database, set `OWNER_EMAIL` and a private `OWNER_INITIAL_PASSWORD` in the server environment, and run the provisioning command. Signup stays disabled in the running API. Do not copy the local test identity into production. Production SMTP must deliver verification email to her real address, once she agrees to provide it. Server administrators can disable an invitation through the `Owner.enabled` field; every CMS call checks that record.
+
+## Optimized preview
+
+```powershell
+npm run build
+```
+
+Then use two terminals:
+
+```powershell
+npm run start -w @amal/api
+```
+
+```powershell
+npm run start -w @amal/web
+```
+
+The delivered preview uses these production builds. `npm run dev` is available for continued development.
+
+## Checks
+
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+npm run verify:cms
+npm run verify:visitor
+npm run verify:touch
+```
+
+Keep web, API and Docker services running for browser verification. Run the browser suites in the displayed order. The CMS suite temporarily changes published records; visitor suites assume the three sample works are present. `verify:cms` explicitly resets only the loopback test identity and clears known test enquiry addresses. It leaves the account ready for personal authenticator enrollment when finished. Avoid running it after you start using the local test account for personal content.
+
+The detailed browser reports and screenshots are in `.preview-logs/`. They are ignored by Git and Docker. Tests use emulation and headless Chrome; they do not establish behavior on a physical iPhone or Android phone.
+
+The complete CMS sequence also has a phone-size mode:
+
+```powershell
+$env:CMS_MOBILE='true'
+npm run verify:cms
+Remove-Item Env:CMS_MOBILE
+```
+
+Additional recovery and origin checks are `node scripts/verify-retry.mjs` and `node scripts/verify-origin.mjs`. Firefox was installed into the ignored project data directory and tested with:
+
+```powershell
+$env:PLAYWRIGHT_BROWSERS_PATH=Join-Path (Get-Location) '.data\browsers'
+npm exec -- playwright install firefox
+node scripts/verify-firefox.mjs
+```
+
+## Files and migrations
+
+- `apps/web/src/components/gallery/`: persistent scene, original avatar, visitor controller, menu masks and wardrobe.
+- `apps/web/src/components/admin/`: login, MFA setup, collection editor, settings and private letter.
+- `apps/api/src/`: separate NestJS API, owner policy, processing, publication snapshots and authentication hooks.
+- `apps/api/prisma/migrations/`: three applied PostgreSQL migrations.
+- `packages/shared/src/index.ts`: public artwork and settings contracts.
+- `assets/studies/`: original ChatGPT generated samples and exact generation prompts.
+
+Public artworks use a stable slug. Draft edits do not change the published snapshot until the next explicit Publish action. Replacing an image preserves the artwork URL. Reordering is transactional and uses revision checks. Conflicts return 409 and ask the editor to reload.
+
+## Media and privacy
+
+Uploads use a five minute presigned POST with a 12 MB size limit. The API decodes JPEG, PNG or WebP, checks dimensions and pixel count, normalizes orientation and color, strips metadata, and generates 400, 1024 and 2400 pixel variants without upscaling. Staging objects expire after one day.
+
+All originals and derivatives stay in a private bucket. Public image URLs stream through the API, which verifies a current publication reference on every request. Admin images require the invited artist session. Public media and API responses use `private, no-store`; unpublish or image replacement revokes the old URL immediately at the application origin. Shared CDN caching is disabled in the supplied edge template, so an invalidation job is not required for this delivery model. Already downloaded images cannot be recalled from a visitor's device.
+
+This authenticated streaming model intentionally replaces direct S3/CDN delivery from a public derivative prefix. It trades extra origin requests for straightforward draft isolation and revocation. Do not add shared image optimization or caching to private routes. Future public caching requires tested invalidation, a measured revocation window and pending-cleanup tracking.
+
+## Production setup, not deployed
+
+`infra/aws/media.yaml` defines a private, encrypted, versioned S3 bucket. `infra/aws/edge.yaml` defines CloudFront, targeted WAF rates and an origin header. Deploy the edge stack in `us-east-1`. These templates are provided as setup artifacts and have not been applied to an AWS account.
+
+Use HTTPS, a private PostgreSQL database and least privilege runtime credentials. Next.js needs `API_INTERNAL_URL` for a private API address. The API needs `SITE_URL`, database, SMTP and S3 configuration from `.env.example`. For AWS IAM roles, omit explicit S3 credential variables and the S3 endpoint. The runtime also needs narrowly scoped bucket setup permissions for CORS and lifecycle initialization, or an equivalent deployment initialization role.
+
+Set the same long random `EDGE_ORIGIN_SECRET` on the Next.js runtime and CloudFront's `x-amal-origin` custom header. The proxy rejects requests that lack it. Also restrict the HTTPS origin's security group to CloudFront's origin-facing managed prefix list. Keep API and database ports private. CloudFront forwards cookies and request headers; caching is disabled so artist sessions, previews and private text are never shared.
+
+Leave `REVEAL_PUBLISHED=false` before approval. Public API content is denied on a nonlocal production origin until it becomes `true`. The local loopback preview can show the sample exhibition for review. No personal birthday text is ever made public by this switch. The current global robots policy remains `noindex`; adjust it deliberately when the public portfolio is ready.
+
+Connect alarms for API/origin errors, WAF blocks, abnormal upload volume and storage failures. Check legitimate shared-network sign-ins before tightening rates. Configure encrypted automated database backups and retention. The local backup/restore check is recorded in `VERIFICATION.md`; production disaster recovery still needs its own rehearsal.
+
+AWS implementation references: [managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html), [managed origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-origin-request-policies.html), [restricting origin access](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html).
+
+## Personalization still to supply
+
+Amal's actual paintings, final titles/descriptions, real prices and currency, chosen contact details, final dedication and signature, and her verified owner email. Replace the sample works through the CMS. Their generated-study labels and prices are intentionally explicit. The interface, room, English typography and character choices are already implemented.
+
+For the first real collection, add Amal's paintings as new works and remove the generated studies. Editing an existing generated study preserves its sample label. Subsequent image replacement for a real work preserves its shareable artwork URL.
+
+## Room Studio
+
+Apply the room-layout migration with the existing database migration command. After artist sign-in, open **Room Studio**. Choose the atelier proportions and featured painting, tap the floor plan or use the position sliders to place the cabinet, turn it and adjust the roses. Save a private draft or walk through the arrangement. Publish a draft artwork separately before featuring it in the public room. **Publish room** applies the arrangement. **Restore previous room** switches the live room back to the preceding published layout.
+
+Crescent Gallery is the default entrance for an unconfigured room. Select **Crescent Gallery** in Room Studio to preview or publish the curved layout for a previously customized room. It displays up to three works in the entrance, starting with the featured work, and connects to Stone Court. The cabinet and planting controls apply to the two atelier layouts.

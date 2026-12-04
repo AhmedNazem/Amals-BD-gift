@@ -1,0 +1,36 @@
+{
+  "name": "@amal/web",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --hostname 127.0.0.1",
+    "build": "next build",
+    "start": "next start --hostname 127.0.0.1",
+    "typecheck": "tsc --noEmit",
+    "start:container": "next start --hostname 0.0.0.0"
+  },
+  "dependencies": {
+    "@amal/shared": "*",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "three": "^0.181.0",
+    "@react-three/fiber": "^9.4.0",
+    "@react-three/drei": "^10.7.0",
+    "lucide-react": "^0.468.0",
+    "better-auth": "^1.4.0",
+    "qrcode": "^1.5.4",
+    "@fontsource/bodoni-moda": "^5.2.0",
+    "@fontsource/aref-ruqaa": "^5.2.0",
+    "@fontsource/noto-sans-arabic": "^5.2.0",
+    "tailwindcss": "^4.1.0",
+    "@tailwindcss/postcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.181.0",
+    "@types/qrcode": "^1.5.5",
+    "eslint-config-next": "^16.0.0"
+  }
+}

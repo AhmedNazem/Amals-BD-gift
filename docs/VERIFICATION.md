@@ -1,0 +1,99 @@
+# Visitor revision, December 1, 2026
+
+The English exhibition was checked against the live reference home, gallery, menu and artwork detail. Playwright exercised the rebuilt local production site in desktop Chrome and a touch-enabled Chrome context. The visitor run covered widths of 360, 390, 768, 844, 1024 and 1440 pixels, walking through the doorway, opening a work, restoring keyboard focus, changing outfits, reduced motion and the HTML fallback. The touch run covered dragging, rotation, scrolling the label and WebGL recovery.
+
+The local 30-second desktop tour recorded 1,796 animation frames with a 16.9 ms p95 interval. The production build including TypeScript validation, lint and eight unit tests passed. The recorded walkthrough is `.preview-logs/Amal-exhibition-round.webm`. A repeat Firefox run and standalone workspace typecheck were not executed because the automatic approval reviewer reached its usage limit. No physical phone was tested.
+
+## Earlier build, November 30, 2026
+
+The delivered application is a private local preview with generated sample artwork and unset real contact channels. No website or AWS resources were published.
+
+## Commands actually run
+
+| Check | Result |
+| --- | --- |
+| `npm run lint` | Pass, zero errors and warnings |
+| `npm run typecheck` | Pass for web and API |
+| `npm test` | Eight passing policy, exact-money, journey and movement-boundary tests |
+| `npm run build` | NestJS API and optimized Next.js build passed |
+| `npm run db:migrate` | Three migrations applied; subsequent deploy reported no pending migrations |
+| `npm audit` | Zero reported vulnerabilities after compatible dependency patches |
+| Desktop CMS browser suite | Passed |
+| Phone-size CMS browser suite | Passed at 390 × 844 with touch enabled |
+| Visitor browser suite | Passed |
+| Touch and recovery suite | Passed |
+| Firefox desktop suite | Passed with WebGL enabled |
+| Transient texture retry | Recovered through Retry 3D without page reload |
+| Private-origin header guard | Missing/incorrect header denied; configured header accepted on isolated local port |
+
+## Actual browser coverage
+
+Google Chrome **158.0.8127.37** on the Windows host, automated headless. Visitor layouts were checked at 360 × 800, 390 × 844, 768 × 1024, 1024 × 768, 1440 × 900, and 844 × 390. All checks kept the whole artwork, Close and enquiry action reachable and found no horizontal overflow.
+
+The separate touch run used Chrome, 390 × 844, DPR 2, with mobile and touch emulation enabled. It verified held controls, release, preview-only title taps followed by an explicit Open action, sheet scrolling, rotation while focused, closing a cold 3D artwork query, direct-link Arabic switching, five second stalls, context loss and retry.
+
+Firefox **159.0**, automated headless on Windows, rendered the WebGL room. It passed organic preview, artwork selection, Escape/return, HTML catalog, direct artwork and Arabic RTL checks, with no uncaught page errors.
+
+These are actual desktop browser runs and simulations. **No physical iPhone Safari, Android Chrome, tablet, or Safari desktop test was performed.** No claim is made about measured phone FPS. Physical device checks remain the next hardware validation step.
+
+## Visitor and owner behavior
+
+The visitor test walked through the signed exit with a held key and confirmed that the canvas remained mounted. Keyboard selection and Escape restored the initiating artwork control. Menu preview left the URL unchanged; committed selection and browser Back restored the room. Character hair, silhouette, outfit and accessory choices survived reload. Arabic and English controls switched direction and labels. Reduced motion removed the organic animation and camera easing.
+
+The owner sequence passed on desktop and at phone size: unverified email refusal, local inbox verification, authenticator enrollment, actual TOTP, upload processing, private preview, save and reload, publication, private edits, conflict rejection, republishing, reordering, unpublishing, confirmed deletion, private-note editing and two consecutive settings saves. Edited exhibition title and statement appeared in the room and catalog. Temporary test works and enquiry addresses were removed. The test authenticator enrollment was disabled at completion, allowing personal enrollment.
+
+Anonymous CMS, private-note and draft-image requests were rejected. Public snapshots omitted draft and letter fields. Unpublished slugs and their old public image URL returned 404. An older password-only session could neither access artist content nor retrieve or disable MFA. Cross-origin writes and SVG uploads were rejected. The S3 compatible origin denied anonymous object reads.
+
+## Recorded measurements
+
+Machine-readable timing values are in `.preview-logs/visitor-verification.json`. These are local desktop measurements with the three sample works, not production CDN or real-phone measurements.
+
+The recorded 30 second tour includes repeated movement, inspection and return. A simulated cold mobile artwork visit used 1.6 Mbps download throughput and 150 ms latency; the useful artwork view did not create a WebGL canvas. The report records time to artwork, bytes before that view, time to initial usable 3D, frame median and p95. Exact measured values are reproduced in the final measurement note below.
+
+| Final recorded measurement | Value |
+| --- | --- |
+| Initial usable 3D, local cold browser context | 3.758 seconds |
+| Bytes transferred before that 3D view | 973,954 bytes |
+| Cold artwork under the simulated mobile connection | 5.482 seconds |
+| Bytes before the useful artwork view | 786,134 bytes |
+| WebGL canvases required by the cold detail route | 0 |
+| Timed tour | 30.003 seconds, 1,785 frames, about 59.5 FPS |
+| Median / p95 frame interval | 16.7 / 17.9 ms |
+| Frame intervals above 50 ms | 3 |
+
+The network-retry test separately verified that clearing failed loader entries restores the 3D room without reloading the page. Motion tests cover invalid floor targets, a short last room, and zero walk speed when the character is blocked. Phone owner verification also checks that a pure reorder does not create a false unpublished-content indicator.
+
+## Backup and recovery
+
+Created a PostgreSQL custom-format dump, restored it into a separate `amal_restore_check` database, and queried **3 artworks, 1 gallery settings record, and 1 invited owner**. Removed only the temporary restore database afterwards. The private backup is `.data/backups/amal-local-backup.dump`. Docker volumes preserve the working database and media across service restarts.
+
+Both code reviews were read only. Their material findings were corrected and verified: per-session MFA plus stale-session revocation, settings revision refresh, editable room text, persistent return-focus IDs, stalled-loading status, deep-link language controls and retry cache eviction. Negative tests were observed failing before the corresponding corrections.
+
+## Delivery boundaries
+
+Real paintings, real prices/currency, final dedication/signature and Amal's actual owner email/contact information remain personal assets to supply. The three included works are original ChatGPT generated studies; their labels and prices explicitly identify them as samples. Exact prompts and source PNGs are under `assets/studies/`.
+
+The AWS bucket and edge templates and Dockerfile were written but not deployed or exercised against an AWS account. CloudFront/WAF behavior, real SMTP delivery, private VPC/IAM restrictions, production alarms and production disaster recovery require deployment configuration and validation. The local application-origin guard and local database restore were tested; they are not evidence of those external controls.
+
+Detailed reports and screenshots are in `.preview-logs/`. Setup and provisioning steps are in [SETUP.md](SETUP.md).
+
+## Rose Atelier and Stone Court, December 2
+
+Local production walkthroughs entered the atelier, used its doorway and walked in Stone Court. A short 90-frame requestAnimationFrame sample during movement on the Windows host gave the following timings. These measure browser frame intervals, not GPU execution time or sustained device performance.
+
+| Engine and viewport | Median frame interval | 95th percentile |
+| --- | ---: | ---: |
+| Chrome, 1280 × 800 | 17 ms | 17 ms |
+| Chrome, 390 × 844 touch emulation | 17 ms | 17 ms |
+| Firefox, 1100 × 760 | 17 ms | 27 ms |
+| Playwright WebKit, 390 × 844 | 16 ms | 31 ms |
+
+The seven compressed room material files total 357,956 bytes across both rooms. This excludes the app, character and paintings. Cross-browser captures are under .preview-logs/atelier-* and .preview-logs/court-*. Real iPhone and Android performance remains unmeasured.
+
+Collision tests cover tapped destinations inside and behind the cabinet, both cabinet orientations and narrow and wide room widths. Room Studio persistence checks exercised the actual service in a rolled-back PostgreSQL transaction: a private save, conflicting revision, publication and restoration. The phone editor and its private walkthrough were exercised using fixture owner responses. The real anonymous room endpoint rejected access. The local artist identity and public content were preserved during these checks.
+
+## Crescent Gallery, December 3
+
+Local production walkthroughs followed the curve into Stone Court in Chrome at 1280 × 800 and 390 × 844, Firefox on desktop, and Playwright WebKit at phone size. Chrome touch emulation also exercised tapping the floor, opening the first work, closing its detail and continuing to the exit. Room Studio's phone preview reached Stone Court and returned to editing with a fixture owner session. The real room administration endpoint rejected an anonymous request.
+
+The five compressed material maps total 59,858 bytes, excluding the artwork, character and application. WebKit showed longer frame intervals during the walkthrough than Chrome. Physical iPhone and Android performance remains unmeasured.

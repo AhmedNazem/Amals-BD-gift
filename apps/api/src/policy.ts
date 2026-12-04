@@ -1,0 +1,36 @@
+type AuthUser = {
+  id: string;
+  emailVerified: boolean;
+  twoFactorEnabled?: boolean | null;
+  mfaEnrolledAt?: Date | string | null;
+};
+export function canManage(
+  user: AuthUser,
+  session: { userId: string; createdAt: Date | string; mfaVerifiedAt?: Date | string | null },
+  ownerId: string,
+) {
+  return (
+    user.id === ownerId &&
+    session.userId === ownerId &&
+    user.emailVerified &&
+    user.twoFactorEnabled === true &&
+    !!user.mfaEnrolledAt &&
+    !!session.mfaVerifiedAt &&
+    new Date(session.mfaVerifiedAt).getTime() >= new Date(user.mfaEnrolledAt).getTime()
+  );
+}
+export function validPrice(value: string, currency: string) {
+  if (!/^(0|[1-9]\d{0,10})(\.\d{1,4})?$/.test(value)) return false;
+  if (!Intl.supportedValuesOf('currency').includes(currency)) return false;
+  const digits = ['BHD', 'IQD', 'JOD', 'KWD', 'LYD', 'OMR', 'TND'].includes(currency)
+    ? 3
+    : ['CLF', 'UYW'].includes(currency)
+      ? 4
+      : (new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions()
+          .maximumFractionDigits ?? 2);
+  return (value.split('.')[1]?.length || 0) <= digits;
+}
+export function publicArtwork<T extends { status: string; published: unknown; order: number }>(record: T) {
+  if (record.status !== 'PUBLISHED' || !record.published || typeof record.published !== 'object') return null;
+  return { ...record.published, order: record.order };
+}

@@ -1,0 +1,46 @@
+.room-wash {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: auto;
+}
+.room-wash svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: hidden;
+}
+.room-wash path {
+  animation: atelier-crossing 900ms cubic-bezier(0.45, 0.02, 0.37, 0.99) var(--delay) both;
+}
+@keyframes atelier-crossing {
+  0% {
+    transform: translateX(-162px);
+  }
+  38%,
+  49% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(315px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .room-wash {
+    background: #363438;
+    animation: atelier-dissolve 135ms linear both;
+  }
+  .room-wash svg {
+    display: none;
+  }
+}
+@keyframes atelier-dissolve {
+  0%,
+  100% {
+    opacity: 0;
+  }
+  25%,
+  55% {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,80 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: Amal gallery CloudFront and targeted WAF rules. Deploy in us-east-1. Origin must terminate HTTPS and share the private header secret.
+Parameters:
+  OriginDomain:
+    Type: String
+    Description: DNS name of the HTTPS application origin, without a scheme or path
+  OriginSecret:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: Match EDGE_ORIGIN_SECRET on the Next.js origin. Never commit the value.
+Resources:
+  WebAcl:
+    Type: AWS::WAFv2::WebACL
+    Properties:
+      Scope: CLOUDFRONT
+      DefaultAction: {Allow: {}}
+      VisibilityConfig: {CloudWatchMetricsEnabled: true, MetricName: AmalWebAcl, SampledRequestsEnabled: true}
+      Rules:
+        - Name: AuthAttempts
+          Priority: 1
+          Action: {Block: {}}
+          VisibilityConfig: {CloudWatchMetricsEnabled: true, MetricName: AmalAuthAttempts, SampledRequestsEnabled: false}
+          Statement:
+            RateBasedStatement:
+              AggregateKeyType: IP
+              Limit: 100
+              EvaluationWindowSec: 300
+              ScopeDownStatement:
+                ByteMatchStatement:
+                  SearchString: /api/auth/
+                  PositionalConstraint: STARTS_WITH
+                  FieldToMatch: {UriPath: {}}
+                  TextTransformations: [{Priority: 0, Type: LOWERCASE}]
+        - Name: OwnerMutations
+          Priority: 2
+          Action: {Block: {}}
+          VisibilityConfig: {CloudWatchMetricsEnabled: true, MetricName: AmalOwnerMutations, SampledRequestsEnabled: false}
+          Statement:
+            RateBasedStatement:
+              AggregateKeyType: IP
+              Limit: 600
+              EvaluationWindowSec: 300
+              ScopeDownStatement:
+                ByteMatchStatement:
+                  SearchString: /api/v1/admin/
+                  PositionalConstraint: STARTS_WITH
+                  FieldToMatch: {UriPath: {}}
+                  TextTransformations: [{Priority: 0, Type: LOWERCASE}]
+  Distribution:
+    Type: AWS::CloudFront::Distribution
+    Properties:
+      DistributionConfig:
+        Enabled: true
+        HttpVersion: http2and3
+        IPV6Enabled: true
+        WebACLId: !GetAtt WebAcl.Arn
+        Origins:
+          - Id: App
+            DomainName: !Ref OriginDomain
+            CustomOriginConfig:
+              OriginProtocolPolicy: https-only
+              OriginSSLProtocols: [TLSv1.2]
+            OriginCustomHeaders:
+              - HeaderName: x-amal-origin
+                HeaderValue: !Ref OriginSecret
+        DefaultCacheBehavior:
+          TargetOriginId: App
+          ViewerProtocolPolicy: redirect-to-https
+          AllowedMethods: [GET, HEAD, OPTIONS, PUT, PATCH, POST, DELETE]
+          CachedMethods: [GET, HEAD]
+          Compress: true
+          CachePolicyId: 4135ea2d-6df8-44a3-9df3-4b5a84be39ad
+          OriginRequestPolicyId: 216adef6-5c7f-47e4-b989-5492eafa07d3
+        ViewerCertificate: {CloudFrontDefaultCertificate: true}
+Outputs:
+  DistributionDomain:
+    Value: !GetAtt Distribution.DomainName
+  DistributionId:
+    Value: !Ref Distribution
