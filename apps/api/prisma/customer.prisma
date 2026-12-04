@@ -1,0 +1,35 @@
+model CustomerCode {
+  email       String   @id
+  digest      String
+  sentAt      DateTime @default(now()) @map("sent_at") @db.Timestamptz(6)
+  windowStart DateTime @default(now()) @map("window_start") @db.Timestamptz(6)
+  sendCount   Int      @default(1) @map("send_count")
+  attempts    Int      @default(0)
+  @@index([windowStart], map: "customer_code_age")
+  @@map("customer_code")
+}
+
+model CustomerSession {
+  tokenHash String   @id @map("token_hash")
+  email     String
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(6)
+  @@index([expiresAt], map: "customer_session_expiry")
+  @@map("customer_session")
+}
+
+model CustomerEnquiry {
+  id         String    @id @db.Uuid
+  requestId  String    @map("request_id") @db.Uuid
+  email      String
+  artworkId  String    @map("artwork_id")
+  title      String
+  dimensions String
+  price      String
+  currency   String
+  message    String
+  createdAt  DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  readAt     DateTime? @map("read_at") @db.Timestamptz(6)
+  @@unique([email, requestId], map: "customer_enquiry_email_request_id_key")
+  @@index([createdAt(sort: Desc), id(sort: Desc)], map: "customer_enquiry_inbox")
+  @@map("customer_enquiry")
+}

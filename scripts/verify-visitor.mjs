@@ -1,3 +1,5 @@
+import { verifyVisitorFallback } from './verification/verifyVisitorFallback.mjs';
+import { measureVisitorTour } from './verification/measureVisitorTour.mjs';
 import { chromium } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -126,102 +128,8 @@ try {
   await page.keyboard.press('Escape');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   check('Reduced motion removes mask animation and camera easing');
-  const noGl = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  await noGl.addInitScript(() => {
-    const original = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (type, ...args) {
-      if (type === 'webgl' || type === 'webgl2' || type === 'experimental-webgl') return null;
-      return original.call(this, type, ...args);
-    };
-  });
-  const fallback = await noGl.newPage();
-  await fallback.goto(base + '/');
-  await fallback.getByRole('heading', { name: 'Things that stay with you.' }).waitFor();
-  assert.equal(await fallback.locator('.catalog-work').count(), 3);
-  await noGl.close();
-  check('WebGL unavailable opens a complete searchable HTML catalog');
-  const failure = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const failed = await failure.newPage();
-  await failed.route('**/api/v1/media/*/texture', (route) => route.abort());
-  await failed.goto(base + '/');
-  await failed.getByRole('button', { name: 'Retry 3D', exact: true }).waitFor({ timeout: 30000 });
-  assert.equal(await failed.locator('.catalog-work').count(), 3);
-  await failure.close();
-  check('A failed scene texture shows full catalog and Retry 3D');
-  const slow = await browser.newContext({ viewport: { width: 390, height: 844 } });
-  const cold = await slow.newPage();
-  const cdp = await slow.newCDPSession(cold);
-  await cdp.send('Network.enable');
-  await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
-  await cdp.send('Network.emulateNetworkConditions', {
-    offline: false,
-    downloadThroughput: 200000,
-    uploadThroughput: 100000,
-    latency: 150,
-  });
-  const start = Date.now();
-  await cold.goto(base + '/gallery/a-rose-in-the-quiet', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await cold.locator('.detail-art').evaluate((img) => img.decode());
-  report.coldDetail = {
-    simulatedNetwork: '1.6 Mbps down, 150 ms latency, cold cache',
-    timeToArtworkMs: Date.now() - start,
-    ...(await cold.evaluate(() => ({
-      webglCanvas: document.querySelectorAll('canvas').length,
-      bytesTransferredBeforeUsefulView: performance
-        .getEntriesByType('resource')
-        .reduce((n, r) => n + (r.transferSize || 0), 0),
-    }))),
-  };
-  assert.equal(report.coldDetail.webglCanvas, 0);
-  assert(await cold.getByRole('button', { name: 'Ask about this work' }).isVisible());
-  await slow.close();
-  check(
-    'Cold direct artwork under mobile throttling renders artwork and enquiry independently of the 3D bundle',
-  );
-  await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(base + '/?room=gallery', { waitUntil: 'networkidle' });
-  await page.locator('.entrance-cover').waitFor({ state: 'detached' });
-  const frames = page.evaluate(
-    () =>
-      new Promise((resolve) => {
-        const times = [];
-        let previous = performance.now(),
-          start = previous;
-        function frame(now) {
-          times.push(now - previous);
-          previous = now;
-          if (now - start < 30000) requestAnimationFrame(frame);
-          else {
-            times.sort((a, b) => a - b);
-            resolve({
-              durationMs: now - start,
-              frames: times.length,
-              medianFrameMs: times[Math.floor(times.length * 0.5)],
-              p95FrameMs: times[Math.floor(times.length * 0.95)],
-              over50ms: times.filter((v) => v > 50).length,
-            });
-          }
-        }
-        requestAnimationFrame(frame);
-      }),
-  );
-  for (let i = 0; i < 4; i++) {
-    await page.locator('.scene-surface').focus();
-    await page.keyboard.down(i % 2 ? 'ArrowLeft' : 'ArrowRight');
-    await page.waitForTimeout(450);
-    await page.keyboard.up(i % 2 ? 'ArrowLeft' : 'ArrowRight');
-    await page.waitForTimeout(1000);
-    await page.locator('#painting-a-rose-in-the-quiet').focus();
-    await page.keyboard.press('Enter');
-    await page.waitForTimeout(800);
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
-  }
-  report.performance = await frames;
-  check('Measured a 30-second desktop tour with repeated movement, selections and returns');
-  assert.equal(report.pageErrors.length, 0);
-  assert.equal(report.consoleErrors.length, 0);
-  check('No uncaught browser errors or console errors during the normal visitor journey');
+  await verifyVisitorFallback({ browser, base, report, check });
+  await measureVisitorTour({ page, base, report, check });
 } finally {
   await browser.close();
   await writeFile('.preview-logs/visitor-verification.json', JSON.stringify(report, null, 2));
