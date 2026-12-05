@@ -3,7 +3,7 @@ import { measureVisitorTour } from './verification/measureVisitorTour.mjs';
 import { chromium } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const base = 'http://127.0.0.1:3000';
+const base = process.env.GALLERY_VERIFY_URL || 'http://127.0.0.1:3000';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await context.newPage();
@@ -79,8 +79,10 @@ try {
   check(
     'Three stationary organic previews preserve URL; explicit selection commits; browser Back returns to the room',
   );
-  await page.getByRole('button',{name:'Music off',exact:true}).click();
-  await page.getByRole('button',{name:'Music on',exact:true}).click();
+  await page.locator('.entrance-cover').waitFor({ state: 'detached' });
+  await page.locator('.folio-music[aria-pressed="false"]').click();
+  await page.locator('.folio-music[aria-pressed="true"]').click();
+  await page.locator('.folio-music[aria-pressed="false"]').waitFor();
   check('Music can be turned on and off in the room');
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   for (const size of [

@@ -13,8 +13,8 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 
 - [x] Centralize side-gallery frame spacing and separate backend reading, publication, settings, media setup and enquiry validation.
 - [x] Separate artwork inspection, menu preview and Crescent movement, frame and doorway components. Preserve the stylesheet cascade during extraction.
-- [ ] Complete the file-length cleanup. Run `node scripts/check-file-length.mjs` to list hand-written source files over 150 lines. Generated files, dependencies and build output are outside the check. Historical SQL migrations should stay intact.
-- [ ] Verify the complete visitor and owner workflows on the final refactor before starting Round 1.
+- [x] Complete the file-length cleanup and enforce the limit during lint. Run `npm run check:file-length` to list violations directly. The check covers hand-written application and tooling source. Generated files, dependencies, build output and historical SQL migrations are outside the check.
+- [x] Verify the visitor and artist workflows in local Chrome against isolated QA data. See [verification notes](VERIFICATION.md).
 
 ## Round 1 · A continuous visit
 

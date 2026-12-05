@@ -3,15 +3,15 @@ import { dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const extensions = new Set(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.css', '.prisma']);
+const extensions = new Set(['.ts', '.tsx', '.mts', '.cts', '.js', '.jsx', '.mjs', '.cjs', '.css', '.prisma']);
 const ignored = new Set(['generated', 'node_modules', '.next', 'dist']);
 const limit = 150;
 const fileLengths = new Map();
 
-function scan(directory) {
+function scan(directory, descend = true) {
   for (const entry of readdirSync(directory, { withFileTypes: true })) {
     const path = join(directory, entry.name);
-    if (entry.isDirectory() && !ignored.has(entry.name)) {
+    if (descend && entry.isDirectory() && !ignored.has(entry.name)) {
       scan(path);
     } else if (entry.isFile() && extensions.has(extname(entry.name))) {
       const content = readFileSync(path, 'utf8');
@@ -21,6 +21,7 @@ function scan(directory) {
   }
 }
 
+scan(root, false);
 for (const directory of ['apps', 'packages', 'scripts', 'tests']) scan(join(root, directory));
 for (const [path, lines] of [...fileLengths].sort(([a], [b]) => a.localeCompare(b))) {
   console.error(`${path} has ${lines} lines (limit ${limit})`);

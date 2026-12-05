@@ -2,25 +2,15 @@ import { verifyArtworkPublication } from './verification/verifyArtworkPublicatio
 import { verifyGallerySettings } from './verification/verifyGallerySettings.mjs';
 import { chromium, request as playwrightRequest } from '@playwright/test';
 import { readFile, writeFile, mkdir } from 'node:fs/promises';
-import { createHmac } from 'node:crypto';
+import { totp } from './verification/test-totp.mjs';
 import assert from 'node:assert/strict';
-const base = 'http://127.0.0.1:3000';
-const credentials = await readFile('.data/owner-access.txt', 'utf8');
+const base = process.env.GALLERY_VERIFY_URL || 'http://127.0.0.1:3000';
+if (!['127.0.0.1', 'localhost'].includes(new URL(base).hostname)) {
+  throw new Error('Run the CMS verification suite against a local test instance.');
+}
+const credentials = await readFile(process.env.GALLERY_VERIFY_OWNER_FILE || '.data/owner-access.txt', 'utf8');
 const email = credentials.match(/^Email: (.+)$/m)[1],
   password = credentials.match(/^Password: (.+)$/m)[1];
-function totp(secret) {
-  const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
-  let bits = '';
-  for (const c of secret.toUpperCase().replace(/=+$/, '')) {
-    bits += alphabet.indexOf(c).toString(2).padStart(5, '0');
-  }
-  const key = Buffer.from(bits.match(/.{8}/g).map((b) => parseInt(b, 2)));
-  const counter = Buffer.alloc(8);
-  counter.writeBigUInt64BE(BigInt(Math.floor(Date.now() / 30000)));
-  const digest = createHmac('sha1', key).update(counter).digest();
-  const offset = digest.at(-1) & 15;
-  return String((digest.readUInt32BE(offset) & 0x7fffffff) % 1000000).padStart(6, '0');
-}
 await mkdir('.preview-logs', { recursive: true });
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const mobile = process.env.CMS_MOBILE === 'true';
@@ -54,26 +44,25 @@ try {
   await page.getByLabel('Email address', { exact: true }).fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
   await page.getByRole('button', { name: 'Continue to your space' }).click();
-  await page.waitForTimeout(600);
-  if (
-    await page
-      .getByRole('alert')
-      .isVisible()
-      .catch(() => false)
-  ) {
+  const enrollment = page.getByRole('heading', { name: 'Keep this space yours.' });
+  const signInError = page.locator('.artist-login .form-error');
+  await enrollment.or(signInError).waitFor();
+  if (await signInError.isVisible()) {
     const mail = await fetch('http://127.0.0.1:8025/api/v1/messages').then((r) => r.json());
-    assert(mail.messages.length);
-    const message = await fetch('http://127.0.0.1:8025/api/v1/message/' + mail.messages[0].ID).then((r) =>
+    const verification = mail.messages.find((entry) => entry.To.some((recipient) => recipient.Address === email));
+    assert(verification, 'Verification message must match the test owner address.');
+    const message = await fetch('http://127.0.0.1:8025/api/v1/message/' + verification.ID).then((r) =>
       r.json(),
     );
-    const link = message.Text.match(/http:\/\/127\.0\.0\.1:3000\/api\/auth\/verify-email[^\s]+/)[0];
+    const link = message.Text.split(/\s+/).find((part) => part.startsWith(base + '/api/auth/verify-email?'));
+    assert(link, 'Verification link must point to the test gallery.');
     await page.goto(link);
     await page.getByLabel('Email address', { exact: true }).fill(email);
     await page.getByLabel('Password', { exact: true }).fill(password);
     await page.getByRole('button', { name: 'Continue to your space' }).click();
     check('Unverified account refused; verification email delivered to local test inbox');
   }
-  await page.getByRole('heading', { name: 'Keep this space yours.' }).waitFor();
+  await enrollment.waitFor();
   stale = await playwrightRequest.newContext({ baseURL: base, extraHTTPHeaders: { Origin: base } });
   assert.equal(
     (

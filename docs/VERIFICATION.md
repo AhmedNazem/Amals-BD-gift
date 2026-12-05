@@ -97,3 +97,11 @@ Collision tests cover tapped destinations inside and behind the cabinet, both ca
 Local production walkthroughs followed the curve into Stone Court in Chrome at 1280 × 800 and 390 × 844, Firefox on desktop, and Playwright WebKit at phone size. Chrome touch emulation also exercised tapping the floor, opening the first work, closing its detail and continuing to the exit. Room Studio's phone preview reached Stone Court and returned to editing with a fixture owner session. The real room administration endpoint rejected an anonymous request.
 
 The five compressed material maps total 59,858 bytes, excluding the artwork, character and application. WebKit showed longer frame intervals during the walkthrough than Chrome. Physical iPhone and Android performance remains unmeasured.
+
+## Engineering checkpoint, December 5
+
+Lint now enforces 150 lines per hand-written source file. Lint, both workspace type checks, all 14 unit tests and the production build passed. Prisma generated successfully from the split schema, validated the existing database, and applied all six unchanged migrations to a fresh local QA database.
+
+The authenticated Chrome suite ran at 390 × 844 with touch emulation, using a separate local PostgreSQL database, MinIO bucket, Mailpit mailbox and test artist. It verified email delivery and MFA enrollment, private letter editing, real upload processing, draft persistence, publication and revision conflicts, reorder and unpublish, and consecutive gallery settings saves. All five artist tabs fit on the test viewport after the mobile navigation fix. The workspace’s original gallery data and artist identity were outside this run.
+
+The visitor suite verified the continuous room crossing, keyboard focus restoration, menu preview and Back behavior, music toggle, six viewport sizes, reduced motion, the catalog fallback after a texture failure, and the standalone artwork view under simulated mobile throttling. It also completed a 30-second walkthrough with repeated painting selections and no uncaught browser errors during the normal visit. These checks used Chrome on Windows. Physical device behavior remains unverified.

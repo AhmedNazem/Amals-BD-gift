@@ -25,8 +25,8 @@ export async function verifyGallerySettings({ page, base, context, check }) {
   check('Two consecutive settings saves use the latest revision');
   const visitor = await context.newPage();
   await visitor.goto(base + '/', { waitUntil: 'networkidle' });
-  assert((await visitor.locator('.atelier-inscription').innerText()).includes('A room that blooms'));
-  assert.equal(await visitor.locator('.wall-statement').innerText(), 'A test statement in the atelier.');
+  assert.equal(await visitor.locator('.plaque-transcript h1').textContent(), 'A room that blooms');
+  assert.equal(await visitor.locator('.plaque-transcript p').textContent(), 'A test statement in the atelier.');
   await visitor.goto(base + '/catalog');
   assert.equal(await visitor.locator('.catalog-heading .eyebrow').innerText(), 'A room that blooms');
   await visitor.close();
