@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { Draft } from './artwork-draft';
 import { ArtworkSizeOptions } from './artwork-size-options';
 import { useLanguage } from '@/lib/i18n';
+import { ArabicField } from './arabic-field';
 
 export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasImage, onClose}: {
   draft: Draft;
@@ -27,6 +28,7 @@ export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasIm
             onChange={(e) => change('title', e.target.value)}
           />
         </label>
+        <ArabicField label={t('Title · Arabic', 'العنوان · عربي')} value={draft.titleAr} onChange={(v) => change('titleAr', v)} maxLength={160} />
       </div>
       <div className="field-pair">
         <label>
@@ -54,6 +56,7 @@ export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasIm
           {t('Medium', 'الخامة · إنجليزي')}
           <input value={draft.medium} onChange={(e) => change('medium', e.target.value)} />
         </label>
+        <ArabicField label={t('Medium · Arabic', 'الخامة · عربي')} value={draft.mediumAr} onChange={(v) => change('mediumAr', v)} maxLength={200} />
       </div>
       <ArtworkSizeOptions draft={draft} setDraft={setDraft} />
       <label>
@@ -73,6 +76,7 @@ export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasIm
           onChange={(e) => change('description', e.target.value)}
         />
       </label>
+      <ArabicField multiline label={t('The story · Arabic', 'الحكاية · عربي')} value={draft.descriptionAr} onChange={(v) => change('descriptionAr', v)} maxLength={6000} />
 
       <div className="field-pair">
         <label>
@@ -84,12 +88,16 @@ export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasIm
             onChange={(e) => change('alt', e.target.value)}
           />
         </label>
+        <ArabicField label={t('Image description · Arabic', 'وصف الصورة · عربي')} value={draft.altAr} onChange={(v) => change('altAr', v)} maxLength={400} />
       </div>
       <p className="fine-print">
         {t(
           'Describe what is visible for visitors using screen readers.',
           'صفي محتوى الصورة لزوار قارئات الشاشة.',
         )}
+      </p>
+      <p className="fine-print">
+        {t('Arabic fields are optional. Arabic pages show the English text when one is empty.', 'الحقول العربية اختيارية، وتظهر النسخة الإنجليزية في الصفحات العربية عند تركها فارغة.')}
       </p>
       <label>
         {t('Menu reveal shape', 'شكل ظهور المعاينة')}
