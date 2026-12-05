@@ -31,8 +31,8 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 - [x] Prototype the ginkgo study's menu reveal. Trace the painted stem and veins, spread into the paper, and settle on the complete image. Chrome checks cover desktop hover, phone-sized touch, reduced motion and opening the work mid-reveal.
 - [ ] Move the title list left, enlarge the preview and contain the painting at its native aspect ratio. Verify default full-frame and optional 80% minimum coverage on portrait, square and landscape works.
 - [ ] Slow the impact and spread, keep the visible painting steady during quick hover/focus changes and give touch users an immediate Open action.
-- [ ] Remove the catalog header glyph, enlarge the exhibition name and body copy, and give the statement its own row beneath the headline.
-- [ ] Add scroll entrances to the statement and artwork rows. Verify useful content with animation disabled, tablet rotation, short landscape and 200% zoom.
+- [x] Remove the catalog header glyph, enlarge the exhibition name and body copy, and give the statement its own row beneath the headline.
+- [x] Add one-time scroll entrances to the statement and artwork rows. Verified reduced motion, tablet portrait and landscape, short landscape, 2× CSS zoom, Back and server-rendered artwork links with JavaScript disabled in Chrome.
 - [ ] Review one real painting across entrance, menu, details, mobile zoom and enquiry when the artist supplies it.
 
 ## Round 3 · Artist controls and backend

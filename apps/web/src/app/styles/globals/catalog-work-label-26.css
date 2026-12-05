@@ -7,12 +7,6 @@
   .catalog-work-label h2 {
     font-size: 25px;
   }
-  .catalog-work-label > span {
-    font-size: 10px;
-  }
-  .catalog-work-label p {
-    font-size: 8px;
-  }
   .site-footer {
     padding: 30px 6%;
     flex-wrap: wrap;

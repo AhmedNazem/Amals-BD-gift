@@ -2,12 +2,6 @@
   .header-center {
     display: none;
   }
-  .catalog-heading {
-    grid-template-columns: 1.7fr 0.4fr 1fr;
-  }
-  .catalog-heading > svg {
-    width: 50px;
-  }
   .catalog-grid {
     gap: 40px 25px;
   }

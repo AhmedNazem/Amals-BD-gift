@@ -6,6 +6,7 @@ import type { GalleryData, Artwork } from '@amal/shared';
 import { Wordmark } from './brand';
 import { CatalogFooter } from './catalog-footer';
 import { useLanguage, money } from '@/lib/i18n';
+import { useCatalogEntrances } from './use-catalog-entrances';
 import { CatalogHeading } from './catalog-heading';
 
 export function Catalog({
@@ -22,6 +23,7 @@ export function Catalog({
   const [works, setWorks] = useState<Artwork[]>(data.artworks);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
+  const catalog = useCatalogEntrances(works, query);
   const filtered = works.filter((a) =>
     `${a.title} ${a.titleAr} ${a.medium} ${a.mediumAr}`.toLowerCase().includes(query.toLowerCase()),
   );
@@ -47,7 +49,7 @@ export function Catalog({
     } : undefined,
   });
   return (
-    <main className="catalog-page">
+    <main ref={catalog} className="catalog-page">
       <header className="site-header">
         <Wordmark />
         <div className="header-actions">
@@ -82,7 +84,7 @@ export function Catalog({
       </div>
       <section className="catalog-grid" aria-label={t('Artworks', 'الأعمال الفنية')}>
         {filtered.map((a, i) => (
-          <article className={`catalog-work work-${i % 3}`} key={a.id}>
+          <article className={`catalog-work work-${i % 3}`} key={a.id} data-entrance={a.id}>
             <div className="catalog-image">
               <Link {...workLink(a.slug, `catalog-${a.slug}`)} aria-label={t(`Open ${a.title}`, `افتحي ${a.titleAr || a.title}`)}>
                   <img

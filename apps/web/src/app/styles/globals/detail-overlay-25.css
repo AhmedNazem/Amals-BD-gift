@@ -73,34 +73,12 @@
     font-size: 9px;
     min-height: 44px;
   }
-  .catalog-heading {
-    padding: 45px 6% 40px;
-    grid-template-columns: 1fr 50px;
-    gap: 30px 15px;
-  }
-  .catalog-heading .eyebrow {
-    font-size: 7px;
-  }
-  .catalog-heading h1 {
-    font-size: 62px;
-    margin-top: 17px;
-  }
-  .catalog-heading > svg {
-    width: 42px;
-  }
-  .catalog-heading > p {
-    grid-column: 1/-1;
-    font-size: 11px;
-    max-width: 35ch;
-  }
   .catalog-toolbar {
     margin-inline: 6%;
     padding: 16px 0;
     gap: 12px;
   }
-  .catalog-toolbar > span {
-    font-size: 8px;
-  }
+
   .search-field {
     gap: 7px;
   }
