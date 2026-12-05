@@ -3,6 +3,7 @@ import { Suspense, type RefObject } from 'react';
 import type { ThreeEvent } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import type { Artwork, RoomLayout } from '@amal/shared';
+import { PaintingPrompt } from './painting-prompt';
 import { Avatar } from './avatar';
 import { Atrium, StoneCourt, FinishMaterial, Footprints } from './architecture';
 import { galleryFrameSpacing, menuOffset } from '@/lib/scene-motion';
@@ -105,9 +106,7 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
                   reduced={reduced}
                 />
                 {props.nearby === art.slug && (
-                  <Html
-                    center
-                    zIndexRange={[5, 2]}
+                  <PaintingPrompt slug={art.slug} onSelect={onSelect}
                     position={
                       room === 'gallery'
                         ? [
@@ -117,15 +116,7 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
                           ]
                         : i===0 ? [-.35*roomWidth,1.57,-7.85-extra] : [(i % 2 ? 1 : -1) * 3.45 * roomWidth, 1.42, placement(art, i, room).position[2]]
                     }
-                  >
-                    <button
-                      className="work-marker"
-                      id={'approach-' + art.slug}
-                      onClick={() => onSelect(art.slug, 'approach-' + art.slug)}
-                    >
-                      View painting
-                    </button>
-                  </Html>
+                  />
                 )}
               </Suspense>
             );},

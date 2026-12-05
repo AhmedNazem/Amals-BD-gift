@@ -1,5 +1,5 @@
 'use client';
-import { Html } from '@react-three/drei';
+import { PaintingPrompt } from './painting-prompt';
 import type { Artwork } from '@amal/shared';
 import { atArc, outer, stations } from '@/lib/crescent';
 import type { SceneProps } from './scene';
@@ -58,15 +58,7 @@ export function CrescentPainting({
         <Glazing width={w + .149} height={h + .149} depth={.041}/>
       </group>
       {near && (
-        <Html center position={[0, -h / 2 - 0.22, 0.1]}>
-          <button
-            className="work-marker"
-            id={'approach-' + art.slug}
-            onClick={() => onSelect(art.slug, 'approach-' + art.slug)}
-          >
-            View painting
-          </button>
-        </Html>
+        <PaintingPrompt slug={art.slug} onSelect={onSelect} position={[0, -h / 2 - 0.22, 0.1]}/>
       )}
     </group>
   );
