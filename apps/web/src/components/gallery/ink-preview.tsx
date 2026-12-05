@@ -3,6 +3,7 @@ import { useId } from 'react';
 import { ArrowRight } from 'lucide-react';
 import type { Artwork, Motif } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
+import { GinkgoPreview } from './ginkgo-preview';
 
 function organicPath(motif: Motif) {
   if (motif === 'leaf') return 'M 109 498 C 80 330 151 113 500 75 C 540 330 431 540 109 498 Z';
@@ -25,7 +26,9 @@ export function InkPreview({ preview, active, imageFailed, onSelect }: {
   const uid = useId().replace(/:/g, '');
   return (
     <div className="ink-preview">
-      {preview && (
+      {preview?.slug === 'the-way-leaves-listen' && preview.motif === 'leaf' && preview.sample ? (
+        <GinkgoPreview art={preview} alt={(lang === 'ar' && preview.altAr) || preview.alt}/>
+      ) : preview && (
         <svg
           key={preview.id}
           viewBox="0 0 600 600"

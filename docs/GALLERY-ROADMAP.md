@@ -28,6 +28,7 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 
 ## Round 2 · Readability and composition
 
+- [x] Prototype the ginkgo study's menu reveal. Trace the painted stem and veins, spread into the paper, and settle on the complete image. Chrome checks cover desktop hover, phone-sized touch, reduced motion and opening the work mid-reveal.
 - [ ] Move the title list left, enlarge the preview and contain the painting at its native aspect ratio. Verify default full-frame and optional 80% minimum coverage on portrait, square and landscape works.
 - [ ] Slow the impact and spread, keep the visible painting steady during quick hover/focus changes and give touch users an immediate Open action.
 - [ ] Remove the catalog header glyph, enlarge the exhibition name and body copy, and give the statement its own row beneath the headline.
