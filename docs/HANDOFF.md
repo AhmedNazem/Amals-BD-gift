@@ -25,7 +25,7 @@ These override the older roadmap where they differ.
 | Branch | Status | Summary |
 | --- | --- | --- |
 | `remove-flower-glyph` | Merged | Removed the flower glyph that read as a React logo from the admin, its CSS, and the lucide flower placeholder. Favicon is a temporary typographic "A." until Codex supplies an icon. |
-| `admin-readable-text` | Awaiting review | One stylesheet, `styles/globals/admin-type.css`, sets a 12 / 13 / 15 / 16 px scale for the artist space only. Inputs are 16 px so iPhone Safari doesn't zoom. Room Studio's floor-plan diagram labels were left as they are. |
+| `admin-readable-text` | Merged | One stylesheet, `styles/globals/admin-type.css`, sets a 12 / 13 / 15 / 16 px scale for the artist space only. Inputs are 16 px so iPhone Safari doesn't zoom. Room Studio's floor-plan diagram labels were left as they are. |
 
 ## Suggested next tasks
 
