@@ -49,7 +49,7 @@ Parent plan: [2026-12-05-i18n-seo.md](2026-12-05-i18n-seo.md), Phase 2.
 - Create: `apps/web/src/lib/seo.ts`
 - Test: `tests/seo.test.ts`
 
-- [ ] **Step 1: Branch**
+- [x] **Step 1: Branch**
 
 Work on `seo-metadata` (created from `main` with this plan as its first commit):
 
@@ -57,7 +57,7 @@ Work on `seo-metadata` (created from `main` with this plan as its first commit):
 git switch seo-metadata
 ```
 
-- [ ] **Step 2: Write the failing test**
+- [x] **Step 2: Write the failing test**
 
 `tests/seo.test.ts`:
 
@@ -185,12 +185,12 @@ describe('sitemapEntries', () => {
 });
 ```
 
-- [ ] **Step 3: Run it and watch it fail**
+- [x] **Step 3: Run it and watch it fail**
 
 Run: `npx vitest run tests/seo.test.ts`
 Expected: FAIL, `../apps/web/src/lib/seo` cannot be resolved.
 
-- [ ] **Step 4: Implement**
+- [x] **Step 4: Implement**
 
 `apps/web/src/lib/seo.ts`:
 
@@ -284,12 +284,12 @@ export function sitemapEntries(site: string, artworks: Pick<Artwork, 'slug' | 's
 }
 ```
 
-- [ ] **Step 5: Run the test and watch it pass**
+- [x] **Step 5: Run the test and watch it pass**
 
 Run: `npx vitest run tests/seo.test.ts`
 Expected: PASS.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add apps/web/src/lib/seo.ts tests/seo.test.ts
@@ -304,7 +304,7 @@ git commit -m "Add SEO helpers for alternates, social previews, robots and sitem
 - Create: `apps/web/src/lib/structured-data.ts`, `apps/web/src/components/json-ld.tsx`
 - Test: `tests/structured-data.test.ts`
 
-- [ ] **Step 1: Write the failing test**
+- [x] **Step 1: Write the failing test**
 
 `tests/structured-data.test.ts`:
 
@@ -400,12 +400,12 @@ describe('siteStructuredData', () => {
 });
 ```
 
-- [ ] **Step 2: Run it and watch it fail**
+- [x] **Step 2: Run it and watch it fail**
 
 Run: `npx vitest run tests/structured-data.test.ts`
 Expected: FAIL, `../apps/web/src/lib/structured-data` cannot be resolved.
 
-- [ ] **Step 3: Implement the builders**
+- [x] **Step 3: Implement the builders**
 
 `apps/web/src/lib/structured-data.ts`:
 
@@ -480,7 +480,7 @@ export function siteStructuredData(locale: Locale, site: string, siteName: strin
 }
 ```
 
-- [ ] **Step 4: Add the renderer**
+- [x] **Step 4: Add the renderer**
 
 `apps/web/src/components/json-ld.tsx`:
 
@@ -493,12 +493,12 @@ export function JsonLd({ data }: { data: object }) {
 }
 ```
 
-- [ ] **Step 5: Run the tests and watch them pass**
+- [x] **Step 5: Run the tests and watch them pass**
 
 Run: `npx vitest run tests/structured-data.test.ts && npm run typecheck -w @amal/web`
 Expected: PASS, no type errors.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add apps/web/src/lib/structured-data.ts apps/web/src/components/json-ld.tsx tests/structured-data.test.ts
@@ -512,7 +512,7 @@ git commit -m "Add schema.org structured data for the site, catalog and artworks
 **Files:**
 - Modify: `apps/web/src/i18n/locales/en/common.json`, `apps/web/src/i18n/locales/ar/common.json`
 
-- [ ] **Step 1: Replace `en/common.json`**
+- [x] **Step 1: Replace `en/common.json`**
 
 ```json
 {
@@ -535,7 +535,7 @@ git commit -m "Add schema.org structured data for the site, catalog and artworks
 }
 ```
 
-- [ ] **Step 2: Replace `ar/common.json`** (wording for the owner to confirm)
+- [x] **Step 2: Replace `ar/common.json`** (wording for the owner to confirm)
 
 ```json
 {
@@ -558,7 +558,7 @@ git commit -m "Add schema.org structured data for the site, catalog and artworks
 }
 ```
 
-- [ ] **Step 3: Parity test and commit**
+- [x] **Step 3: Parity test and commit**
 
 Run: `npx vitest run tests/i18n-resources.test.ts`
 Expected: PASS (same keys, none empty).
@@ -576,7 +576,7 @@ git commit -m "Add site, artist and catalog strings for page metadata"
 - Modify: `apps/web/src/proxy.ts`, `apps/web/next.config.ts`, `apps/web/src/app/[lang]/layout.tsx`
 - Create: `apps/web/src/app/robots.ts`
 
-- [ ] **Step 1: Proxy sets `X-Robots-Tag`**
+- [x] **Step 1: Proxy sets `X-Robots-Tag`**
 
 Replace `apps/web/src/proxy.ts` with:
 
@@ -606,7 +606,7 @@ export function proxy(request: NextRequest) {
 export const config = { matcher: '/:path*' };
 ```
 
-- [ ] **Step 2: Drop the build-time header**
+- [x] **Step 2: Drop the build-time header**
 
 In `apps/web/next.config.ts`, delete this line from `headers()`:
 
@@ -616,7 +616,7 @@ In `apps/web/next.config.ts`, delete this line from `headers()`:
 
 `Referrer-Policy` and `X-Content-Type-Options` stay.
 
-- [ ] **Step 3: robots.txt**
+- [x] **Step 3: robots.txt**
 
 `apps/web/src/app/robots.ts`:
 
@@ -639,7 +639,7 @@ export default function robots(): MetadataRoute.Robots {
 }
 ```
 
-- [ ] **Step 4: Layout metadata**
+- [x] **Step 4: Layout metadata**
 
 In `apps/web/src/app/[lang]/layout.tsx`, add `import { robotsMeta, siteUrl, socialFor } from '@/lib/seo';` and replace `generateMetadata` with:
 
@@ -663,7 +663,7 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
 
 The artist page keeps its own `robots: { index: false, follow: false }`.
 
-- [ ] **Step 5: Checks and commit**
+- [x] **Step 5: Checks and commit**
 
 Run: `npm run typecheck && npm run lint && npm test`
 Expected: all pass.
@@ -680,7 +680,7 @@ git commit -m "Control search indexing with one run-time switch"
 **Files:**
 - Modify: `apps/web/src/app/[lang]/page.tsx`, `apps/web/src/app/[lang]/catalog/page.tsx`, `apps/web/src/app/[lang]/gallery/[slug]/page.tsx`
 
-- [ ] **Step 1: Home page**
+- [x] **Step 1: Home page**
 
 Replace `apps/web/src/app/[lang]/page.tsx` with:
 
@@ -733,7 +733,7 @@ export default async function Page({ params, searchParams }: Props) {
 }
 ```
 
-- [ ] **Step 2: Catalog**
+- [x] **Step 2: Catalog**
 
 Replace `apps/web/src/app/[lang]/catalog/page.tsx` with:
 
@@ -785,7 +785,7 @@ export default async function CatalogPage({ params }: Props) {
 }
 ```
 
-- [ ] **Step 3: Artwork page**
+- [x] **Step 3: Artwork page**
 
 Replace `apps/web/src/app/[lang]/gallery/[slug]/page.tsx` with:
 
@@ -850,7 +850,7 @@ export default async function ArtworkPage({ params }: Props) {
 
 `robots` is always set here, never `undefined`: Next copies every key a page returns, so `robots: undefined` would erase the layout's `noindex` tag (`mergeMetadata` in `next/dist/lib/metadata/metadata-resolution-primitives.js`).
 
-- [ ] **Step 4: Checks and commit**
+- [x] **Step 4: Checks and commit**
 
 Run: `npm run typecheck && npm run lint && npm test`
 Expected: all pass, all files within 150 lines.
@@ -867,7 +867,7 @@ git commit -m "Give home, catalog and artwork pages translated metadata and stru
 **Files:**
 - Create: `apps/web/src/app/sitemap.ts`
 
-- [ ] **Step 1: Implement**
+- [x] **Step 1: Implement**
 
 ```ts
 import type { MetadataRoute } from 'next';
@@ -884,7 +884,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
 `sitemapEntries` is already covered by `tests/seo.test.ts`. `/sitemap.xml` and `/robots.txt` have file extensions, so the proxy never redirects them to a language.
 
-- [ ] **Step 2: Checks and commit**
+- [x] **Step 2: Checks and commit**
 
 Run: `npm run typecheck && npm run lint`
 Expected: pass.
@@ -902,7 +902,7 @@ git commit -m "Publish a bilingual sitemap of real works"
 - Create: `scripts/verify-seo.mjs`
 - Modify: root `package.json`
 
-- [ ] **Step 1: Write the check**
+- [x] **Step 1: Write the check**
 
 `scripts/verify-seo.mjs`:
 
@@ -988,7 +988,7 @@ assert.equal(admin.headers.get('x-robots-tag'), noindex, 'artist space is never 
 console.log(`SEO verified at ${base} (indexable: ${indexable})`);
 ```
 
-- [ ] **Step 2: Register it**
+- [x] **Step 2: Register it**
 
 In the root `package.json`, after `"verify:locale"`, add:
 
@@ -996,14 +996,14 @@ In the root `package.json`, after `"verify:locale"`, add:
 "verify:seo": "node scripts/verify-seo.mjs",
 ```
 
-- [ ] **Step 3: Commit**
+- [x] **Step 3: Commit**
 
 ```bash
 git add scripts/verify-seo.mjs package.json
 git commit -m "Verify rendered SEO tags, robots and sitemap in both indexing states"
 ```
 
-- [ ] **Step 4: Run against a clean build in both states**
+- [x] **Step 4: Run against a clean build in both states**
 
 Do not restart the owner's servers on 3000 or 3004. Build the branch in a throwaway worktree and serve it on 3005; it talks to the running API on 4000. Run the check scripts from the main checkout.
 
@@ -1039,7 +1039,7 @@ Stop the server the same way, then `git worktree remove --force "$W" && git work
 **Files:**
 - Modify: `.env.example`, `docs/SETUP.md`, `docs/HANDOFF.md`, this plan's checkboxes
 
-- [ ] **Step 1: `.env.example`**
+- [x] **Step 1: `.env.example`**
 
 Append:
 
@@ -1050,7 +1050,7 @@ Append:
 SITE_INDEXABLE=false
 ```
 
-- [ ] **Step 2: `docs/SETUP.md`**
+- [x] **Step 2: `docs/SETUP.md`**
 
 Add a section after "Production setup, not deployed":
 
@@ -1067,11 +1067,11 @@ Nothing is indexed until launch. The Next.js process reads two variables at run 
 Launch order: replace the sample studies with real works (samples are never listed or offered), set `REVEAL_PUBLISHED=true` on the API, set `SITE_URL` and `SITE_INDEXABLE=true` on the web process, then submit `https://<site>/sitemap.xml` in Google Search Console and Bing Webmaster Tools and check one artwork page with Google's Rich Results Test. Run `npm run verify:seo` (see the script header for its environment variables) against the deployed site.
 ```
 
-- [ ] **Step 3: `docs/HANDOFF.md`**
+- [x] **Step 3: `docs/HANDOFF.md`**
 
 Add a `seo-metadata` row ("Awaiting review", one-line summary). Set suggested task 1 to "Phase 3 of docs/superpowers/plans/2026-12-05-i18n-seo.md: visitor strings into i18next, language switch, Arabic wording review. Write its detailed plan first."
 
-- [ ] **Step 4: Final checks, tick the boxes, commit, stop for review**
+- [x] **Step 4: Final checks, tick the boxes, commit, stop for review**
 
 Run: `npm run lint && npm run typecheck && npm test`
 Expected: all pass.
@@ -1092,3 +1092,10 @@ Report to the owner: what changed, checks and results, what to look at, and anyt
 - **Coverage against Phase 2 in the parent plan:** canonical + hreflang (Tasks 1, 4, 5), translated titles/descriptions (Tasks 3, 5), Open Graph/X previews with the painting (Tasks 1, 5), JSON-LD `VisualArtwork` + `Offer` and `Person` (Task 2, 5), sitemap (Tasks 1, 6), robots (Task 4), one switch (Tasks 1, 4, 8). Crawlable home links: intentionally dropped (decision 4, verified in Task 7 by `home links to the catalog`).
 - **Names used consistently:** `siteUrl`, `isIndexable`, `robotsMeta`, `robotsHeader`, `pick`, `summarize`, `languageAlternates`, `socialFor`, `sitemapEntries`, `serializeJsonLd`, `artworkStructuredData`, `collectionStructuredData`, `siteStructuredData`, `JsonLd`.
 - **Known limits:** structured data has no physical width/height because dimensions are free text today (structured sizes are a later roadmap item). The catalog's `generateMetadata` fetches the gallery a second time per request; acceptable at this scale. Rich-result eligibility can only be confirmed with Google's tools after deployment.
+
+## Phase 2 execution notes
+
+- All tasks done on `seo-metadata`, one commit each. Lint, typecheck and unit tests (49) pass.
+- Verified on a clean build in a throwaway worktree on port 3005, with the owner's servers untouched. `verify:seo` passed with indexing off (`EXPECT_SITE_URL=http://127.0.0.1:3000`, the server's default `SITE_URL`) and with `SITE_INDEXABLE=true SITE_URL=https://amal.example`. `verify:locale` and `verify:touch` also passed.
+- Finding: Next.js adds neither proxy nor `next.config` headers to responses it forwards to the API (`/api/...` rewrites). The old build had no `X-Robots-Tag` there either, so this is not a regression. `robots.txt` covers `/api/auth/` and `/api/v1/admin/`, which need a session anyway. Documented in `docs/SETUP.md`. The API was not changed.
+- The Arabic strings in Task 3 await the owner's wording review.

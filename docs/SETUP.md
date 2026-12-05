@@ -66,6 +66,7 @@ npm run verify:cms
 npm run verify:visitor
 npm run verify:touch
 npm run verify:locale
+npm run verify:seo
 ```
 
 Keep web, API and Docker services running for browser verification. Run the browser suites in the displayed order. The CMS suite temporarily changes published records; visitor suites assume the three sample works are present. `verify:cms` explicitly resets only the loopback test identity and clears known test enquiry addresses. It leaves the account ready for personal authenticator enrollment when finished. Avoid running it after you start using the local test account for personal content.
@@ -111,15 +112,28 @@ This authenticated streaming model intentionally replaces direct S3/CDN delivery
 
 `infra/aws/media.yaml` defines a private, encrypted, versioned S3 bucket. `infra/aws/edge.yaml` defines CloudFront, targeted WAF rates and an origin header. Deploy the edge stack in `us-east-1`. These templates are provided as setup artifacts and have not been applied to an AWS account.
 
-Use HTTPS, a private PostgreSQL database and least privilege runtime credentials. Next.js needs `API_INTERNAL_URL` for a private API address. The API needs `SITE_URL`, database, SMTP and S3 configuration from `.env.example`. For AWS IAM roles, omit explicit S3 credential variables and the S3 endpoint. The runtime also needs narrowly scoped bucket setup permissions for CORS and lifecycle initialization, or an equivalent deployment initialization role.
+Use HTTPS, a private PostgreSQL database and least privilege runtime credentials. Next.js needs `API_INTERNAL_URL` for a private API address and `SITE_URL` for its public HTTPS address (Next.js does not read the root `.env`). The API needs `SITE_URL`, database, SMTP and S3 configuration from `.env.example`. For AWS IAM roles, omit explicit S3 credential variables and the S3 endpoint. The runtime also needs narrowly scoped bucket setup permissions for CORS and lifecycle initialization, or an equivalent deployment initialization role.
 
 Set the same long random `EDGE_ORIGIN_SECRET` on the Next.js runtime and CloudFront's `x-amal-origin` custom header. The proxy rejects requests that lack it. Also restrict the HTTPS origin's security group to CloudFront's origin-facing managed prefix list. Keep API and database ports private. CloudFront forwards cookies and request headers; caching is disabled so artist sessions, previews and private text are never shared.
 
-Leave `REVEAL_PUBLISHED=false` before approval. Public API content is denied on a nonlocal production origin until it becomes `true`. The local loopback preview can show the sample exhibition for review. No personal birthday text is ever made public by this switch. The current global robots policy remains `noindex`; adjust it deliberately when the public portfolio is ready.
+Leave `REVEAL_PUBLISHED=false` before approval. Public API content is denied on a nonlocal production origin until it becomes `true`. The local loopback preview can show the sample exhibition for review. No personal birthday text is ever made public by this switch. Search engine indexing has its own switch on the Next.js runtime; see Search engines below.
 
 Connect alarms for API/origin errors, WAF blocks, abnormal upload volume and storage failures. Check legitimate shared-network sign-ins before tightening rates. Configure encrypted automated database backups and retention. The local backup/restore check is recorded in `VERIFICATION.md`; production disaster recovery still needs its own rehearsal.
 
 AWS implementation references: [managed cache policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-cache-policies.html), [managed origin request policies](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/using-managed-origin-request-policies.html), [restricting origin access](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/restrict-access-to-load-balancer.html).
+
+## Search engines
+
+Public pages carry canonical and English/Arabic hreflang links, translated titles and descriptions, share previews with the painting, schema.org data (`VisualArtwork`, plus `Product` with a price `Offer` for real works), `/sitemap.xml` and `/robots.txt`.
+
+Nothing is indexed until launch. The Next.js process reads two variables at run time; changing them needs a restart, not a rebuild:
+
+- `SITE_URL`: the public HTTPS origin, for example `https://amal.art`. Defaults to `http://127.0.0.1:3000`.
+- `SITE_INDEXABLE`: `true` allows indexing of public pages. Anything else keeps every page `noindex` and `robots.txt` closed to all crawlers.
+
+The artist space (`/en/admin`, `/ar/admin`) and `/artist-status` always send `noindex`. Responses forwarded to the API under `/api/` do not get Next.js headers; after launch `robots.txt` keeps `/api/auth/` and `/api/v1/admin/` out of crawling, and those need a signed-in session anyway. Painting images under `/api/v1/media/` stay crawlable for image search. Sample studies are left out of the sitemap, marked `noindex` and never given a price offer.
+
+Launch order: replace the sample studies with real works, set `REVEAL_PUBLISHED=true` on the API, set `SITE_URL` and `SITE_INDEXABLE=true` on the web process, then submit `https://<site>/sitemap.xml` in Google Search Console and Bing Webmaster Tools and check one artwork page with Google's Rich Results Test. To check a server, run `npm run verify:seo` with `GALLERY_VERIFY_URL` (the server), `EXPECT_SITE_URL` (its `SITE_URL`) and, after launch, `EXPECT_INDEXABLE=true`.
 
 ## Personalization still to supply
 
