@@ -40,7 +40,7 @@ Parent plan: [2026-12-05-i18n-seo.md](2026-12-05-i18n-seo.md), Phase 4. Builds o
 
 **Files:** Create `apps/web/src/components/admin/arabic-field.tsx`
 
-- [ ] **Step 1: Branch**
+- [x] **Step 1: Branch**
 
 ```bash
 git switch i18n-admin
@@ -48,7 +48,7 @@ git switch i18n-admin
 
 (Created from `i18n-visitor-strings` with this plan as its first commit.)
 
-- [ ] **Step 2: Component**
+- [x] **Step 2: Component**
 
 ```tsx
 'use client';
@@ -78,7 +78,7 @@ export function ArabicField({ label, value, onChange, maxLength, multiline = fal
 }
 ```
 
-- [ ] **Step 3: Checks and commit**
+- [x] **Step 3: Checks and commit**
 
 Run: `npm run typecheck && npm run lint`
 
@@ -93,7 +93,7 @@ git commit -m "Add an Arabic twin field for the artist's editor"
 
 **Files:** Modify `apps/web/src/components/admin/artwork-editor-fields.tsx`
 
-- [ ] **Step 1: Edits**
+- [x] **Step 1: Edits**
 
 Add `import { ArabicField } from './arabic-field';`.
 
@@ -131,7 +131,7 @@ After the existing screen-reader hint paragraph (`'Describe what is visible for 
 
 It goes there, not at the top, so the price and currency row stays `.editor-fields .field-pair:nth-child(2)`, which the phone stylesheet keeps side by side. No CSS changes.
 
-- [ ] **Step 2: Checks and commit**
+- [x] **Step 2: Checks and commit**
 
 Run: `npm run typecheck && npm run lint` (file stays within 150 lines)
 
@@ -146,7 +146,7 @@ git commit -m "Let the artist write each painting's text in Arabic"
 
 **Files:** Modify `apps/web/src/components/admin/gallery-settings-form.tsx`
 
-- [ ] **Step 1: Edits**
+- [x] **Step 1: Edits**
 
 Add `import { ArabicField } from './arabic-field';`.
 
@@ -167,7 +167,7 @@ Leftovers:
 - `setError(err instanceof Error ? err.message : 'Please try again.');` → `setError(err instanceof Error ? err.message : t('Please try again.', 'حاولي مرة أخرى.'));`
 - `placeholder="Your preferred enquiry email"` → `placeholder={t('Your preferred enquiry email', 'بريدكِ المفضّل للاستفسارات')}`
 
-- [ ] **Step 2: Checks and commit**
+- [x] **Step 2: Checks and commit**
 
 Run: `npm run typecheck && npm run lint`
 
@@ -182,7 +182,7 @@ git commit -m "Let the artist write the exhibition title and statement in Arabic
 
 **Files:** Modify `components/admin/dashboard-sidebar.tsx`, `components/artist-entry.tsx`, `i18n/locales/{en,ar}/visitor.json`, `tests/visitor-strings.test.ts`
 
-- [ ] **Step 1: Failing guard**
+- [x] **Step 1: Failing guard**
 
 Add `'components/artist-entry.tsx',` to the `files` list in `tests/visitor-strings.test.ts`. It still passes (the file has no Arabic), so extend the guard: in the same test, add
 
@@ -193,7 +193,7 @@ Add `'components/artist-entry.tsx',` to the `files` list in `tests/visitor-strin
 Run: `npx vitest run tests/visitor-strings.test.ts`
 Expected: FAIL on `artist-entry.tsx`.
 
-- [ ] **Step 2: Keys**
+- [x] **Step 2: Keys**
 
 In `en/visitor.json` `nav`, add:
 
@@ -211,11 +211,11 @@ In `ar/visitor.json` `nav`, add:
     "artistAccess": "مدخل الفنانة"
 ```
 
-- [ ] **Step 3: `artist-entry.tsx`**
+- [x] **Step 3: `artist-entry.tsx`**
 
 Add `import { useTranslation } from 'react-i18next';` and `const { t } = useTranslation('visitor');` after the `useLanguage()` line. Replace `aria-label="Artist access"` with `aria-label={t('nav.artistAccess')}` and `{canManage ? 'Artist CMS' : 'Artist login'}` with `{canManage ? t('nav.artistCms') : t('nav.artistLogin')}`.
 
-- [ ] **Step 4: Sidebar switch**
+- [x] **Step 4: Sidebar switch**
 
 In `dashboard-sidebar.tsx`, add `import { LanguageSwitch } from '../language-switch';` and, as the first child of `<div className="sidebar-bottom">`:
 
@@ -223,7 +223,7 @@ In `dashboard-sidebar.tsx`, add `import { LanguageSwitch } from '../language-swi
           {!editing && <LanguageSwitch />}
 ```
 
-- [ ] **Step 5: Checks and commit**
+- [x] **Step 5: Checks and commit**
 
 Run: `npx vitest run tests && npm run typecheck && npm run lint`
 Expected: PASS.
@@ -241,7 +241,7 @@ git commit -m "Add the language switch to the artist space and translate the art
 
 The check signs in to nothing and changes no data: every `/api/v1/admin/*` request is answered by a fixture, and saves are captured instead of sent.
 
-- [ ] **Step 1: Script**
+- [x] **Step 1: Script**
 
 ```js
 import { chromium } from '@playwright/test';
@@ -309,23 +309,23 @@ try {
 
 Register `"verify:admin-arabic": "node scripts/verify-admin-arabic.mjs",` after `"verify:arabic"` in the root `package.json`. Commit both.
 
-- [ ] **Step 2: Run on a clean build**
+- [x] **Step 2: Run on a clean build**
 
 As in Phase 3: throwaway worktree, `npm ci`, build, `next start` on 3005. Run `verify:admin-arabic`, `verify:arabic`, `verify:locale` and `verify:touch` against it.
 
-- [ ] **Step 3: Screenshots**
+- [x] **Step 3: Screenshots**
 
 The editor and settings form at 1366 × 768 and 390 × 844, in `/en/admin` and `/ar/admin`, using the same fixtures. Check that each Arabic field sits beside its English twin on desktop, under it on phones, that the price and currency row stays side by side on phones, and that typed Arabic runs right to left.
 
-- [ ] **Step 4: Clean up** the server and worktree.
+- [x] **Step 4: Clean up** the server and worktree.
 
 ---
 
 ### Task 6: Record it
 
-- [ ] `docs/SETUP.md` "Checks": add `npm run verify:admin-arabic`.
-- [ ] `docs/HANDOFF.md`: add an `i18n-admin` row (Awaiting review, merges after `i18n-visitor-strings`); set suggested task 1 to Phase 5 (right-to-left review).
-- [ ] Final `npm run lint && npm run typecheck && npm test`, tick this plan, add execution notes, commit.
+- [x] `docs/SETUP.md` "Checks": add `npm run verify:admin-arabic`.
+- [x] `docs/HANDOFF.md`: add an `i18n-admin` row (Awaiting review, merges after `i18n-visitor-strings`); set suggested task 1 to Phase 5 (right-to-left review).
+- [x] Final `npm run lint && npm run typecheck && npm test`, tick this plan, add execution notes, commit.
 
 ---
 
@@ -334,3 +334,10 @@ The editor and settings form at 1366 × 768 and 390 × 844, in `/en/admin` and `
 - **Coverage against Phase 4 in the parent plan:** Arabic title, alt, description and medium inputs (Task 2) and the statement (Task 3) are covered. Admin strings are covered only partly, by design (decision 3). Room Studio and Inbox are excluded by design (decision 4; Inbox has a single string).
 - **Names:** `ArabicField` props are `label`, `value`, `onChange`, `maxLength` and `multiline`. Draft keys `titleAr`, `mediumAr`, `descriptionAr`, `altAr` and form keys `titleAr`, `statementAr` already exist and are already sent on save.
 - **Risk avoided:** the help paragraph goes after the screen-reader hint so the phone rule `.editor-fields .field-pair:nth-child(2)` still targets price and currency.
+
+## Phase 4 execution notes (6 December 2026)
+
+- All tasks done on `i18n-admin` (branched from `i18n-visitor-strings`), one commit each. Lint, typecheck and 75 unit tests pass.
+- Clean build in a throwaway worktree on port 3005: `verify:admin-arabic` (5 checks, fixtures only), `verify:arabic` (6), `verify:locale`, `verify:seo` pass. `verify:touch` passed 7/7; two later runs failed at the menu-preview step on both this build and the owner's unchanged build on port 3000 while the LinkedIn desktop app's web view held the CPU near 93%. At about 40% CPU it passed 7/7 again. Treat that step as timing-sensitive under load.
+- Screenshots (fixtures) at 1366 × 768 and 390 × 844 in English and Arabic: Arabic twins sit beside the English fields on desktop and stack on phones; price and currency stay side by side on phones; no horizontal overflow.
+- Seen and left for Phase 5: on `/ar/admin`, English text in the English fields inherits right-to-left, so a full stop shows at the wrong end (pre-existing). The sidebar pair for Enquiries has English in both languages (pre-existing Codex string).
