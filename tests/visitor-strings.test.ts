@@ -4,6 +4,7 @@ import { expect, it } from 'vitest';
 /** Visitor screens keep their words in i18n/locales/{en,ar}/visitor.json, never inline. */
 const files = [
   'app/[lang]/page.tsx',
+  'components/artist-entry.tsx',
   'app/[lang]/catalog/page.tsx',
   'app/[lang]/gallery/[slug]/page.tsx',
   'app/[lang]/error.tsx',
@@ -33,6 +34,7 @@ const names = new Set(['Amal', 'Instagram']);
 it.each(files)('%s has no inline Arabic or two-language pairs', (file) => {
   const source = readFileSync(new URL(`../apps/web/src/${file}`, import.meta.url), 'utf8');
   expect(source).not.toMatch(/[\u0600-\u06FF]/);
+  if (file === 'components/artist-entry.tsx') expect(source).not.toMatch(/'Artist (login|CMS|access)'|"Artist access"/);
   expect(source).not.toMatch(/\bt\(\s*['`][^'`]*['`]\s*,\s*['`]/);
   const english = [...source.matchAll(/(?<![=-])>\s*([A-Z][A-Za-z’']*(?:\s+[A-Za-z’'↗↙.,!?]+)*)\s*</g)].map((m) => m[1]);
   expect(english.filter((text) => !names.has(text)), 'English text in JSX').toEqual([]);

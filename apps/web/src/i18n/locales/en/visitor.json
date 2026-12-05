@@ -9,7 +9,10 @@
     "close": "Close",
     "skipToCollection": "Skip to accessible collection",
     "artistSpace": "Artist space",
-    "home": "Amal, home"
+    "home": "Amal, home",
+    "artistLogin": "Artist login",
+    "artistCms": "Artist CMS",
+    "artistAccess": "Artist access"
   },
   "catalog": {
     "worksOnDisplay": "{{total}} works on display",

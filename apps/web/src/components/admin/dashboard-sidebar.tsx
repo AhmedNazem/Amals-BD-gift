@@ -4,6 +4,7 @@ import { ArrowUpRight, LayoutGrid, SlidersHorizontal, Mail, LockKeyhole, LogOut 
 import { Wordmark } from '../brand';
 import type { Owner, Tab } from './dashboard-types';
 import { useLanguage } from '@/lib/i18n';
+import { LanguageSwitch } from '../language-switch';
 
 export function DashboardSidebar({owner, tab, editing, selectTab, signOut}: {
   owner: Owner;
@@ -41,6 +42,7 @@ export function DashboardSidebar({owner, tab, editing, selectTab, signOut}: {
             ))}
         </nav>
         <div className="sidebar-bottom">
+          {!editing && <LanguageSwitch />}
           <Link href={href('/')} className="text-link">
             {t('Visit your gallery', 'زوري معرضكِ')}
             <ArrowUpRight size={15} />

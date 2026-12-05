@@ -9,7 +9,10 @@
     "close": "إغلاق",
     "skipToCollection": "الانتقال إلى المجموعة",
     "artistSpace": "مساحة الفنانة",
-    "home": "أمل، الصفحة الرئيسية"
+    "home": "أمل، الصفحة الرئيسية",
+    "artistLogin": "دخول الفنانة",
+    "artistCms": "إدارة المعرض",
+    "artistAccess": "مدخل الفنانة"
   },
   "catalog": {
     "worksOnDisplay": "الأعمال المعروضة: {{total}}",
