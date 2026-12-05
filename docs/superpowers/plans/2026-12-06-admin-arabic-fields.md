@@ -341,3 +341,15 @@ The editor and settings form at 1366 × 768 and 390 × 844, in `/en/admin` and `
 - Clean build in a throwaway worktree on port 3005: `verify:admin-arabic` (5 checks, fixtures only), `verify:arabic` (6), `verify:locale`, `verify:seo` pass. `verify:touch` passed 7/7; two later runs failed at the menu-preview step on both this build and the owner's unchanged build on port 3000 while the LinkedIn desktop app's web view held the CPU near 93%. At about 40% CPU it passed 7/7 again. Treat that step as timing-sensitive under load.
 - Screenshots (fixtures) at 1366 × 768 and 390 × 844 in English and Arabic: Arabic twins sit beside the English fields on desktop and stack on phones; price and currency stay side by side on phones; no horizontal overflow.
 - Seen and left for Phase 5: on `/ar/admin`, English text in the English fields inherits right-to-left, so a full stop shows at the wrong end (pre-existing). The sidebar pair for Enquiries has English in both languages (pre-existing Codex string).
+- Added after the plan: the Enquiries tab, the inbox (`inbox.tsx`) and the sizes editor (`artwork-size-options.tsx`) had English-only labels; each is now an inline pair like the rest of the artist space.
+
+## Arabic screen audit (input for Phase 5)
+
+Every Arabic screen at 1440 × 900 and 390 × 844 (entrance, gallery, menu, inspection, catalog, artwork, enquiry, not found, and six artist-space screens with fixtures). No horizontal overflow anywhere, and no English interface text left (only names, emails and the artist's own English content). Open items:
+
+1. **Arabic type size.** On the phone artwork page Arabic runs as small as 6–9 px (breadcrumb 6 px, eyebrow 8 px, sample note, previous/next and "view in 3D" links 9 px; catalog "Artist space" 9 px). The same sizes read larger in Latin. Needs an Arabic size step (for example `:lang(ar)` scale) chosen with the owner.
+2. **Arrows.** Back links use `lucide-arrow-left` and next links `arrow-right` in Arabic; they should mirror (`[dir=rtl] .lucide-arrow-left, … { transform: scaleX(-1) }` or swap icons). The diagonal `arrow-up-right` "open" icons can stay.
+3. **Mixed-direction values.** Dimensions and prices inside Arabic text scramble ("30 × 40 cm · $120" shows as "cm · $120 40 × 30" in the inbox). Wrap such values in `<bdi>` or `dir="ltr"` spans (inbox, artwork detail, catalog cards).
+4. **English fields in Arabic pages.** In `/ar/admin`, English inputs and the artist's English text inherit right-to-left, so a final full stop jumps to the start. Give English inputs `dir="ltr"` (or `dir="auto"`).
+5. **Numbers and dates.** Prices use Western digits and `money()` is called without the language in the inbox; dates follow the browser. Decide whether Arabic pages use Arabic-Indic digits.
+
