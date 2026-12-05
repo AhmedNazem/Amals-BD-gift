@@ -3,6 +3,7 @@ import { type RefObject } from 'react';
 import type { Room } from '@/lib/journey';
 import type { GalleryData, Artwork, Language } from '@amal/shared';
 import { ArtworkDetail } from '../artwork-detail';
+import { artworkNeighbors } from '@/lib/artwork-neighbors';
 import { InkMenu } from './ink-menu';
 
 type OverlayProps = {
@@ -20,23 +21,22 @@ type OverlayProps = {
   index: number;
   preview: boolean;
   closeWork: () => void;
-  exitExhibition: () => void;
 };
 
 export function GalleryOverlays({
   dialog, menu, room, music, data, setMenu, select, changeRoom, setFallback,
-  selected, lang, index, preview, closeWork, exitExhibition,
+  selected, lang, index, preview, closeWork,
 }: OverlayProps) {
   return (
       <div ref={dialog}>
         {menu && (
-          <InkMenu
+          <div hidden={!!selected}><InkMenu
             room={room}
             music={music}
             artworks={data.artworks}
             settings={data.settings}
             onClose={() => setMenu(false)}
-            onSelect={(slug) => select(slug, 'open-menu')}
+            onSelect={(slug) => select(slug, `menu-work-${slug}`)}
             onRoom={(destination) => {
               setMenu(false);
               changeRoom(destination);
@@ -45,7 +45,7 @@ export function GalleryOverlays({
               setMenu(false);
               setFallback(true);
             }}
-          />
+          /></div>
         )}
         {selected && (
           <div
@@ -60,9 +60,8 @@ export function GalleryOverlays({
               overlay
               preview={preview}
               onClose={closeWork}
-              onExitExhibition={exitExhibition}
               onNeighbor={(slug) => select(slug)}
-              neighbors={{ previous: data.artworks[index - 1], next: data.artworks[index + 1] }}
+              neighbors={artworkNeighbors(data.artworks, index)}
             />
           </div>
         )}

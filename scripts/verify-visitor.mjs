@@ -1,3 +1,4 @@
+import { verifyCatalogReturn } from './verification/verifyCatalogReturn.mjs';
 import { verifyVisitorFallback } from './verification/verifyVisitorFallback.mjs';
 import { measureVisitorTour } from './verification/measureVisitorTour.mjs';
 import { chromium } from '@playwright/test';
@@ -73,11 +74,16 @@ try {
   await page.getByRole('button', { name: 'Open this work' }).click();
   await page.waitForTimeout(850);
   assert(page.url().endsWith('/gallery/a-little-nocturne'));
+  await page.getByRole('button', {name: 'Next work'}).click();
+  await page.waitForURL('**/gallery/a-rose-in-the-quiet');
+  await page.keyboard.press('ArrowLeft');
+  await page.waitForURL('**/gallery/a-little-nocturne');
   await page.goBack();
   await page.waitForTimeout(900);
-  assert.equal(await page.getByRole('dialog').count(), 0);
+  await page.waitForFunction(() => document.activeElement?.id === 'menu-work-a-little-nocturne');
+  await page.keyboard.press('Escape');
   check(
-    'Three stationary organic previews preserve URL; explicit selection commits; browser Back returns to the room',
+    'Three stationary organic previews preserve URL; explicit selection commits; neighbors wrap and browser Back restores the selected menu title',
   );
   await page.locator('.entrance-cover').waitFor({ state: 'detached' });
   await page.locator('.folio-music[aria-pressed="false"]').click();
@@ -130,6 +136,8 @@ try {
   await page.keyboard.press('Escape');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   check('Reduced motion removes mask animation and camera easing');
+  await verifyCatalogReturn(page, base);
+  check('Catalog restores the filter, scroll position and exact title after cycling works');
   await verifyVisitorFallback({ browser, base, report, check });
   await measureVisitorTour({ page, base, report, check });
 } finally {

@@ -38,26 +38,27 @@ export function GalleryExperience({
     fallback, setFallback, failed, setFailed, ready, setReady, progress, setProgress,
     retry, Scene, reduced, stalled, setStalled, retryScene, sceneReady, sceneFailure,
   } = useGalleryLoading(data.artworks, controls);
-  const { selected, selectedSlug, index, restore, setRestore, select, closeWork, afterClose } =
-    useGallerySelection(data.artworks, initialSlug, ready, controls, setRoom, setMenu);
-  const { cover, crossing, changeRoom, exitExhibition, door, openGalleryEnd } = useGalleryCrossing(
-    data.settings.roomLayout, reduced, controls, setRoom, setMenu, setRestore, afterClose, closeWork,
+  const { selected, selectedSlug, index, restore, setRestore, select, closeWork } =
+    useGallerySelection(data.artworks, initialSlug, ready, controls, setRoom);
+  const { cover, crossing, changeRoom, door, openGalleryEnd } = useGalleryCrossing(
+    data.settings.roomLayout, reduced, controls, setRoom, setMenu, setRestore,
   );
   const paused = menu || cover || fallback;
   const overlay = !!selected || menu;
   const dialog = useGalleryDialogFocus(overlay, menu, selectedSlug);
   const { pointerDown, pointerMove } = useGalleryInput({
     artworks: data.artworks, room, paused, selectedSlug, menu, near, index, select, closeWork,
-    exitExhibition, setMenu,
+    setMenu,
   }, controls);
-  if (fallback && !selected) return (
+  const catalog = fallback && (
     <GalleryFallback {...{data, select, retryScene, failed, stalled}} dismiss={() => {
       setFailed(false);
       setStalled(false);
     }} />
   );
-  return (
-    <main className={`gallery-experience room-${room} ${overlay ? 'has-overlay' : ''}`}>
+  return (<>
+    <div hidden={!!selected}>{catalog}</div>
+    {(!fallback || selected) && <main className={`gallery-experience room-${room} ${overlay ? 'has-overlay' : ''}`}>
       <a href="/catalog" className="skip-link">
         {t('Skip to accessible collection', 'انتقلي إلى الأعمال')}
       </a>
@@ -135,7 +136,7 @@ export function GalleryExperience({
       )}
       <GalleryOverlays
         {...{dialog, menu, room, music, data, setMenu, select, changeRoom, setFallback,
-          selected, lang, index, preview, closeWork, exitExhibition}}
+          selected, lang, index, preview, closeWork}}
       />
       {cover && <RoomWash key={crossing} crossing={crossing} />}
       {!ready && !fallback && (
@@ -144,6 +145,6 @@ export function GalleryExperience({
           setFallback(true);
         }} />
       )}
-    </main>
+    </main>}</>
   );
 }

@@ -14,7 +14,7 @@ export type ArtworkDetailProps = {
   onClose?: () => void;
   onNeighbor?: (slug: string) => void;
   neighbors?: { previous?: Artwork; next?: Artwork };
-  overlay?: boolean;preview?:boolean;onExitExhibition?:()=>void;
+  overlay?: boolean;preview?:boolean;
 };
 
 export function ArtworkDetail(props: ArtworkDetailProps) {

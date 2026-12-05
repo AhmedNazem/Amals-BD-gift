@@ -91,6 +91,7 @@ export function InkMenu({
             {filtered.map((a, i) => (
               <li key={a.id}>
                 <button
+                  id={`menu-work-${a.slug}`}
                   className={active?.id === a.id ? 'active' : ''}
                   onMouseEnter={() => setActive(a)}
                   onFocus={() => setActive(a)}

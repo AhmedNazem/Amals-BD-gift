@@ -1,7 +1,7 @@
 import { chromium } from '@playwright/test';
 import { writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const base = 'http://127.0.0.1:3000';
+const base = process.env.GALLERY_VERIFY_URL || 'http://127.0.0.1:3000';
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const report = {
   browser: 'Windows Chrome touch emulation, 390 × 844 at DPR 2. Not a physical phone.',
@@ -53,7 +53,7 @@ try {
   await page.getByRole('button', { name: 'Close painting' }).scrollIntoViewIfNeeded();
   await page.getByRole('button', { name: 'Close painting' }).tap();
   await page.waitForTimeout(800);
-  assert.equal(await page.evaluate(() => document.activeElement?.id), 'open-menu');
+  await page.waitForFunction(() => document.activeElement?.id === 'menu-work-a-little-nocturne');
   check('Rotation during inspection keeps Close reachable and restores the menu control');
   await page.setViewportSize({ width: 390, height: 844 });
   await page.screenshot({ path: '.preview-logs/touch-controls-390.png' });

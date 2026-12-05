@@ -4,7 +4,7 @@ import { CustomerEnquiry } from './customer-enquiry';
 import { Enquiry } from './artwork-enquiry';
 import type { ArtworkDetailProps } from './artwork-detail';
 
-export function ArtworkInspection({ art, settings, onClose, onNeighbor, neighbors, preview, onExitExhibition }: ArtworkDetailProps) {
+export function ArtworkInspection({ art, settings, onClose, onNeighbor, neighbors, preview }: ArtworkDetailProps) {
   const swipe = useRef<{ x: number; y: number } | null>(null);
   return (
       <article className="inspection" aria-labelledby="artwork-title">
@@ -23,7 +23,7 @@ export function ArtworkInspection({ art, settings, onClose, onNeighbor, neighbor
               dy = e.changedTouches[0].clientY - swipe.current.y;
             swipe.current = null;
             const work = dx < 0 ? neighbors?.next : neighbors?.previous;
-            if(Math.abs(dx)>48 && Math.abs(dx)>Math.abs(dy)*1.5){if(work)onNeighbor?.(work.slug);else onExitExhibition?.();}
+            if (work && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.5) onNeighbor?.(work.slug);
           }}
         >
           <svg className="water-filter" aria-hidden="true">
@@ -77,7 +77,6 @@ export function ArtworkInspection({ art, settings, onClose, onNeighbor, neighbor
           </section>
         </div>
         <nav className="inspection-neighbors" aria-label="Adjacent artworks">
-          {onExitExhibition&&(!neighbors?.previous||!neighbors?.next)&&<button onClick={onExitExhibition}>Return to atelier</button>}
           {neighbors?.previous && (
             <button onClick={() => onNeighbor?.(neighbors.previous!.slug)}>Previous work</button>
           )}

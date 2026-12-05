@@ -2,7 +2,10 @@
 import { useEffect, useRef } from 'react';
 export function useGalleryDialogFocus(overlay: boolean, menu: boolean, selectedSlug: string | null) {
   const dialog = useRef<HTMLDivElement>(null);
+  const lastWork = useRef<string | null>(null);
   useEffect(() => {
+    const returningToMenu = !!lastWork.current && menu && !selectedSlug;
+    lastWork.current = selectedSlug;
     if (!overlay) return;
     const previous = document.activeElement as HTMLElement | null;
     const element = dialog.current;
@@ -12,7 +15,8 @@ export function useGalleryDialogFocus(overlay: boolean, menu: boolean, selectedS
           'button:not([disabled]),a[href],input,textarea,[tabindex="0"]',
         ) || [],
       ).filter((e) => e.getClientRects().length);
-    const timer = setTimeout(() => focusables()[0]?.focus({ preventScroll: true }), 50);
+    const title = returningToMenu ? element?.querySelector<HTMLElement>('.menu-works button.active') : null;
+    (title || focusables()[0])?.focus({ preventScroll: true });
     const trap = (event: KeyboardEvent) => {
       if (event.key !== 'Tab') return;
       const all = focusables(),
@@ -32,7 +36,6 @@ export function useGalleryDialogFocus(overlay: boolean, menu: boolean, selectedS
     };
     window.addEventListener('keydown', trap);
     return () => {
-      clearTimeout(timer);
       window.removeEventListener('keydown', trap);
       if (previous?.isConnected) previous.focus({ preventScroll: true });
     };

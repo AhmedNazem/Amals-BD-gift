@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useRef, useState, type RefObject } from 'react';
+import { useCallback, useRef, useState } from 'react';
 import type { GalleryRuntime } from './use-gallery-runtime';
 import type { RoomLayout } from '@amal/shared';
 import type { Snapshot } from './types';
@@ -11,7 +11,6 @@ export function useGalleryCrossing(
   {runtime, journey, timers, surface, clearInput, drag}: GalleryRuntime,
   setRoom: (room: Room) => void, setMenu: (open: boolean) => void,
   setRestore: (value: Snapshot | null) => void,
-  afterClose: RefObject<(() => void) | null>, closeWork: () => void,
 ) {
   const [cover, setCover] = useState(false);
   const [crossing, setCrossing] = useState(0);
@@ -54,13 +53,6 @@ export function useGalleryCrossing(
     },
     [clearInput, reduced, layout?.shape],
   );
-  const exitExhibition = useCallback(() => {
-    afterClose.current = () => {
-      if (runtime.current.room === 'gallery') changeRoom('home');
-      else surface.current?.focus({ preventScroll: true });
-    };
-    closeWork();
-  }, [changeRoom, closeWork]);
   const door = useCallback(
     () => changeRoom(runtime.current.room === 'home' ? 'gallery' : 'home'),
     [changeRoom],
@@ -70,5 +62,5 @@ export function useGalleryCrossing(
     drag.current = null;
     setMenu(true);
   }, [clearInput]);
-  return { cover, crossing, changeRoom, exitExhibition, door, openGalleryEnd };
+  return { cover, crossing, changeRoom, door, openGalleryEnd };
 }

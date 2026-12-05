@@ -15,7 +15,7 @@ export function GalleryFallback({data, select, retryScene, failed, stalled, dism
   const { t } = useLanguage();
   return (
       <>
-        <Catalog data={data} onOpen={(slug) => select(slug, `catalog-${slug}`)} onReturn={retryScene} />
+        <Catalog data={data} onOpen={select} onReturn={retryScene} />
         {(failed || stalled) && (
           <div className="recovery-banner" role="status">
             <span>

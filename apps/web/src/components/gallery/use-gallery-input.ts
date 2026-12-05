@@ -3,6 +3,7 @@ import { useEffect, useRef, type PointerEvent } from 'react';
 import type { Artwork } from '@amal/shared';
 import type { GalleryRuntime } from './use-gallery-runtime';
 import type { Room } from '@/lib/journey';
+import { artworkNeighbors } from '@/lib/artwork-neighbors';
 import { menuOffset, wallEnd } from '@/lib/scene-motion';
 
 type InputOptions = {
@@ -15,12 +16,11 @@ type InputOptions = {
   near: string | null;
   select: (slug: string, control?: string) => void;
   closeWork: () => void;
-  exitExhibition: () => void;
   setMenu: (open: boolean) => void;
 };
 
 export function useGalleryInput(
-  {artworks, room, paused, selectedSlug, index, menu, near, select, closeWork, exitExhibition, setMenu}: InputOptions,
+  {artworks, room, paused, selectedSlug, index, menu, near, select, closeWork, setMenu}: InputOptions,
   {runtime, surface, drag, clearInput}: GalleryRuntime,
 ) {
   const nearRef = useRef(near);
@@ -56,9 +56,9 @@ export function useGalleryInput(
         ['ArrowLeft', 'ArrowRight', 'a', 'd'].includes(event.key)
       ) {
         event.preventDefault();
-        const next = artworks[index + (['ArrowLeft', 'a'].includes(event.key) ? -1 : 1)];
+        const pair = artworkNeighbors(artworks, index);
+        const next = ['ArrowLeft', 'a'].includes(event.key) ? pair.previous : pair.next;
         if (next) select(next.slug);
-        else exitExhibition();
         return;
       }
       if (paused || selectedSlug || event.metaKey || event.ctrlKey || event.altKey) return;
@@ -93,7 +93,7 @@ export function useGalleryInput(
       window.removeEventListener('keydown', key);
       window.removeEventListener('keyup', up);
     };
-  }, [paused, selectedSlug, menu, select, closeWork, exitExhibition, artworks, index]);
+  }, [paused, selectedSlug, menu, select, closeWork, artworks, index]);
   useEffect(() => {
     const element = surface.current;
     if (!element) return;

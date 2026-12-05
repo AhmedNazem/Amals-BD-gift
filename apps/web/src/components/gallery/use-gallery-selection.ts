@@ -8,11 +8,11 @@ import type { Snapshot } from './types';
 export function useGallerySelection(
   artworks: Artwork[], initialSlug: string | undefined, ready: boolean,
   { runtime, journey, timers, surface, clearInput }: GalleryRuntime,
-  setRoom: (room: Room) => void, setMenu: (open: boolean) => void,
+  setRoom: (room: Room) => void,
 ) {
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [restore, setRestore] = useState<Snapshot | null>(null);
-  const afterClose = useRef<(() => void) | null>(null);
+  const scroll = useRef(0);
   const saved = useRef<Snapshot | null>(null);
   const initiator = useRef<HTMLElement | null>(null);
   const hasFocusHistory = useRef(false);
@@ -30,6 +30,7 @@ export function useGallerySelection(
           camera: [...runtime.current.camera],
           look: [...runtime.current.look],
         };
+        scroll.current = window.scrollY;
         initiator.current = (
           control ? document.getElementById(control) : document.activeElement
         ) as HTMLElement | null;
@@ -40,7 +41,6 @@ export function useGallerySelection(
         control || 'open-menu',
       );
       clearInput();
-      setMenu(false);
       setSelectedSlug(journey.current.selected);
       setRestore(null);
       const state = { ...window.history.state, amalFocused: true };
@@ -63,14 +63,9 @@ export function useGallerySelection(
       saved.current = null;
     }
     hasFocusHistory.current = false;
-    if (afterClose.current) {
-      const complete = afterClose.current;
-      afterClose.current = null;
-      complete();
-      return;
-    }
     timers.current.push(
       setTimeout(() => {
+        window.scrollTo({ top: scroll.current, behavior: 'instant' });
         const el = initiator.current;
         if (el?.isConnected && el.getClientRects().length && !el.closest('[inert]'))
           el.focus({ preventScroll: true });
@@ -106,5 +101,5 @@ export function useGallerySelection(
       select(initialSlug);
     }
   }, [initialSlug, ready, select]);
-  return { selected, selectedSlug, index, restore, setRestore, select, closeWork, afterClose };
+  return { selected, selectedSlug, index, restore, setRestore, select, closeWork };
 }

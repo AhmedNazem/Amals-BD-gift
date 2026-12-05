@@ -1,3 +1,4 @@
+import { artworkNeighbors } from '@/lib/artwork-neighbors';
 import { notFound } from 'next/navigation';
 import { getArtwork, getGallery } from '@/lib/api';
 import { ArtworkDetail } from '@/components/artwork-detail';
@@ -32,7 +33,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
       <ArtworkDetail
         art={art}
         settings={data.settings}
-        neighbors={{ previous: data.artworks[index - 1], next: data.artworks[index + 1] }}
+        neighbors={artworkNeighbors(data.artworks, index)}
       />
     </main>
   );

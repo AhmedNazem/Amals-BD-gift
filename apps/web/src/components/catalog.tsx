@@ -14,7 +14,7 @@ export function Catalog({
   onReturn,
 }: {
   data: GalleryData;
-  onOpen?: (slug: string) => void;
+  onOpen?: (slug: string, control: string) => void;
   onReturn?: () => void;
 }) {
   const { lang, t } = useLanguage();
@@ -38,6 +38,14 @@ export function Catalog({
     }
     setLoading(false);
   };
+  const workLink = (slug: string, id: string) => ({
+    href: `/gallery/${slug}`,
+    id,
+    onNavigate: onOpen ? (event: { preventDefault: () => void }) => {
+      event.preventDefault();
+      onOpen(slug, id);
+    } : undefined,
+  });
   return (
     <main className="catalog-page">
       <header className="site-header">
@@ -76,12 +84,7 @@ export function Catalog({
         {filtered.map((a, i) => (
           <article className={`catalog-work work-${i % 3}`} key={a.id}>
             <div className="catalog-image">
-              {onOpen ? (
-                <button
-                  id={`catalog-${a.slug}`}
-                  onClick={() => onOpen(a.slug)}
-                  aria-label={t(`Open ${a.title}`, `افتحي ${a.titleAr || a.title}`)}
-                >
+              <Link {...workLink(a.slug, `catalog-${a.slug}`)} aria-label={t(`Open ${a.title}`, `افتحي ${a.titleAr || a.title}`)}>
                   <img
                     src={a.image.detail}
                     alt={lang === 'ar' && a.altAr ? a.altAr : a.alt}
@@ -89,31 +92,14 @@ export function Catalog({
                     width={a.image.width}
                     height={a.image.height}
                   />
-                </button>
-              ) : (
-                <Link href={`/gallery/${a.slug}`}>
-                  <img
-                    src={a.image.detail}
-                    alt={lang === 'ar' && a.altAr ? a.altAr : a.alt}
-                    loading={i < 3 ? 'eager' : 'lazy'}
-                    width={a.image.width}
-                    height={a.image.height}
-                  />
-                </Link>
-              )}
+              </Link>
             </div>
             <div className="catalog-work-label">
               <div>
                 <h2>
-                  {onOpen ? (
-                    <button onClick={() => onOpen(a.slug)}>
-                      {lang === 'ar' && a.titleAr ? a.titleAr : a.title}
-                    </button>
-                  ) : (
-                    <Link href={`/gallery/${a.slug}`}>
-                      {lang === 'ar' && a.titleAr ? a.titleAr : a.title}
-                    </Link>
-                  )}
+                  <Link {...workLink(a.slug, `catalog-title-${a.slug}`)}>
+                    {lang === 'ar' && a.titleAr ? a.titleAr : a.title}
+                  </Link>
                 </h2>
                 <p>{lang === 'ar' && a.mediumAr ? a.mediumAr : a.medium}</p>
               </div>
