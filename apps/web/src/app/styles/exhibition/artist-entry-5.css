@@ -1,4 +1,4 @@
-.artist-entry.floating-entry{position:fixed;inset:clamp(18px,3.5vw,46px) auto auto clamp(18px,3.5vw,46px);padding:0;background:transparent}
+.artist-entry.floating-entry{position:fixed;inset-block:clamp(18px,3.5vw,46px) auto;inset-inline:clamp(18px,3.5vw,46px) auto;padding:0;background:transparent}
 body:has(.gallery-experience.has-overlay,.entrance-cover,.room-cover.visible) .floating-entry{visibility:hidden}
 body:has(.catalog-page) .floating-entry{position:sticky;inset:0 0 auto;padding-inline:4%;background:#eeedeb}
 .gallery-header .folio-music{pointer-events:auto;font:500 13px/1.2 var(--body);letter-spacing:.04em;color:#393438;padding:10px 12px;border:0;background:none}
