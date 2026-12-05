@@ -74,10 +74,12 @@ export function Atrium({ extension,plan }: { extension: number;plan:RoomLayout }
 }
 export function StoneCourt({count,wall}:{count:number;wall:number}) {
   const bays=Math.max(1,count)+12;
+  const stageHeight = .4, capThickness = .05;
+  const baseHeight = stageHeight - capThickness;
   return <group>
     <Panel p={[wall/2,3.65,-1.47]} s={[bays * galleryFrameSpacing,7.3]} finish="court" u={bays}/>
-    <mesh position={[wall/2,.2,-.99]}><boxGeometry args={[wall+10,.4,.54]}/><FinishMaterial finish="stone" u={(wall+10)/3}/></mesh>
-    <mesh position={[wall/2,.375,-.985]}><boxGeometry args={[wall+10,.05,.61]}/><FinishMaterial finish="stone" u={(wall+10)/3} tint="#eee3d3"/></mesh>
+    <mesh position={[wall/2,baseHeight/2,-.99]}><boxGeometry args={[wall+10,baseHeight,.54]}/><FinishMaterial finish="stone" u={(wall+10)/3}/></mesh>
+    <mesh position={[wall/2,baseHeight+capThickness/2,-.985]}><boxGeometry args={[wall+10,capThickness,.61]}/><FinishMaterial finish="stone" u={(wall+10)/3} tint="#eee3d3"/></mesh>
     <mesh position={[wall/2,.012,-.69]} rotation-x={-Math.PI/2}>
       <planeGeometry args={[wall+10,.25]}/>
       <shaderMaterial transparent depthWrite={false} vertexShader="varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}"
