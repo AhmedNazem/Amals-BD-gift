@@ -5,7 +5,9 @@ import { Search, ArrowUpRight, ArrowLeft } from 'lucide-react';
 import type { GalleryData, Artwork } from '@amal/shared';
 import { Wordmark } from './brand';
 import { CatalogFooter } from './catalog-footer';
+import { useTranslation } from 'react-i18next';
 import { useLanguage, money } from '@/lib/i18n';
+import { pick } from '@/lib/locale';
 import { useCatalogEntrances } from './use-catalog-entrances';
 import { CatalogHeading } from './catalog-heading';
 import { LanguageSwitch } from './language-switch';
@@ -19,7 +21,8 @@ export function Catalog({
   onOpen?: (slug: string, control: string) => void;
   onReturn?: () => void;
 }) {
-  const { lang, t, href } = useLanguage();
+  const { lang, href } = useLanguage();
+  const { t } = useTranslation('visitor');
   const [query, setQuery] = useState('');
   const [works, setWorks] = useState<Artwork[]>(data.artworks);
   const [loading, setLoading] = useState(false);
@@ -37,7 +40,7 @@ export function Catalog({
       const next = await response.json();
       setWorks((prev) => [...prev, ...next.items]);
     } catch {
-      setError(t('Could not load more works. Try again.', 'تعذّر تحميل المزيد. حاولي مجدداً.'));
+      setError(t('catalog.loadError'));
     }
     setLoading(false);
   };
@@ -58,12 +61,12 @@ export function Catalog({
           {onReturn ? (
             <button className="text-link" onClick={onReturn}>
               <ArrowLeft size={16} />
-              {t('Back to the room', 'العودة للغرفة')}
+              {t('nav.backToRoom')}
             </button>
           ) : (
             <Link className="text-link" href={href('/')}>
               <ArrowLeft size={16} />
-              {t('The atelier', 'المرسم')}
+              {t('nav.atelier')}
             </Link>
           )}
         </div>
@@ -71,7 +74,7 @@ export function Catalog({
       <CatalogHeading settings={data.settings} />
       <div className="catalog-toolbar">
         <span>
-          {data.total.toString().padStart(2, '0')} {t('works on display', 'أعمال معروضة')}
+          {t('catalog.worksOnDisplay', { total: data.total.toString().padStart(2, '0') })}
         </span>
         <label className="search-field">
           <Search size={17} />
@@ -79,16 +82,16 @@ export function Catalog({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={t('Find a painting…', 'ابحثي عن لوحة…')}
-            aria-label={t('Search the collection', 'البحث في الأعمال')}
+            placeholder={t('catalog.searchPlaceholder')}
+            aria-label={t('catalog.searchLabel')}
           />
         </label>
       </div>
-      <section className="catalog-grid" aria-label={t('Artworks', 'الأعمال الفنية')}>
+      <section className="catalog-grid" aria-label={t('catalog.gridLabel')}>
         {filtered.map((a, i) => (
           <article className={`catalog-work work-${i % 3}`} key={a.id} data-entrance={a.id}>
             <div className="catalog-image">
-              <Link {...workLink(a.slug, `catalog-${a.slug}`)} aria-label={t(`Open ${a.title}`, `افتحي ${a.titleAr || a.title}`)}>
+              <Link {...workLink(a.slug, `catalog-${a.slug}`)} aria-label={t('catalog.openWork', { title: pick(lang, a.title, a.titleAr) })}>
                   <img
                     src={a.image.detail}
                     alt={lang === 'ar' && a.altAr ? a.altAr : a.alt}
@@ -114,7 +117,7 @@ export function Catalog({
             </div>
             {a.sample && (
               <small className="sample-note">
-                {t('Generated study / sample price', 'دراسة مولّدة / سعر تجريبي')}
+                {t('catalog.sampleNote')}
               </small>
             )}
           </article>
@@ -122,15 +125,15 @@ export function Catalog({
       </section>
       {!filtered.length && (
         <div className="empty-state">
-          <h2>{t('No works found.', 'لا توجد أعمال مطابقة.')}</h2>
+          <h2>{t('catalog.empty')}</h2>
           <button className="text-link" onClick={() => setQuery('')}>
-            {t('See the whole collection', 'شاهدي المجموعة كاملة')}
+            {t('catalog.showAll')}
           </button>
         </div>
       )}
       {works.length < data.total && (
         <button className="button outline" disabled={loading} onClick={more}>
-          {loading ? t('Loading…', 'جارٍ التحميل…') : t('More works', 'المزيد من الأعمال')}
+          {loading ? t('catalog.loading') : t('catalog.more')}
         </button>
       )}
       {error && <p role="alert">{error}</p>}

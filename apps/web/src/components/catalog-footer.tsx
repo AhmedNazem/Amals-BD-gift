@@ -2,16 +2,18 @@
 import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Wordmark } from './brand';
+import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 
 export function CatalogFooter() {
-  const { t, href } = useLanguage();
+  const { href } = useLanguage();
+  const { t } = useTranslation('visitor');
   return (
     <footer className="site-footer">
       <Wordmark />
-      <p>{t('A quiet place for things that bloom.', 'مساحة هادئة للأشياء التي تُزهر.')}</p>
+      <p>{t('catalog.tagline')}</p>
       <Link href={href('/admin')}>
-        {t('Artist space', 'مساحة الفنانة')}
+        {t('nav.artistSpace')}
         <ArrowUpRight size={13} />
       </Link>
     </footer>

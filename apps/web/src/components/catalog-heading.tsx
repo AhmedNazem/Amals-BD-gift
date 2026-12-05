@@ -1,20 +1,23 @@
 'use client';
 import type { GallerySettings } from '@amal/shared';
+import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
+import { pick } from '@/lib/locale';
 
 export function CatalogHeading({settings}: {settings: GallerySettings}) {
-  const {lang, t} = useLanguage();
+  const { lang } = useLanguage();
+  const { t } = useTranslation('visitor');
   return (
       <section className="catalog-heading">
         <div>
-          <p className="catalog-exhibition-name">{lang === 'ar' ? settings.titleAr : settings.title}</p>
+          <p className="catalog-exhibition-name">{pick(lang, settings.title, settings.titleAr)}</p>
           <h1>
-            {t('Things that', 'أشياء')}
+            {t('catalog.headingLead')}
             <br />
-            <em>{t('stay with you.', 'تبقى معكِ.')}</em>
+            <em>{t('catalog.headingEmphasis')}</em>
           </h1>
         </div>
-        <p className="catalog-statement" data-entrance="statement">{lang === 'ar' ? settings.statementAr : settings.statement}</p>
+        <p className="catalog-statement" data-entrance="statement">{pick(lang, settings.statement, settings.statementAr)}</p>
       </section>
   );
 }

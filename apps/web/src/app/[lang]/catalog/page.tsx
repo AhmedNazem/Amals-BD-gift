@@ -28,13 +28,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function CatalogPage({ params }: Props) {
   const [data, { lang: requested }] = await Promise.all([getGallery(), params]);
   const lang = preferredLocale(requested);
-  if (!data)
+  if (!data) {
+    const tv = await getTranslation(lang, 'visitor');
     return (
       <main className="recovery-page">
-        <h1>The collection is getting ready.</h1>
-        <a href={localePath(lang, '/catalog')}>Try again / حاولي مجدداً</a>
+        <h1>{tv('recovery.collectionNotReady')}</h1>
+        <a href={localePath(lang, '/catalog')}>{tv('recovery.tryAgain')}</a>
       </main>
     );
+  }
   const t = await getTranslation(lang);
   return (
     <>
