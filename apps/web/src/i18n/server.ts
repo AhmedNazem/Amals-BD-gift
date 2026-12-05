@@ -1,9 +1,9 @@
-import { createInstance, type TFunction } from 'i18next';
+import { createInstance } from 'i18next';
 import type { Locale } from '@/lib/locale';
 import { resources, type Namespace } from './resources';
 
-/** A translator for one request. Use in server components and generateMetadata. */
-export async function getTranslation(locale: Locale, namespace: Namespace = 'common'): Promise<TFunction> {
+/** A translator for one request and namespace. Use in server components and generateMetadata. */
+export async function getTranslation<N extends Namespace = 'common'>(locale: Locale, namespace: N = 'common' as N) {
   const i18n = createInstance();
   await i18n.init({
     lng: locale,
@@ -13,5 +13,5 @@ export async function getTranslation(locale: Locale, namespace: Namespace = 'com
     defaultNS: namespace,
     interpolation: { escapeValue: false },
   });
-  return i18n.getFixedT(locale, namespace);
+  return i18n.getFixedT<N>(locale, namespace);
 }

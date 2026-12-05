@@ -22,3 +22,10 @@ it('leaves no translation empty', () => {
     for (const tree of Object.values(resources[locale]))
       for (const [key, value] of leaves(tree as Tree)) expect(value.trim(), `${locale}:${key}`).not.toBe('');
 });
+
+it('addresses visitors without feminine-only forms', () => {
+  const feminine = ['ابحثي', 'استفسري', 'شاهدي', 'حاولي', 'اختاري', 'افتحي', 'انسخي', 'أرسلي', 'قولي', 'اكتشفي', 'تصفّحي', 'تصفحي', 'استخدمي', 'انتقلي', 'معكِ'];
+  const text = JSON.stringify(resources.ar.visitor);
+  expect(text, 'visitor namespace exists').toBeDefined();
+  for (const word of feminine) expect(text, word).not.toContain(word);
+});
