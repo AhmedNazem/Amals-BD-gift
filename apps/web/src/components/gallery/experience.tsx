@@ -63,6 +63,9 @@ export function GalleryExperience({
       </a>
       {room === 'home' && !overlay && <div className="plaque-transcript"><h1>{data.settings.title}</h1><p>{data.settings.statement}</p></div>}
       <header className="site-header gallery-header" inert={overlay}>
+        {room === 'home' && (
+          <button className="folio-menu" onClick={() => changeRoom('gallery')}>Gallery</button>
+        )}
         <button className="folio-music" aria-pressed={music.enabled} onClick={music.toggle}>{music.enabled?'Music on':'Music off'}</button>
         <button
           className="folio-menu"

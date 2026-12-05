@@ -1,20 +1,20 @@
 'use client';
 import { useEffect, useMemo, useRef } from 'react';
 import { useThree } from '@react-three/fiber';
-import { Html, useTexture } from '@react-three/drei';
+import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import type { SceneProps } from './scene';
 import { Avatar } from './avatar';
 import { Footprints } from './architecture';
 import { CrescentShell, crescentMaps } from './crescent-materials';
-import { atArc, polar, walkArc, floorPoint, exitAngle, outer, radius } from '@/lib/crescent';
+import { atArc, polar, walkArc, floorPoint, exitAngle, outer } from '@/lib/crescent';
 import { useCrescentMovement } from './use-crescent-movement';
 import { WallPlaque } from './framing';
 import { CrescentPainting } from './crescent-painting';
 export { crescentMaps };
 
 export function CrescentEntrance(props: SceneProps) {
-  const { runtime, selected, paused, reduced, onDoor } = props;
+  const { runtime, selected, paused, reduced } = props;
   const { gl } = useThree();
   const textures = useTexture(crescentMaps);
   const maps = useMemo(
@@ -37,8 +37,7 @@ export function CrescentEntrance(props: SceneProps) {
   }, [props.artworks, props.settings.roomLayout]);
   const cast = useCrescentMovement(props, works);
   const down = useRef({ x: 0, y: 0 });
-  const door = atArc(exitAngle + 0.035, radius),
-    label = atArc(-0.075, outer - 0.036);
+  const label = atArc(-0.075, outer - 0.036);
   return (
     <>
       <color attach="background" args={[selected ? '#e7e7e9' : '#b8afa1']} />
@@ -71,11 +70,6 @@ export function CrescentEntrance(props: SceneProps) {
           <group position={[label.x, 1.57, label.z]} rotation-y={Math.PI / 2 + .075}>
             <WallPlaque title={props.settings.title} statement={props.settings.statement}/>
           </group>
-          <Html center position={[door.x, 1.52, door.z]}>
-            <button className="door-letter" onClick={onDoor}>
-              Gallery ↗
-            </button>
-          </Html>
           <group ref={cast}>
             <mesh rotation-x={Math.PI / 2} position={[0, 0, 0.62]} renderOrder={1}>
               <planeGeometry args={[0.81, 1.36]} />

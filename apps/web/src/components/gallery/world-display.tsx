@@ -70,16 +70,6 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
                 <p>{props.settings.statement}</p>
               </div>
             </Html>
-            <Html
-              zIndexRange={[2, 0]}
-              position={[3.4 * roomWidth, 1.62, -8.1 - extra]}
-              center
-
-            >
-              <button className="door-letter" onClick={onDoor}>
-                Gallery ↗
-              </button>
-            </Html>
           </>
         ) : (
           <>
