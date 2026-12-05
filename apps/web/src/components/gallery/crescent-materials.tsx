@@ -44,7 +44,7 @@ const floorShader = {
  #include <colorspace_fragment>
  }`,
 };
-export const crescentMaps = ['wash', 'pavers', 'ceiling', 'passage', 'shadow'].map(
+export const crescentMaps = ['wash', 'pavers', 'ceiling', 'shadow'].map(
   (n) => '/rooms/crescent-' + n + '.webp',
 );
 export function CrescentShell({
@@ -112,7 +112,7 @@ export function CrescentShell({
     }`}
         />
       </mesh>
-      <CrescentPortal wallMap={maps[0]} floorMap={maps[1]} passageMap={maps[3]} onDown={onDown} onFloor={onFloor}/>
+      <CrescentPortal wallMap={maps[0]} floorMap={maps[1]} onDown={onDown} onFloor={onFloor}/>
       <primitive object={floor} onPointerDown={onDown} onClick={onFloor} />
     </>
   );

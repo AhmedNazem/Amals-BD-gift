@@ -121,7 +121,6 @@ export function GalleryExperience({
         )}
       </div>
       {!overlay && (
-        <>
           <nav className="accessible-artworks" aria-label={t('Choose a painting', 'اختاري لوحة')}>
             {data.artworks.map((a) => (
               <button
@@ -133,7 +132,6 @@ export function GalleryExperience({
               </button>
             ))}
           </nav>
-        </>
       )}
       <GalleryOverlays
         {...{dialog, menu, room, music, data, setMenu, select, changeRoom, setFallback,

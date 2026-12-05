@@ -7,7 +7,7 @@ import type { SceneProps } from './scene';
 import { Avatar } from './avatar';
 import { Footprints } from './architecture';
 import { CrescentShell, crescentMaps } from './crescent-materials';
-import { atArc, polar, walkArc, floorPoint, exitAngle, outer } from '@/lib/crescent';
+import { atArc, pathCoordinates, walkPath, floorPoint, outer } from '@/lib/crescent';
 import { useCrescentMovement } from './use-crescent-movement';
 import { WallPlaque } from './framing';
 import { CrescentPainting } from './crescent-painting';
@@ -53,7 +53,8 @@ export function CrescentEntrance(props: SceneProps) {
             }}
             onFloor={(e, passage) => {
               if (!paused && Math.hypot(e.clientX - down.current.x, e.clientY - down.current.y) < 8) {
-                const point = passage ? walkArc(exitAngle, polar(e.point).r) : floorPoint(e.point);
+                const target = pathCoordinates(e.point);
+                const point = passage ? walkPath(target.a, target.r) : floorPoint(e.point);
                 if (point) runtime.current.moveTo = point;
               }
             }}
@@ -77,7 +78,7 @@ export function CrescentEntrance(props: SceneProps) {
                 transparent
                 depthWrite={false}
                 side={THREE.DoubleSide}
-                uniforms={{ mask: { value: maps[4] } }}
+                uniforms={{ mask: { value: maps[3] } }}
                 vertexShader={
                   'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'
                 }

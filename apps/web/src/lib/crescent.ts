@@ -21,3 +21,26 @@ export function floorPoint(p: Pose) {
   const { a, r } = polar(p);
   return a >= -0.16 && a <= exitAngle + 0.06 && r >= inner && r <= outer ? walkArc(a, r) : null;
 }
+
+export const passageLength = 3.1;
+export const passageEnd = exitAngle + passageLength / radius;
+const tangent = { x: Math.sin(exitAngle), z: -Math.cos(exitAngle) };
+const mouth = atArc(exitAngle);
+
+// Continue the curved walkway along its tangent through the stone portal.
+export function pathFrame(a: number, r: number) {
+  if (a <= exitAngle) return atArc(a, r);
+  const base = atArc(exitAngle, r);
+  const depth = (a - exitAngle) * radius;
+  return { x: base.x + tangent.x * depth, z: base.z + tangent.z * depth };
+}
+export function pathCoordinates(p: Pose) {
+  const dx = p.x - mouth.x, dz = p.z - mouth.z;
+  const depth = dx * tangent.x + dz * tangent.z;
+  if (depth <= 0) return polar(p);
+  return { a: exitAngle + depth / radius, r: radius - dx * Math.cos(exitAngle) - dz * Math.sin(exitAngle) };
+}
+export function walkPath(a: number, r: number) {
+  if (a <= exitAngle) return walkArc(a, r);
+  return pathFrame(Math.min(a, passageEnd), Math.max(inner + .32, Math.min(outer - .4, r)));
+}
