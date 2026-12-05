@@ -1,5 +1,7 @@
 'use client';
+import { useLanguage } from '@/lib/i18n';
 export default function ErrorPage({ reset }: { reset: () => void }) {
+  const { href } = useLanguage();
   return (
     <main className="recovery-page">
       <p className="eyebrow">AMAL / أمل</p>
@@ -8,7 +10,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
       <button className="button dark" onClick={reset}>
         Try again / حاولي مجدداً
       </button>
-      <a href="/catalog">Browse collection / تصفّح الأعمال</a>
+      <a href={href('/catalog')}>Browse collection / تصفّح الأعمال</a>
     </main>
   );
 }

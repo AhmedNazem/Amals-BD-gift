@@ -1,13 +1,49 @@
 'use client';
-import type { ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
+import { createInstance } from 'i18next';
+import { I18nextProvider, initReactI18next, useTranslation } from 'react-i18next';
 import type { Language } from '@amal/shared';
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  return children;
+import { resources } from '@/i18n/resources';
+import { localePath } from '@/lib/locale';
+
+/** Creates one i18next instance per language. The layout keys this provider by locale. */
+export function LanguageProvider({ locale, children }: { locale: Language; children: ReactNode }) {
+  const [i18n] = useState(() => {
+    const instance = createInstance();
+    instance.use(initReactI18next).init({
+      lng: locale,
+      fallbackLng: 'en',
+      resources,
+      defaultNS: 'common',
+      interpolation: { escapeValue: false },
+      initAsync: false,
+    });
+    return instance;
+  });
+  return <I18nextProvider i18n={i18n}>{children}</I18nextProvider>;
 }
-export const useLanguage = (): { lang: Language; t: (english: string, translation: string) => string } => ({
-  lang: 'en',
-  t: (english) => english,
-});
+
+/**
+ * Current language for client components.
+ * `t(english, arabic)` is the legacy inline form; new strings use i18next keys via useTranslation().
+ * `href(path)` keeps internal links in the current language.
+ */
+export function useLanguage(): {
+  lang: Language;
+  t: (english: string, translation: string) => string;
+  href: (path: string) => string;
+} {
+  const { i18n } = useTranslation();
+  const lang: Language = i18n.language === 'ar' ? 'ar' : 'en';
+  return useMemo(
+    () => ({
+      lang,
+      t: (english: string, translation: string) => (lang === 'ar' && translation ? translation : english),
+      href: (path: string) => localePath(lang, path),
+    }),
+    [lang],
+  );
+}
 export function money(value: string, currency: string, lang: Language = 'en') {
   const fraction = Math.max(
     value.split('.')[1]?.length || 0,

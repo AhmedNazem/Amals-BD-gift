@@ -4,8 +4,9 @@ import { getArtwork, getGallery } from '@/lib/api';
 import { ArtworkDetail } from '@/components/artwork-detail';
 import { Wordmark } from '@/components/brand';
 import { LanguageSwitch } from '@/components/language-switch';
+import { localePath, preferredLocale } from '@/lib/locale';
 export const dynamic = 'force-dynamic';
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+export async function generateMetadata({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { slug } = await params;
   const art = await getArtwork(slug);
   return {
@@ -14,8 +15,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     robots: { index: false, follow: false },
   };
 }
-export default async function ArtworkPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function ArtworkPage({ params }: { params: Promise<{ lang: string; slug: string }> }) {
+  const { lang, slug } = await params;
   const [art, data] = await Promise.all([getArtwork(slug), getGallery()]);
   if (!art || !data) notFound();
   const index = data.artworks.findIndex((a) => a.id === art.id);
@@ -25,7 +26,7 @@ export default async function ArtworkPage({ params }: { params: Promise<{ slug: 
         <Wordmark />
         <div className="header-actions">
           <LanguageSwitch />
-          <a className="text-link" href="/catalog">
+          <a className="text-link" href={localePath(preferredLocale(lang), '/catalog')}>
             Collection / الأعمال
           </a>
         </div>
