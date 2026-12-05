@@ -8,6 +8,7 @@ import { CatalogFooter } from './catalog-footer';
 import { useLanguage, money } from '@/lib/i18n';
 import { useCatalogEntrances } from './use-catalog-entrances';
 import { CatalogHeading } from './catalog-heading';
+import { LanguageSwitch } from './language-switch';
 
 export function Catalog({
   data,
@@ -53,6 +54,7 @@ export function Catalog({
       <header className="site-header">
         <Wordmark />
         <div className="header-actions">
+          <LanguageSwitch />
           {onReturn ? (
             <button className="text-link" onClick={onReturn}>
               <ArrowLeft size={16} />

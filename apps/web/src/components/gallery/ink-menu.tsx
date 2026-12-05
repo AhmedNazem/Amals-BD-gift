@@ -5,6 +5,7 @@ import type { Artwork, GallerySettings } from '@amal/shared';
 import { Wordmark } from '../brand';
 import { useLanguage } from '@/lib/i18n';
 import { InkPreview } from './ink-preview';
+import { LanguageSwitch } from '../language-switch';
 export function InkMenu({
   room,
   artworks,
@@ -121,6 +122,7 @@ export function InkMenu({
           <button type="button" className="text-link" aria-pressed={music.enabled} onClick={music.toggle}>
             {music.enabled ? t('Music on', 'الموسيقى مفعّلة') : t('Music off', 'الموسيقى متوقفة')}
           </button>
+          <LanguageSwitch />
           {settings.instagram ? (
             <a href={settings.instagram} target="_blank" rel="noreferrer">
               Instagram
