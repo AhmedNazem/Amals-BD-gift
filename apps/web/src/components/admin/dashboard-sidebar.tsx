@@ -22,7 +22,7 @@ export function DashboardSidebar({owner, tab, editing, selectTab, signOut}: {
           {(
             [
               ['collection', LayoutGrid, 'Your collection', 'أعمالكِ'],
-              ['inbox',Mail,'Enquiries','Enquiries'],
+              ['inbox', Mail, 'Enquiries', 'الاستفسارات'],
               ['studio', LayoutGrid, 'Room Studio', 'تصميم المرسم'],
               ['settings', SlidersHorizontal, 'Gallery details', 'تفاصيل المعرض'],
               ['letter', Mail, 'A note for you', 'رسالة لكِ'],
