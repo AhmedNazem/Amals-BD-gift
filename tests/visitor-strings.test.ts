@@ -22,10 +22,19 @@ const files = [
   'components/gallery/ink-preview.tsx',
   'components/gallery/painting-prompt.tsx',
   'components/gallery/scene.tsx',
+  'components/gallery/world-display.tsx',
+  'components/gallery/gallery-overlays.tsx',
+  'components/brand.tsx',
 ];
+
+// Words shown as-is in both languages.
+const names = new Set(['Amal', 'Instagram']);
 
 it.each(files)('%s has no inline Arabic or two-language pairs', (file) => {
   const source = readFileSync(new URL(`../apps/web/src/${file}`, import.meta.url), 'utf8');
   expect(source).not.toMatch(/[\u0600-\u06FF]/);
   expect(source).not.toMatch(/\bt\(\s*['`][^'`]*['`]\s*,\s*['`]/);
+  const english = [...source.matchAll(/(?<![=-])>\s*([A-Z][A-Za-z’']*(?:\s+[A-Za-z’'↗↙.,!?]+)*)\s*</g)].map((m) => m[1]);
+  expect(english.filter((text) => !names.has(text)), 'English text in JSX').toEqual([]);
+  expect(source, 'English accessible label').not.toMatch(/(?:aria-label|placeholder|title|alt)="[^"]*[a-z]{3}/);
 });

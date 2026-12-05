@@ -8,7 +8,8 @@
     "allWorks": "All works",
     "close": "Close",
     "skipToCollection": "Skip to accessible collection",
-    "artistSpace": "Artist space"
+    "artistSpace": "Artist space",
+    "home": "Amal, home"
   },
   "catalog": {
     "worksOnDisplay": "{{total}} works on display",
@@ -72,6 +73,8 @@
     "choosePainting": "Choose a painting",
     "galleryButton": "Gallery",
     "menu": "Menu",
+    "wallMenu": "Menu ↗",
+    "wallAtelier": "Atelier ↙",
     "musicOn": "Music on",
     "musicOff": "Music off",
     "movementArea": "Gallery movement area. Arrow keys or WASD to walk, Enter to view a nearby painting.",

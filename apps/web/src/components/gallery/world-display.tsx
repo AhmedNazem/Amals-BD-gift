@@ -10,6 +10,7 @@ import { galleryFrameSpacing, menuOffset } from '@/lib/scene-motion';
 import { Frame, placement } from './exhibition-frame';
 import type { SceneProps } from './scene';
 import { pick } from '@/lib/locale';
+import { useTranslation } from 'react-i18next';
 
 type DisplayProps = {
   scene: SceneProps;
@@ -26,6 +27,7 @@ type DisplayProps = {
 
 export function WorldDisplay({scene: props, plan, roomWidth, visible, first, last, wall, extra, floorDown, floorClick}: DisplayProps) {
   const { artworks, room, runtime, selected, reduced, onSelect, onDoor } = props;
+  const { t } = useTranslation('visitor');
   return (
     <>
       <color attach="background" args={['#e7e7e9']} />
@@ -83,12 +85,12 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
 
             >
               <button className="wall-return" onClick={() => { runtime.current.moveTo = { x: wall + menuOffset, z: 1 }; }}>
-                Menu ↗
+                {t('gallery.wallMenu')}
               </button>
             </Html>
             <Html zIndexRange={[1, 0]} position={[-3.85, 2.65, -1.35]} center>
               <button className="wall-return" onClick={onDoor}>
-                Atelier ↙
+                {t('gallery.wallAtelier')}
               </button>
             </Html>
           </>
