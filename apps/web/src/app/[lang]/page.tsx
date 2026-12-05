@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
 export default async function Page({ params, searchParams }: Props) {
   const [data, query, { lang: requested }] = await Promise.all([getGallery(), searchParams, params]);
   const lang = preferredLocale(requested);
-  const t = await getTranslation(lang);
+  const [t, tv] = await Promise.all([getTranslation(lang), getTranslation(lang, 'visitor')]);
   return (
     <>
       {data ? (
@@ -33,10 +33,10 @@ export default async function Page({ params, searchParams }: Props) {
       ) : (
         <main className="recovery-page">
           <span className="wordmark">Amal</span>
-          <h1>The atelier is getting ready.</h1>
-          <p>Start the local gallery API, then refresh this page.</p>
+          <h1>{tv('recovery.atelierNotReady')}</h1>
+          <p>{tv('recovery.startApi')}</p>
           <a className="button dark" href={localePath(lang)}>
-            Try again
+            {tv('recovery.tryAgain')}
           </a>
         </main>
       )}
