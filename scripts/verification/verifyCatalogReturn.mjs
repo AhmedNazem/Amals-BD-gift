@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import { verifyInspectionTransition } from './verifyInspectionTransition.mjs';
 
 export async function verifyCatalogReturn(page, base) {
   await page.goto(base + '/catalog');
@@ -15,4 +16,5 @@ export async function verifyCatalogReturn(page, base) {
   await page.waitForFunction(() => document.activeElement?.id === 'catalog-title-a-little-nocturne');
   assert.equal(await search.inputValue(), 'nocturne');
   assert(Math.abs(await page.evaluate(() => window.scrollY) - position) < 2);
+  await verifyInspectionTransition(page, base);
 }

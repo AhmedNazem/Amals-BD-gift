@@ -1,10 +1,12 @@
 'use client';
 import { useRef } from 'react';
+import { useInspectionArtwork } from './use-inspection-artwork';
 import { CustomerEnquiry } from './customer-enquiry';
 import { Enquiry } from './artwork-enquiry';
 import type { ArtworkDetailProps } from './artwork-detail';
 
-export function ArtworkInspection({ art, settings, onClose, onNeighbor, neighbors, preview }: ArtworkDetailProps) {
+export function ArtworkInspection({ art: requested, settings, onClose, onNeighbor, neighbors, preview }: ArtworkDetailProps) {
+  const { art, failed, imageFailed, loading } = useInspectionArtwork(requested);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   return (
       <article className="inspection" aria-labelledby="artwork-title">
@@ -14,6 +16,7 @@ export function ArtworkInspection({ art, settings, onClose, onNeighbor, neighbor
         <div
           key={art.id}
           className="inspection-wall"
+          aria-busy={loading}
           onTouchStart={(e) => {
             swipe.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
           }}
@@ -55,13 +58,14 @@ export function ArtworkInspection({ art, settings, onClose, onNeighbor, neighbor
             </defs>
           </svg>
           <figure className="mount">
-            <img
+            {failed ? <p role="status">Image unavailable for {art.title}.</p> : <img
               className="inspection-art"
               src={art.image.detail}
               alt={art.alt}
               width={art.image.width}
               height={art.image.height}
-            />
+              onError={imageFailed}
+            />}
           </figure>
           <section className="museum-label">
             <h1 id="artwork-title">{art.title}</h1>
