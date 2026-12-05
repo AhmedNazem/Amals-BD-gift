@@ -23,6 +23,15 @@ await expectRedirect('/?room=gallery', '/en?room=gallery');
 await expectRedirect('/admin', '/en/admin');
 await expectRedirect('/', '/ar', { cookie: 'NEXT_LOCALE=ar' });
 await expectRedirect('/fr/catalog', '/en/fr/catalog');
+await expectRedirect('/', '/ar', { 'accept-language': 'ar-IQ,ar;q=0.9,en;q=0.8' });
+await expectRedirect('/catalog', '/en/catalog', { 'accept-language': 'fr-FR,fr;q=0.9' });
+await expectRedirect('/', '/en', { 'accept-language': 'ar', cookie: 'NEXT_LOCALE=en' });
+const detected = await get('/', { 'accept-language': 'ar' });
+assert.match(detected.headers.get('vary') ?? '', /Accept-Language/i, 'redirect varies by language');
+const remembered = await get('/ar/catalog');
+assert.match(remembered.headers.get('set-cookie') ?? '', /NEXT_LOCALE=ar/, 'Arabic page remembers Arabic');
+const unchanged = await get('/en/catalog', { cookie: 'NEXT_LOCALE=en' });
+assert.equal(unchanged.headers.get('set-cookie'), null, 'no cookie when the language is already remembered');
 
 await expectHtml('/en', 'en', 'ltr');
 await expectHtml('/ar', 'ar', 'rtl');

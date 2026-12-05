@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { localeCookie, localePath, needsLocale, preferredLocale } from '@/lib/locale';
+import { localeCookie, localePath, needsLocale, preferredLocale, splitLocale } from '@/lib/locale';
 import { robotsHeader } from '@/lib/seo';
 
 export function proxy(request: NextRequest) {
@@ -10,11 +10,17 @@ export function proxy(request: NextRequest) {
       headers: { 'Cache-Control': 'no-store' },
     });
   const { pathname } = request.nextUrl;
+  const remembered = request.cookies.get(localeCookie)?.value;
   let response = NextResponse.next();
   if (needsLocale(pathname)) {
     const url = request.nextUrl.clone();
-    url.pathname = localePath(preferredLocale(request.cookies.get(localeCookie)?.value), pathname);
+    url.pathname = localePath(preferredLocale(remembered, request.headers.get('accept-language')), pathname);
     response = NextResponse.redirect(url, 307);
+    response.headers.set('Vary', 'Cookie, Accept-Language');
+  } else {
+    const { locale } = splitLocale(pathname);
+    if (locale && locale !== remembered)
+      response.cookies.set(localeCookie, locale, { path: '/', maxAge: 60 * 60 * 24 * 365, sameSite: 'lax' });
   }
   const robots = robotsHeader(pathname);
   if (robots) response.headers.set('X-Robots-Tag', robots);
