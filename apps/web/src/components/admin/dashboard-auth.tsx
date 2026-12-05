@@ -12,12 +12,12 @@ export function DashboardAuth({owner, checking, load, signOut}: {
   load: () => void;
   signOut: () => void;
 }) {
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
   const heading = (
     <header className="site-header admin-mobile-header">
       <Wordmark />
       <div className="header-actions">
-        <Link className="text-link" href="/">
+        <Link className="text-link" href={href('/')}>
           {t('View gallery', 'المعرض')}
           <ArrowUpRight size={15} />
         </Link>
@@ -52,7 +52,7 @@ export function DashboardAuth({owner, checking, load, signOut}: {
         </div>
         <footer className="auth-footer">
           <span>{t('An invitation-only space for the artist.', 'مساحة خاصة بالفنانة المدعوة.')}</span>
-          <Link href="/catalog">
+          <Link href={href('/catalog')}>
             {t('Explore the collection', 'اكتشفي الأعمال')}
             <ArrowUpRight size={13} />
           </Link>

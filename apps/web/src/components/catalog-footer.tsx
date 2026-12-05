@@ -5,12 +5,12 @@ import { Wordmark } from './brand';
 import { useLanguage } from '@/lib/i18n';
 
 export function CatalogFooter() {
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
   return (
     <footer className="site-footer">
       <Wordmark />
       <p>{t('A quiet place for things that bloom.', 'مساحة هادئة للأشياء التي تُزهر.')}</p>
-      <Link href="/admin">
+      <Link href={href('/admin')}>
         {t('Artist space', 'مساحة الفنانة')}
         <ArrowUpRight size={13} />
       </Link>

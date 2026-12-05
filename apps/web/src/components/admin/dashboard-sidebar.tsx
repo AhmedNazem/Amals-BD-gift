@@ -12,7 +12,7 @@ export function DashboardSidebar({owner, tab, editing, selectTab, signOut}: {
   selectTab: (tab: Tab) => void;
   signOut: () => void;
 }) {
-  const { t } = useLanguage();
+  const { t, href } = useLanguage();
   return (
       <aside className="admin-sidebar">
         <Wordmark />
@@ -41,7 +41,7 @@ export function DashboardSidebar({owner, tab, editing, selectTab, signOut}: {
             ))}
         </nav>
         <div className="sidebar-bottom">
-          <Link href="/" className="text-link">
+          <Link href={href('/')} className="text-link">
             {t('Visit your gallery', 'زوري معرضكِ')}
             <ArrowUpRight size={15} />
           </Link>

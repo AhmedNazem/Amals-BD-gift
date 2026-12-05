@@ -4,12 +4,14 @@ import type { Artwork } from '@amal/shared';
 import type { GalleryRuntime } from './use-gallery-runtime';
 import { focusWork, returnFromWork, type Room } from '@/lib/journey';
 import type { Snapshot } from './types';
+import { useLanguage } from '@/lib/i18n';
 
 export function useGallerySelection(
   artworks: Artwork[], initialSlug: string | undefined, ready: boolean,
   { runtime, journey, timers, surface, clearInput }: GalleryRuntime,
   setRoom: (room: Room) => void,
 ) {
+  const { href } = useLanguage();
   const [selectedSlug, setSelectedSlug] = useState<string | null>(null);
   const [restore, setRestore] = useState<Snapshot | null>(null);
   const scroll = useRef(0);
@@ -44,13 +46,13 @@ export function useGallerySelection(
       setSelectedSlug(journey.current.selected);
       setRestore(null);
       const state = { ...window.history.state, amalFocused: true };
-      if (hasFocusHistory.current) window.history.replaceState(state, '', `/gallery/${slug}`);
+      if (hasFocusHistory.current) window.history.replaceState(state, '', href(`/gallery/${slug}`));
       else {
-        window.history.pushState(state, '', `/gallery/${slug}`);
+        window.history.pushState(state, '', href(`/gallery/${slug}`));
         hasFocusHistory.current = true;
       }
     },
-    [artworks, clearInput],
+    [artworks, clearInput, href],
   );
   const finishClose = useCallback(() => {
     journey.current = returnFromWork(journey.current);

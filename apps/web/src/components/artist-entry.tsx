@@ -2,10 +2,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { useLanguage } from '@/lib/i18n';
+import { splitLocale } from '@/lib/locale';
 
 export function ArtistEntry() {
   const pathname = usePathname();
-  const admin = pathname === '/admin' || pathname.startsWith('/admin/');
+  const { href } = useLanguage();
+  const page = splitLocale(pathname).rest;
+  const admin = page === '/admin' || page.startsWith('/admin/');
   const [canManage, setCanManage] = useState(false);
   useEffect(() => {
     if (admin) return;
@@ -25,7 +29,7 @@ export function ArtistEntry() {
     return () => { current?.abort(); window.removeEventListener('focus', refresh); window.removeEventListener('pageshow', refresh); };
   }, [pathname, admin]);
   if (admin) return null;
-  return <nav className={'artist-entry' + (pathname === '/' ? ' floating-entry' : '')} aria-label="Artist access">
-    <Link href="/admin" prefetch={false}>{canManage ? 'Artist CMS' : 'Artist login'}</Link>
+  return <nav className={'artist-entry' + (page === '/' ? ' floating-entry' : '')} aria-label="Artist access">
+    <Link href={href('/admin')} prefetch={false}>{canManage ? 'Artist CMS' : 'Artist login'}</Link>
   </nav>;
 }

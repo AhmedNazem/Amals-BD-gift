@@ -19,7 +19,7 @@ export type ArtworkDetailProps = {
 
 export function ArtworkDetail(props: ArtworkDetailProps) {
   const { art, settings, onClose, onNeighbor, neighbors, preview = false, overlay = false } = props;
-  const { lang, t } = useLanguage();
+  const { lang, t, href } = useLanguage();
   const title = lang === 'ar' && art.titleAr ? art.titleAr : art.title;
   if (overlay) return <ArtworkInspection {...props} />;
   return (
@@ -35,7 +35,7 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
               <X size={20} />
             </button>
           ) : (
-            <Link className="text-link" href="/catalog">
+            <Link className="text-link" href={href('/catalog')}>
               <ArrowLeft size={16} />
               {t('Collection', 'الأعمال')}
             </Link>
@@ -81,7 +81,7 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
         )}
         <CustomerEnquiry key={art.id} art={art} preview={preview}/>{!preview && (settings.email||settings.whatsapp) && <Enquiry art={art} settings={settings}/> }
         {!overlay && (
-          <Link className="text-link explore-link" href={`/?work=${art.slug}`}>
+          <Link className="text-link explore-link" href={href(`/?work=${art.slug}`)}>
             {t('Find this work in the 3D gallery', 'شاهدي العمل في المعرض ثلاثي الأبعاد')}
             <ArrowUpRight size={17} />
           </Link>
@@ -95,7 +95,7 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
                   {t('Previous work', 'العمل السابق')}
                 </button>
               ) : (
-                <Link href={`/gallery/${neighbors.previous.slug}`}>
+                <Link href={href(`/gallery/${neighbors.previous.slug}`)}>
                   <ArrowLeft size={17} />
                   {t('Previous work', 'العمل السابق')}
                 </Link>
@@ -110,7 +110,7 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
                   <ArrowRight size={17} />
                 </button>
               ) : (
-                <Link href={`/gallery/${neighbors.next.slug}`}>
+                <Link href={href(`/gallery/${neighbors.next.slug}`)}>
                   {t('Next work', 'العمل التالي')}
                   <ArrowRight size={17} />
                 </Link>

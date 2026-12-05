@@ -5,6 +5,7 @@ import type { RoomLayout } from '@amal/shared';
 import type { Snapshot } from './types';
 import { atArc, exitAngle } from '@/lib/crescent';
 import { changeRoom as transitionRoom, type Room } from '@/lib/journey';
+import { useLanguage } from '@/lib/i18n';
 
 export function useGalleryCrossing(
   layout: RoomLayout | null | undefined, reduced: boolean,
@@ -12,6 +13,7 @@ export function useGalleryCrossing(
   setRoom: (room: Room) => void, setMenu: (open: boolean) => void,
   setRestore: (value: Snapshot | null) => void,
 ) {
+  const { href } = useLanguage();
   const [cover, setCover] = useState(false);
   const [crossing, setCrossing] = useState(0);
   const switching = useRef(false);
@@ -34,7 +36,7 @@ export function useGalleryCrossing(
             window.history.replaceState(
               { ...window.history.state, amalFocused: false },
               '',
-              destination === 'gallery' ? '/?room=gallery' : '/',
+              destination === 'gallery' ? href('/?room=gallery') : href('/'),
             );
             timers.current.push(
               setTimeout(
@@ -51,7 +53,7 @@ export function useGalleryCrossing(
         ),
       );
     },
-    [clearInput, reduced, layout?.shape],
+    [clearInput, reduced, layout?.shape, href],
   );
   const door = useCallback(
     () => changeRoom(runtime.current.room === 'home' ? 'gallery' : 'home'),

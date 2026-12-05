@@ -18,7 +18,7 @@ export function Catalog({
   onOpen?: (slug: string, control: string) => void;
   onReturn?: () => void;
 }) {
-  const { lang, t } = useLanguage();
+  const { lang, t, href } = useLanguage();
   const [query, setQuery] = useState('');
   const [works, setWorks] = useState<Artwork[]>(data.artworks);
   const [loading, setLoading] = useState(false);
@@ -41,7 +41,7 @@ export function Catalog({
     setLoading(false);
   };
   const workLink = (slug: string, id: string) => ({
-    href: `/gallery/${slug}`,
+    href: href(`/gallery/${slug}`),
     id,
     onNavigate: onOpen ? (event: { preventDefault: () => void }) => {
       event.preventDefault();
@@ -59,7 +59,7 @@ export function Catalog({
               {t('Back to the room', 'العودة للغرفة')}
             </button>
           ) : (
-            <Link className="text-link" href="/">
+            <Link className="text-link" href={href('/')}>
               <ArrowLeft size={16} />
               {t('The atelier', 'المرسم')}
             </Link>

@@ -27,7 +27,7 @@ export function GalleryExperience({
   initialRoom?: Room;
   preview?: boolean;
 }) {
-  const { lang, t } = useLanguage();
+  const { lang, t, href } = useLanguage();
   const [room, setRoom] = useState<Room>(initialRoom);
   const [menu, setMenu] = useState(false);
   const [near, setNear] = useState<string | null>(null);
@@ -59,7 +59,7 @@ export function GalleryExperience({
   return (<>
     <div hidden={!!selected}>{catalog}</div>
     {(!fallback || selected) && <main className={`gallery-experience room-${room} ${overlay ? 'has-overlay' : ''}`}>
-      <a href="/catalog" className="skip-link">
+      <a href={href('/catalog')} className="skip-link">
         {t('Skip to accessible collection', 'انتقلي إلى الأعمال')}
       </a>
       {room === 'home' && !overlay && <div className="plaque-transcript"><h1>{data.settings.title}</h1><p>{data.settings.statement}</p></div>}
