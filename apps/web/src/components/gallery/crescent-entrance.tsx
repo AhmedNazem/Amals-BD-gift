@@ -4,6 +4,7 @@ import { useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import type { SceneProps } from './scene';
+import { entranceWorks } from '@/lib/entrance-works';
 import { Avatar } from './avatar';
 import { Footprints } from './architecture';
 import { CrescentShell, crescentMaps } from './crescent-materials';
@@ -31,10 +32,8 @@ export function CrescentEntrance(props: SceneProps) {
     [textures],
   );
   useEffect(() => () => maps.forEach((m) => m.dispose()), [maps]);
-  const works = useMemo(() => {
-    const first = props.artworks.find((a) => a.id === props.settings.roomLayout?.featured);
-    return (first ? [first, ...props.artworks.filter((a) => a !== first)] : props.artworks).slice(0, 3);
-  }, [props.artworks, props.settings.roomLayout]);
+  const works = useMemo(() => entranceWorks(props.artworks, props.settings.roomLayout).slice(0, 3),
+    [props.artworks, props.settings.roomLayout]);
   const cast = useCrescentMovement(props, works);
   const down = useRef({ x: 0, y: 0 });
   const label = atArc(-0.075, outer - 0.036);
@@ -59,7 +58,7 @@ export function CrescentEntrance(props: SceneProps) {
               }
             }}
           />
-          {works.map((art, i) => (
+          {works.map((art, i) => art && (
             <CrescentPainting
               key={art.id}
               art={art}

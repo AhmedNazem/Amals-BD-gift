@@ -1,4 +1,5 @@
 'use client';
+import { EntranceFields } from './entrance-fields';
 import type { AdminArtwork, RoomLayout } from '@amal/shared';
 
 export function RoomLayoutFields({layout, works, change}: {
@@ -19,23 +20,7 @@ export function RoomLayoutFields({layout, works, change}: {
               <option value="intimate">Intimate atelier</option>
             </select>
           </label>
-          <label>
-            Featured painting
-            <select
-              value={layout.featured ?? ''}
-              onChange={(e) => change({ featured: e.target.value || null })}
-            >
-              <option value="">First published work</option>
-              {works
-                .filter((a) => a.image)
-                .map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.title}
-                    {a.status === 'DRAFT' ? ' · draft' : ''}
-                  </option>
-                ))}
-            </select>
-          </label>
+          <EntranceFields layout={layout} works={works} change={change}/>
           {layout.shape !== "crescent" && (
             <>
               <label>

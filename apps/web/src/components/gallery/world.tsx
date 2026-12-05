@@ -5,6 +5,7 @@ import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import { cabinetBounds, initialLayout, inside } from '@/lib/room-layout';
 import { galleryFrameSpacing, homeExtension, wallEnd, isFloorReachable } from '@/lib/scene-motion';
+import { entranceWorks } from '@/lib/entrance-works';
 import { placement } from './exhibition-frame';
 import { stepWorldMotion, type WorldRoute } from './world-motion';
 import { useWorldCamera } from './use-world-camera';
@@ -25,12 +26,9 @@ export function World(props: SceneProps) {
   const near = useRef<string | null>(null);
   const initialized = useRef(false);
   const floorDown = useRef<{ x: number; y: number } | null>(null);
-  const visible=useMemo(()=>{
-    if(room!=='home'||!plan.featured)return artworks;
-    const featured=artworks.find(a=>a.id===plan.featured);
-    return featured?[featured,...artworks.filter(a=>a!==featured)]:artworks;
-  },[artworks,plan.featured,room]);
-  const extra = homeExtension(artworks.length),
+  const visible = useMemo(() => room === 'home' ? entranceWorks(artworks, plan) : artworks,
+    [artworks, plan, room]);
+  const extra = homeExtension(visible.length),
     wall = wallEnd(artworks.length);
   const [section, setSection] = useState(0);
   const first = Math.max(0, section - 5),
@@ -80,6 +78,7 @@ export function World(props: SceneProps) {
       best = room === 'home' ? 1.95 * roomWidth : 1.15;
     for(let i=first;i<=Math.min(last,visible.length-1);i++) {
       const a=visible[i];
+      if (!a) continue;
       const p = placement(a, i, room, roomWidth,extra);
       const dist =
         room === 'home'

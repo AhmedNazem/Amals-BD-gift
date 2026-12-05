@@ -119,3 +119,7 @@ The local production preview passed a single visit from the Crescent entrance in
 With the search field containing “e”, each run opened the nocturne, advanced through the rose to the leaves, then used browser Back. The menu URL, query, scroll offsets, preview title and focused title were restored. The original canvas remained mounted and neither visit raised an uncaught page error. This check uses the three sample works. Long-list scrolling and physical phones require separate checks.
 
 Run `npm run verify:journey` with the local gallery running. Set `GALLERY_VERIFY_URL` when the preview uses a port other than 3000.
+
+### Entrance curation
+
+Chrome at 390 × 844 with touch emulation exercised the three-position editor against a dedicated local PostgreSQL database and private media bucket. A fixture supplied the owner session for this focused walkthrough. The private draft survived reload, rendered in the walkthrough and left the live room unchanged. Publication rejected an assigned draft painting. After artwork publication, the room published with the second position empty and catalog order intact. Withdrawing the first painting cleared its public position, and restoring the previous room succeeded. A physical phone check remains open.

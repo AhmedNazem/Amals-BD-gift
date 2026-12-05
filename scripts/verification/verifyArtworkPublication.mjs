@@ -1,3 +1,4 @@
+import { checkEntranceDraft, publishEntrance, restoreEntrance } from './verifyEntranceCuration.mjs';
 import assert from 'node:assert/strict';
 
 export async function verifyArtworkPublication({ page, base, stale, check }) {
@@ -44,6 +45,7 @@ export async function verifyArtworkPublication({ page, base, stale, check }) {
   check(
     'Real presigned upload processed; private preview, draft persistence, unpublished slug and direct origin protection verified',
   );
+  await checkEntranceDraft({page,base,work});
   const row = () => page.locator('.admin-artwork-row').filter({ hasText: 'A test of persistence' });
   await row().getByRole('button', { name: 'Publish', exact: true }).click();
   await page.waitForTimeout(500);
@@ -82,6 +84,7 @@ export async function verifyArtworkPublication({ page, base, stale, check }) {
   const reorderedAdmin = await page.request.get(base + '/api/v1/admin/artworks').then((r) => r.json());
   assert.equal(reorderedAdmin.items.find((a) => a.id === work.id).hasUnpublishedChanges, false);
   check('Reordering transaction updates published gallery ordering');
+  await publishEntrance({page,base,work});
   await row()
     .getByRole('button', { name: /^Unpublish(?: work)?$/ })
     .click();
@@ -89,6 +92,8 @@ export async function verifyArtworkPublication({ page, base, stale, check }) {
   assert.equal((await page.request.get(base + '/api/v1/artworks/' + work.slug)).status(), 404);
   assert.equal((await page.request.get(base + '/api/v1/media/' + work.imageId + '/detail')).status(), 404);
   check('Unpublish immediately revokes public detail and old media URL');
+  await restoreEntrance({page,base});
+  check('Room slots persisted, previewed privately, published independently and withdrew an unpublished work');
   await row().getByRole('button', { name: 'Delete work', exact: true }).click();
   await page.getByRole('alertdialog').getByRole('button', { name: 'Delete work', exact: true }).click();
   await row().waitFor({ state: 'detached' });

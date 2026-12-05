@@ -28,7 +28,7 @@ export async function verifyGallerySettings({ page, base, context, check }) {
   assert.equal(await visitor.locator('.plaque-transcript h1').textContent(), 'A room that blooms');
   assert.equal(await visitor.locator('.plaque-transcript p').textContent(), 'A test statement in the atelier.');
   await visitor.goto(base + '/catalog');
-  assert.equal(await visitor.locator('.catalog-heading .eyebrow').innerText(), 'A room that blooms');
+  assert.equal(await visitor.locator('.catalog-exhibition-name').innerText(), 'A room that blooms');
   await visitor.close();
   check('Saved title and statement appear consistently in the room and catalog');
   const current = await page.request.get(base + '/api/v1/admin/settings').then((r) => r.json());

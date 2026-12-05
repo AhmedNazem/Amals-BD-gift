@@ -13,7 +13,7 @@ import type { SceneProps } from './scene';
 type DisplayProps = {
   scene: SceneProps;
   plan: RoomLayout;
-  visible: Artwork[];
+  visible: (Artwork | null)[];
   roomWidth: number;
   first: number;
   last: number;
@@ -93,7 +93,7 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
           </>
         )}
         {visible.slice(first,last+1).map(
-          (art, local) => {const i=local+first;return (
+          (art, local) => {const i=local+first;return art && (
               <Suspense key={`${room}-${art.id}`} fallback={null}>
                 <Frame
                   extra={extra}

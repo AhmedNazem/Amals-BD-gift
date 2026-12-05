@@ -15,9 +15,11 @@ import { RoomLayoutFields } from './room-layout-fields';
 export default function RoomStudio({
   settings,
   works,
+  loadMore,
 }: {
   settings: GallerySettings;
   works: AdminArtwork[];
+  loadMore?: () => Promise<void>;
 }) {
   const [saved, setSaved] = useState<Stored | null>(null),
     [layout, setLayout] = useState(initialLayout),
@@ -29,9 +31,9 @@ export default function RoomStudio({
     () =>
       works.filter(
         (a): a is AdminArtwork & { image: Artwork['image'] } =>
-          !!a.image && (a.status === 'PUBLISHED' || a.id === layout.featured),
+          !!a.image && (a.status === 'PUBLISHED' || (layout.entranceSlots ?? [layout.featured]).includes(a.id)),
       ),
-    [works, layout.featured],
+    [works, layout.featured, layout.entranceSlots],
   );
   useEffect(() => {
     let active = true;
@@ -102,13 +104,18 @@ export default function RoomStudio({
     <section className="room-studio">
       <h1>Room Studio</h1>
       <p>Arrange the atelier, then walk through your private draft.</p>
-      <div className="studio-grid">
+      <div className="studio-grid" inert={!saved || busy}>
         <RoomFloorPlan layout={layout} blocked={blocked} change={change} />
         <RoomLayoutFields layout={layout} works={works} change={change} />
       </div>
+      {loadMore && <button className="text-link" disabled={busy} onClick={async () => {
+        setBusy(true);
+        try { await loadMore(); } catch { setMessage('Could not load more paintings. Try again.'); }
+        finally { setBusy(false); }
+      }}>Load more paintings</button>}
       {blocked && <p role="alert">The cabinet blocks the gallery entrance. Move it toward the center.</p>}
-      {layout.featured && collection.find((a) => a.id === layout.featured)?.status === 'DRAFT' && (
-        <p>Publish this featured artwork before publishing the room.</p>
+      {collection.some(a => a.status === 'DRAFT') && (
+        <p>Publish the selected draft artwork before publishing the room.</p>
       )}
       <div className="studio-actions">
         <button className="button" disabled={busy || blocked || !saved} onClick={() => commit('save')}>

@@ -37,7 +37,20 @@ export async function gallery() {
     }),
     db.artwork.count({ where: { status: 'PUBLISHED' } }),
   ]);
-  return { settings: publicSettings(settings), artworks: items.map(publicArtwork).filter(Boolean), total };
+  const visibleSettings = publicSettings(settings);
+  const layout = settings.roomLayout;
+  if (layout && typeof layout === 'object' && !Array.isArray(layout)) {
+    const assigned = Array.isArray(layout.entranceSlots) ? layout.entranceSlots : [];
+    const ids = [...assigned, layout.featured].filter((id): id is string => typeof id === 'string');
+    const published = ids.length ? await db.artwork.findMany({
+      where: { id: { in: ids }, status: 'PUBLISHED' }, select: { id: true },
+    }) : [];
+    const available = new Set(published.map(work => work.id));
+    const resolve = (id: unknown) => typeof id === 'string' && available.has(id) ? id : null;
+    visibleSettings.roomLayout = { ...layout, featured: resolve(layout.featured),
+      ...(Array.isArray(layout.entranceSlots) ? { entranceSlots: assigned.map(resolve) } : {}) };
+  }
+  return { settings: visibleSettings, artworks: items.map(publicArtwork).filter(Boolean), total };
 }
 
 export async function list(offset = 0, limit = 24) {

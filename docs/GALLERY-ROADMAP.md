@@ -37,9 +37,10 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 
 ## Round 3 · Artist controls and backend
 
-- [ ] Let Amal select, order or leave empty each of the three entrance wall positions. Verify draft walkthrough and publication from a phone, preservation of existing featured layouts, withdrawal of an unpublished painting, and independent catalog and side-gallery ordering.
+- [x] Room Studio supports choosing, swapping and clearing three entrance paintings, saving a private arrangement and publishing it independently of the collection order. Legacy featured layouts retain their arrangement.
 
 - [ ] Add versioned exhibition and artwork presentation settings, inherited defaults and migration coverage for existing works. Preserve private drafts and publishing revisions.
+- [ ] Check entrance editing on a physical phone. The local walkthrough uses Chrome touch emulation.
 - [ ] Extend the phone editor with lore, structured physical dimensions and approved commission sizes. Validate pricing and show a preview of each size and price.
 - [ ] Build the wall preview, size comparison and live reveal player. Support replay, focal point, spread, direction, softness, duration, accent and final coverage.
 - [ ] Deliver four representative reveal presets. Review with the artist before completing the 24-preset library. Verify old works render with an inherited default.

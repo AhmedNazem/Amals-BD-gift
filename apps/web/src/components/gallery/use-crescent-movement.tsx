@@ -7,7 +7,7 @@ import { pathFrame, pathCoordinates, walkPath, stations, passageEnd, exitAngle, 
 import { walkingSpeed } from '@/lib/scene-motion';
 import type { SceneProps } from './scene';
 
-export function useCrescentMovement(props: SceneProps, works: Artwork[]) {
+export function useCrescentMovement(props: SceneProps, works: (Artwork | null)[]) {
   const { runtime, onReady, onFailure, restore, selected, paused, reduced, onDoor, onNear } = props;
   const { camera, size, gl } = useThree();
   const near = useRef<string | null>(null),
@@ -91,6 +91,7 @@ export function useCrescentMovement(props: SceneProps, works: Artwork[]) {
     let nearest: string | null = null,
       dist = 1.32;
     works.forEach((art, i) => {
+      if (!art) return;
       const d = Math.hypot((stations[i] - a) * radius, r - (outer - 1.05));
       if (d < dist) {
         nearest = art.slug;

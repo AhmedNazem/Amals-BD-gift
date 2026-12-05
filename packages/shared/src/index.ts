@@ -27,6 +27,7 @@ export type RoomLayout = {
   turned: boolean;
   roseScale: number;
   featured: string | null;
+  entranceSlots?: (string | null)[];
 };
 export type GallerySettings = {
   roomLayout?: RoomLayout | null;
