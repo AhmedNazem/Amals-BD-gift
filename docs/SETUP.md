@@ -23,7 +23,7 @@ npm run dev
 
 `setup` generates private database, object storage and authentication secrets in the ignored `.env`. It preserves existing configuration. Docker exposes PostgreSQL, RustFS and Mailpit only on loopback addresses. Both web and API preview servers also bind to loopback.
 
-Open the gallery at `http://127.0.0.1:3000`, catalog at `/catalog`, and artist dashboard at `/admin`. Use `127.0.0.1` consistently because authentication and upload CORS use that exact origin.
+Open the gallery at `http://127.0.0.1:3000/en`, catalog at `/en/catalog`, and artist dashboard at `/en/admin`. Arabic pages use `/ar` in place of `/en`. Addresses without a language redirect to the last language chosen, otherwise English, so older links and email links keep working. Use `127.0.0.1` consistently because authentication and upload CORS use that exact origin.
 
 PostgreSQL is on port 54329. S3 compatible storage is on port 9000 with its console on 9001. Mailpit's test inbox is `http://127.0.0.1:8025`. Mailpit captures mail locally; no email goes to Amal or another real person.
 
@@ -65,6 +65,7 @@ npm run build
 npm run verify:cms
 npm run verify:visitor
 npm run verify:touch
+npm run verify:locale
 ```
 
 Keep web, API and Docker services running for browser verification. Run the browser suites in the displayed order. The CMS suite temporarily changes published records; visitor suites assume the three sample works are present. `verify:cms` explicitly resets only the loopback test identity and clears known test enquiry addresses. It leaves the account ready for personal authenticator enrollment when finished. Avoid running it after you start using the local test account for personal content.

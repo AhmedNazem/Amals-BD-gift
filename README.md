@@ -6,9 +6,11 @@ The artist dashboard supports verified email and TOTP sign-in, private uploads, 
 
 ## Local preview
 
-- Gallery: [http://127.0.0.1:3000](http://127.0.0.1:3000)
-- Catalog: [http://127.0.0.1:3000/catalog](http://127.0.0.1:3000/catalog)
-- Artist: [http://127.0.0.1:3000/admin](http://127.0.0.1:3000/admin)
+- Gallery: [http://127.0.0.1:3000/en](http://127.0.0.1:3000/en) · Arabic [/ar](http://127.0.0.1:3000/ar)
+- Catalog: [http://127.0.0.1:3000/en/catalog](http://127.0.0.1:3000/en/catalog)
+- Artist: [http://127.0.0.1:3000/en/admin](http://127.0.0.1:3000/en/admin)
+
+Every page has an English (`/en/...`) and Arabic (`/ar/...`) address. Addresses without a language, including older links, redirect to the visitor's last language, otherwise English.
 - Test inbox: [http://127.0.0.1:8025](http://127.0.0.1:8025)
 
 The preview stays local. The generated test credentials are in ignored `.data/owner-access.txt`. The birthday note requires the invited, verified artist and a completed second factor.

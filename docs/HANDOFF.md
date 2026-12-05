@@ -26,10 +26,11 @@ These override the older roadmap where they differ.
 | --- | --- | --- |
 | `remove-flower-glyph` | Merged | Removed the flower glyph that read as a React logo from the admin, its CSS, and the lucide flower placeholder. Favicon is a temporary typographic "A." until Codex supplies an icon. |
 | `admin-readable-text` | Merged | One stylesheet, `styles/globals/admin-type.css`, sets a 12 / 13 / 15 / 16 px scale for the artist space only. Inputs are 16 px so iPhone Safari doesn't zoom. Room Studio's floor-plan diagram labels were left as they are. |
+| `i18n-foundation` | Awaiting review | Phase 1 of the bilingual plan. Pages live under `app/[lang]` (`/en`, `/ar`); `proxy.ts` redirects unprefixed URLs; i18next is wired into the root layout and `useLanguage()` (which now also returns `href()`). No visible change in English. `verify:visitor` and `verify:journey` fail at the same step on the unchanged build too (pre-existing). |
 
 ## Suggested next tasks
 
-1. Bilingual site and SEO: follow docs/superpowers/plans/2026-12-05-i18n-seo.md, Phase 1 first (branch `i18n-foundation`).
+1. Bilingual site and SEO: Phase 2 (SEO metadata) of docs/superpowers/plans/2026-12-05-i18n-seo.md. Write its detailed plan first.
 2. Daily notes: data model, sequence logic and owner API, then the envelope animation.
 3. Birthday letter reveal with a private preview.
 4. Reveal preset library.
