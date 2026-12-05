@@ -1,16 +1,45 @@
+import type { Metadata } from 'next';
 import { getGallery } from '@/lib/api';
 import { CatalogBrowser } from '@/components/catalog-browser';
+import { JsonLd } from '@/components/json-ld';
+import { getTranslation } from '@/i18n/server';
 import { localePath, preferredLocale } from '@/lib/locale';
-export const metadata = { title: 'The collection' };
+import { languageAlternates, pick, siteUrl, socialFor } from '@/lib/seo';
+import { collectionStructuredData } from '@/lib/structured-data';
 export const dynamic = 'force-dynamic';
-export default async function CatalogPage({ params }: { params: Promise<{ lang: string }> }) {
-  const [data, { lang }] = await Promise.all([getGallery(), params]);
-  return data ? (
-    <CatalogBrowser data={data} />
-  ) : (
-    <main className="recovery-page">
-      <h1>The collection is getting ready.</h1>
-      <a href={localePath(preferredLocale(lang), '/catalog')}>Try again / حاولي مجدداً</a>
-    </main>
+
+type Props = { params: Promise<{ lang: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const lang = preferredLocale((await params).lang);
+  const [t, data] = await Promise.all([getTranslation(lang), getGallery()]);
+  const title = t('catalog.title');
+  const description = t('catalog.description');
+  const first = data?.artworks[0];
+  const image = first ? { url: first.image.detail, alt: pick(lang, first.alt, first.altAr) } : undefined;
+  return {
+    title,
+    description,
+    alternates: languageAlternates(lang, '/catalog'),
+    ...socialFor(lang, { title, description, path: '/catalog', image }, t('meta.siteName')),
+  };
+}
+
+export default async function CatalogPage({ params }: Props) {
+  const [data, { lang: requested }] = await Promise.all([getGallery(), params]);
+  const lang = preferredLocale(requested);
+  if (!data)
+    return (
+      <main className="recovery-page">
+        <h1>The collection is getting ready.</h1>
+        <a href={localePath(lang, '/catalog')}>Try again / حاولي مجدداً</a>
+      </main>
+    );
+  const t = await getTranslation(lang);
+  return (
+    <>
+      <CatalogBrowser data={data} />
+      <JsonLd data={collectionStructuredData(data.artworks, lang, siteUrl(), t('catalog.title'))} />
+    </>
   );
 }
