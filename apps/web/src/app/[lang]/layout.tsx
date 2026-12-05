@@ -9,6 +9,7 @@ import { ArtistEntry } from '@/components/artist-entry';
 import { LanguageProvider } from '@/lib/i18n';
 import { directionOf, isLocale } from '@/lib/locale';
 import { getTranslation } from '@/i18n/server';
+import { robotsMeta, siteUrl, socialFor } from '@/lib/seo';
 
 type Props = { children: React.ReactNode; params: Promise<{ lang: string }> };
 
@@ -16,11 +17,15 @@ export async function generateMetadata({ params }: Omit<Props, 'children'>): Pro
   const { lang } = await params;
   if (!isLocale(lang)) return {};
   const t = await getTranslation(lang);
+  const title = t('meta.title');
+  const description = t('meta.description');
   return {
-    title: { default: t('meta.title'), template: t('meta.titleTemplate') },
-    description: t('meta.description'),
-    robots: { index: false, follow: false },
+    metadataBase: new URL(siteUrl()),
+    title: { default: title, template: t('meta.titleTemplate') },
+    description,
+    robots: robotsMeta(),
     icons: { icon: '/favicon.svg' },
+    ...socialFor(lang, { title, description, path: '/' }, t('meta.siteName')),
   };
 }
 
