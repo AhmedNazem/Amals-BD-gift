@@ -4,6 +4,8 @@ import {
   isLocale,
   localePath,
   needsLocale,
+  negotiateLocale,
+  pick,
   preferredLocale,
   splitLocale,
 } from '../apps/web/src/lib/locale';
@@ -80,11 +82,43 @@ describe('needsLocale', () => {
   });
 });
 
+describe('negotiateLocale', () => {
+  it('picks the supported language with the highest weight', () => {
+    expect(negotiateLocale('ar-IQ,ar;q=0.9,en-US;q=0.8,en;q=0.7')).toBe('ar');
+    expect(negotiateLocale('en-US,en;q=0.9,ar;q=0.8')).toBe('en');
+    expect(negotiateLocale('fr-FR,fr;q=0.9,ar;q=0.5')).toBe('ar');
+    expect(negotiateLocale('EN-gb')).toBe('en');
+  });
+  it('keeps the first of equal weights', () => {
+    expect(negotiateLocale('en,ar')).toBe('en');
+    expect(negotiateLocale('ar,en')).toBe('ar');
+  });
+  it('returns null when nothing supported is wanted', () => {
+    expect(negotiateLocale('fr-FR,de')).toBeNull();
+    expect(negotiateLocale('*')).toBeNull();
+    expect(negotiateLocale('ar;q=0')).toBeNull();
+    expect(negotiateLocale('')).toBeNull();
+    expect(negotiateLocale(null)).toBeNull();
+  });
+});
+
 describe('preferredLocale', () => {
-  it('uses a valid remembered locale, otherwise English', () => {
+  it('uses a valid remembered locale first', () => {
     expect(preferredLocale('ar')).toBe('ar');
-    expect(preferredLocale('en')).toBe('en');
-    expect(preferredLocale('fr')).toBe('en');
+    expect(preferredLocale('en', 'ar')).toBe('en');
+  });
+  it('then the browser language, then English', () => {
+    expect(preferredLocale(undefined, 'ar-EG,ar;q=0.9')).toBe('ar');
+    expect(preferredLocale('fr', 'de')).toBe('en');
     expect(preferredLocale(undefined)).toBe('en');
+  });
+});
+
+describe('pick', () => {
+  it('uses Arabic text when present, English otherwise', () => {
+    expect(pick('ar', 'Rose', 'وردة')).toBe('وردة');
+    expect(pick('ar', 'Rose', '  ')).toBe('Rose');
+    expect(pick('ar', 'Rose', undefined)).toBe('Rose');
+    expect(pick('en', 'Rose', 'وردة')).toBe('Rose');
   });
 });

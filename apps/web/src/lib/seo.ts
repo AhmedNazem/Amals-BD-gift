@@ -1,5 +1,7 @@
 import type { Artwork } from '@amal/shared';
-import { localePath, locales, type Locale } from './locale';
+import { localePath, locales, pick, type Locale } from './locale';
+
+export { pick };
 
 const localSite = 'http://127.0.0.1:3000';
 const noindex = 'noindex, nofollow, noarchive';
@@ -24,11 +26,6 @@ export function robotsMeta(): { index: boolean; follow: boolean } {
 /** X-Robots-Tag value for a response, or null when the page may be indexed. */
 export function robotsHeader(pathname: string, indexable = isIndexable()): string | null {
   return indexable && !privatePath.test(pathname) ? null : noindex;
-}
-
-/** Arabic text when this is the Arabic page and a translation exists; English otherwise. */
-export function pick(locale: Locale, english: string, arabic: string | null | undefined): string {
-  return locale === 'ar' && arabic?.trim() ? arabic : english;
 }
 
 /** One-line description no longer than `max` characters, cut at a word boundary. */

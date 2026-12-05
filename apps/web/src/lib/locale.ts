@@ -41,6 +41,27 @@ export function needsLocale(pathname: string): boolean {
   return splitLocale(pathname).locale === null;
 }
 
-export function preferredLocale(remembered: string | null | undefined): Locale {
-  return isLocale(remembered) ? remembered : defaultLocale;
+/** Best supported language in an Accept-Language header, or null when none is wanted. */
+export function negotiateLocale(header: string | null | undefined): Locale | null {
+  let best: { locale: Locale; weight: number } | null = null;
+  for (const part of (header ?? '').split(',')) {
+    const [tag = '', ...params] = part.split(';').map((piece) => piece.trim());
+    const base = tag.toLowerCase().split('-')[0];
+    if (!isLocale(base)) continue;
+    const q = params.find((param) => param.startsWith('q='));
+    const weight = q ? Number(q.slice(2)) : 1;
+    if (weight > 0 && (!best || weight > best.weight)) best = { locale: base, weight };
+  }
+  return best?.locale ?? null;
+}
+
+/** Remembered choice first, then the browser's language, then English. */
+export function preferredLocale(remembered: string | null | undefined, acceptLanguage?: string | null): Locale {
+  if (isLocale(remembered)) return remembered;
+  return negotiateLocale(acceptLanguage) ?? defaultLocale;
+}
+
+/** Arabic text when this is the Arabic page and a translation exists; English otherwise. */
+export function pick(locale: Locale, english: string, arabic: string | null | undefined): string {
+  return locale === 'ar' && arabic?.trim() ? arabic : english;
 }
