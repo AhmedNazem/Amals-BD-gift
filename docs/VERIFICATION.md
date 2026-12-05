@@ -111,3 +111,11 @@ The visitor suite verified the continuous room crossing, keyboard focus restorat
 The production preview was exercised in Windows Chrome using the three sample paintings. Holding the forward key followed the Crescent into its modeled passage and crossed into Stone Court on the same canvas. The header Gallery shortcut also reached Stone Court. The gallery stage has a raised lip and a contact shadow.
 
 Opening the final work from the ink menu, moving forward to the first and backward to the last, then using browser Back restored the original menu title. Closing a painting opened from a filtered menu retained the search. The direct catalog retained its search text, scroll offset and focused title after visiting a neighbor. A 390 × 844 touch session rotated to 844 × 390 during inspection and restored focus to the selected menu title. These mobile checks used emulation. Physical phone testing remains outstanding.
+
+## Uninterrupted visitor journey
+
+The local production preview passed a single visit from the Crescent entrance into Stone Court in installed Chrome at 1366 × 768 with a keyboard, and at 390 × 844 with emulated touch. Both opened the rose at its approach prompt, closed it, walked the length of the gallery and reached the automatic menu. The phone run used floor taps in the entrance and horizontal swipes along the wall.
+
+With the search field containing “e”, each run opened the nocturne, advanced through the rose to the leaves, then used browser Back. The menu URL, query, scroll offsets, preview title and focused title were restored. The original canvas remained mounted and neither visit raised an uncaught page error. This check uses the three sample works. Long-list scrolling and physical phones require separate checks.
+
+Run `npm run verify:journey` with the local gallery running. Set `GALLERY_VERIFY_URL` when the preview uses a port other than 3000.

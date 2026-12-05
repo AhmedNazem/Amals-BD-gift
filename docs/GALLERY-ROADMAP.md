@@ -24,7 +24,7 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 - [ ] Preserve menu search, selection, scroll and focus when returning from a painting. Restore the room or catalog when those were the origins.
 - [ ] Wrap detail navigation in both directions, including swipe, buttons, keyboard and deep links. Cover empty, one-work, two-work, filtered and removed-work cases. Proposed menu behavior follows its filtered results while the unfiltered catalog cycles all published works.
 - [x] Keep the current inspection visible until the next painting decodes. Chrome checks covered overlapping selections, failed images and Back during a pending decode at desktop and phone viewport sizes, including reduced motion.
-- [ ] Verify the combined walk → inspect → menu → search → inspect three works → Back journey restores the original menu state.
+- [x] Verify the combined walk → inspect → menu → search → inspect three works → Back journey restores the original menu state. Run `npm run verify:journey` against the local preview.
 
 ## Round 2 · Readability and composition
 
