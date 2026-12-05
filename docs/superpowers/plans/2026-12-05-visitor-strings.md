@@ -58,7 +58,7 @@ Every component that needs keys adds `import { useTranslation } from 'react-i18n
 
 **Files:** Modify `apps/web/src/lib/locale.ts`, `apps/web/src/lib/seo.ts`, `tests/locale.test.ts`
 
-- [ ] **Step 1: Branch**
+- [x] **Step 1: Branch**
 
 ```bash
 git switch i18n-visitor-strings
@@ -66,7 +66,7 @@ git switch i18n-visitor-strings
 
 (Created from `main` with this plan as its first commit.)
 
-- [ ] **Step 2: Write the failing tests**
+- [x] **Step 2: Write the failing tests**
 
 In `tests/locale.test.ts`, add `negotiateLocale` and `pick` to the import list, then replace the `preferredLocale` block at the end with:
 
@@ -113,12 +113,12 @@ describe('pick', () => {
 });
 ```
 
-- [ ] **Step 3: Run and watch it fail**
+- [x] **Step 3: Run and watch it fail**
 
 Run: `npx vitest run tests/locale.test.ts`
 Expected: FAIL, `negotiateLocale` and `pick` are not exported.
 
-- [ ] **Step 4: Implement**
+- [x] **Step 4: Implement**
 
 In `apps/web/src/lib/locale.ts`, replace `preferredLocale` with:
 
@@ -155,12 +155,12 @@ In `apps/web/src/lib/seo.ts`, delete the `pick` function and its comment, change
 export { pick };
 ```
 
-- [ ] **Step 5: Run and watch it pass**
+- [x] **Step 5: Run and watch it pass**
 
 Run: `npx vitest run tests/locale.test.ts tests/seo.test.ts tests/structured-data.test.ts && npm run typecheck`
 Expected: PASS, no type errors.
 
-- [ ] **Step 6: Commit**
+- [x] **Step 6: Commit**
 
 ```bash
 git add apps/web/src/lib/locale.ts apps/web/src/lib/seo.ts tests/locale.test.ts
@@ -173,7 +173,7 @@ git commit -m "Negotiate the visitor's language from the browser"
 
 **Files:** Modify `apps/web/src/proxy.ts`, `scripts/verify-locale.mjs`
 
-- [ ] **Step 1: Proxy**
+- [x] **Step 1: Proxy**
 
 Replace the body of `proxy()` after the origin guard with:
 
@@ -198,7 +198,7 @@ Replace the body of `proxy()` after the origin guard with:
 
 Add `splitLocale` to the `@/lib/locale` import.
 
-- [ ] **Step 2: Extend the routing check**
+- [x] **Step 2: Extend the routing check**
 
 In `scripts/verify-locale.mjs`, after `await expectRedirect('/fr/catalog', '/en/fr/catalog');` add:
 
@@ -214,7 +214,7 @@ const unchanged = await get('/en/catalog', { cookie: 'NEXT_LOCALE=en' });
 assert.equal(unchanged.headers.get('set-cookie'), null, 'no cookie when the language is already remembered');
 ```
 
-- [ ] **Step 3: Checks and commit**
+- [x] **Step 3: Checks and commit**
 
 Run: `npm run typecheck && npm run lint`
 Expected: pass. (The routing script runs against a build in Task 9.)
@@ -230,7 +230,7 @@ git commit -m "Remember the visitor's language and follow the browser on first v
 
 **Files:** Create `apps/web/src/i18n/locales/en/visitor.json`, `apps/web/src/i18n/locales/ar/visitor.json`, `apps/web/src/i18n/i18next.d.ts`. Modify `apps/web/src/i18n/resources.ts`, `apps/web/src/i18n/server.ts`, `tests/i18n-resources.test.ts`
 
-- [ ] **Step 1: Failing test for neutral Arabic**
+- [x] **Step 1: Failing test for neutral Arabic**
 
 Append to `tests/i18n-resources.test.ts`:
 
@@ -245,7 +245,7 @@ it('addresses visitors without feminine-only forms', () => {
 Run: `npx vitest run tests/i18n-resources.test.ts`
 Expected: FAIL (type error / `resources.ar.visitor` is undefined).
 
-- [ ] **Step 2: `en/visitor.json`**
+- [x] **Step 2: `en/visitor.json`**
 
 ```json
 {
@@ -362,7 +362,7 @@ Expected: FAIL (type error / `resources.ar.visitor` is undefined).
 }
 ```
 
-- [ ] **Step 3: `ar/visitor.json`** (neutral forms, for the owner to review)
+- [x] **Step 3: `ar/visitor.json`** (neutral forms, for the owner to review)
 
 ```json
 {
@@ -479,7 +479,7 @@ Expected: FAIL (type error / `resources.ar.visitor` is undefined).
 }
 ```
 
-- [ ] **Step 4: Register the namespace**
+- [x] **Step 4: Register the namespace**
 
 `apps/web/src/i18n/resources.ts`:
 
@@ -537,7 +537,7 @@ export async function getTranslation<N extends Namespace = 'common'>(locale: Loc
 
 (Verified while planning: with the augmentation, a key from the wrong namespace is a type error and the existing `getTranslation(lang)` calls compile unchanged. An explicit `Promise<TFunction<N>>` return type does not compile; let it be inferred.)
 
-- [ ] **Step 5: Run and commit**
+- [x] **Step 5: Run and commit**
 
 Run: `npx vitest run tests/i18n-resources.test.ts && npm run typecheck && npm run lint`
 Expected: PASS (3 tests), no type errors.
@@ -553,7 +553,7 @@ git commit -m "Add visitor translations with neutral Arabic and typed keys"
 
 **Files:** Replace `apps/web/src/components/language-switch.tsx`. Modify `components/catalog.tsx`, `components/gallery/ink-menu.tsx`
 
-- [ ] **Step 1: Component**
+- [x] **Step 1: Component**
 
 ```tsx
 'use client';
@@ -580,15 +580,15 @@ export function LanguageSwitch() {
 
 The artwork page already renders `<LanguageSwitch />` in its header.
 
-- [ ] **Step 2: Catalog header**
+- [x] **Step 2: Catalog header**
 
 In `components/catalog.tsx`, add `import { LanguageSwitch } from './language-switch';` and insert `<LanguageSwitch />` as the first child of `<div className="header-actions">`.
 
-- [ ] **Step 3: 3D menu footer**
+- [x] **Step 3: 3D menu footer**
 
 In `components/gallery/ink-menu.tsx`, add `import { LanguageSwitch } from '../language-switch';` and insert `<LanguageSwitch />` inside the footer `<div>` directly after the music `</button>`.
 
-- [ ] **Step 4: Checks and commit**
+- [x] **Step 4: Checks and commit**
 
 Run: `npm run typecheck && npm run lint`
 Expected: pass.
@@ -604,7 +604,7 @@ git commit -m "Add a language switch to the catalog, artwork page and 3D menu"
 
 **Files:** Modify `components/catalog.tsx`, `catalog-heading.tsx`, `catalog-footer.tsx`, `app/[lang]/catalog/page.tsx`
 
-- [ ] **Step 1: `catalog.tsx`**
+- [x] **Step 1: `catalog.tsx`**
 
 Hook: `const { lang, t, href } = useLanguage();` → `const { lang, href } = useLanguage();` and add `const { t } = useTranslation('visitor');` below it.
 
@@ -626,7 +626,7 @@ Replacements:
 
 Add `import { pick } from '@/lib/locale';`.
 
-- [ ] **Step 2: `catalog-heading.tsx`**
+- [x] **Step 2: `catalog-heading.tsx`**
 
 ```tsx
 'use client';
@@ -654,12 +654,12 @@ export function CatalogHeading({settings}: {settings: GallerySettings}) {
 }
 ```
 
-- [ ] **Step 3: `catalog-footer.tsx`**
+- [x] **Step 3: `catalog-footer.tsx`**
 
 Hook: `const { t, href } = useLanguage();` → `const { href } = useLanguage();` plus `const { t } = useTranslation('visitor');`.
 Replacements: `t('A quiet place for things that bloom.', 'مساحة هادئة للأشياء التي تُزهر.')` → `t('catalog.tagline')`; `t('Artist space', 'مساحة الفنانة')` → `t('nav.artistSpace')`.
 
-- [ ] **Step 4: `app/[lang]/catalog/page.tsx` recovery**
+- [x] **Step 4: `app/[lang]/catalog/page.tsx` recovery**
 
 Replace the `if (!data) return (...)` block with:
 
@@ -675,7 +675,7 @@ Replace the `if (!data) return (...)` block with:
   }
 ```
 
-- [ ] **Step 5: Checks and commit**
+- [x] **Step 5: Checks and commit**
 
 Run: `npm run typecheck && npm run lint && npm test`
 Expected: pass.
@@ -691,7 +691,7 @@ git commit -m "Move catalog words into the visitor translations"
 
 **Files:** Modify `components/artwork-detail.tsx`, `artwork-enquiry.tsx`, `artwork-inspection.tsx`, `customer-enquiry.tsx`, `app/[lang]/gallery/[slug]/page.tsx`
 
-- [ ] **Step 1: `artwork-detail.tsx`**
+- [x] **Step 1: `artwork-detail.tsx`**
 
 Hook: `const { lang, t, href } = useLanguage();` → `const { lang, href } = useLanguage();` plus `const { t } = useTranslation('visitor');`.
 Replacements:
@@ -706,7 +706,7 @@ Replacements:
 - both `t('Previous work', 'العمل السابق')` → `t('artwork.previous')`
 - both `t('Next work', 'العمل التالي')` → `t('artwork.next')`
 
-- [ ] **Step 2: `artwork-enquiry.tsx`**
+- [x] **Step 2: `artwork-enquiry.tsx`**
 
 Hook: `const { t, lang } = useLanguage();` → `const { lang, href } = useLanguage();` plus `const { t } = useTranslation('visitor');`.
 Replace the `url`, `title` and `message` constants with:
@@ -730,7 +730,7 @@ Replacements:
 
 Add `import { pick } from '@/lib/locale';`. The shared link now keeps the reader's language (`/ar/gallery/...`) instead of relying on a redirect.
 
-- [ ] **Step 3: `artwork-inspection.tsx`**
+- [x] **Step 3: `artwork-inspection.tsx`**
 
 Add imports `useTranslation`, `useLanguage`, `pick`. At the top of the component, after `useInspectionArtwork`:
 
@@ -752,7 +752,7 @@ Replacements:
 - `aria-label="Adjacent artworks"` → `aria-label={t('artwork.neighbors')}`
 - `>Previous work</button>` → `>{t('artwork.previous')}</button>`; `>Next work</button>` → `>{t('artwork.next')}</button>`
 
-- [ ] **Step 4: `customer-enquiry.tsx`**
+- [x] **Step 4: `customer-enquiry.tsx`**
 
 Add `import { useTranslation } from 'react-i18next';` and, as the component's first line, ` const {t}=useTranslation('visitor');`.
 In `call()`, `throw new Error(data.message||'Please try again.')` → `throw new Error(data.message||'')`.
@@ -773,11 +773,11 @@ Replacements:
 - `setError('Could not sign out. Please retry.')` → `setError(t('collector.signOutFailed'))`
 - `>Sign out<` → `>{t('collector.signOut')}<`
 
-- [ ] **Step 5: `gallery/[slug]/page.tsx` header**
+- [x] **Step 5: `gallery/[slug]/page.tsx` header**
 
 `const [art, data, t] = await Promise.all([getArtwork(slug), getGallery(), getTranslation(lang)]);` → add a fourth entry `getTranslation(lang, 'visitor')` bound to `tv`, and replace `Collection / الأعمال` with `{tv('nav.collection')}`.
 
-- [ ] **Step 6: Checks and commit**
+- [x] **Step 6: Checks and commit**
 
 Run: `npm run typecheck && npm run lint && npm test`
 Expected: pass.
@@ -795,7 +795,7 @@ git commit -m "Translate the artwork page, enquiry form and 3D inspection"
 
 `experience.tsx` is at the 150-line limit. The edits below net to zero lines: two imports and one hook line are added, and the four-line `aria-label={t(...)}` becomes one line.
 
-- [ ] **Step 1: `experience.tsx`**
+- [x] **Step 1: `experience.tsx`**
 
 Imports: add `import { useTranslation } from 'react-i18next';` and `import { pick } from '@/lib/locale';`.
 Hook: `const { lang, t, href } = useLanguage();` → `const { lang, href } = useLanguage();` plus `const { t } = useTranslation('visitor');`.
@@ -812,17 +812,17 @@ Replacements:
 
 Check: `wc -l` reports at most 150.
 
-- [ ] **Step 2: `gallery-fallback.tsx`**
+- [x] **Step 2: `gallery-fallback.tsx`**
 
 Hook: `const { t } = useLanguage();` → `const { t } = useTranslation('visitor');` (replace the `useLanguage` import with `useTranslation`).
 Replace the two multi-line `t(...)` calls with `t('gallery.stalled')` and `t('gallery.unavailable')`; `t('Retry 3D', 'إعادة المحاولة')` → `t('gallery.retry3d')`; `t('Dismiss status', 'إخفاء الحالة')` → `t('gallery.dismiss')`.
 
-- [ ] **Step 3: `gallery-entrance-cover.tsx`**
+- [x] **Step 3: `gallery-entrance-cover.tsx`**
 
 Add `import { useTranslation } from 'react-i18next';` and `const { t } = useTranslation('visitor');` as the first line of the component.
 Replacements: `aria-label="Preparing the atelier"` → `aria-label={t('gallery.preparing')}`; `<span>Atelier</span>` → `<span>{t('gallery.atelierTag')}</span>`; the line `            Browse collection` → `            {t('gallery.browse')}`.
 
-- [ ] **Step 4: `ink-menu.tsx`**
+- [x] **Step 4: `ink-menu.tsx`**
 
 Hook: `const { lang, t } = useLanguage();` → `const { lang } = useLanguage();` plus `const { t } = useTranslation('visitor');`, and add the import.
 Replacements:
@@ -840,24 +840,24 @@ Replacements:
 - `t('Say hello', 'قولي مرحباً')` → `t('menu.sayHello')`
 - `t('Contact · soon', 'التواصل · قريباً')` → `t('menu.contactSoon')`
 
-- [ ] **Step 5: `ink-preview.tsx`**
+- [x] **Step 5: `ink-preview.tsx`**
 
 Hook: `const { lang, t } = useLanguage();` → `const { lang } = useLanguage();` plus `const { t } = useTranslation('visitor');`.
 Replace `t('Open this work', 'افتحي هذا العمل')` with `t('menu.openWork')` and the multi-line preview message with `t('menu.previewFailed')`.
 
-- [ ] **Step 6: `painting-prompt.tsx`**
+- [x] **Step 6: `painting-prompt.tsx`**
 
 `function makeLabel(focused: boolean)` → `function makeLabel(focused: boolean, label: string)`; `ctx.fillText('View painting', width / 2, height / 2);` → `ctx.fillText(label, width / 2, height / 2);`.
 In `PaintingPrompt`, add `const { t } = useTranslation('visitor');` and `const label = t('gallery.viewPainting');`, change `useMemo(() => makeLabel(focused), [focused])` to `useMemo(() => makeLabel(focused, label), [focused, label])`, `aria-label="View painting"` → `aria-label={label}`, and `>View painting</button>` → `>{label}</button>`.
 React Three Fiber 9 bridges React context into the canvas, so the hook works inside the scene.
 
-- [ ] **Step 7: `scene.tsx`, `world-display.tsx`, `gallery-overlays.tsx`**
+- [x] **Step 7: `scene.tsx`, `world-display.tsx`, `gallery-overlays.tsx`**
 
 - `scene.tsx`: add the import and `const { t } = useTranslation('visitor');` at the top of `GalleryScene`; `aria-label="Interactive three dimensional art gallery"` → `aria-label={t('gallery.sceneLabel')}`.
 - `world-display.tsx`: add `import { pick } from '@/lib/locale';`; `<h1>{props.settings.title}</h1>` → `<h1>{pick(props.lang, props.settings.title, props.settings.titleAr)}</h1>`; `<p>{props.settings.statement}</p>` → `<p>{pick(props.lang, props.settings.statement, props.settings.statementAr)}</p>`.
 - `gallery-overlays.tsx`: add `import { pick } from '@/lib/locale';`; `aria-label={lang === 'ar' ? selected.titleAr : selected.title}` → `aria-label={pick(lang, selected.title, selected.titleAr)}`.
 
-- [ ] **Step 8: Checks and commit**
+- [x] **Step 8: Checks and commit**
 
 Run: `npm run typecheck && npm run lint && npm test`
 Expected: pass; every file within 150 lines.
@@ -873,7 +873,7 @@ git commit -m "Translate the 3D gallery, its menu and its loading states"
 
 **Files:** Modify `app/[lang]/error.tsx`, `app/[lang]/not-found.tsx`, `app/[lang]/page.tsx`. Create `tests/visitor-strings.test.ts`
 
-- [ ] **Step 1: Failing guard test**
+- [x] **Step 1: Failing guard test**
 
 `tests/visitor-strings.test.ts`:
 
@@ -914,7 +914,7 @@ it.each(files)('%s has no inline Arabic or two-language pairs', (file) => {
 Run: `npx vitest run tests/visitor-strings.test.ts`
 Expected: FAIL for `error.tsx` and `not-found.tsx` only (they still hold inline Arabic; Tasks 5–7 cleared the rest). The home recovery text in `page.tsx` is English-only, so it passes the guard but is still translated in Step 4.
 
-- [ ] **Step 2: `error.tsx`**
+- [x] **Step 2: `error.tsx`**
 
 ```tsx
 'use client';
@@ -937,7 +937,7 @@ export default function ErrorPage({ reset }: { reset: () => void }) {
 }
 ```
 
-- [ ] **Step 3: `not-found.tsx`**
+- [x] **Step 3: `not-found.tsx`**
 
 ```tsx
 'use client';
@@ -960,11 +960,11 @@ export default function NotFound() {
 }
 ```
 
-- [ ] **Step 4: Home recovery (`app/[lang]/page.tsx`)**
+- [x] **Step 4: Home recovery (`app/[lang]/page.tsx`)**
 
 `const t = await getTranslation(lang);` → `const [t, tv] = await Promise.all([getTranslation(lang), getTranslation(lang, 'visitor')]);`, then in the recovery `<main>`: `The atelier is getting ready.` → `{tv('recovery.atelierNotReady')}`, `Start the local gallery API, then refresh this page.` → `{tv('recovery.startApi')}`, `Try again` → `{tv('recovery.tryAgain')}`.
 
-- [ ] **Step 5: Run and commit**
+- [x] **Step 5: Run and commit**
 
 Run: `npx vitest run tests/visitor-strings.test.ts && npm run typecheck && npm run lint && npm test`
 Expected: PASS.
@@ -980,7 +980,7 @@ git commit -m "Translate error, 404 and recovery pages and guard against inline 
 
 **Files:** Create `scripts/verify-arabic.mjs`. Modify root `package.json`
 
-- [ ] **Step 1: The check**
+- [x] **Step 1: The check**
 
 `scripts/verify-arabic.mjs`:
 
@@ -1049,7 +1049,7 @@ git add scripts/verify-arabic.mjs package.json
 git commit -m "Verify the Arabic screens and language switch in a browser"
 ```
 
-- [ ] **Step 2: Build and run in a throwaway worktree**
+- [x] **Step 2: Build and run in a throwaway worktree**
 
 Leave the owner's servers on 3000 and 3004 alone. Build the branch in `<scratchpad>/wt-visitor` as in Phase 2 (`git worktree add --detach`, `npm ci`, `npm run build -w @amal/web`), start `npx next start --hostname 127.0.0.1 --port 3005` there, then from the main checkout:
 
@@ -1062,11 +1062,11 @@ GALLERY_VERIFY_URL=http://127.0.0.1:3005 npm run verify:touch
 
 Expected: all pass. `verify:touch` proves the English screens still respond to their English names.
 
-- [ ] **Step 3: Screenshots for the owner**
+- [x] **Step 3: Screenshots for the owner**
 
 With Playwright, save to the scratchpad: `/ar/catalog` and `/en/catalog` at 1440 × 900 and 390 × 844, `/ar/gallery/<slug>` at 1440 × 900, and the open 3D menu on `/ar?room=gallery` at 1440 × 900. Look at each one: the switch must sit cleanly in the header and menu footer in both directions. Right-to-left layout faults beyond the switch go to Phase 5, not this branch.
 
-- [ ] **Step 4: Clean up**
+- [x] **Step 4: Clean up**
 
 Stop the 3005 server after confirming its command line points into the worktree, then `git worktree remove --force` and `git worktree prune`.
 
@@ -1076,12 +1076,12 @@ Stop the 3005 server after confirming its command line points into the worktree,
 
 **Files:** Modify `docs/HANDOFF.md`, `docs/SETUP.md`, this plan
 
-- [ ] **Step 1: Docs**
+- [x] **Step 1: Docs**
 
 - `docs/SETUP.md` "Checks": add `npm run verify:arabic`.
 - `docs/HANDOFF.md`: add an `i18n-visitor-strings` row (Awaiting review). Set suggested task 1 to "Phase 4 of docs/superpowers/plans/2026-12-05-i18n-seo.md: Arabic fields in the artwork editor, artist-space strings. Write its detailed plan first."
 
-- [ ] **Step 2: Final checks, tick boxes, commit**
+- [x] **Step 2: Final checks, tick boxes, commit**
 
 Run: `npm run lint && npm run typecheck && npm test`
 Expected: all pass.
@@ -1123,3 +1123,11 @@ Report to the owner: what changed, checks and results, screenshots, the Arabic s
   - API error messages stay in English.
   - The canvas wall plaque, number formats and arrow direction wait for Phase 5.
   - The artist space waits for Phase 4.
+
+## Phase 3 execution notes (6 December 2026)
+
+- All tasks done on `i18n-visitor-strings`, one commit each. Lint, typecheck and 74 unit tests pass.
+- Clean build in a throwaway worktree on port 3005, owner's servers untouched: `verify:arabic` (6 checks), `verify:locale` (with detection and cookie checks), `verify:seo` and `verify:touch` (7 checks) pass.
+- `verify:visitor` and `verify:journey` stop at the same step on this build and on the owner's unchanged build on port 3000 (pre-existing: they wait for `a-rose-in-the-quiet` placements that the current data does not produce).
+- **Beyond the plan:** `verify:arabic` found that on `/ar` the floating "Artist login" link covered the 3D Menu button. The gallery header mirrors in right-to-left, but the link was pinned to the physical left. `styles/exhibition/artist-entry-5.css` now uses logical insets (`inset-block`, `inset-inline`), so English is pixel-identical and Arabic puts the link on the right. This existed since Phase 1; the switch made it reachable.
+- Seen in screenshots and left for Phase 5: back and next arrows point the English way in Arabic; Arabic interface text renders small; the 3D menu footer is 4 px taller because Arabic glyphs are taller ("Music off" already sat lower than the other footer links before this phase). Left for Phase 4: "Artist login" and the artist space.

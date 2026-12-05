@@ -27,11 +27,12 @@ These override the older roadmap where they differ.
 | `remove-flower-glyph` | Merged | Removed the flower glyph that read as a React logo from the admin, its CSS, and the lucide flower placeholder. Favicon is a temporary typographic "A." until Codex supplies an icon. |
 | `admin-readable-text` | Merged | One stylesheet, `styles/globals/admin-type.css`, sets a 12 / 13 / 15 / 16 px scale for the artist space only. Inputs are 16 px so iPhone Safari doesn't zoom. Room Studio's floor-plan diagram labels were left as they are. |
 | `i18n-foundation` | Merged and pushed | Phase 1 of the bilingual plan. Pages live under `app/[lang]` (`/en`, `/ar`); `proxy.ts` redirects unprefixed URLs; i18next is wired into the root layout and `useLanguage()` (which now also returns `href()`). No visible change in English. `verify:visitor` and `verify:journey` fail at the same step on the unchanged build too (pre-existing). |
-| `seo-metadata` | Awaiting review | Phase 2. Translated titles and descriptions, canonical and hreflang links, share previews with the painting, schema.org data (price offer for real works only), `sitemap.xml`, `robots.txt`. One run-time switch, `SITE_INDEXABLE`, off by default; sample studies are never listed or offered. Checked with `npm run verify:seo` on a clean build in both switch states. |
+| `seo-metadata` | Merged and pushed | Phase 2. Translated titles and descriptions, canonical and hreflang links, share previews with the painting, schema.org data (price offer for real works only), `sitemap.xml`, `robots.txt`. One run-time switch, `SITE_INDEXABLE`, off by default; sample studies are never listed or offered. Checked with `npm run verify:seo` on a clean build in both switch states. |
+| `i18n-visitor-strings` | Awaiting review | Phase 3. Visitor words live in `i18n/locales/{en,ar}/visitor.json` with typed keys; English is unchanged word for word. Arabic uses neutral forms (owner to review). Language switch in the catalog header, artwork page and 3D menu; the proxy remembers the language in `NEXT_LOCALE` and follows `Accept-Language` on a first visit. Also fixed: in Arabic the floating artist link covered the mirrored 3D Menu button. `verify:arabic`, `verify:locale`, `verify:seo` and `verify:touch` pass on a clean build. |
 
 ## Suggested next tasks
 
-1. Bilingual site and SEO: Phase 3 (visitor strings into i18next, language switch, Arabic wording review) of docs/superpowers/plans/2026-12-05-i18n-seo.md. Write its detailed plan first.
+1. Bilingual site and SEO: Phase 4 (Arabic fields in the artwork editor, artist-space strings) of docs/superpowers/plans/2026-12-05-i18n-seo.md. Write its detailed plan first.
 2. Daily notes: data model, sequence logic and owner API, then the envelope animation.
 3. Birthday letter reveal with a private preview.
 4. Reveal preset library.
