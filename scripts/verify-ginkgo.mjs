@@ -20,7 +20,7 @@ try {
     const leaf = page.locator('#menu-work-the-way-leaves-listen');
     const selectLeaf = () => touch ? leaf.tap() : leaf.hover();
     await selectLeaf();
-    const preview = page.locator('.ginkgo-preview');
+    const preview = page.locator('.paper-preview[data-motif="leaf"]');
     const start = await preview.locator('animate').evaluate(animation => {
       const svg = animation.ownerSVGElement;
       svg.pauseAnimations();
@@ -35,7 +35,7 @@ try {
       const pixels = await sharp(shot).greyscale().raw().toBuffer();
       coverage.push(pixels.reduce((sum, value) => sum + Number(value > 65), 0)/pixels.length);
     }
-    assert(coverage[0] < .02 && coverage[1] > .02 && coverage[2] > coverage[1]+.15 && coverage[3] > .96,
+    assert(coverage[0] < .02 && coverage[1] > .02 && coverage[2] > coverage[1]+.15 && coverage[3] > .85 && coverage[3] < .96,
       'Expected increasing ink coverage, measured '+coverage.join(', '));
     await page.emulateMedia({reducedMotion:'reduce'});
     const rose = page.locator('#menu-work-a-rose-in-the-quiet');
@@ -43,7 +43,7 @@ try {
     await preview.waitFor({state:'detached'});
     await selectLeaf();
     await preview.waitFor();
-    await preview.locator('mask').waitFor({state:'detached'});
+    await preview.locator('animate').waitFor({state:'detached'});
     await page.emulateMedia({reducedMotion:'no-preference'});
     if (touch) await rose.tap(); else await rose.hover();
     await preview.waitFor({state:'detached'});

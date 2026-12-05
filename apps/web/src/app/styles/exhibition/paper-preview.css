@@ -1,0 +1,69 @@
+.ink-menu {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100dvh;
+}
+.ink-menu .site-header {
+  min-height: 0;
+  padding: max(4px, env(safe-area-inset-top)) 4% 0;
+}
+.ink-menu .site-header .text-link { min-height: 44px; }
+.ink-menu .menu-content {
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  padding: 10px 4% 4px;
+}
+.ink-menu .menu-works {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+  padding-inline-start: 12px;
+}
+.ink-menu .menu-works ol { overflow-y: auto; min-height: 0; padding-top: 8px; }
+.ink-menu .ink-preview {
+  display: grid;
+  grid-template-rows: minmax(0,1fr) auto;
+  grid-template-columns: minmax(0,1fr);
+  align-self: stretch;
+  min-height: 0;
+  height: auto;
+}
+.preview-stage {
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  container-type: size;
+}
+.paper-preview {
+  display: block;
+  width: min(100cqw, calc(100cqh * var(--paper-ratio)));
+  height: auto;
+}
+.ink-preview .preview-label { margin: 0; }
+.ink-preview .preview-label h2 { margin: 2px auto; }
+.ink-preview .preview-label button { min-height: 44px; }
+.ink-menu .menu-footer { padding: 2px 4% max(4px, env(safe-area-inset-bottom)); }
+.ink-menu .menu-footer > div { flex-wrap: wrap; gap: 4px 16px; }
+.paper-impact { animation: paper-impact .72s both; }
+@keyframes paper-impact {
+  0% { opacity: 0; transform: translateY(-61px) scale(.6,.7); }
+  18% { opacity: 1; animation-timing-function: ease-in; }
+  68% { opacity: 1; transform: translateY(0) scale(.72,1.6); }
+  80% { opacity: .85; transform: scale(1.95,.55); }
+  100% { opacity: 0; transform: scale(2.6,.45); }
+}
+@media (max-width:680px) {
+  .ink-menu .menu-content {
+    grid-template-rows: minmax(0, min(32dvh, 215px)) minmax(0,1fr);
+    gap: 6px 14px;
+  }
+}
+@media (max-height:460px) and (min-aspect-ratio: 5/4) {
+  .ink-menu .menu-content { grid-template: minmax(0,1fr) / .7fr 1fr 1.6fr; }
+  .ink-menu .ink-preview { grid-column: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .paper-art { mask: none; }
+  .paper-impact { display: none; }
+}

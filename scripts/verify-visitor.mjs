@@ -131,8 +131,8 @@ try {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto(base + '/?room=gallery', { waitUntil: 'networkidle' });
   await page.getByRole('button', { name: 'Menu', exact: true }).click();
-  const duration = await page.locator('.ink-tide').evaluate((el) => getComputedStyle(el).animationDuration);
-  assert(Number.parseFloat(duration) < 0.001);
+  await page.locator('.paper-preview').waitFor();
+  await page.locator('.paper-preview animate').waitFor({state:'detached'});
   await page.keyboard.press('Escape');
   await page.emulateMedia({ reducedMotion: 'no-preference' });
   check('Reduced motion removes mask animation and camera easing');

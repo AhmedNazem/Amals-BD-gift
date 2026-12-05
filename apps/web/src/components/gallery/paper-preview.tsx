@@ -1,9 +1,17 @@
 'use client';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import type { Artwork } from '@amal/shared';
 
-export function GinkgoPreview({ art, alt }: { art: Artwork; alt: string }) {
+const motifs = {
+  leaf: { map: 'ginkgo', x: 50, y: 61 },
+  rose: { map: 'rose', x: 55, y: 26 },
+  music: { map: 'nocturne', x: 58, y: 55 },
+} as const;
+
+export function PaperPreview({ art, alt }: { art: Artwork; alt: string }) {
   const id = useId();
+  const motif = motifs[art.motif];
+  const ratio = art.image.width / art.image.height;
   const sweep = useRef<SVGAnimateElement>(null);
   const [ready, setReady] = useState(false);
   const [finished, setFinished] = useState(false);
@@ -24,7 +32,14 @@ export function GinkgoPreview({ art, alt }: { art: Artwork; alt: string }) {
     return () => animation.removeEventListener('endEvent', finish);
   }, [ready, finished]);
   return (
-    <svg className="ginkgo-preview" viewBox="0 0 100 100" role="img" aria-label={alt}>
+    <svg className="paper-preview" data-motif={art.motif} role="img" aria-label={alt}
+      style={{ '--paper-ratio': ratio, aspectRatio: ratio } as CSSProperties}
+      viewBox="0 0 100 100" preserveAspectRatio="none">
+      <defs>
+        <mask id={id + '-deckle'} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
+          <image href="/reveals/deckle.png" width="100" height="100"/>
+        </mask>
+      </defs>
       {!finished && <defs>
         <filter id={id + '-wash'} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
           <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>
@@ -36,14 +51,16 @@ export function GinkgoPreview({ art, alt }: { art: Artwork; alt: string }) {
           </feComponentTransfer>
         </filter>
         <mask id={id + '-ink'} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-          <image href="/reveals/ginkgo-arrival.png" width="100" height="100"
+          <image href={`/reveals/${motif.map}-arrival.png`} width="100" height="100"
             filter={`url(#${id}-wash)`} onLoad={() => setReady(true)} onError={() => setFinished(true)}/>
         </mask>
       </defs>}
-      <image className="ginkgo-paper" href={art.image.detail} width="100" height="100"
-        preserveAspectRatio="xMidYMid meet" mask={finished ? undefined : `url(#${id}-ink)`}/>
-      {ready && !finished && <g className="ginkgo-impact" aria-hidden="true">
-        <ellipse cx="50" cy="61" rx=".55" ry=".77" fill="#d7cbb3"/>
+      <g mask={`url(#${id}-deckle)`}>
+      <image className="paper-art" href={art.image.detail} width="100" height="100"
+        preserveAspectRatio="none" mask={finished ? undefined : `url(#${id}-ink)`}/>
+      </g>
+      {ready && !finished && <g style={{ transformOrigin: `${motif.x}px ${motif.y}px` }} className="paper-impact" aria-hidden="true">
+        <ellipse cx={motif.x} cy={motif.y} rx=".55" ry=".77" fill="#d7cbb3"/>
       </g>}
     </svg>
   );
