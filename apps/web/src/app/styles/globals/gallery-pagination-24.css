@@ -41,12 +41,6 @@
     text-align: end;
     line-height: 1.9;
   }
-  .entrance-flower {
-    position: absolute;
-    top: 20%;
-    right: 12%;
-    width: 65px;
-  }
   .menu-content {
     display: grid;
     grid-template-columns: 1fr;

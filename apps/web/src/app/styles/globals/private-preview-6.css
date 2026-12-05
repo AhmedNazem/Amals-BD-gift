@@ -95,13 +95,6 @@
   border: 1px solid #e0dbe5;
   box-shadow: 0 15px 55px #3a2a4b06;
 }
-.letter-paper > svg {
-  position: absolute;
-  width: 65px;
-  top: 45px;
-  inset-inline-end: 9%;
-  color: var(--rose);
-}
 .letter-paper > .eyebrow {
   font-size: 7px;
   color: var(--muted);

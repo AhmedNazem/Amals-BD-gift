@@ -45,10 +45,6 @@
   gap: 20px;
   font-size: 12px;
 }
-.admin-loading > svg {
-  width: 40px;
-  color: var(--rose);
-}
 .mfa-enrollment {
   display: flex;
   flex-direction: column;

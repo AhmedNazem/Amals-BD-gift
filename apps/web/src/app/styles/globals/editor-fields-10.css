@@ -58,11 +58,6 @@
     font-size: 48px;
     margin: 35px 0;
   }
-  .letter-paper > svg {
-    width: 48px;
-    top: 33px;
-    inset-inline-end: 6%;
-  }
   .letter-paper > .eyebrow {
     font-size: 6px;
   }

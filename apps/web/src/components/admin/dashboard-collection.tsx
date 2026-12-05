@@ -1,6 +1,5 @@
 'use client';
 import { Plus, LockKeyhole } from 'lucide-react';
-import { Flower } from '../brand';
 import { CollectionRow, type CollectionRowActions } from './collection-row';
 import type { AdminArtwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
@@ -59,7 +58,6 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
       </div>
       {!works.length && (
         <div className="empty-state">
-          <Flower />
           <h2>{t('Your first work belongs here.', 'مكان عملكِ الأول هنا.')}</h2>
           <button className="button outline" onClick={() => setEditor('new')}>
             {t('Add your first painting', 'أضيفي لوحتكِ الأولى')}

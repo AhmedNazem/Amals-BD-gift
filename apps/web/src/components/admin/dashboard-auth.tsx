@@ -1,7 +1,7 @@
 'use client';
 import Link from 'next/link';
 import { ArrowUpRight, LogOut } from 'lucide-react';
-import { Wordmark, Flower } from '../brand';
+import { Wordmark } from '../brand';
 import { ArtistLogin } from './login';
 import type { Owner } from './dashboard-types';
 import { useLanguage } from '@/lib/i18n';
@@ -29,7 +29,6 @@ export function DashboardAuth({owner, checking, load, signOut}: {
       <main className="admin-auth-page">
         {heading}
         <div className="admin-loading" role="status">
-          <Flower />
           {t('Opening the artist’s space…', 'جارٍ فتح مساحة الفنانة…')}
         </div>
       </main>
@@ -40,7 +39,6 @@ export function DashboardAuth({owner, checking, load, signOut}: {
         {heading}
         <div className="auth-composition">
           <div className="auth-art">
-            <Flower />
             <span className="eyebrow">
               {t('A SMALL SPACE. ENDLESS POSSIBILITIES.', 'مساحة صغيرة. احتمالات لا تنتهي.')}
             </span>
@@ -67,7 +65,6 @@ export function DashboardAuth({owner, checking, load, signOut}: {
         {heading}
         <div className="auth-composition">
           <div className="auth-art">
-            <Flower />
             <p>
               {t('Yours to', 'مساحة')}
               <br />

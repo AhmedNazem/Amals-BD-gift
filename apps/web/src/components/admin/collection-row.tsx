@@ -1,5 +1,5 @@
 'use client';
-import { ArrowUpRight, ArrowUp, ArrowDown, Pencil, Eye, Trash2, Flower2 } from 'lucide-react';
+import { ArrowUpRight, ArrowUp, ArrowDown, Pencil, Eye, Trash2, ImagePlus } from 'lucide-react';
 import type { AdminArtwork } from '@amal/shared';
 import { useLanguage, money } from '@/lib/i18n';
 
@@ -33,7 +33,7 @@ export function CollectionRow({a, i, count, busy, actions}: {
             <img src={a.image.thumbnail} alt={a.alt} />
           </>
         ) : (
-          <Flower2 size={24} />
+          <ImagePlus size={24} aria-hidden="true" />
         )}
       </button>
       <div className="admin-artwork-info">

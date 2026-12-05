@@ -110,14 +110,6 @@
   justify-content: center;
   animation: fade-in 0.15s;
 }
-.entrance-flower {
-  width: 95px;
-  opacity: 0.32;
-}
-.entrance-flower svg {
-  width: 100%;
-  animation: slow-turn 35s linear infinite;
-}
 .entrance-bottom {
   position: absolute;
   bottom: 14%;

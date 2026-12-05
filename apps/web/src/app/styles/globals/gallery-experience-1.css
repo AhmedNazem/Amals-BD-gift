@@ -75,11 +75,6 @@
   padding: 60px 12% 80px 0;
   border-inline-end: 1px solid var(--line);
 }
-.auth-art > svg {
-  width: 110px;
-  color: var(--rose);
-  margin-bottom: 20px;
-}
 .auth-art > p {
   font-family: var(--display);
   font-size: clamp(50px, 6vw, 90px);

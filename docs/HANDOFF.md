@@ -1,0 +1,36 @@
+# Session handoff
+
+Read this first when resuming work (Claude Code, Codex or any other agent). Update it at the end of every task.
+
+## Working agreement
+
+- One small task per branch. Commit when the task is done, then stop for the owner's review. Only the owner merges to `main`.
+- Do not restyle or refactor existing work outside the task.
+- New images and visual assets are produced by Codex. Code-drawn placeholders are marked as such below.
+
+## Decisions, 5 December 2026
+
+These override the older roadmap where they differ.
+
+- **Daily notes.** A set of 30 notes. Each day the artist opens her dashboard she receives the next note in sequence; a day without a visit does not use up a note. Presented as an animated envelope that opens to a signed letter. It should feel like a gift, never like an advertisement.
+- **Birthday letter.** Appears only on 30 November 2027, once, as a spectacular reveal. It cannot be reopened afterwards. Needs a private preview path so the creator can review it before then.
+- **Painting reveals.** 20–30 reveal animations at the quality of the existing rose, ginkgo and nocturne reveals.
+- **Languages.** Prepare Arabic and English with i18next, with SEO as the priority (locale URLs, hreflang, translated metadata). The old `t(english, arabic)` strings are still in the code; `lib/i18n.tsx` currently forces English.
+- **Dark mode.** Deferred. Later it should add 3D objects such as candles and reflective lights.
+- **Room Studio.** Leave unchanged for now; a larger rework comes later.
+- **Design references.** `wow-frontend` skill, MengTo/Skills, INSANE0777/awwwards-website-skill, freshtechbro/claudedesignskills, lottiefiles/motion-design-skill, frankxai/awesome-motion-design-agent-skills.
+
+## Task log
+
+| Branch | Status | Summary |
+| --- | --- | --- |
+| `remove-flower-glyph` | Awaiting review | Removed the flower glyph that read as a React logo from the admin, its CSS, and the lucide flower placeholder. Favicon is a temporary typographic "A." until Codex supplies an icon. |
+
+## Suggested next tasks
+
+1. Readable admin text sizes (many labels are 6–10 px).
+2. i18n foundation: locale routing, i18next, metadata and hreflang, English only at first.
+3. Daily notes: data model, sequence logic and owner API, then the envelope animation.
+4. Birthday letter reveal with a private preview.
+5. Reveal preset library.
+6. Admin dashboard structure and motion.

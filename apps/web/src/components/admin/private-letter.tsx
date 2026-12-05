@@ -3,7 +3,6 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Check, LockKeyhole, Pencil } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
-import { Flower } from '../brand';
 
 export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
   const { t, lang } = useLanguage();
@@ -48,7 +47,6 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
       {letter ? (
         <>
           <div className="letter-paper">
-            <Flower />
             <span className="eyebrow">{t('NOVEMBER 30, 2026', '٣٠ نوفمبر ٢٠٢٦')}</span>
             <h1>
               {t('A little note,', 'رسالة صغيرة،')}

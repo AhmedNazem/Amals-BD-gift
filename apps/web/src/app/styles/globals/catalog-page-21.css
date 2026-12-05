@@ -73,11 +73,6 @@
     opacity: 1;
   }
 }
-@keyframes slow-turn {
-  to {
-    transform: rotate(360deg);
-  }
-}
 @media (min-width: 1600px) {
   .room-note p {
     font-size: 26px;
