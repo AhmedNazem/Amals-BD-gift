@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'vitest';
+import type { Artwork } from '@amal/shared';
+import {
+  artworkStructuredData,
+  collectionStructuredData,
+  serializeJsonLd,
+  siteStructuredData,
+} from '../apps/web/src/lib/structured-data';
+
+const site = 'https://amal.art';
+
+function artwork(overrides: Partial<Artwork> = {}): Artwork {
+  return {
+    id: '1',
+    slug: 'a-rose',
+    title: 'A rose',
+    titleAr: 'وردة',
+    alt: 'A rose drawing',
+    altAr: 'رسم وردة',
+    description: 'Graphite rose.',
+    descriptionAr: '',
+    medium: 'Graphite',
+    mediumAr: 'رصاص',
+    dimensions: '30 × 40 cm',
+    price: '180',
+    currency: 'USD',
+    order: 0,
+    motif: 'rose',
+    sample: false,
+    image: { id: 'i', width: 1000, height: 1400, thumbnail: '/t', texture: '/x', detail: '/api/v1/media/i/detail' },
+    ...overrides,
+  };
+}
+
+describe('serializeJsonLd', () => {
+  it('escapes < so data cannot close the script tag', () => {
+    expect(serializeJsonLd({ name: '</script><b>' })).toBe('{"name":"\\u003c/script>\\u003cb>"}');
+  });
+});
+
+describe('artworkStructuredData', () => {
+  it('offers a real work for sale at its page URL', () => {
+    const data = artworkStructuredData(artwork(), 'en', site, 'Amal');
+    expect(data['@type']).toEqual(['VisualArtwork', 'Product']);
+    expect(data.url).toBe('https://amal.art/en/gallery/a-rose');
+    expect(data.image).toBe('https://amal.art/api/v1/media/i/detail');
+    expect(data.offers).toEqual({
+      '@type': 'Offer',
+      url: 'https://amal.art/en/gallery/a-rose',
+      price: '180',
+      priceCurrency: 'USD',
+      availability: 'https://schema.org/InStock',
+    });
+    expect(data.creator).toEqual({ '@type': 'Person', '@id': 'https://amal.art/#artist', name: 'Amal' });
+  });
+  it('never offers a sample study', () => {
+    const data = artworkStructuredData(artwork({ sample: true }), 'en', site, 'Amal');
+    expect(data['@type']).toBe('VisualArtwork');
+    expect(data.offers).toBeUndefined();
+  });
+  it('uses Arabic fields with English fallback', () => {
+    const data = artworkStructuredData(artwork(), 'ar', site, 'أمل');
+    expect(data.name).toBe('وردة');
+    expect(data.artMedium).toBe('رصاص');
+    expect(data.description).toBe('Graphite rose.');
+    expect(data.url).toBe('https://amal.art/ar/gallery/a-rose');
+  });
+});
+
+describe('collectionStructuredData', () => {
+  it('lists works in order with localized URLs', () => {
+    const works = [artwork(), artwork({ slug: 'b', title: 'B', titleAr: '' })];
+    const data = collectionStructuredData(works, 'ar', site, 'المجموعة');
+    expect(data.url).toBe('https://amal.art/ar/catalog');
+    expect(data.mainEntity.itemListElement).toEqual([
+      { '@type': 'ListItem', position: 1, url: 'https://amal.art/ar/gallery/a-rose', name: 'وردة' },
+      { '@type': 'ListItem', position: 2, url: 'https://amal.art/ar/gallery/b', name: 'B' },
+    ]);
+  });
+});
+
+describe('siteStructuredData', () => {
+  it('names the site and the artist', () => {
+    expect(siteStructuredData('en', site, 'Amal', 'Amal')['@graph']).toEqual([
+      { '@type': 'WebSite', '@id': 'https://amal.art/#website', url: 'https://amal.art/en', name: 'Amal', inLanguage: 'en' },
+      { '@type': 'Person', '@id': 'https://amal.art/#artist', name: 'Amal', url: 'https://amal.art/en' },
+    ]);
+  });
+});
