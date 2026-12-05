@@ -3,6 +3,7 @@ import { useState, type FormEvent } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
+import { ArabicField } from './arabic-field';
 import type { GallerySettings } from '@amal/shared';
 
 export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySettings; onSaved: () => void }) {
@@ -23,7 +24,7 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
       await request('settings', 'PATCH', form);
       onSaved();
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Please try again.');
+      setError(err instanceof Error ? err.message : t('Please try again.', 'حاولي مرة أخرى.'));
     }
     setBusy(false);
   };
@@ -50,6 +51,7 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
                   onChange={(e) => setForm({ ...form, title: e.target.value })}
                 />
               </label>
+              <ArabicField label={t('Exhibition title · Arabic', 'اسم المعرض · عربي')} value={form.titleAr} onChange={(v) => setForm({ ...form, titleAr: v })} maxLength={200} />
             </div>
             <label>
               {t('Artist statement', 'نبذة الفنانة · إنجليزي')}
@@ -59,6 +61,7 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
                 onChange={(e) => setForm({ ...form, statement: e.target.value })}
               />
             </label>
+            <ArabicField multiline label={t('Artist statement · Arabic', 'نبذة الفنانة · عربي')} value={form.statementAr} onChange={(v) => setForm({ ...form, statementAr: v })} maxLength={3000} />
           </div>
         </div>
         <div className="settings-section">
@@ -75,7 +78,7 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
               {t('Email', 'البريد الإلكتروني')}
               <input
                 type="email"
-                placeholder="Your preferred enquiry email"
+                placeholder={t('Your preferred enquiry email', 'بريدكِ المفضّل للاستفسارات')}
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
               />
