@@ -29,7 +29,7 @@ These override the older roadmap where they differ.
 
 ## Suggested next tasks
 
-1. i18n foundation: locale routing, i18next, metadata and hreflang, English only at first.
+1. Bilingual site and SEO: follow docs/superpowers/plans/2026-12-05-i18n-seo.md, Phase 1 first (branch `i18n-foundation`).
 2. Daily notes: data model, sequence logic and owner API, then the envelope animation.
 3. Birthday letter reveal with a private preview.
 4. Reveal preset library.
