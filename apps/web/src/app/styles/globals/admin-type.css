@@ -1,0 +1,126 @@
+/*
+ * Readable type scale for the artist space (sign-in, dashboard, editor, letter).
+ * Loaded last and scoped to the admin roots, so the visitor gallery is unchanged.
+ * Each rule gains one class of specificity over the older per-file sizes, at every width.
+ */
+.admin-shell,
+.admin-auth-page {
+  --admin-micro: 12px;
+  --admin-small: 13px;
+  --admin-ui: 15px;
+  --admin-body: 16px;
+  font-size: var(--admin-ui);
+}
+:is(.admin-shell, .admin-auth-page) :where(button, select, input, textarea) {
+  font-size: inherit;
+}
+
+/* Labels set in capitals, counts and states */
+:is(.admin-shell, .admin-auth-page) :is(
+    .eyebrow,
+    .letter-private-label,
+    .row-number,
+    .publication-status,
+    .publication-status em,
+    .admin-list-heading nav > button span
+  ) {
+  font-size: var(--admin-micro);
+}
+
+/* Secondary information */
+:is(.admin-shell, .admin-auth-page) :is(
+    .signed-in-email,
+    .admin-topbar > span:last-child,
+    .admin-list-heading > span,
+    .admin-collection-note,
+    .admin-artwork-info > p,
+    .login-note,
+    .auth-footer,
+    .fine-print,
+    .upload-progress > p,
+    .settings-section > span,
+    .letter-admin > footer > span,
+    .artist-inbox small
+  ) {
+  font-size: var(--admin-small);
+}
+
+/* Controls, navigation and form labels */
+:is(.admin-shell, .admin-auth-page) :is(
+    .admin-topbar,
+    .admin-loading,
+    .admin-sidebar nav button,
+    .text-link,
+    .button,
+    .admin-list-heading nav > button,
+    .publication-button,
+    .admin-price,
+    .admin-message,
+    .admin-message > button,
+    .upload-surface > span,
+    .letter-admin > footer > button,
+    .artist-inbox button,
+    .mfa-enrollment details,
+    .form-error,
+    .artist-login label,
+    .editor-fields label,
+    .settings-form label,
+    .letter-paper label,
+    .studio-fields label
+  ) {
+  font-size: var(--admin-ui);
+}
+
+/* Reading text and anything typed. 16px also stops iPhone Safari zooming on focus. */
+:is(.admin-shell, .admin-auth-page) :is(
+    .section-heading p:not(.eyebrow),
+    .login-description,
+    .settings-section > div > p,
+    .upload-surface p,
+    .confirmation > p:not(.eyebrow),
+    .room-studio p,
+    .artist-inbox p,
+    .artist-inbox blockquote,
+    .artist-login input,
+    .editor-fields :is(input, select, textarea),
+    .settings-form :is(input, select, textarea),
+    .letter-paper :is(input, textarea),
+    .studio-fields select
+  ) {
+  font-size: var(--admin-body);
+}
+:is(.admin-shell, .admin-auth-page) .letter-body {
+  font-size: 17px;
+  line-height: 1.9;
+}
+:is(.admin-shell, .admin-auth-page) .section-heading p:not(.eyebrow) {
+  max-width: 46ch;
+  line-height: 1.6;
+}
+
+@media (max-width: 767px) {
+  /* Bottom tab bar: five tabs share the width, so labels may wrap to two lines. */
+  .admin-shell .admin-sidebar nav button {
+    font-size: var(--admin-micro);
+    line-height: 1.2;
+    gap: 5px;
+    overflow-wrap: anywhere;
+  }
+  /* Sign out stays an icon-only control on phones. */
+  .admin-shell .sidebar-bottom .text-link {
+    font-size: 0;
+  }
+  .admin-shell .section-heading p:not(.eyebrow) {
+    max-width: 30ch;
+  }
+  .admin-shell .admin-topbar {
+    font-size: var(--admin-small);
+  }
+  .admin-shell .admin-topbar > span:last-child {
+    font-size: var(--admin-micro);
+    white-space: nowrap;
+  }
+  .admin-shell .editor-page > .section-heading .text-link {
+    font-size: var(--admin-ui);
+  }
+}

@@ -24,13 +24,13 @@ These override the older roadmap where they differ.
 
 | Branch | Status | Summary |
 | --- | --- | --- |
-| `remove-flower-glyph` | Awaiting review | Removed the flower glyph that read as a React logo from the admin, its CSS, and the lucide flower placeholder. Favicon is a temporary typographic "A." until Codex supplies an icon. |
+| `remove-flower-glyph` | Merged | Removed the flower glyph that read as a React logo from the admin, its CSS, and the lucide flower placeholder. Favicon is a temporary typographic "A." until Codex supplies an icon. |
+| `admin-readable-text` | Awaiting review | One stylesheet, `styles/globals/admin-type.css`, sets a 12 / 13 / 15 / 16 px scale for the artist space only. Inputs are 16 px so iPhone Safari doesn't zoom. Room Studio's floor-plan diagram labels were left as they are. |
 
 ## Suggested next tasks
 
-1. Readable admin text sizes (many labels are 6–10 px).
-2. i18n foundation: locale routing, i18next, metadata and hreflang, English only at first.
-3. Daily notes: data model, sequence logic and owner API, then the envelope animation.
-4. Birthday letter reveal with a private preview.
-5. Reveal preset library.
-6. Admin dashboard structure and motion.
+1. i18n foundation: locale routing, i18next, metadata and hreflang, English only at first.
+2. Daily notes: data model, sequence logic and owner API, then the envelope animation.
+3. Birthday letter reveal with a private preview.
+4. Reveal preset library.
+5. Admin dashboard structure and motion.
