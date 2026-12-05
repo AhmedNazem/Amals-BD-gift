@@ -28,6 +28,7 @@
     "verify:visitor": "node scripts/verify-visitor.mjs",
     "verify:journey": "node scripts/verify-journey.mjs",
     "verify:locale": "node scripts/verify-locale.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs",
     "verify:touch": "node scripts/verify-touch.mjs",
     "format": "prettier --write \"apps/web/src/**/*.{ts,tsx,css}\" \"apps/api/src/**/*.ts\" \"packages/shared/src/**/*.ts\" \"tests/**/*.ts\" \"scripts/*.mjs\""
   },
