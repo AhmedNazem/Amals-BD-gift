@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, ArrowLeft, ArrowRight, X } from 'lucide-react';
 import type { Artwork, GallerySettings } from '@amal/shared';
 import { CustomerEnquiry } from './customer-enquiry';
+import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { Enquiry } from './artwork-enquiry';
 import { ArtworkInspection } from './artwork-inspection';
@@ -19,7 +20,8 @@ export type ArtworkDetailProps = {
 
 export function ArtworkDetail(props: ArtworkDetailProps) {
   const { art, settings, onClose, onNeighbor, neighbors, preview = false, overlay = false } = props;
-  const { lang, t, href } = useLanguage();
+  const { lang, href } = useLanguage();
+  const { t } = useTranslation('visitor');
   const title = lang === 'ar' && art.titleAr ? art.titleAr : art.title;
   if (overlay) return <ArtworkInspection {...props} />;
   return (
@@ -30,14 +32,14 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
             <button
               className="circle-button"
               onClick={onClose}
-              aria-label={t('Close painting', 'إغلاق اللوحة')}
+              aria-label={t('artwork.close')}
             >
               <X size={20} />
             </button>
           ) : (
             <Link className="text-link" href={href('/catalog')}>
               <ArrowLeft size={16} />
-              {t('Collection', 'الأعمال')}
+              {t('nav.collection')}
             </Link>
           )}
         </div>
@@ -52,13 +54,13 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
           fetchPriority="high"
         />
         <div className="art-caption">
-          <span>{t('AMAL / SELECTED WORK', 'أمل / أعمال مختارة')}</span>
+          <span>{t('artwork.caption')}</span>
           <span>{art.dimensions}</span>
         </div>
       </div>
       <div className="detail-label">
         <span className="eyebrow">
-          {t('A CLOSER LOOK', 'نظرة أقرب')} <span className="small-flower">✳</span>
+          {t('artwork.closerLook')} <span className="small-flower">✳</span>
         </span>
         <h1 id="artwork-title">{title}</h1>
         <p className="art-medium">
@@ -76,28 +78,28 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
 
         {art.sample && (
           <p className="sample-note">
-            {t('Generated study · sample artwork and price', 'دراسة مولّدة · عمل وسعر تجريبيان')}
+            {t('artwork.sampleNote')}
           </p>
         )}
         <CustomerEnquiry key={art.id} art={art} preview={preview}/>{!preview && (settings.email||settings.whatsapp) && <Enquiry art={art} settings={settings}/> }
         {!overlay && (
           <Link className="text-link explore-link" href={href(`/?work=${art.slug}`)}>
-            {t('Find this work in the 3D gallery', 'شاهدي العمل في المعرض ثلاثي الأبعاد')}
+            {t('artwork.findIn3d')}
             <ArrowUpRight size={17} />
           </Link>
         )}
         {neighbors && (
-          <nav className="work-neighbors" aria-label={t('Adjacent artworks', 'الأعمال المجاورة')}>
+          <nav className="work-neighbors" aria-label={t('artwork.neighbors')}>
             {neighbors.previous ? (
               onNeighbor ? (
                 <button onClick={() => onNeighbor(neighbors.previous!.slug)}>
                   <ArrowLeft size={17} />
-                  {t('Previous work', 'العمل السابق')}
+                  {t('artwork.previous')}
                 </button>
               ) : (
                 <Link href={href(`/gallery/${neighbors.previous.slug}`)}>
                   <ArrowLeft size={17} />
-                  {t('Previous work', 'العمل السابق')}
+                  {t('artwork.previous')}
                 </Link>
               )
             ) : (
@@ -106,12 +108,12 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
             {neighbors.next &&
               (onNeighbor ? (
                 <button onClick={() => onNeighbor(neighbors.next!.slug)}>
-                  {t('Next work', 'العمل التالي')}
+                  {t('artwork.next')}
                   <ArrowRight size={17} />
                 </button>
               ) : (
                 <Link href={href(`/gallery/${neighbors.next.slug}`)}>
-                  {t('Next work', 'العمل التالي')}
+                  {t('artwork.next')}
                   <ArrowRight size={17} />
                 </Link>
               ))}

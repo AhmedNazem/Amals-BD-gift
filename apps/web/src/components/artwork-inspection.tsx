@@ -1,5 +1,8 @@
 'use client';
 import { useRef } from 'react';
+import { useTranslation } from 'react-i18next';
+import { useLanguage } from '@/lib/i18n';
+import { pick } from '@/lib/locale';
 import { useInspectionArtwork } from './use-inspection-artwork';
 import { CustomerEnquiry } from './customer-enquiry';
 import { Enquiry } from './artwork-enquiry';
@@ -7,11 +10,14 @@ import type { ArtworkDetailProps } from './artwork-detail';
 
 export function ArtworkInspection({ art: requested, settings, onClose, onNeighbor, neighbors, preview }: ArtworkDetailProps) {
   const { art, failed, imageFailed, loading } = useInspectionArtwork(requested);
+  const { lang } = useLanguage();
+  const { t } = useTranslation('visitor');
+  const title = pick(lang, art.title, art.titleAr);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   return (
       <article className="inspection" aria-labelledby="artwork-title">
-        <button className="inspection-close" onClick={onClose} aria-label="Close painting">
-          Close
+        <button className="inspection-close" onClick={onClose} aria-label={t('artwork.close')}>
+          {t('nav.close')}
         </button>
         <div
           key={art.id}
@@ -58,33 +64,33 @@ export function ArtworkInspection({ art: requested, settings, onClose, onNeighbo
             </defs>
           </svg>
           <figure className="mount">
-            {failed ? <p role="status">Image unavailable for {art.title}.</p> : <img
+            {failed ? <p role="status">{t('artwork.imageUnavailable', { title })}</p> : <img
               className="inspection-art"
               src={art.image.detail}
-              alt={art.alt}
+              alt={pick(lang, art.alt, art.altAr)}
               width={art.image.width}
               height={art.image.height}
               onError={imageFailed}
             />}
           </figure>
           <section className="museum-label">
-            <h1 id="artwork-title">{art.title}</h1>
+            <h1 id="artwork-title">{title}</h1>
             <p>
-              {art.medium}
+              {pick(lang, art.medium, art.mediumAr)}
               <br />
               {art.dimensions}
             </p>
 
-            {art.sample && <small>Generated study · sample price</small>}
-            {art.description && <p className="label-story">{art.description}</p>}
+            {art.sample && <small>{t('artwork.sampleNoteShort')}</small>}
+            {art.description && <p className="label-story">{pick(lang, art.description, art.descriptionAr)}</p>}
             <CustomerEnquiry key={art.id} art={art} preview={preview}/>{!preview && (settings.email||settings.whatsapp) && <Enquiry art={art} settings={settings}/> }
           </section>
         </div>
-        <nav className="inspection-neighbors" aria-label="Adjacent artworks">
+        <nav className="inspection-neighbors" aria-label={t('artwork.neighbors')}>
           {neighbors?.previous && (
-            <button onClick={() => onNeighbor?.(neighbors.previous!.slug)}>Previous work</button>
+            <button onClick={() => onNeighbor?.(neighbors.previous!.slug)}>{t('artwork.previous')}</button>
           )}
-          {neighbors?.next && <button onClick={() => onNeighbor?.(neighbors.next!.slug)}>Next work</button>}
+          {neighbors?.next && <button onClick={() => onNeighbor?.(neighbors.next!.slug)}>{t('artwork.next')}</button>}
         </nav>
       </article>
     );

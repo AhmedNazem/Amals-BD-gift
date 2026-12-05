@@ -35,7 +35,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 export default async function ArtworkPage({ params }: Props) {
   const { lang: requested, slug } = await params;
   const lang = preferredLocale(requested);
-  const [art, data, t] = await Promise.all([getArtwork(slug), getGallery(), getTranslation(lang)]);
+  const [art, data, t, tv] = await Promise.all([
+    getArtwork(slug),
+    getGallery(),
+    getTranslation(lang),
+    getTranslation(lang, 'visitor'),
+  ]);
   if (!art || !data) notFound();
   const index = data.artworks.findIndex((a) => a.id === art.id);
   return (
@@ -45,7 +50,7 @@ export default async function ArtworkPage({ params }: Props) {
         <div className="header-actions">
           <LanguageSwitch />
           <a className="text-link" href={localePath(lang, '/catalog')}>
-            Collection / الأعمال
+            {tv('nav.collection')}
           </a>
         </div>
       </header>
