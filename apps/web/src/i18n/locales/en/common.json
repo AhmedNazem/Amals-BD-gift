@@ -2,6 +2,17 @@
   "meta": {
     "title": "Amal · A room for art",
     "titleTemplate": "%s · Amal",
-    "description": "A quiet place for things that bloom. Explore Amal’s virtual atelier and collection."
+    "description": "A quiet place for things that bloom. Explore Amal’s virtual atelier and collection.",
+    "siteName": "Amal"
+  },
+  "artist": {
+    "name": "Amal"
+  },
+  "catalog": {
+    "title": "The collection",
+    "description": "Every painting by Amal in one place, with sizes, prices and a direct way to enquire."
+  },
+  "artwork": {
+    "fallbackTitle": "Artwork"
   }
 }
