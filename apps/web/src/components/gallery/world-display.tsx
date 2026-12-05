@@ -9,6 +9,7 @@ import { Atrium, StoneCourt, FinishMaterial, Footprints } from './architecture';
 import { galleryFrameSpacing, menuOffset } from '@/lib/scene-motion';
 import { Frame, placement } from './exhibition-frame';
 import type { SceneProps } from './scene';
+import { pick } from '@/lib/locale';
 
 type DisplayProps = {
   scene: SceneProps;
@@ -67,8 +68,8 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
             >
               <div className="atelier-inscription">
                 <span>Amal.</span>
-                <h1>{props.settings.title}</h1>
-                <p>{props.settings.statement}</p>
+                <h1>{pick(props.lang, props.settings.title, props.settings.titleAr)}</h1>
+                <p>{pick(props.lang, props.settings.statement, props.settings.statementAr)}</p>
               </div>
             </Html>
           </>

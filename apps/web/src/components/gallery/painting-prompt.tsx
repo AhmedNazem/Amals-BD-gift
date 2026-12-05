@@ -3,12 +3,13 @@ import { useEffect, useMemo, useState } from 'react';
 import { Html } from '@react-three/drei';
 import { useThree } from '@react-three/fiber';
 import { CanvasTexture, SRGBColorSpace } from 'three';
+import { useTranslation } from 'react-i18next';
 import type { SceneProps } from './scene';
 
 const width = 120;
 const height = 34;
 
-function makeLabel(focused: boolean) {
+function makeLabel(focused: boolean, label: string) {
   const canvas = document.createElement('canvas');
   canvas.width = width * 3;
   canvas.height = height * 3;
@@ -24,7 +25,7 @@ function makeLabel(focused: boolean) {
   ctx.font = 'italic 15px Georgia, serif';
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
-  ctx.fillText('View painting', width / 2, height / 2);
+  ctx.fillText(label, width / 2, height / 2);
   const texture = new CanvasTexture(canvas);
   texture.colorSpace = SRGBColorSpace;
   return texture;
@@ -36,7 +37,9 @@ export function PaintingPrompt({ slug, position, onSelect }: {
   onSelect: SceneProps['onSelect'];
 }) {
   const [focused, setFocused] = useState(false);
-  const texture = useMemo(() => makeLabel(focused), [focused]);
+  const { t } = useTranslation('visitor');
+  const label = t('gallery.viewPainting');
+  const texture = useMemo(() => makeLabel(focused, label), [focused, label]);
   useEffect(() => () => texture.dispose(), [texture]);
   const camera = useThree(state => state.camera);
   const screenHeight = useThree(state => state.size.height);
@@ -48,10 +51,10 @@ export function PaintingPrompt({ slug, position, onSelect }: {
       <spriteMaterial map={texture} sizeAttenuation={false} transparent={false} toneMapped={false}/>
     </sprite>
     <Html center zIndexRange={[5, 2]}>
-      <button id={id} aria-label="View painting"
+      <button id={id} aria-label={label}
         style={{ display: 'block', width, height: 44, opacity: 0, cursor: 'pointer' }}
         onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
-        onClick={() => onSelect(slug, id)}>View painting</button>
+        onClick={() => onSelect(slug, id)}>{label}</button>
     </Html>
   </group>;
 }

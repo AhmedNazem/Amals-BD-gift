@@ -1,6 +1,7 @@
 'use client';
 import { ArrowRight } from 'lucide-react';
 import type { Artwork } from '@amal/shared';
+import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { PaperPreview } from './paper-preview';
 
@@ -10,7 +11,8 @@ export function InkPreview({ preview, active, imageFailed, onSelect }: {
   imageFailed: boolean;
   onSelect: (slug: string) => void;
 }) {
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
+  const { t } = useTranslation('visitor');
   return (
     <div className="ink-preview">
       <div className="preview-stage">
@@ -21,16 +23,13 @@ export function InkPreview({ preview, active, imageFailed, onSelect }: {
         <h2>{lang === 'ar' && active?.titleAr ? active.titleAr : active?.title}</h2>
         {active && (
           <button className="text-link" onClick={() => onSelect(active.slug)}>
-            {t('Open this work', 'افتحي هذا العمل')}
+            {t('menu.openWork')}
             <ArrowRight size={17} />
           </button>
         )}
         {imageFailed && (
           <small role="status">
-            {t(
-              'Preview unavailable. You can still open the work.',
-              'المعاينة غير متاحة. يمكنك فتح العمل.',
-            )}
+            {t('menu.previewFailed')}
           </small>
         )}
       </div>

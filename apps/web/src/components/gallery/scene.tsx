@@ -1,5 +1,6 @@
 'use client';
 import { Suspense, useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Canvas } from '@react-three/fiber';
 import { useTexture, useProgress, PerformanceMonitor } from '@react-three/drei';
 import type { Artwork, GallerySettings, Language } from '@amal/shared';
@@ -38,6 +39,7 @@ export type SceneProps = {
   nearby: string | null;
 };
 export default function GalleryScene(props: SceneProps) {
+  const { t } = useTranslation('visitor');
   const [dpr, setDpr] = useStateDpr();
   return (
     <Canvas
@@ -48,7 +50,7 @@ export default function GalleryScene(props: SceneProps) {
       onCreated={({ gl }) => {
         gl.setClearColor('#e7e7e9');
       }}
-      aria-label="Interactive three dimensional art gallery"
+      aria-label={t('gallery.sceneLabel')}
     >
       <LoadingProgress onProgress={props.onProgress} />
       <PerformanceMonitor onDecline={() => setDpr(1)} />

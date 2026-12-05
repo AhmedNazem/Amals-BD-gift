@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Search, ArrowUpRight, X } from 'lucide-react';
 import type { Artwork, GallerySettings } from '@amal/shared';
 import { Wordmark } from '../brand';
+import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { InkPreview } from './ink-preview';
 import { LanguageSwitch } from '../language-switch';
@@ -25,7 +26,8 @@ export function InkMenu({
   onRoom: (room: 'home' | 'gallery') => void;
   onCatalog: () => void;
 }) {
-  const { lang, t } = useLanguage();
+  const { lang } = useLanguage();
+  const { t } = useTranslation('visitor');
   const [query, setQuery] = useState('');
   const [active, setActive] = useState(artworks[0]);
   const [preview, setPreview] = useState(artworks[0]);
@@ -59,31 +61,31 @@ export function InkMenu({
       className="ink-menu"
       role="dialog"
       aria-modal="true"
-      aria-label={t('Explore Amal’s collection', 'اكتشفي أعمال أمل')}
+      aria-label={t('menu.label')}
     >
       <header className="site-header">
         <Wordmark link={false} />
         <button className="text-link" onClick={onClose}>
-          {t('Close', 'إغلاق')}
+          {t('nav.close')}
           <X size={18} />
         </button>
       </header>
       <div className="menu-content">
         <nav className="menu-main-links">
           <button onClick={onCatalog}>
-            {t('All works', 'جميع الأعمال')}
+            {t('nav.allWorks')}
             <ArrowUpRight size={20} />
           </button>
-          <button onClick={() => onRoom('home')}>{room === 'gallery' ? t('Return to atelier', 'العودة إلى المرسم') : t('The atelier', 'المرسم')}</button>
-          <button onClick={() => onRoom('gallery')}>{t('The gallery', 'المعرض')}</button>
+          <button onClick={() => onRoom('home')}>{room === 'gallery' ? t('nav.returnToAtelier') : t('nav.atelier')}</button>
+          <button onClick={() => onRoom('gallery')}>{t('nav.theGallery')}</button>
         </nav>
         <div className="menu-works">
           <label className="menu-search">
             <Search size={16} />
             <input
               type="search"
-              aria-label={t('Search artwork titles', 'البحث بعناوين الأعمال')}
-              placeholder={t('Search the works', 'ابحثي عن شيء جميل…')}
+              aria-label={t('menu.searchLabel')}
+              placeholder={t('menu.searchPlaceholder')}
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -113,14 +115,14 @@ export function InkMenu({
               </li>
             ))}
           </ol>
-          {!filtered.length && <p>{t('No paintings found.', 'لا توجد لوحات مطابقة.')}</p>}
+          {!filtered.length && <p>{t('menu.empty')}</p>}
         </div>
         <InkPreview preview={preview} active={active} imageFailed={imageFailed} onSelect={onSelect}/>
       </div>
       <footer className="menu-footer">
         <div>
           <button type="button" className="text-link" aria-pressed={music.enabled} onClick={music.toggle}>
-            {music.enabled ? t('Music on', 'الموسيقى مفعّلة') : t('Music off', 'الموسيقى متوقفة')}
+            {music.enabled ? t('gallery.musicOn') : t('gallery.musicOff')}
           </button>
           <LanguageSwitch />
           {settings.instagram ? (
@@ -129,15 +131,15 @@ export function InkMenu({
               <ArrowUpRight size={13} />
             </a>
           ) : (
-            <span>Instagram · {t('soon', 'قريباً')}</span>
+            <span>Instagram · {t('menu.soon')}</span>
           )}
           {settings.email ? (
             <a href={`mailto:${settings.email}`}>
-              {t('Say hello', 'قولي مرحباً')}
+              {t('menu.sayHello')}
               <ArrowUpRight size={13} />
             </a>
           ) : (
-            <span>{t('Contact · soon', 'التواصل · قريباً')}</span>
+            <span>{t('menu.contactSoon')}</span>
           )}
         </div>
       </footer>

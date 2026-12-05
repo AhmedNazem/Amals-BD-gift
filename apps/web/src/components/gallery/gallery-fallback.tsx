@@ -1,7 +1,7 @@
 'use client';
 import { RotateCcw, X } from 'lucide-react';
 import type { GalleryData } from '@amal/shared';
-import { useLanguage } from '@/lib/i18n';
+import { useTranslation } from 'react-i18next';
 import { Catalog } from '../catalog';
 
 export function GalleryFallback({data, select, retryScene, failed, stalled, dismiss}: {
@@ -12,7 +12,7 @@ export function GalleryFallback({data, select, retryScene, failed, stalled, dism
   stalled: boolean;
   dismiss: () => void;
 }) {
-  const { t } = useLanguage();
+  const { t } = useTranslation('visitor');
   return (
       <>
         <Catalog data={data} onOpen={select} onReturn={retryScene} />
@@ -20,22 +20,16 @@ export function GalleryFallback({data, select, retryScene, failed, stalled, dism
           <div className="recovery-banner" role="status">
             <span>
               {stalled
-                ? t(
-                    'The room is taking a little longer. Browse the collection while it prepares.',
-                    'يحتاج المرسم إلى وقت أطول. تصفّحي الأعمال في هذه الأثناء.',
-                  )
-                : t(
-                    'The 3D room is unavailable. The full collection is here.',
-                    'الغرفة ثلاثية الأبعاد غير متاحة. يمكنك تصفّح الأعمال كاملة.',
-                  )}
+                ? t('gallery.stalled')
+                : t('gallery.unavailable')}
             </span>
             <button onClick={retryScene}>
               <RotateCcw size={14} />
-              {t('Retry 3D', 'إعادة المحاولة')}
+              {t('gallery.retry3d')}
             </button>
             <button
               onClick={dismiss}
-              aria-label={t('Dismiss status', 'إخفاء الحالة')}
+              aria-label={t('gallery.dismiss')}
             >
               <X size={16} />
             </button>

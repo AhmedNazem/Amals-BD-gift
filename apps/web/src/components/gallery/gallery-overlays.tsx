@@ -1,5 +1,6 @@
 'use client';
 import { type RefObject } from 'react';
+import { pick } from '@/lib/locale';
 import type { Room } from '@/lib/journey';
 import type { GalleryData, Artwork, Language } from '@amal/shared';
 import { ArtworkDetail } from '../artwork-detail';
@@ -52,7 +53,7 @@ export function GalleryOverlays({
             className="detail-dialog"
             role="dialog"
             aria-modal="true"
-            aria-label={lang === 'ar' ? selected.titleAr : selected.title}
+            aria-label={pick(lang, selected.title, selected.titleAr)}
           >
             <ArtworkDetail
               art={selected}

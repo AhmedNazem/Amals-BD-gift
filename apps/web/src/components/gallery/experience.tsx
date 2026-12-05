@@ -2,7 +2,9 @@
 import { useState } from 'react';
 import type { Room } from '@/lib/journey';
 import type { GalleryData } from '@amal/shared';
+import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
+import { pick } from '@/lib/locale';
 import { RoomWash } from './room-wash';
 import { useAtelierMusic } from './atelier-music';
 import { useGalleryRuntime } from './use-gallery-runtime';
@@ -27,7 +29,8 @@ export function GalleryExperience({
   initialRoom?: Room;
   preview?: boolean;
 }) {
-  const { lang, t, href } = useLanguage();
+  const { lang, href } = useLanguage();
+  const { t } = useTranslation('visitor');
   const [room, setRoom] = useState<Room>(initialRoom);
   const [menu, setMenu] = useState(false);
   const [near, setNear] = useState<string | null>(null);
@@ -60,14 +63,14 @@ export function GalleryExperience({
     <div hidden={!!selected}>{catalog}</div>
     {(!fallback || selected) && <main className={`gallery-experience room-${room} ${overlay ? 'has-overlay' : ''}`}>
       <a href={href('/catalog')} className="skip-link">
-        {t('Skip to accessible collection', 'انتقلي إلى الأعمال')}
+        {t('nav.skipToCollection')}
       </a>
-      {room === 'home' && !overlay && <div className="plaque-transcript"><h1>{data.settings.title}</h1><p>{data.settings.statement}</p></div>}
+      {room === 'home' && !overlay && <div className="plaque-transcript"><h1>{pick(lang, data.settings.title, data.settings.titleAr)}</h1><p>{pick(lang, data.settings.statement, data.settings.statementAr)}</p></div>}
       <header className="site-header gallery-header" inert={overlay}>
         {room === 'home' && (
-          <button className="folio-menu" onClick={() => changeRoom('gallery')}>Gallery</button>
+          <button className="folio-menu" onClick={() => changeRoom('gallery')}>{t('gallery.galleryButton')}</button>
         )}
-        <button className="folio-music" aria-pressed={music.enabled} onClick={music.toggle}>{music.enabled?'Music on':'Music off'}</button>
+        <button className="folio-music" aria-pressed={music.enabled} onClick={music.toggle}>{music.enabled?t('gallery.musicOn'):t('gallery.musicOff')}</button>
         <button
           className="folio-menu"
           id="open-menu"
@@ -76,17 +79,14 @@ export function GalleryExperience({
             setMenu(true);
           }}
         >
-          Menu
+          {t('gallery.menu')}
         </button>
       </header>
       <div
         ref={surface}
         tabIndex={0}
         className="scene-surface"
-        aria-label={t(
-          'Gallery movement area. Arrow keys or WASD to walk, Enter to view a nearby painting.',
-          'منطقة الحركة. استخدمي الأسهم للمشي وEnter لفتح لوحة قريبة.',
-        )}
+        aria-label={t('gallery.movementArea')}
         onPointerDown={pointerDown}
         onPointerMove={pointerMove}
         onPointerUp={() => {
@@ -122,14 +122,14 @@ export function GalleryExperience({
         )}
       </div>
       {!overlay && (
-          <nav className="accessible-artworks" aria-label={t('Choose a painting', 'اختاري لوحة')}>
+          <nav className="accessible-artworks" aria-label={t('gallery.choosePainting')}>
             {data.artworks.map((a) => (
               <button
                 id={`painting-${a.slug}`}
                 key={a.id}
                 onClick={() => select(a.slug, `painting-${a.slug}`)}
               >
-                {lang === 'ar' ? a.titleAr : a.title}
+                {pick(lang, a.title, a.titleAr)}
               </button>
             ))}
           </nav>
