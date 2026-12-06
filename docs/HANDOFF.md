@@ -1,6 +1,6 @@
 # Session handoff
 
-Read this first when resuming work (Claude Code, Codex or any other agent). Update it at the end of every task.
+Read [CODEX-BRIEF.md](CODEX-BRIEF.md) first for a one-page summary, then this file. Update both at the end of every task.
 
 ## Working agreement
 
@@ -15,10 +15,21 @@ These override the older roadmap where they differ.
 - **Daily notes.** A set of 30 notes. Each day the artist opens her dashboard she receives the next note in sequence; a day without a visit does not use up a note. Presented as an animated envelope that opens to a signed letter. It should feel like a gift, never like an advertisement.
 - **Birthday letter.** Appears only on 30 November 2027, once, as a spectacular reveal. It cannot be reopened afterwards. Needs a private preview path so the creator can review it before then.
 - **Painting reveals.** 20–30 reveal animations at the quality of the existing rose, ginkgo and nocturne reveals.
-- **Languages.** Prepare Arabic and English with i18next, with SEO as the priority (locale URLs, hreflang, translated metadata). The old `t(english, arabic)` strings are still in the code; `lib/i18n.tsx` currently forces English.
+- **Languages.** Done: Arabic and English through i18next with locale URLs (`/en`, `/ar`), hreflang and translated metadata; SEO is the priority.
 - **Dark mode.** Deferred. Later it should add 3D objects such as candles and reflective lights.
 - **Room Studio.** Leave unchanged for now; a larger rework comes later.
 - **Design references.** `wow-frontend` skill, MengTo/Skills, INSANE0777/awwwards-website-skill, freshtechbro/claudedesignskills, lottiefiles/motion-design-skill, frankxai/awesome-motion-design-agent-skills.
+
+## Decisions, 6 December 2026
+
+- Paintings and the Menu sign in the 3D rooms open directly; walking up to them still works.
+- Sign-in fills one screen with an interactive ink background. Pages that scroll get silky scrolling and a custom scrollbar.
+- The hall opens with a "descend and glide" camera move. Her figure covers the "View painting" label; her shadow follows her movement.
+- The language switch is on every page and never sends the visitor elsewhere.
+- "Recently added" beside the All works heading, with no arrows and no timer, only a slow dissolve. The exhibition-name line ("A room for Amal" / "مساحة لأمل") is not shown on the catalog.
+- Typography: keep the Arabic calligraphy headings; every other Arabic text uses a plain, readable face (Noto Sans Arabic). Fixing a font means fixing it everywhere it occurs.
+- The wall plaque in the hall opens as an artist card.
+- Handed to Codex (see the brief): the animated bilingual logo, the colourful loading screen and fonts the artist chooses.
 
 ## Task log
 
@@ -50,6 +61,7 @@ These override the older roadmap where they differ.
 | `slider-dissolve` | Merged and pushed | Recently added has no arrows or timer line: a 6.5 s rest, then the work fades and softens while the next surfaces (`recent-works.css`, a timeout in `recent-works.tsx`). Hover, keyboard focus or scrolling away hold it; swipe on touch. |
 | `catalog-heading-quiet` | Merged and pushed | The exhibition name above the catalog heading is gone (the header already names her). The Arabic statement uses Noto Sans Arabic, loaded for Arabic letters only (`arabic-fonts.css`); note `--body` resolves to Arial site-wide via `exhibition/root-1.css`. `verifyGallerySettings` no longer reads the catalog name. |
 | `artist-card-opens` | Merged and pushed | The hall's wall plaque (a mesh in `crescent-entrance.tsx`) opens `ArtistPlaque`, a native modal card with title, statement and contact links, via a page event since the scene renders apart from the page tree. Mouse and touch only; the hidden plaque transcript carries the text for screen readers. |
+| `arabic-text-face` | Merged and pushed | No loaded font had Arabic letters apart from Aref Ruqaa, so Arabic text fell back to Arial, Times New Roman or Tahoma. Noto Sans Arabic (Arabic letters only) now leads `--display` and `--body` and backs `--arabic`; no faked Arabic italics; Arabic painting titles at letter-spacing 0; the hall's View painting label is upright Noto in Arabic. English pages pixel-identical. |
 | `shadow-follows-her` | Merged and pushed | `avatar-shadow.tsx` casts her hall shadow from the same deforming figure layers (live atlas frame, boots below the hem only), laid from her feet in the old direction. `rooms/crescent-shadow.webp` still loads with the hall's maps but is no longer drawn. Gallery room unchanged. |
 
 The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approval before `npm run notes:load` on the real database. Note 30's second paragraph is a placeholder invitation for the owner to replace. Testing on that database records real deliveries: empty the `NoteDelivery` table before Amal uses it.
@@ -62,6 +74,6 @@ The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approv
 4. Birthday letter reveal with a private preview.
 5. Reveal preset library.
 6. Admin dashboard structure and motion.
-7. **Animated bilingual logo (Codex: needs image generation).** Amal means hope. The logo reads "Amal" in English and "أمل" in Arabic, switching with the site language, and its animation expresses hope in both versions. It replaces the plain "Amal." wordmark in the header. The owner has not designed it yet: ask before starting.
-8. **Loading screen to match (Codex).** The cover shown on refresh becomes colourful and reflects the name's meaning (hope), in Arabic and English, sharing the logo's animation language. Keep it light on phones and honour reduced motion.
-9. **Fonts the artist chooses in the dashboard.** Several curated, licensed pairs (an Arabic text face, an Arabic display face, Latin text and display) she can pick in Settings, applied through the `--display`, `--body` and `--arabic` variables. Today: Bodoni Moda and Arial for English, Aref Ruqaa for Arabic headings, Noto Sans Arabic for all other Arabic text.
+7. **Codex · Animated bilingual logo** (details in the brief). Amal means hope. The logo reads "Amal" in English and "أمل" in Arabic, switching with the site language, and its animation expresses hope in both versions. It replaces the plain "Amal." wordmark in the header. The owner has not designed it yet: ask before starting.
+8. **Codex · Loading screen to match.** The cover shown on refresh becomes colourful and reflects the name's meaning (hope), in Arabic and English, sharing the logo's animation language. Keep it light on phones and honour reduced motion.
+9. **Codex · Fonts the artist chooses in the dashboard.** Several curated, licensed pairs (an Arabic text face, an Arabic display face, Latin text and display) she can pick in Settings, applied through the `--display`, `--body` and `--arabic` variables. Today: Bodoni Moda and Arial for English, Aref Ruqaa for Arabic headings, Noto Sans Arabic for all other Arabic text.

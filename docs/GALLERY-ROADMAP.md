@@ -64,6 +64,14 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 
 **First review milestone:** a visitor can walk into Stone Court, inspect past the final work, and return to the exact menu title they selected. This can be approved with the three existing paintings before investing in more content or visual presets.
 
+## Identity and owner requests · 6 December
+
+The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): opening camera move, direct opening from the rooms, artist card, live shadow, Recently added, language switch everywhere, readable Arabic type, sign-in and scrolling. Next, handed to Codex with details in [CODEX-BRIEF.md](CODEX-BRIEF.md):
+
+- [ ] Animated bilingual logo expressing hope ("Amal" / "أمل"). Show concepts to the owner first.
+- [ ] Colourful loading screen sharing the logo's animation, in both languages.
+- [ ] Curated font pairs the artist chooses in Settings, applied through the font variables.
+
 ## Post-launch study · Themed halls
 
 - [ ] Compare Gothic and cyberpunk treatments on the same entrance and side-gallery route. Preview independent room palettes in Room Studio. Review art color, readability and phone performance before deciding whether to build section themes or a site-wide theme.

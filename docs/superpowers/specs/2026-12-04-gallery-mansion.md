@@ -74,6 +74,12 @@ Start with a small collection of personally written, approved notes. Rotate thro
 
 Keep the letter, notes and read state behind the verified owner API. Persist the letter-opened timestamp, owner time zone, daily-note preference and a single note assignment per owner and local date. Use her chosen time zone for the day boundary. Keep note text out of public gallery responses, shared caches and notifications. If a note fails to load, the studio still opens.
 
+### Identity and typography (added 6 December)
+
+Amal means hope, and the identity should say so in both languages. An animated logo reads "Amal" in English and "أمل" in Arabic, each drawn in its own script, and moves in a way that suggests hope: something opening, rising or catching light. The loading screen shares that animation and becomes colourful instead of neutral. Both stay still with reduced motion and light enough for phones.
+
+Arabic headings keep the Aref Ruqaa calligraphy. All other Arabic text uses Noto Sans Arabic, never slanted or letter-spaced. Later Amal can choose among a few curated, licensed font pairs in her Settings, previewed in both languages, with today's faces as the default.
+
 ### Atmosphere and movement
 
 **Moonlight is a study for a later round.** Try a single moon visible through a high opening, a restrained star field above the cornice, and one broad pool of moonlight that follows the architecture. Keep artwork lamps neutral and labels readable. Compare a baked sky and light map with a dynamic shadow on one phone before deciding. For sound, audition three licensed or original loops: quiet room tone, a sparse piano piece and a night ambience. Give visitors mute, track and volume controls, remember their choice and begin audio on explicit interaction. Let the owner select tracks per exhibition.

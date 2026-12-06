@@ -1,5 +1,7 @@
 # Implementation assignment
 
+> **Resuming work?** Start with [docs/CODEX-BRIEF.md](docs/CODEX-BRIEF.md) (where things stand and your next tasks), then [docs/HANDOFF.md](docs/HANDOFF.md). The assignment below is the original brief.
+
 Build an original artist portfolio given as a private birthday surprise. Visitors move a character through a three-dimensional exhibition, inspect individual paintings, see prices, and contact the artist. The owner manages the exhibition from her phone.
 
 Read Blueprint.md in full for architecture, CMS, privacy, and delivery. Read Motion.md for the final visitor experience. Where earlier navigation proposals differ, prioritize the character-led home room and side-view gallery described in Motion.md. Include a direct, accessible catalog path. Use the reference screenshots as interaction studies and design an original character, identity, floor plan, and interface.
