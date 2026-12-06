@@ -11,7 +11,8 @@
 .ink-menu .menu-content {
   min-height: 0;
   grid-template-rows: minmax(0, 1fr);
-  padding: 10px 4% 4px;
+  /* Room under the name before the links and the list; the preview row shrinks to keep it on one screen. */
+  padding: clamp(14px, 7dvh, 72px) 4% 4px;
 }
 .ink-menu .menu-works {
   display: flex;
@@ -57,10 +58,11 @@
   .ink-menu .menu-content {
     grid-template-rows: minmax(0, min(32dvh, 215px)) minmax(0,1fr);
     gap: 6px 14px;
+    padding-top: clamp(12px, 3.5dvh, 34px);
   }
 }
 @media (max-height:460px) and (min-aspect-ratio: 5/4) {
-  .ink-menu .menu-content { grid-template: minmax(0,1fr) / .7fr 1fr 1.6fr; }
+  .ink-menu .menu-content { grid-template: minmax(0,1fr) / .7fr 1fr 1.6fr; padding-top: 10px; }
   .ink-menu .ink-preview { grid-column: 3; }
 }
 @media (prefers-reduced-motion: reduce) {
