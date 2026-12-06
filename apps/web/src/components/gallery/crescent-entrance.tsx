@@ -10,6 +10,7 @@ import { Footprints } from './architecture';
 import { CrescentShell, crescentMaps } from './crescent-materials';
 import { atArc, pathCoordinates, walkPath, floorPoint, outer } from '@/lib/crescent';
 import { useCrescentMovement } from './use-crescent-movement';
+import { useHallIntro } from './use-hall-intro';
 import { WallPlaque } from './framing';
 import { CrescentPainting } from './crescent-painting';
 import { HallLights } from './hall-lights';
@@ -37,6 +38,7 @@ export function CrescentEntrance(props: SceneProps) {
   const works = useMemo(() => entranceWorks(props.artworks, props.settings.roomLayout).slice(0, 3),
     [props.artworks, props.settings.roomLayout]);
   const cast = useCrescentMovement(props, works);
+  useHallIntro(props);
   const down = useRef({ x: 0, y: 0 });
   // On a slim (portrait) screen, judged as the camera judges it, the plaque beside the entrance falls outside the view.
   // There it hangs a little larger between the first two paintings, clear of the visitor, where she meets it walking in.
