@@ -84,7 +84,8 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
               center
 
             >
-              <button className="wall-return" onClick={() => { runtime.current.moveTo = { x: wall + menuOffset, z: 1 }; }}>
+              {/* The menu opens at once from the sign, as it does when she walks to the end of the wall. */}
+              <button className="wall-return" onClick={props.onGalleryEnd}>
                 {t('gallery.wallMenu')}
               </button>
             </Html>
