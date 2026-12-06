@@ -69,6 +69,7 @@ npm run verify:locale
 npm run verify:seo
 npm run verify:arabic
 npm run verify:admin-arabic
+npm run verify:rtl
 ```
 
 Keep web, API and Docker services running for browser verification. Run the browser suites in the displayed order. The CMS suite temporarily changes published records; visitor suites assume the three sample works are present. `verify:cms` explicitly resets only the loopback test identity and clears known test enquiry addresses. It leaves the account ready for personal authenticator enrollment when finished. Avoid running it after you start using the local test account for personal content.

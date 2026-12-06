@@ -38,19 +38,19 @@ Parent plan: [2026-12-05-i18n-seo.md](2026-12-05-i18n-seo.md), Phase 5.
 
 ### Task 1: The check (fails first)
 
-- [ ] Create `scripts/verify-rtl.mjs` (as committed) and add `"verify:rtl": "node scripts/verify-rtl.mjs",` after `"verify:admin-arabic"` in the root `package.json`.
-- [ ] Run it against a clean build of `main`. Expected: FAIL at the first step, listing the small and letter-spaced Arabic elements.
-- [ ] Commit: "Check the Arabic pages read right to left".
+- [x] Create `scripts/verify-rtl.mjs` (as committed) and add `"verify:rtl": "node scripts/verify-rtl.mjs",` after `"verify:admin-arabic"` in the root `package.json`.
+- [x] Run it against a clean build of `main`. Expected: FAIL at the first step, listing the small and letter-spaced Arabic elements.
+- [x] Commit: "Check the Arabic pages read right to left".
 
 ### Task 2: Arabic type floor
 
-- [ ] Create `arabic-direction.css` with the type rules, scoped to visitor screens with `:not(:is(.admin-shell, .admin-auth-page) *)`, listing each element the check reports. Import it after `admin-type.css` in `globals.css`.
-- [ ] Re-run the check until step 1 passes on phone and desktop. Screenshot the Arabic artwork page and catalog on both.
-- [ ] Commit: "Give Arabic visitor text a legible size without letter-spacing".
+- [x] Create `arabic-direction.css` with the type rules, scoped to visitor screens with `:not(:is(.admin-shell, .admin-auth-page) *)`, listing each element the check reports. Import it after `admin-type.css` in `globals.css`.
+- [x] Re-run the check until step 1 passes on phone and desktop. Screenshot the Arabic artwork page and catalog on both.
+- [x] Commit: "Give Arabic visitor text a legible size without letter-spacing".
 
 ### Task 3: Mirrored arrows
 
-- [ ] Add to `arabic-direction.css`:
+- [x] Add to `arabic-direction.css`:
 
 ```css
 [dir='rtl'] :is(.lucide-arrow-left, .lucide-arrow-right) {
@@ -58,19 +58,19 @@ Parent plan: [2026-12-05-i18n-seo.md](2026-12-05-i18n-seo.md), Phase 5.
 }
 ```
 
-- [ ] Check step 2 passes. Commit: "Point the back and next arrows the Arabic way".
+- [x] Check step 2 passes. Commit: "Point the back and next arrows the Arabic way".
 
 ### Task 4: Isolated values and one digit style
 
-- [ ] `artwork-detail.tsx`: `<span>{art.dimensions}</span>` → `<span><bdi>{art.dimensions}</bdi></span>` in `.art-caption`.
-- [ ] `artwork-inspection.tsx`: wrap `{art.dimensions}` in `<bdi>`.
-- [ ] `customer-enquiry.tsx`: `money(selected.price,art.currency)` → `<bdi>{money(selected.price,art.currency,lang)}</bdi>` (take `lang` from `useLanguage()`).
-- [ ] `inbox.tsx`: `{v.dimensions} · {money(v.price,v.currency)}` → `<bdi>{v.dimensions}</bdi> · <bdi>{money(v.price,v.currency,lang)}</bdi>`.
-- [ ] Check steps 3 and the inbox step pass. Commit: "Keep sizes and prices readable inside Arabic text".
+- [x] `artwork-detail.tsx`: `<span>{art.dimensions}</span>` → `<span><bdi>{art.dimensions}</bdi></span>` in `.art-caption`.
+- [x] `artwork-inspection.tsx`: wrap `{art.dimensions}` in `<bdi>`.
+- [x] `customer-enquiry.tsx`: `money(selected.price,art.currency)` → `<bdi>{money(selected.price,art.currency,lang)}</bdi>` (take `lang` from `useLanguage()`).
+- [x] `inbox.tsx`: `{v.dimensions} · {money(v.price,v.currency)}` → `<bdi>{v.dimensions}</bdi> · <bdi>{money(v.price,v.currency,lang)}</bdi>`.
+- [x] Check steps 3 and the inbox step pass. Commit: "Keep sizes and prices readable inside Arabic text".
 
 ### Task 5: English fields follow their text
 
-- [ ] Add to `arabic-direction.css`:
+- [x] Add to `arabic-direction.css`:
 
 ```css
 [dir='rtl'] :is(.admin-shell, .admin-auth-page) :is(input, textarea):not([dir]) {
@@ -78,11 +78,20 @@ Parent plan: [2026-12-05-i18n-seo.md](2026-12-05-i18n-seo.md), Phase 5.
 }
 ```
 
-- [ ] Check the admin field step passes. Screenshot the Arabic editor and settings. Commit: "Let English fields in the Arabic artist space keep their own direction".
+- [x] Check the admin field step passes. Screenshot the Arabic editor and settings. Commit: "Let English fields in the Arabic artist space keep their own direction".
 
 ### Task 6: Regressions and record
 
-- [ ] On the clean build: `verify:rtl`, `verify:arabic`, `verify:admin-arabic`, `verify:locale`, `verify:seo`, `verify:touch`.
-- [ ] English screenshots of the artwork page and catalog compared with `main` (pixel-identical).
-- [ ] `docs/SETUP.md`: add `npm run verify:rtl` to the checks. `docs/HANDOFF.md`: mark `i18n-visitor-strings` and `i18n-admin` merged and pushed, add an `i18n-rtl` row, and set the next suggested task.
-- [ ] Tick this plan, add execution notes, commit.
+- [x] On the clean build: `verify:rtl`, `verify:arabic`, `verify:admin-arabic`, `verify:locale`, `verify:seo`, `verify:touch`.
+- [x] English screenshots of the artwork page and catalog compared with `main` (pixel-identical).
+- [x] `docs/SETUP.md`: add `npm run verify:rtl` to the checks. `docs/HANDOFF.md`: mark `i18n-visitor-strings` and `i18n-admin` merged and pushed, add an `i18n-rtl` row, and set the next suggested task.
+- [x] Tick this plan, add execution notes, commit.
+
+## Execution notes (6 December 2026)
+
+- Done on `i18n-rtl`, branched from `main` after Phases 3 and 4 were merged and pushed. Lint, typecheck and 78 unit tests pass.
+- `verify:rtl` failed on `main` first (Arabic text at 6–11 px), then passed 10/10. A scan of the 3D screens (entrance, menu, inspection) also found no Arabic text under 12 px or letter-spaced.
+- Found while checking, and fixed: (1) the Arabic language switch on English pages carries `lang="ar"`, so the first version of the type rule shrank it from 20 px to 13 px; the rule now skips `.language-switch`, and `verify:rtl` checks the switch size on English pages. (2) A `<bdi>` around the 7 px letter-spaced caption changed how the English caption was drawn (same box, different pixels); the caption span uses `dir="auto"` instead. (3) In Arabic, `money()` output "١٤٥ US$" rendered as "$US ١٤٥"; Latin currency symbols are now wrapped in invisible isolation marks so they stay whole.
+- English check: full-page screenshots of the catalog, an artwork page and the 404 page at 1440 × 900 and 390 × 844, before and after: 0 pixels differ.
+- Also on the final build: `verify:arabic` 6/6, `verify:admin-arabic` 5/5, `verify:locale`, `verify:seo`. `verify:touch` 7/7 on the build before the currency fix (which only changes Arabic prices). It fails at the menu preview step only while the machine is under heavy load, on the old build as well.
+
