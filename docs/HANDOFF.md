@@ -35,12 +35,14 @@ These override the older roadmap where they differ.
 | `daily-notes-envelope` | Merged and pushed | Daily notes, part 2. `use-daily-note.ts` opens the envelope once a day until it is opened; `note-envelope.tsx` (rose wax seal, flap, letter slides out) and `note-letter.tsx` (words appear in turn, signature last, Earlier/Next through received notes, Keep it). "Today's note" in the sidebar reopens it. CSS-only motion in `note-envelope.css`, `note-seal.css`, `note-letter.css`; reduced motion shows the letter at once. English and Arabic (RTL, Arabic dates). Checked in a browser with fixtures on desktop and phone. |
 | `hall-label-fix` | Merged and pushed | The "View painting" label in the 3D hall no longer dips behind the curved wall or off a phone screen: `painting-prompt.tsx` places it along the camera ray, nearer the eye, at the same screen size, clamped inside the viewport. `verify:touch` passes. |
 | `arabic-fonts` | Merged and pushed | `arabic-fonts.css` loads Aref Ruqaa (Arabic letters only, 400 and 700) for the Arabic headings and language switch that already asked for it. English pages unchanged apart from the "العربية" switch. Body text still computes to Arial (left as is, owner to decide). |
+| `birthday-morning` | Merged and pushed | On 30 November by her Baghdad calendar (`lib/birthday.ts`), or with `?preview=birthday`: `hall-lights.tsx` warms the hall over seven seconds (at once with reduced motion), the plaque reads "Happy birthday, Amal.", and that day's envelope has a gold seal and a birthday greeting. The hall's walls, floor and ceiling are unlit custom shaders, so the warmth is a full-screen multiplied colour grade, mounted only on her birthday and excluded from raycasts; set its strength through the material ref, since R3F copies a `uniforms` prop. On phones the plaque starts off-screen (unchanged). |
+| `note-finale` | Merged and pushed | On the last written note (or with `?preview=finale`): `note-petals.tsx` drifts sixteen CSS petals across the letter twice (hidden with reduced motion, never blocking taps), and `note-parts.ts` sets the note's last paragraph apart under the signature as its invitation (a one-paragraph note keeps all its text). Styles in `note-finale.css`. |
 
-The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approval before `npm run notes:load` on the real database. Testing on that database records real deliveries: empty the `NoteDelivery` table before Amal uses it.
+The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approval before `npm run notes:load` on the real database. Note 30's second paragraph is a placeholder invitation for the owner to replace. Testing on that database records real deliveries: empty the `NoteDelivery` table before Amal uses it.
 
 ## Suggested next tasks
 
-1. Owner-chosen additions: birthday-morning hall, paper sound on the seal, a finale for note 30, guestbook, evening mode, share cards.
+1. Owner-chosen additions still open: paper sound on the seal, guestbook, evening mode, share cards; also bring the hall plaque into view on phones.
 2. Bilingual launch step: set `SITE_URL` and `SITE_INDEXABLE=true` on the real domain (docs/SETUP.md, "Search engines").
 3. Birthday letter reveal with a private preview.
 4. Reveal preset library.
