@@ -67,9 +67,12 @@ export function PaintingPrompt({ slug, position, onSelect }: {
     label3d.current.position.copy(place.current.worldToLocal(ray));
   });
   return <group position={position} ref={place}><group ref={label3d}>
-    {/* Draw the label in scene depth, but keep its native button for touch and keyboard. */}
-    <sprite scale={[width * pixel, height * pixel, 1]}>
-      <spriteMaterial map={texture} sizeAttenuation={false} transparent={false} toneMapped={false}/>
+    {/* Draw the label in the scene, but keep its native button for touch and keyboard. It ignores depth, so the
+        wall never cuts it, and is drawn after the walls (renderOrder) but before the visitor, whose see-through
+        layers come later: she passes in front of it. */}
+    <sprite scale={[width * pixel, height * pixel, 1]} renderOrder={1}>
+      <spriteMaterial map={texture} sizeAttenuation={false} transparent={false} toneMapped={false}
+        depthTest={false} depthWrite={false}/>
     </sprite>
     <Html center zIndexRange={[5, 2]}>
       <button id={id} aria-label={label}
