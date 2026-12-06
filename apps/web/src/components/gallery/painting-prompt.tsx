@@ -13,10 +13,9 @@ const anchor = new Vector3();
 const ray = new Vector3();
 
 // Georgia has no Arabic letters, and Arabic is never slanted: the Arabic label is set upright in Noto Sans Arabic.
-const arabic = /[؀-ۿ]/;
-const labelFont = (label: string) => (arabic.test(label) ? "16px 'Noto Sans Arabic', Georgia, serif" : 'italic 15px Georgia, serif');
+const labelFont = (lang: string) => (lang === 'ar' ? "16px 'Noto Sans Arabic', Georgia, serif" : 'italic 15px Georgia, serif');
 
-function makeLabel(focused: boolean, label: string) {
+function makeLabel(focused: boolean, label: string, lang: string) {
   const canvas = document.createElement('canvas');
   canvas.width = width * 3;
   canvas.height = height * 3;
@@ -29,7 +28,7 @@ function makeLabel(focused: boolean, label: string) {
   const inset = ctx.lineWidth / 2;
   ctx.strokeRect(inset, inset, width - inset * 2, height - inset * 2);
   ctx.fillStyle = '#272322';
-  ctx.font = labelFont(label);
+  ctx.font = labelFont(lang);
   ctx.textAlign = 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(label, width / 2, height / 2);
@@ -44,16 +43,17 @@ export function PaintingPrompt({ slug, position, onSelect }: {
   onSelect: SceneProps['onSelect'];
 }) {
   const [focused, setFocused] = useState(false);
-  const { t } = useTranslation('visitor');
+  const { t, i18n } = useTranslation('visitor');
   const label = t('gallery.viewPainting');
+  const lang = i18n.language;
   // Draw again once the face has arrived, if it was still loading the first time.
   const [fontReady, setFontReady] = useState(false);
   useEffect(() => {
     let live = true;
-    document.fonts.load(labelFont(label), label).then(() => live && setFontReady(true), () => {});
+    document.fonts.load(labelFont(lang), label).then(() => live && setFontReady(true), () => {});
     return () => { live = false; };
-  }, [label]);
-  const texture = useMemo(() => makeLabel(focused, label), [focused, label, fontReady]);
+  }, [label, lang]);
+  const texture = useMemo(() => makeLabel(focused, label, lang), [focused, label, lang, fontReady]);
   useEffect(() => () => texture.dispose(), [texture]);
   const camera = useThree(state => state.camera);
   const screenHeight = useThree(state => state.size.height);
