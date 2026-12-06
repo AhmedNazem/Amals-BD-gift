@@ -15,9 +15,13 @@ export function useGalleryLoading(artworks: Artwork[], {clearInput, timers}: Gal
   const [stalled, setStalled] = useState(false);
   const sceneLoaded = useRef(false);
   const sceneReady = useCallback(() => {
+    if (sceneLoaded.current) return;
     sceneLoaded.current = true;
     setProgress(100);
-    timers.current.push(setTimeout(() => setReady(true), 650));
+
+  }, []);
+  const reportProgress = useCallback((value: number) => {
+    if (!sceneLoaded.current) setProgress(previous => Math.max(previous, value));
   }, []);
   const sceneFailure = useCallback(() => {
     setFailed(true);
@@ -74,6 +78,6 @@ export function useGalleryLoading(artworks: Artwork[], {clearInput, timers}: Gal
     }, 12000);
     return () => clearTimeout(stuck);
   }, [ready, clearInput]);
-  return { fallback, setFallback, failed, setFailed, ready, setReady, progress, setProgress, retry,
+  return { fallback, setFallback, failed, setFailed, ready, setReady, progress, reportProgress, retry,
     Scene, reduced, stalled, setStalled, sceneReady, sceneFailure, retryScene };
 }

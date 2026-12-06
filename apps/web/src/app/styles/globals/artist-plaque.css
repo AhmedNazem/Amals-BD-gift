@@ -59,13 +59,13 @@
 .rose-bed .plaque-rose { position: absolute; bottom: 0; inset-inline-end: 0; margin: 0; transform-origin: 58% 92%; }
 .rose-fall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .rose-fall i, .rose-bed b {
-  position: absolute; left: 0; top: 0; width: 15px; height: 10px; opacity: 0;
+  position: absolute; left: 0; top: 0; width: 7px; height: 4.8px; opacity: 0;
   border-radius: 85% 24% 76% 18%;
-  background: radial-gradient(ellipse at 20% 16%,#ffdbd1 0%,#db99a2 38%,#ad606e 70%,#955369 98%);
+  background: radial-gradient(ellipse at 20% 16%,#ffe3ea 0%,#e7adbd 42%,#d98aa3 75%,#bf718c 98%);
   box-shadow: inset 0 -.6px 1px #87394b66, 0 1px 1px #6d454125;
 }
-.rose-fall i:nth-child(3n) { width: 11px; height: 8px; filter: saturate(.82); }
-.rose-fall i:nth-child(4n) { width: 18px; height: 12px; border-radius: 40% 78% 20% 76%; }
+.rose-fall i:nth-child(3n) { width: 4.6px; height: 3.6px; background: #e6a7b8; }
+.rose-fall i:nth-child(4n) { width: 8.5px; height: 5.7px; border-radius: 40% 78% 20% 76%; }
 .rose-bed b { left: auto; inset-inline-end: 18%; top: 45%; }
 .rose-bed b:nth-of-type(2) { inset-inline-end: 30%; top: 61%; }
 .rose-bed b:nth-of-type(3) { inset-inline-end: 23%; top: 69%; }
@@ -83,4 +83,13 @@
 }
 @media (max-height: 430px) {
   .entrance-cover .loading-signature { width: min(80vw,74vh); }
+}
+
+[dir='rtl'] .plaque-copy::before {
+  content: ''; position: absolute; top: 48px; left: 1.5%; width: 43%; max-width: 266px; aspect-ratio: 2;
+  background: url('/identity/sakura-sprig.webp') left center / contain no-repeat;
+  pointer-events: none; mix-blend-mode: multiply; opacity: .9;
+}
+@media(max-width: 620px) {
+  [dir='rtl'] .plaque-copy::before { top: 46px; width: 41%; }
 }

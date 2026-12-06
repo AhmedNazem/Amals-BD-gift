@@ -40,7 +40,7 @@ export function useHallIntro({ runtime, reduced, selected }: SceneProps) {
       phase.current = 'done';
       return;
     }
-    if (phase.current === 'hold' && !document.querySelector('.entrance-cover')) phase.current = 'fly';
+    if (phase.current === 'hold' && !document.querySelector('.entrance-cover:not([data-revealing])')) phase.current = 'fly';
     if (phase.current === 'fly') time.current += (Math.min(elapsed, 0.05) * (s.keys.size || s.moveTo ? 3 : 1)) / duration;
     const t = Math.min(1, time.current);
     if (t >= 1) {

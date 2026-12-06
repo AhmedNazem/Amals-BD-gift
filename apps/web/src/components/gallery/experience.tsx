@@ -41,7 +41,7 @@ export function GalleryExperience({
   const controls = useGalleryRuntime(initialRoom);
   const { surface, runtime, drag, clearInput } = controls;
   const {
-    fallback, setFallback, failed, setFailed, ready, setReady, progress, setProgress,
+    fallback, setFallback, failed, setFailed, ready, setReady, progress, reportProgress,
     retry, Scene, reduced, stalled, setStalled, retryScene, sceneReady, sceneFailure,
   } = useGalleryLoading(data.artworks, controls);
   const { selected, selectedSlug, index, restore, setRestore, select, closeWork } =
@@ -110,7 +110,7 @@ export function GalleryExperience({
               onDoor={door}
               onGalleryEnd={openGalleryEnd}
               onReady={sceneReady}
-              onProgress={setProgress}
+              onProgress={reportProgress}
               onNear={setNear}
               nearby={overlay ? null : near}
               onFailure={sceneFailure}
@@ -140,7 +140,7 @@ export function GalleryExperience({
       />
       {cover && <RoomWash key={crossing} crossing={crossing} />}
       {!ready && !fallback && (
-        <GalleryEntranceCover progress={progress} browse={() => {
+        <GalleryEntranceCover progress={progress} onRevealed={() => setReady(true)} browse={() => {
           setReady(true);
           setFallback(true);
         }} />

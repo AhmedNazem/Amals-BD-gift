@@ -89,3 +89,7 @@ The artist-identity-light branch builds on artist-plaque-paper. Candle Signature
 ## Petal garden review branch
 
 Artist-petal-garden enlarges and centers the candle on the gallery loader. The artist card releases petals along the localized name into a bounded bed beneath the statement. Pointer movement stirs settled petals, while the graphite rose and three drifting petals continue a gentle loop. Reduced motion opens with a still arrangement.
+
+## Sakura and hall transition
+
+The sakura-hall-reveal branch synchronizes the first camera glide with a compositor opacity fade. The cover dismisses on animation completion. The Arabic plaque has a watercolor cherry sprig opposite the name, and both languages use 108 small pink petals with pointer interaction in the bed.

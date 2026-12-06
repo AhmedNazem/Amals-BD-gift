@@ -75,3 +75,5 @@ The artist-plaque-paper branch prepares the public hall identification card for 
 The owner selected all three ML studies. The artist-identity-light review branch integrates them and the revised wall plaque. See the latest HANDOFF.md entry.
 
 The artist-petal-garden branch refines the loader sizing and adds interactive bilingual petal motion to the hall plaque. See HANDOFF.md for details.
+
+The sakura-hall-reveal review branch refines the cover-to-hall transition and the Arabic artist card composition.

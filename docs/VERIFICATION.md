@@ -135,3 +135,7 @@ Chrome checked the English hall at 1280 × 800 and the Arabic hall at 390 × 844
 ### Candle sizing and petal motion
 
 Chrome measured the candle SVG at 65% of the progress bar width and centered within 1.1 CSS pixels in English at 1280 × 800 and Arabic at 390 × 844. Both viewport checks opened the card, observed petals during the reveal, counted 38 petals, moved the pointer over a settled petal and observed displacement. Reopening with reduced motion produced the still arrangement.
+
+### Sakura plaque and loading cover
+
+Chrome observed the WebGL canvas at fade start, intermediate cover opacity, and completion of the fade during the gallery refresh. The Arabic card was exercised at 1366 × 608 and 390 × 844, and English at 1280 × 800. Browser checks covered the centered 65% loader, 108 miniature petals, pointer displacement, and reopening the card with reduced motion.

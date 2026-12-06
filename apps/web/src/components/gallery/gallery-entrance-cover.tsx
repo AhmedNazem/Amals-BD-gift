@@ -2,10 +2,13 @@
 import { useTranslation } from 'react-i18next';
 import { Wordmark } from '../brand';
 
-export function GalleryEntranceCover({progress, browse}: {progress: number; browse: () => void}) {
+export function GalleryEntranceCover({progress, browse, onRevealed}: {progress: number; browse: () => void; onRevealed: () => void}) {
   const { t } = useTranslation('visitor');
   return (
-        <div className="entrance-cover">
+        <div className="entrance-cover" data-revealing={progress === 100 || undefined}
+          onAnimationEnd={event => {
+            if (event.target === event.currentTarget && event.animationName === 'hall-unveil') onRevealed();
+          }}>
           <div className="loading-signature">
             <Wordmark link={false} mark="candle" />
             <div

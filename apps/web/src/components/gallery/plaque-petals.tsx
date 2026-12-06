@@ -1,9 +1,12 @@
 'use client';
 import { useEffect, useRef } from 'react';
 
-const count = 38;
+const count = 108;
 const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
-const fraction = (i: number, step: number) => (i * step % 101) / 101;
+const fraction = (index: number, seed: number) => {
+  const noise = Math.sin((index + 1) * 12.9898 + seed * 78.233) * 43758.5453;
+  return noise - Math.floor(noise);
+};
 
 export function PlaquePetals() {
   const ref = useRef<HTMLDivElement>(null);
@@ -30,8 +33,8 @@ export function PlaquePetals() {
         const sx = name.offsetLeft + name.offsetWidth * (rtl ? 1 - phase : phase);
         const sy = name.offsetTop + name.offsetHeight * (.48 + .16 * Math.sin(i * .55));
         const x = left + fraction(i, 41) * (right - left);
-        const floor = top + bed.offsetHeight - 14 - fraction(i, 31) * 20;
-        return {el, sx, sy, x, y:floor, floor, vx:0, vy:0, angle:i*47, spin:0, along};
+        const floor = top + bed.offsetHeight - 14 - fraction(i, 31) * 28;
+        return {el, sx, sy, x, y:floor, floor, vx:0, vy:0, angle:i*47, spin:0, along, lastTransform:'', lastOpacity:''};
       });
     }
     function paint(time: number) {
@@ -42,7 +45,7 @@ export function PlaquePetals() {
       const finished = motion.matches || dialog.hasAttribute('data-settled');
       let active = false;
       for (const p of particles) {
-        const age = finished ? 1 : clamp((elapsed - 350 - p.along * 1500) / (1800 + 400*p.along), 0, 1);
+        const age = finished ? 1 : clamp((elapsed - 350 - p.along * 1500) / (2100 + 850*fraction(Math.round(p.along*(count-1)),53)), 0, 1);
         let x = p.x, y = p.y, rotation = p.angle;
         if (age < 1) {
           active = true;
@@ -70,8 +73,10 @@ export function PlaquePetals() {
           x=p.x; y=p.y; rotation=p.angle;
           active ||= Math.abs(p.vx)+Math.abs(p.vy)+Math.abs(p.spin)>.5 || p.y<p.floor;
         }
-        p.el.style.opacity = String(Math.min(1,age*9));
-        p.el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rotation.toFixed(1)}deg) scaleY(${1-.46*Math.sin(age*Math.PI*3)**2})`;
+        const opacity = Math.min(1,age*9).toFixed(2);
+        if (opacity !== p.lastOpacity) p.el.style.opacity = p.lastOpacity = opacity;
+        const transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rotation.toFixed(1)}deg) scaleY(${1-.46*Math.sin(age*Math.PI*3)**2})`;
+        if (transform !== p.lastTransform) p.el.style.transform = p.lastTransform = transform;
       }
       if (active && dialog.open) frame=requestAnimationFrame(paint);
     }
