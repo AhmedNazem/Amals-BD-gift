@@ -1,13 +1,16 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Html } from '@react-three/drei';
-import { useThree } from '@react-three/fiber';
-import { CanvasTexture, SRGBColorSpace } from 'three';
+import { useFrame, useThree } from '@react-three/fiber';
+import { CanvasTexture, SRGBColorSpace, Vector3, type Group } from 'three';
 import { useTranslation } from 'react-i18next';
 import type { SceneProps } from './scene';
 
 const width = 120;
 const height = 34;
+const margin = 12;
+const anchor = new Vector3();
+const ray = new Vector3();
 
 function makeLabel(focused: boolean, label: string) {
   const canvas = document.createElement('canvas');
@@ -45,7 +48,25 @@ export function PaintingPrompt({ slug, position, onSelect }: {
   const screenHeight = useThree(state => state.size.height);
   const pixel = 2 / (screenHeight * camera.projectionMatrix.elements[5]);
   const id = 'approach-' + slug;
-  return <group position={position}>
+  const place = useRef<Group>(null);
+  const label3d = useRef<Group>(null);
+  // Seen along a wall, a camera-facing label would dip into it, and near the screen edge it would slide off.
+  // Draw it a little nearer on the same line of sight (same size on screen, as it ignores distance),
+  // and keep it inside the screen.
+  useFrame(({ camera, size }) => {
+    if (!place.current || !label3d.current) return;
+    place.current.getWorldPosition(anchor);
+    const distance = anchor.distanceTo(camera.position);
+    anchor.project(camera);
+    if (anchor.z > 1) return;
+    const x = (width / 2 + margin) / (size.width / 2), y = (height / 2 + margin) / (size.height / 2);
+    anchor.x = Math.min(1 - x, Math.max(x - 1, anchor.x));
+    anchor.y = Math.min(1 - y, Math.max(y - 1, anchor.y));
+    ray.set(anchor.x, anchor.y, 0.5).unproject(camera).sub(camera.position).normalize();
+    ray.multiplyScalar(Math.max(distance * 0.72, Math.min(distance, 1.2))).add(camera.position);
+    label3d.current.position.copy(place.current.worldToLocal(ray));
+  });
+  return <group position={position} ref={place}><group ref={label3d}>
     {/* Draw the label in scene depth, but keep its native button for touch and keyboard. */}
     <sprite scale={[width * pixel, height * pixel, 1]}>
       <spriteMaterial map={texture} sizeAttenuation={false} transparent={false} toneMapped={false}/>
@@ -56,5 +77,5 @@ export function PaintingPrompt({ slug, position, onSelect }: {
         onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
         onClick={() => onSelect(slug, id)}>{label}</button>
     </Html>
-  </group>;
+  </group></group>;
 }
