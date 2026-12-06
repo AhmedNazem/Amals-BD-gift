@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './styles/globals/arabic-fonts.css';
 @import './styles/globals/gallery-experience-1.css';
 @import './styles/globals/artist-login-2.css';
 @import './styles/globals/admin-sidebar-3.css';
