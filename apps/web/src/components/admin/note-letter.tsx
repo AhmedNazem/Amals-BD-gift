@@ -64,8 +64,8 @@ export function NoteLetter({ note: today, onClose }: { note: DailyNote; onClose:
               {t('Earlier', 'السابقة')}
             </button>
             {received && index < received.length - 1 && (
-              <button className="text-link" onClick={() => browse(1)} aria-label={t('Later note', 'رسالة لاحقة')}>
-                {t('Later', 'التالية')}
+              <button className="text-link" onClick={() => browse(1)} aria-label={t('Next note', 'الرسالة التالية')}>
+                {t('Next', 'التالية')}
                 <ArrowRight size={15} />
               </button>
             )}
