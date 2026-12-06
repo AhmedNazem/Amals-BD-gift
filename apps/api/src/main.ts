@@ -9,8 +9,9 @@ import { siteUrl, local } from './config.js';
 import { GalleryService } from './gallery.service.js';
 import { GalleryController } from './gallery.controller.js';
 import { CustomerController } from './customer.controller.js';
+import { NotesController } from './notes.controller.js';
 import { prepareStorage } from './media.js';
-@Module({ controllers: [GalleryController, CustomerController], providers: [GalleryService] })
+@Module({ controllers: [GalleryController, CustomerController, NotesController], providers: [GalleryService] })
 class AppModule {}
 async function bootstrap() {
   await prepareStorage();
