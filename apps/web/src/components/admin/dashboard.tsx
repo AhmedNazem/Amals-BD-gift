@@ -17,17 +17,21 @@ import { DashboardCollection } from './dashboard-collection';
 import { DeleteArtworkDialog } from './delete-artwork-dialog';
 import { NoteEnvelope } from './note-envelope';
 import { useDailyNote } from './use-daily-note';
+import { rememberTab, tabFromAddress } from './dashboard-tab';
 
 const RoomStudio = dynamic(() => import('./room-studio'));
 
 export function ArtistDashboard() {
   const { t } = useLanguage();
-  const [tab, setTab] = useState<Tab>('collection');
+  const [tab, setTab] = useState<Tab>(tabFromAddress);
   const [editor, setEditor] = useState<AdminArtwork | 'new' | null>(null);
   const [filter, setFilter] = useState('all');
   const [notice, setNotice] = useState('');
   const {owner, checking, works, total, settings, error, setError, load, signOut, loadMore} =
-    useDashboardData(() => setTab('collection'));
+    useDashboardData(() => {
+      setTab('collection');
+      rememberTab('collection');
+    });
   const {busy, deleting, setDeleting, publication, unpublish, reorder, remove} =
     useCollectionActions(works, load, setError, setNotice);
   const daily = useDailyNote(!!owner?.twoFactorEnabled);
@@ -37,6 +41,7 @@ export function ArtistDashboard() {
       <DashboardSidebar owner={owner} tab={tab} editing={!!editor} selectTab={(value) => {
         setEditor(null);
         setTab(value);
+        rememberTab(value);
         setNotice('');
         setError('');
       }} signOut={signOut} openNote={daily.note ? () => daily.setOpen(true) : undefined} />
