@@ -11,7 +11,6 @@ export function CatalogHeading({settings, children}: {settings: GallerySettings;
   return (
       <section className="catalog-heading">
         <div>
-          <p className="catalog-exhibition-name">{pick(lang, settings.title, settings.titleAr)}</p>
           <h1>
             {t('catalog.headingLead')}
             <br />

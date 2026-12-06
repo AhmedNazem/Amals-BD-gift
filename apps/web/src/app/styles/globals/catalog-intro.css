@@ -2,9 +2,6 @@
   padding: clamp(28px, 5vh, 68px) 7% clamp(28px, 5vh, 60px);
   overflow-wrap: anywhere;
 }
-.catalog-exhibition-name {
-  font: italic 400 clamp(1.125rem, 1.6vw, 1.65rem)/1.4 var(--display);
-}
 .catalog-heading h1 {
   font: 400 clamp(3rem, 7.2vw, 7rem)/1.03 var(--display);
   letter-spacing: -.055em;
@@ -15,6 +12,10 @@
   font: 400 clamp(1.35rem, 2.7vw, 2.75rem)/1.35 var(--display);
   white-space: pre-line;
   text-wrap: pretty;
+}
+/* Bodoni has no Arabic letters: the Arabic statement reads in the calm text face instead of a system fallback. */
+.catalog-statement:lang(ar) {
+  font: 400 clamp(1.15rem, 1.9vw, 1.85rem)/1.85 'Noto Sans Arabic', var(--body);
 }
 .catalog-work-label { flex-wrap: wrap; }
 .catalog-work-label h2 { overflow-wrap: anywhere; }
