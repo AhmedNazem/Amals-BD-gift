@@ -78,7 +78,7 @@ export function ArtworkInspection({ art: requested, settings, onClose, onNeighbo
             <p>
               {pick(lang, art.medium, art.mediumAr)}
               <br />
-              {art.dimensions}
+              <bdi>{art.dimensions}</bdi>
             </p>
 
             {art.sample && <small>{t('artwork.sampleNoteShort')}</small>}
