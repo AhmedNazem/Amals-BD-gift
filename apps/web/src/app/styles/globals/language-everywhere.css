@@ -8,16 +8,21 @@
   color: #fffaf2;
   text-shadow: 0 1px 4px #21170f, 0 0 8px #372c26;
 }
+/* Same height and line as Close on the other side. */
 .inspection-language {
   position: fixed;
   z-index: 3;
   left: 4%;
   top: 4%;
-  padding: 2px 10px;
+  display: grid;
+  padding: 0 10px;
   background: #f3ece0;
 }
 .inspection-language .language-switch {
-  min-height: 40px;
+  display: grid;
+  place-items: center;
+  min-height: 34px;
+  line-height: 1;
 }
 @media (max-width: 680px) {
   .inspection-language {
