@@ -38,13 +38,22 @@ These override the older roadmap where they differ.
 | `birthday-morning` | Merged and pushed | On 30 November by her Baghdad calendar (`lib/birthday.ts`), or with `?preview=birthday`: `hall-lights.tsx` warms the hall over seven seconds (at once with reduced motion), the plaque reads "Happy birthday, Amal.", and that day's envelope has a gold seal and a birthday greeting. The hall's walls, floor and ceiling are unlit custom shaders, so the warmth is a full-screen multiplied colour grade, mounted only on her birthday and excluded from raycasts; set its strength through the material ref, since R3F copies a `uniforms` prop. On phones the plaque starts off-screen (unchanged). |
 | `note-finale` | Merged and pushed | On the last written note (or with `?preview=finale`): `note-petals.tsx` drifts sixteen CSS petals across the letter twice (hidden with reduced motion, never blocking taps), and `note-parts.ts` sets the note's last paragraph apart under the signature as its invitation (a one-paragraph note keeps all its text). Styles in `note-finale.css`. |
 | `plaque-phone` | Merged and pushed | On slim screens (narrower than 0.8 wide to tall, the camera's own rule in `use-crescent-movement.tsx`) the hall plaque fell outside the view. `crescent-entrance.tsx` now hangs it there at arc 0.62, 1.3× larger, between the first two paintings and clear of the visitor. Wider screens pixel-identical. Checked at eight sizes from 360 to 1440 wide. |
+| `language-keep-page` | Merged and pushed | The language switch aims at the address at the moment of the click, so the gallery room, an open painting and the dashboard tab survive a switch. The dashboard keeps its tab in the address (`?tab=inbox`, `dashboard-tab.ts`). |
+| `label-behind-her` | Merged and pushed | `painting-prompt.tsx`: the "View painting" sprite ignores depth and draws after the walls but before the see-through visitor, so she covers it. |
+| `menu-sign-opens` | Merged and pushed | The Menu ↗ sign in the gallery room opens the menu at once (`onGalleryEnd`). Tapping a 3D painting already opened it directly. |
+| `menu-breathing` | Merged and pushed | `paper-preview.css`: responsive top margin for the 3D menu content; no scrollbar at five sizes. |
+| `signin-ink` | Merged and pushed | Sign-in fits one screen at every size (`auth-ink.css`, loaded after `admin-type.css`); form on a frosted card; `ink-bloom.tsx` paints rose/charcoal watercolour in WebGL at half resolution, 30 fps, turning toward the pointer; still with reduced motion, gradient without WebGL. |
+| `silky-scroll` | Merged and pushed | `ink-scroll.tsx`: Lenis smooth scrolling and an ink-stroke scrollbar (drag, click to glide) only where the document scrolls, never in the 3D rooms or on touch; inner lists native with thin rose rails (`ink-scroll.css`). New dependency: `lenis`. |
+| `hall-intro` | Merged and pushed | `use-hall-intro.ts`: as the loading cover lifts, the camera descends from high against the outer wall and glides to rest behind her (about 4 s). Runs after `useCrescentMovement` and hands back its resting position each frame, so that file is untouched. First arrival only; not with reduced motion. |
+| `recent-slider` | Merged and pushed | "Recently added" beside the All works heading (`recent-works.tsx`, `recent-works.css`): wipe reveal, rising captions, 6 s dwell, held by hover, keyboard focus or scrolling away. The public artwork now carries `addedAt` (`policy.ts`, shared type); `recentWorks()` falls back to the last placed works. |
 
 The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approval before `npm run notes:load` on the real database. Note 30's second paragraph is a placeholder invitation for the owner to replace. Testing on that database records real deliveries: empty the `NoteDelivery` table before Amal uses it.
 
 ## Suggested next tasks
 
 1. Owner-chosen additions still open: paper sound on the seal, guestbook, evening mode, share cards.
-2. Bilingual launch step: set `SITE_URL` and `SITE_INDEXABLE=true` on the real domain (docs/SETUP.md, "Search engines").
-3. Birthday letter reveal with a private preview.
-4. Reveal preset library.
-5. Admin dashboard structure and motion.
+2. `verify:touch` stops at its menu-preview step on some runs, on main too (timing); worth making it wait for the preview.
+3. Bilingual launch step: set `SITE_URL` and `SITE_INDEXABLE=true` on the real domain (docs/SETUP.md, "Search engines").
+4. Birthday letter reveal with a private preview.
+5. Reveal preset library.
+6. Admin dashboard structure and motion.
