@@ -6,6 +6,7 @@ import { ArtistLogin } from './login';
 import { InkBloom } from './ink-bloom';
 import type { Owner } from './dashboard-types';
 import { useLanguage } from '@/lib/i18n';
+import { LanguageSwitch } from '../language-switch';
 
 export function DashboardAuth({owner, checking, load, signOut}: {
   owner: Owner | null;
@@ -18,6 +19,7 @@ export function DashboardAuth({owner, checking, load, signOut}: {
     <header className="site-header admin-mobile-header">
       <Wordmark />
       <div className="header-actions">
+        <LanguageSwitch />
         <Link className="text-link" href={href('/')}>
           {t('View gallery', 'المعرض')}
           <ArrowUpRight size={15} />

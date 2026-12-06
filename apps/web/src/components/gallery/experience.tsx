@@ -17,6 +17,7 @@ import { GalleryFallback } from './gallery-fallback';
 import { GalleryEntranceCover } from './gallery-entrance-cover';
 import { GalleryOverlays } from './gallery-overlays';
 import { SceneBoundary } from './scene-boundary';
+import { LanguageSwitch } from '../language-switch';
 
 export function GalleryExperience({
   data,
@@ -70,15 +71,9 @@ export function GalleryExperience({
         {room === 'home' && (
           <button className="folio-menu" onClick={() => changeRoom('gallery')}>{t('gallery.galleryButton')}</button>
         )}
+        <LanguageSwitch />
         <button className="folio-music" aria-pressed={music.enabled} onClick={music.toggle}>{music.enabled?t('gallery.musicOn'):t('gallery.musicOff')}</button>
-        <button
-          className="folio-menu"
-          id="open-menu"
-          onClick={() => {
-            clearInput();
-            setMenu(true);
-          }}
-        >
+        <button className="folio-menu" id="open-menu" onClick={() => { clearInput(); setMenu(true); }}>
           {t('gallery.menu')}
         </button>
       </header>

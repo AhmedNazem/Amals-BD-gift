@@ -1,6 +1,7 @@
 'use client';
 import { type RefObject } from 'react';
-import { pick } from '@/lib/locale';
+import { localePath, pick } from '@/lib/locale';
+import { enterCatalogAddress } from './catalog-address';
 import type { Room } from '@/lib/journey';
 import type { GalleryData, Artwork, Language } from '@amal/shared';
 import { ArtworkDetail } from '../artwork-detail';
@@ -43,6 +44,7 @@ export function GalleryOverlays({
               changeRoom(destination);
             }}
             onCatalog={() => {
+              enterCatalogAddress(localePath(lang, '/catalog'));
               setMenu(false);
               setFallback(true);
             }}
