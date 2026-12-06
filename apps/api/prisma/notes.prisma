@@ -1,0 +1,15 @@
+model DailyNote {
+  position Int @id
+  text String @default("")
+  textAr String @default("")
+  signature String @default("")
+  signatureAr String @default("")
+  delivery NoteDelivery?
+}
+model NoteDelivery {
+  position Int @id
+  note DailyNote @relation(fields: [position], references: [position], onDelete: Restrict)
+  day String @unique
+  openedAt DateTime?
+  createdAt DateTime @default(now())
+}
