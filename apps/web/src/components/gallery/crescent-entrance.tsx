@@ -12,6 +12,7 @@ import { atArc, pathCoordinates, walkPath, floorPoint, outer } from '@/lib/cresc
 import { useCrescentMovement } from './use-crescent-movement';
 import { useHallIntro } from './use-hall-intro';
 import { WallPlaque } from './framing';
+import { openArtistPlaque } from './artist-plaque';
 import { CrescentPainting } from './crescent-painting';
 import { HallLights } from './hall-lights';
 import { useBirthday } from '@/lib/birthday';
@@ -74,7 +75,11 @@ export function CrescentEntrance(props: SceneProps) {
               near={props.nearby === art.slug}
             />
           ))}
-          <group position={[label.x, 1.57, label.z]} rotation-y={Math.PI / 2 - plaque.a} scale={plaque.scale}>
+          {/* The plaque opens as a card of her name and words, like a painting opens; a drag stays a walk. */}
+          <group position={[label.x, 1.57, label.z]} rotation-y={Math.PI / 2 - plaque.a} scale={plaque.scale}
+            onClick={(e) => { e.stopPropagation(); if (e.delta <= 8) openArtistPlaque(); }}
+            onPointerOver={() => { document.body.style.cursor = 'pointer'; }}
+            onPointerOut={() => { document.body.style.cursor = ''; }}>
             <WallPlaque title={props.settings.title} statement={props.settings.statement} birthday={birthday}/>
           </group>
           <group ref={cast}>

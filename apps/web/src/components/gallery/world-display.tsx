@@ -4,7 +4,6 @@ import type { ThreeEvent } from '@react-three/fiber';
 import { Html } from '@react-three/drei';
 import type { Artwork, RoomLayout } from '@amal/shared';
 import { PaintingPrompt } from './painting-prompt';
-import { openArtistPlaque, plaqueKey } from './artist-plaque';
 import { Avatar } from './avatar';
 import { Atrium, StoneCourt, FinishMaterial, Footprints } from './architecture';
 import { galleryFrameSpacing, menuOffset } from '@/lib/scene-motion';
@@ -69,13 +68,10 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
               center
               distanceFactor={5.8 * roomWidth}
             >
-              <div className="plaque-open" role="button" tabIndex={0} aria-label={t('gallery.aboutArtist')}
-                onClick={openArtistPlaque} onKeyDown={plaqueKey}>
-                <div className="atelier-inscription">
-                  <span>Amal.</span>
-                  <h1>{pick(props.lang, props.settings.title, props.settings.titleAr)}</h1>
-                  <p>{pick(props.lang, props.settings.statement, props.settings.statementAr)}</p>
-                </div>
+              <div className="atelier-inscription">
+                <span>Amal.</span>
+                <h1>{pick(props.lang, props.settings.title, props.settings.titleAr)}</h1>
+                <p>{pick(props.lang, props.settings.statement, props.settings.statementAr)}</p>
               </div>
             </Html>
           </>

@@ -1,21 +1,13 @@
 'use client';
-import { useEffect, useRef, type KeyboardEvent } from 'react';
+import { useEffect, useRef } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { GallerySettings, Language } from '@amal/shared';
 import { useTranslation } from 'react-i18next';
 import { pick } from '@/lib/locale';
 
-// The plaque on the hall's wall lives in the scene's own React root, so it asks for the card with a page event.
+// The plaque is a mesh in the hall's 3D scene, which renders apart from the page's React tree: it asks with a page event.
 const opening = 'amal:artist-plaque';
 export const openArtistPlaque = () => window.dispatchEvent(new Event(opening));
-export function plaqueKey(event: KeyboardEvent) {
-  if (event.key !== 'Enter' && event.key !== ' ') return;
-  // Keep the hall from also reading Enter as "open the painting she is near".
-  event.preventDefault();
-  event.stopPropagation();
-  openArtistPlaque();
-}
-
 /** The wall plaque, brought close: the artist's name, her words and where to find her. */
 export function ArtistPlaque({ settings, lang }: { settings: GallerySettings; lang: Language }) {
   const { t } = useTranslation('visitor');
