@@ -53,9 +53,11 @@ try {
     const english = await page.evaluate(() => ({
       eyebrow: getComputedStyle(document.querySelector('.detail-label .eyebrow')).fontSize,
       arrow: getComputedStyle(document.querySelector('svg.lucide-arrow-left')).transform,
+      switchSize: getComputedStyle(document.querySelector('.language-switch')).fontSize,
       price: document.querySelector('.quote-price').textContent,
     }));
-    assert.deepEqual(english, { eyebrow: device === 'phone' ? '8px' : '9px', arrow: 'none', price: english.price.replace(/[٠-٩]/g, '?') });
+    const phone = device === 'phone';
+    assert.deepEqual(english, { eyebrow: phone ? '8px' : '9px', arrow: 'none', switchSize: phone ? '18px' : '20px', price: english.price.replace(/[٠-٩]/g, '?') });
     pass(`${device}: English page is unchanged`);
     await page.close();
   }

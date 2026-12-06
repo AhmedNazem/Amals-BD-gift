@@ -1,19 +1,21 @@
 /* Arabic-only adjustments. Every rule needs Arabic text (:lang(ar)) or a right-to-left page, so English is untouched. */
 
 /* Arabic letters read smaller than Latin at the same size, and letter-spacing breaks the joins between them.
-   Visitor screens only: the artist space has its own scale (admin-type.css). Nothing here is set above 13px. */
-:is(.eyebrow, .art-caption span, .sample-note, .museum-label small, .site-footer a):lang(ar):not(:is(.admin-shell, .admin-auth-page) *) {
+   Visitor screens only: the artist space has its own scale (admin-type.css). Nothing here is set above 13px.
+   The language switch keeps its own Arabic size (it reads العربية on English pages). */
+:is(.eyebrow, .art-caption span, .sample-note, .museum-label small, .site-footer a):lang(ar):not(.language-switch, :is(.admin-shell, .admin-auth-page) *) {
   font-size: 12px;
   letter-spacing: 0;
 }
-:is(.text-link, .art-medium, .work-neighbors a, .work-neighbors button, .recovery-page .button):lang(ar):not(:is(.admin-shell, .admin-auth-page) *) {
+:is(.text-link, .art-medium, .work-neighbors a, .work-neighbors button, .recovery-page .button):lang(ar):not(.language-switch, :is(.admin-shell, .admin-auth-page) *) {
   font-size: 13px;
   letter-spacing: 0;
 }
 .art-description:lang(ar) {
   font-size: 14px;
 }
-:is(.folio-menu, .folio-music, .inspection-close):lang(ar) {
+/* exhibition.css loads later and letter-spaces these, hence :root. */
+:root :is(.gallery-header .folio-menu, .gallery-header .folio-music, .inspection-close, .wall-return, .door-letter):lang(ar) {
   letter-spacing: 0;
 }
 
