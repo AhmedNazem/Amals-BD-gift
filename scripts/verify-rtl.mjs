@@ -45,7 +45,7 @@ try {
     assert(arrows.every((t) => t.startsWith('matrix(-1')), `${device} arrows mirrored: ${arrows}`);
     pass(`${device}: back, previous and next arrows point the Arabic way`);
 
-    assert.equal(await page.locator('.art-caption bdi').count(), art.dimensions ? 1 : 0, 'caption dimensions isolated');
+    assert.equal(await page.locator('.art-caption span[dir="auto"]').count(), art.dimensions ? 1 : 0, 'caption dimensions isolated');
     assert.match(await page.locator('.quote-price').innerText(), /[٠-٩]/, 'artwork price in Arabic digits');
     pass(`${device}: dimensions are isolated and the price uses Arabic digits`);
 

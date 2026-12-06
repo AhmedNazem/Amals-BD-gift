@@ -55,7 +55,7 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
         />
         <div className="art-caption">
           <span>{t('artwork.caption')}</span>
-          <span><bdi>{art.dimensions}</bdi></span>
+          <span dir="auto">{art.dimensions}</span>
         </div>
       </div>
       <div className="detail-label">
