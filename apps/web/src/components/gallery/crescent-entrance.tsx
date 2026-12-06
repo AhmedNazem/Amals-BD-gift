@@ -12,6 +12,8 @@ import { atArc, pathCoordinates, walkPath, floorPoint, outer } from '@/lib/cresc
 import { useCrescentMovement } from './use-crescent-movement';
 import { WallPlaque } from './framing';
 import { CrescentPainting } from './crescent-painting';
+import { HallLights } from './hall-lights';
+import { useBirthday } from '@/lib/birthday';
 export { crescentMaps };
 
 export function CrescentEntrance(props: SceneProps) {
@@ -37,13 +39,13 @@ export function CrescentEntrance(props: SceneProps) {
   const cast = useCrescentMovement(props, works);
   const down = useRef({ x: 0, y: 0 });
   const label = atArc(-0.075, outer - 0.036);
+  const birthday = useBirthday();
   return (
     <>
       <color attach="background" args={[selected ? '#e7e7e9' : '#b8afa1']} />
       {!selected && (
         <>
-          <ambientLight intensity={1.1} />
-          <directionalLight position={[0, 5, 4]} intensity={1.8} />
+          <HallLights warm={birthday} reduced={reduced} />
           <CrescentShell
             maps={maps}
             low={gl.capabilities.maxTextureSize < 8192}
@@ -68,7 +70,7 @@ export function CrescentEntrance(props: SceneProps) {
             />
           ))}
           <group position={[label.x, 1.57, label.z]} rotation-y={Math.PI / 2 + .075}>
-            <WallPlaque title={props.settings.title} statement={props.settings.statement}/>
+            <WallPlaque title={props.settings.title} statement={props.settings.statement} birthday={birthday}/>
           </group>
           <group ref={cast}>
             <mesh rotation-x={Math.PI / 2} position={[0, 0, 0.62]} renderOrder={1}>

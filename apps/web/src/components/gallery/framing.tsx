@@ -31,7 +31,8 @@ export function Glazing({width, height, depth}: {width:number; height:number; de
   </mesh>;
 }
 
-export function WallPlaque({title,statement}: {title:string;statement:string}) {
+// On her birthday the plaque greets her above her name: "Happy birthday, Amal."
+export function WallPlaque({title,statement,birthday=false}: {title:string;statement:string;birthday?:boolean}) {
   const texture = useMemo(() => {
     const canvas=document.createElement('canvas');
     canvas.width=768;
@@ -50,16 +51,18 @@ export function WallPlaque({title,statement}: {title:string;statement:string}) {
     };
     const heading='46px Georgia', body='32px Arial';
     const headings=lines(title,heading), copy=lines(statement,body);
-    canvas.height=176+headings.length*55+copy.length*42;
+    const lift=birthday?58:0;
+    canvas.height=176+lift+headings.length*55+copy.length*42;
     ctx.fillStyle='#dfd4bd';ctx.fillRect(0,0,canvas.width,canvas.height);
-    ctx.fillStyle='#352c24';ctx.font='84px Georgia';ctx.fillText('Amal.',36,100);
-    let y=163;
+    if(birthday){ctx.fillStyle='#8a5a24';ctx.font='italic 46px Georgia';ctx.fillText('Happy birthday,',38,74);}
+    ctx.fillStyle='#352c24';ctx.font='84px Georgia';ctx.fillText('Amal.',36,100+lift);
+    let y=163+lift;
     for(const row of headings){ctx.font=heading;ctx.fillText(row,36,y);y+=55;}
     for(const row of copy){ctx.font=body;ctx.fillText(row,36,y);y+=42;}
     const map=new THREE.CanvasTexture(canvas);
     map.colorSpace=THREE.SRGBColorSpace;
     return map;
-  },[title,statement]);
+  },[title,statement,birthday]);
   useEffect(()=>()=>texture.dispose(),[texture]);
   const width=1.08, height=width*texture.image.height/texture.image.width;
   return <group>

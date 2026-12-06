@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '@/lib/i18n';
 import { useModalFocus } from '@/lib/use-modal-focus';
+import { useBirthday } from '@/lib/birthday';
 import { NoteLetter } from './note-letter';
 import type { DailyNote } from './use-daily-note';
 
@@ -10,6 +11,7 @@ const reducedMotion = () => typeof window !== 'undefined' && matchMedia('(prefer
 /** The day's note: a sealed envelope that opens, when she taps the seal, into a signed letter. */
 export function NoteEnvelope({ note, onOpened, onClose }: { note: DailyNote; onOpened: () => void; onClose: () => void }) {
   const { t } = useLanguage();
+  const birthday = useBirthday(note.day);
   const [stage, setStage] = useState<'sealed' | 'opening' | 'letter'>(note.openedAt ? 'letter' : 'sealed');
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -21,14 +23,16 @@ export function NoteEnvelope({ note, onOpened, onClose }: { note: DailyNote; onO
     timer.current = setTimeout(() => setStage('letter'), reducedMotion() ? 0 : 1650);
   };
   return (
-    <div className="note-overlay" data-stage={stage} role="dialog" aria-modal="true" aria-labelledby="note-title">
+    <div className="note-overlay" data-stage={stage} data-occasion={birthday ? 'birthday' : undefined} role="dialog" aria-modal="true" aria-labelledby="note-title">
       <div className="note-backdrop" aria-hidden="true" />
       {stage === 'letter' ? (
         <NoteLetter note={note} onClose={onClose} />
       ) : (
         <div className="note-arrival">
           <p className="note-kicker" id="note-title">
-            {t('A letter arrived for you.', 'وصلتكِ رسالة.')}
+            {birthday
+              ? t('A birthday letter arrived for you.', 'وصلتكِ رسالة في يوم ميلادكِ.')
+              : t('A letter arrived for you.', 'وصلتكِ رسالة.')}
           </p>
           <div className="note-envelope">
             <div className="envelope-back" aria-hidden="true" />
