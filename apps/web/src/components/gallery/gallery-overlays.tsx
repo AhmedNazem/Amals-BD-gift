@@ -7,6 +7,7 @@ import type { GalleryData, Artwork, Language } from '@amal/shared';
 import { ArtworkDetail } from '../artwork-detail';
 import { artworkNeighbors } from '@/lib/artwork-neighbors';
 import { InkMenu } from './ink-menu';
+import { ArtistPlaque } from './artist-plaque';
 
 type OverlayProps = {
   dialog: RefObject<HTMLDivElement | null>;
@@ -31,6 +32,7 @@ export function GalleryOverlays({
 }: OverlayProps) {
   return (
       <div ref={dialog}>
+        <ArtistPlaque settings={data.settings} lang={lang} />
         {menu && (
           <div hidden={!!selected}><InkMenu
             room={room}
