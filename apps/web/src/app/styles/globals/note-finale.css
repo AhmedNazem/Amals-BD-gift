@@ -1,0 +1,75 @@
+/* The last note: rose petals drift across the letter, and it closes with an invitation. */
+.note-petals {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+.note-petals > span {
+  position: absolute;
+  top: -48px;
+  left: var(--x);
+  animation: note-petal-fall var(--fall) linear var(--delay) 2 both;
+}
+.note-petals i {
+  display: block;
+  width: var(--s);
+  height: calc(var(--s) * 1.3);
+  border-radius: 150% 0 150% 0;
+  background: radial-gradient(circle at 30% 28%, oklch(90% 0.05 355), oklch(72% 0.1 355) 62%, oklch(60% 0.12 355));
+  box-shadow: 0 3px 6px oklch(40% 0.06 350 / 0.14);
+  opacity: 0.88;
+  animation: note-petal-sway calc(var(--fall) / 3) ease-in-out var(--delay) 6 alternate both;
+}
+.note-letter[data-finale] {
+  box-shadow:
+    0 0 0 1px oklch(84% 0.05 352 / 0.55),
+    0 1px 2px oklch(35% 0.02 330 / 0.08),
+    0 24px 60px oklch(40% 0.06 352 / 0.2);
+}
+.note-invitation {
+  margin: 34px 0 0;
+  padding-top: 24px;
+  border-top: 1px solid oklch(82% 0.05 352 / 0.6);
+  text-align: center;
+  animation: note-word 1.2s var(--ease) both;
+  animation-delay: calc(2.3s + var(--i) * 32ms);
+}
+.note-invitation > span {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: oklch(48% 0.09 352);
+}
+.note-invitation:lang(ar) > span {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+.note-invitation > p {
+  margin: 12px 0 0;
+  font: italic 400 clamp(21px, 2.8vw, 25px) / 1.45 var(--display);
+  color: oklch(32% 0.05 352);
+  text-wrap: balance;
+}
+.note-invitation:lang(ar) > p {
+  font-family: var(--arabic);
+  font-style: normal;
+  font-size: clamp(23px, 3vw, 28px);
+  line-height: 1.7;
+}
+@keyframes note-petal-fall {
+  to { transform: translateY(calc(100vh + 96px)); }
+}
+@keyframes note-petal-sway {
+  from { transform: translateX(calc(var(--sway) * -1)) rotate(var(--turn)) rotateX(0deg); }
+  to { transform: translateX(var(--sway)) rotate(calc(var(--turn) + 150deg)) rotateX(55deg); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .note-petals {
+    display: none;
+  }
+  .note-invitation {
+    animation: none;
+  }
+}

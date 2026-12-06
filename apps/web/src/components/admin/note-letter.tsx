@@ -4,6 +4,8 @@ import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
 import { noteText, type DailyNote } from './use-daily-note';
+import { letterParts, previewingFinale } from './note-parts';
+import { NotePetals } from './note-petals';
 
 const arabic = /[\u0600-\u06FF]/;
 
@@ -25,6 +27,9 @@ export function NoteLetter({ note: today, onClose }: { note: DailyNote; onClose:
   const { body, signature } = noteText(note, lang);
   const dir = arabic.test(body) ? 'rtl' : 'ltr';
   const total = today.total ?? note.position;
+  // The last note of the set closes the series: petals, and an invitation from its last paragraph.
+  const finale = (!!today.total && note.position === today.total) || previewingFinale();
+  const { paragraphs, invitation } = letterParts(body, finale);
   const browse = async (step: number) => {
     const list = received ?? (await request<{ notes: DailyNote[] }>('notes').then((d) => d.notes).catch(() => null));
     if (!list?.length) return;
@@ -34,7 +39,9 @@ export function NoteLetter({ note: today, onClose }: { note: DailyNote; onClose:
   };
   let word = 0;
   return (
-    <article className="note-letter" key={note.position} dir={dir} lang={dir === 'rtl' ? 'ar' : 'en'}>
+    <>
+    {finale && <NotePetals />}
+    <article className="note-letter" key={note.position} dir={dir} lang={dir === 'rtl' ? 'ar' : 'en'} data-finale={finale || undefined}>
       <header>
         <span className="note-number">
           {t(`Note ${note.position} of ${total}`, `الرسالة ${number(note.position, lang)} من ${number(total, lang)}`)}
@@ -42,7 +49,7 @@ export function NoteLetter({ note: today, onClose }: { note: DailyNote; onClose:
         <span>{date(note.day, lang)}</span>
       </header>
       <h2 className="note-salutation">{dir === 'rtl' ? 'إلى أمل،' : 'Dear Amal,'}</h2>
-      {body.split(/\n\s*\n/).map((paragraph, p) => (
+      {paragraphs.map((paragraph, p) => (
         <p className="note-body" key={p}>
           {paragraph.split(/\s+/).map((w, i) => (
             <span className="note-word" key={i} style={{ '--i': word++ } as CSSProperties}>
@@ -55,6 +62,17 @@ export function NoteLetter({ note: today, onClose }: { note: DailyNote; onClose:
         <p className="note-signature" style={{ '--i': word } as CSSProperties}>
           {signature}
         </p>
+      )}
+      {finale && (
+        <aside className="note-invitation" style={{ '--i': word } as CSSProperties}>
+          <span>{dir === 'rtl' ? 'ودعوة صغيرة' : 'And an invitation'}</span>
+          <p>
+            {invitation ??
+              (dir === 'rtl'
+                ? 'هنا تظهر دعوتك: الفقرة الأخيرة من الرسالة الأخيرة.'
+                : 'Your invitation appears here: the last paragraph of the last note.')}
+          </p>
+        </aside>
       )}
       <footer dir={lang === 'ar' ? 'rtl' : 'ltr'}>
         {note.position > 1 || (received && index < received.length - 1) ? (
@@ -78,5 +96,6 @@ export function NoteLetter({ note: today, onClose }: { note: DailyNote; onClose:
         </button>
       </footer>
     </article>
+    </>
   );
 }
