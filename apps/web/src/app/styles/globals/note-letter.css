@@ -1,0 +1,105 @@
+.note-letter {
+  width: min(560px, 92vw);
+  max-height: calc(100dvh - 32px);
+  overflow-y: auto;
+  padding: clamp(28px, 6vw, 58px);
+  border-radius: 4px;
+  background:
+    radial-gradient(ellipse at 20% 0%, oklch(100% 0 0 / 0.7), transparent 60%),
+    var(--letter);
+  box-shadow:
+    0 1px 2px oklch(35% 0.02 330 / 0.08),
+    0 24px 60px oklch(35% 0.03 330 / 0.16);
+  animation: note-unfold 0.9s var(--ease) both;
+}
+.note-letter > header {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.note-letter:lang(ar) > header {
+  letter-spacing: 0;
+}
+.note-salutation {
+  margin: clamp(26px, 5vh, 40px) 0 18px;
+  font: italic 400 clamp(28px, 4vw, 36px) / 1.15 var(--display);
+}
+.note-salutation:lang(ar) {
+  font-size: clamp(30px, 4.4vw, 40px);
+}
+.note-body {
+  margin: 0 0 1.1em;
+  font: 400 clamp(17px, 2.1vw, 19px) / 1.75 var(--display);
+  color: oklch(27% 0.012 320);
+}
+.note-body:lang(ar) {
+  font-family: var(--body);
+  font-size: clamp(17px, 2.2vw, 19px);
+  line-height: 1.95;
+}
+.note-word {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  animation: note-word 0.75s var(--ease) both;
+  animation-delay: calc(0.35s + var(--i) * 32ms);
+}
+.note-signature {
+  margin: 26px 0 0;
+  text-align: end;
+  font: italic 400 clamp(26px, 3.6vw, 32px) / 1.2 var(--display);
+  color: oklch(40% 0.06 352);
+  animation: note-sign 1.3s cubic-bezier(0.6, 0, 0.3, 1) both;
+  animation-delay: calc(0.7s + var(--i) * 32ms);
+}
+.note-signature:lang(ar) {
+  font-size: clamp(30px, 4vw, 36px);
+  animation-name: note-sign-rtl;
+}
+.note-letter > footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(28px, 5vh, 44px);
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.note-browse {
+  display: flex;
+  gap: 18px;
+}
+.note-browse .text-link,
+.note-letter > footer .button {
+  font-size: 13px;
+  min-height: 44px;
+}
+.note-browse .text-link:disabled {
+  opacity: 0.35;
+}
+[dir='rtl'] .note-browse svg {
+  transform: scaleX(-1);
+}
+@keyframes note-fade { from { opacity: 0; } }
+@keyframes note-rise { from { opacity: 0; transform: translateY(70px) rotate(-3deg) scale(0.96); } }
+@keyframes note-float { 50% { transform: translateY(-7px) rotate(0.4deg); } }
+@keyframes note-invite { from { transform: scale(0.9); opacity: 0.9; } to { transform: scale(1.5); opacity: 0; } }
+@keyframes note-seal-break {
+  40% { transform: translate(-50%, -50%) scale(1.14) rotate(-6deg); }
+  to { transform: translate(-50%, -20%) scale(0.7) rotate(14deg); opacity: 0; }
+}
+@keyframes note-unfold { from { opacity: 0; transform: translateY(36px) scale(0.97); } }
+@keyframes note-word { from { opacity: 0; transform: translateY(7px); filter: blur(4px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes note-sign { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0 0 0 0); } }
+@keyframes note-sign-rtl { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .note-backdrop, .note-arrival, .note-envelope, .note-letter, .note-word, .note-signature, .envelope-seal::after {
+    animation: none;
+  }
+  .note-word { opacity: 1; }
+  .envelope-paper, .envelope-flap { transition: none; }
+}

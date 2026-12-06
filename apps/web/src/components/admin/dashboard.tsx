@@ -15,6 +15,8 @@ import { DashboardAuth } from './dashboard-auth';
 import { DashboardSidebar } from './dashboard-sidebar';
 import { DashboardCollection } from './dashboard-collection';
 import { DeleteArtworkDialog } from './delete-artwork-dialog';
+import { NoteEnvelope } from './note-envelope';
+import { useDailyNote } from './use-daily-note';
 
 const RoomStudio = dynamic(() => import('./room-studio'));
 
@@ -28,6 +30,7 @@ export function ArtistDashboard() {
     useDashboardData(() => setTab('collection'));
   const {busy, deleting, setDeleting, publication, unpublish, reorder, remove} =
     useCollectionActions(works, load, setError, setNotice);
+  const daily = useDailyNote(!!owner?.twoFactorEnabled);
   if (!owner?.twoFactorEnabled) return <DashboardAuth {...{owner, checking, load, signOut}} />;
   return (
     <main className="admin-shell">
@@ -36,7 +39,7 @@ export function ArtistDashboard() {
         setTab(value);
         setNotice('');
         setError('');
-      }} signOut={signOut} />
+      }} signOut={signOut} openNote={daily.note ? () => daily.setOpen(true) : undefined} />
       <section className="admin-main">
         <header className="admin-topbar">
           <span>{t('Hello, Amal. Make something lovely.', 'مرحباً أمل. أبدعي شيئاً جميلاً.')}</span>
@@ -95,6 +98,9 @@ export function ArtistDashboard() {
         ) : null}
       </section>
       {deleting && <DeleteArtworkDialog {...{deleting, busy, remove}} cancel={() => setDeleting(null)} />}
+      {daily.note && daily.open && (
+        <NoteEnvelope note={daily.note} onOpened={daily.markOpened} onClose={() => daily.setOpen(false)} />
+      )}
     </main>
   );
 }

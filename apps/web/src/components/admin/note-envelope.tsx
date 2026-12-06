@@ -1,0 +1,52 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { useLanguage } from '@/lib/i18n';
+import { useModalFocus } from '@/lib/use-modal-focus';
+import { NoteLetter } from './note-letter';
+import type { DailyNote } from './use-daily-note';
+
+const reducedMotion = () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** The day's note: a sealed envelope that opens, when she taps the seal, into a signed letter. */
+export function NoteEnvelope({ note, onOpened, onClose }: { note: DailyNote; onOpened: () => void; onClose: () => void }) {
+  const { t } = useLanguage();
+  const [stage, setStage] = useState<'sealed' | 'opening' | 'letter'>(note.openedAt ? 'letter' : 'sealed');
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  useEffect(() => () => clearTimeout(timer.current), []);
+  useModalFocus(true, '.note-overlay', onClose);
+  const open = () => {
+    if (stage !== 'sealed') return;
+    setStage('opening');
+    onOpened();
+    timer.current = setTimeout(() => setStage('letter'), reducedMotion() ? 0 : 1650);
+  };
+  return (
+    <div className="note-overlay" data-stage={stage} role="dialog" aria-modal="true" aria-labelledby="note-title">
+      <div className="note-backdrop" aria-hidden="true" />
+      {stage === 'letter' ? (
+        <NoteLetter note={note} onClose={onClose} />
+      ) : (
+        <div className="note-arrival">
+          <p className="note-kicker" id="note-title">
+            {t('A letter arrived for you.', 'وصلتكِ رسالة.')}
+          </p>
+          <div className="note-envelope">
+            <div className="envelope-back" aria-hidden="true" />
+            <div className="envelope-paper" aria-hidden="true" />
+            <div className="envelope-pocket" aria-hidden="true" />
+            <div className="envelope-flap" aria-hidden="true" />
+            <button className="envelope-seal" onClick={open} aria-label={t('Open the letter', 'افتحي الرسالة')}>
+              <span aria-hidden="true">A</span>
+            </button>
+          </div>
+          <p className="note-hint" aria-hidden={stage !== 'sealed'}>
+            {t('Tap the seal to open it', 'المسي الختم لفتحها')}
+          </p>
+          <button className="text-link note-later" onClick={onClose} disabled={stage !== 'sealed'}>
+            {t('Later', 'لاحقاً')}
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}

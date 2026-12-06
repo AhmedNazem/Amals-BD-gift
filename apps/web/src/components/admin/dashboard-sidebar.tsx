@@ -1,17 +1,18 @@
 'use client';
 import Link from 'next/link';
-import { ArrowUpRight, LayoutGrid, SlidersHorizontal, Mail, LockKeyhole, LogOut } from 'lucide-react';
+import { ArrowUpRight, LayoutGrid, SlidersHorizontal, Mail, MailOpen, LockKeyhole, LogOut } from 'lucide-react';
 import { Wordmark } from '../brand';
 import type { Owner, Tab } from './dashboard-types';
 import { useLanguage } from '@/lib/i18n';
 import { LanguageSwitch } from '../language-switch';
 
-export function DashboardSidebar({owner, tab, editing, selectTab, signOut}: {
+export function DashboardSidebar({owner, tab, editing, selectTab, signOut, openNote}: {
   owner: Owner;
   tab: Tab;
   editing: boolean;
   selectTab: (tab: Tab) => void;
   signOut: () => void;
+  openNote?: () => void;
 }) {
   const { t, href } = useLanguage();
   return (
@@ -42,6 +43,12 @@ export function DashboardSidebar({owner, tab, editing, selectTab, signOut}: {
             ))}
         </nav>
         <div className="sidebar-bottom">
+          {openNote && (
+            <button className="text-link note-button" onClick={openNote}>
+              <MailOpen size={14} />
+              {t('Today’s note', 'رسالة اليوم')}
+            </button>
+          )}
           {!editing && <LanguageSwitch />}
           <Link href={href('/')} className="text-link">
             {t('Visit your gallery', 'زوري معرضكِ')}
