@@ -31,7 +31,7 @@ export function ArtistPlaque({ settings, lang }: { settings: GallerySettings; la
       onClick={(e) => e.target === e.currentTarget && close()}>
       <article>
         <button type="button" className="text-link artist-plaque-close" onClick={close}>{t('nav.close')}</button>
-        <span className="artist-plaque-mark" aria-hidden="true">Amal.</span>
+        <span className="artist-plaque-mark" dir="ltr" aria-hidden="true">Amal.</span>
         <h2 id="artist-plaque-title">{pick(lang, settings.title, settings.titleAr)}</h2>
         <p>{pick(lang, settings.statement, settings.statementAr)}</p>
         {links.length > 0 && (
