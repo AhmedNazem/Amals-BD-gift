@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { ArrowUpRight, LogOut } from 'lucide-react';
 import { Wordmark } from '../brand';
 import { ArtistLogin } from './login';
+import { InkBloom } from './ink-bloom';
 import type { Owner } from './dashboard-types';
 import { useLanguage } from '@/lib/i18n';
 
@@ -36,6 +37,7 @@ export function DashboardAuth({owner, checking, load, signOut}: {
   if (!owner)
     return (
       <main className="admin-auth-page">
+        <InkBloom />
         {heading}
         <div className="auth-composition">
           <div className="auth-art">
@@ -43,8 +45,7 @@ export function DashboardAuth({owner, checking, load, signOut}: {
               {t('A SMALL SPACE. ENDLESS POSSIBILITIES.', 'مساحة صغيرة. احتمالات لا تنتهي.')}
             </span>
             <p>
-              {t('For everything', 'لكل ما')}
-              <br />
+              <span>{t('For everything', 'لكل ما')}</span>
               <em>{t('you’ll create.', 'ستبدعينه.')}</em>
             </p>
           </div>
@@ -62,12 +63,12 @@ export function DashboardAuth({owner, checking, load, signOut}: {
   if (!owner.twoFactorEnabled)
     return (
       <main className="admin-auth-page">
+        <InkBloom />
         {heading}
         <div className="auth-composition">
           <div className="auth-art">
             <p>
-              {t('Yours to', 'مساحة')}
-              <br />
+              <span>{t('Yours to', 'مساحة')}</span>
               <em>{t('make & keep.', 'لكِ وحدكِ.')}</em>
             </p>
           </div>
