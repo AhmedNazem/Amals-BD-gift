@@ -12,7 +12,8 @@
     "db:migrate": "prisma migrate deploy",
     "seed": "tsx src/seed.ts",
     "owner:provision": "tsx src/provision.ts",
-    "owner:reset-test": "tsx src/reset-test-owner.ts"
+    "owner:reset-test": "tsx src/reset-test-owner.ts",
+    "notes:load": "tsx src/notes-load.ts"
   },
   "dependencies": {
     "@amal/shared": "*",

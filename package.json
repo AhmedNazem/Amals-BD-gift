@@ -21,6 +21,7 @@
     "db:migrate": "npm run db:migrate -w @amal/api",
     "seed": "npm run seed -w @amal/api",
     "owner:provision": "npm run owner:provision -w @amal/api",
+    "notes:load": "npm run notes:load -w @amal/api",
     "setup": "node scripts/setup.mjs",
     "infra:up": "docker compose up -d",
     "infra:stop": "docker compose stop",
