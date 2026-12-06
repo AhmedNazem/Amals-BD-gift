@@ -30,7 +30,10 @@ export function validPrice(value: string, currency: string) {
           .maximumFractionDigits ?? 2);
   return (value.split('.')[1]?.length || 0) <= digits;
 }
-export function publicArtwork<T extends { status: string; published: unknown; order: number }>(record: T) {
+export function publicArtwork<T extends { status: string; published: unknown; order: number; createdAt?: Date }>(
+  record: T,
+) {
   if (record.status !== 'PUBLISHED' || !record.published || typeof record.published !== 'object') return null;
-  return { ...record.published, order: record.order };
+  // When the work first entered the collection, for "Recently added"; never a draft's own fields.
+  return { ...record.published, order: record.order, ...(record.createdAt && { addedAt: record.createdAt.toISOString() }) };
 }

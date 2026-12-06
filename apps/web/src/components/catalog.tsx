@@ -10,6 +10,8 @@ import { useLanguage, money } from '@/lib/i18n';
 import { pick } from '@/lib/locale';
 import { useCatalogEntrances } from './use-catalog-entrances';
 import { CatalogHeading } from './catalog-heading';
+import { RecentWorks } from './recent-works';
+import { recentWorks } from '@/lib/recent-works';
 import { LanguageSwitch } from './language-switch';
 
 export function Catalog({
@@ -71,7 +73,9 @@ export function Catalog({
           )}
         </div>
       </header>
-      <CatalogHeading settings={data.settings} />
+      <CatalogHeading settings={data.settings}>
+        <RecentWorks works={recentWorks(data.artworks)} link={workLink} />
+      </CatalogHeading>
       <div className="catalog-toolbar">
         <span>
           {t('catalog.worksOnDisplay', { total: data.total.toString().padStart(2, '0') })}

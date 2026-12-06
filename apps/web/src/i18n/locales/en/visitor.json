@@ -28,7 +28,10 @@
     "loadError": "Could not load more works. Try again.",
     "headingLead": "Things that",
     "headingEmphasis": "stay with you.",
-    "tagline": "A quiet place for things that bloom."
+    "tagline": "A quiet place for things that bloom.",
+    "recent": "Recently added",
+    "recentPrevious": "Previous work",
+    "recentNext": "Next work"
   },
   "artwork": {
     "close": "Close painting",

@@ -19,6 +19,8 @@ export type Artwork = {
   motif: Motif;
   sample: boolean;
   image: { id: string; width: number; height: number; thumbnail: string; texture: string; detail: string };
+  /** When the work first entered the collection (ISO 8601). */
+  addedAt?: string;
 };
 export type RoomLayout = {
   shape: 'crescent' | 'wide' | 'intimate';

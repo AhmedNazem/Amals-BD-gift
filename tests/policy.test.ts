@@ -52,4 +52,13 @@ describe('private gallery boundaries', () => {
       }),
     ).toEqual({ ...snapshot, order: 1 });
   });
+  it('adds when a published work entered the collection', () => {
+    const snapshot = { id: 'a', title: 'Published' };
+    const createdAt = new Date('2026-11-30T08:00:00.000Z');
+    expect(publicArtwork({ status: 'PUBLISHED', published: snapshot, order: 2, createdAt })).toEqual({
+      ...snapshot,
+      order: 2,
+      addedAt: '2026-11-30T08:00:00.000Z',
+    });
+  });
 });
