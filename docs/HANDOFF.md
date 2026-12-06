@@ -62,3 +62,6 @@ The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approv
 4. Birthday letter reveal with a private preview.
 5. Reveal preset library.
 6. Admin dashboard structure and motion.
+7. **Animated bilingual logo (Codex: needs image generation).** Amal means hope. The logo reads "Amal" in English and "أمل" in Arabic, switching with the site language, and its animation expresses hope in both versions. It replaces the plain "Amal." wordmark in the header. The owner has not designed it yet: ask before starting.
+8. **Loading screen to match (Codex).** The cover shown on refresh becomes colourful and reflects the name's meaning (hope), in Arabic and English, sharing the logo's animation language. Keep it light on phones and honour reduced motion.
+9. **Fonts the artist chooses in the dashboard.** Several curated, licensed pairs (an Arabic text face, an Arabic display face, Latin text and display) she can pick in Settings, applied through the `--display`, `--body` and `--arabic` variables. Today: Bodoni Moda and Arial for English, Aref Ruqaa for Arabic headings, Noto Sans Arabic for all other Arabic text.
