@@ -13,7 +13,7 @@ const two = (n: number) => String(n).padStart(2, '0');
 /**
  * "Recently added": the newest works, one at a time. Each arrives in a wipe over the last, its image settling and
  * its title rising; a hairline fills while it rests, then the next comes. Hover, keyboard focus or scrolling away
- * holds it; reduced motion never advances by itself. The painting opens like the grid's own links.
+ * holds it (a mouse click on an arrow does not); reduced motion never advances by itself. The painting opens like the grid's own links.
  */
 export function RecentWorks({ works, link }: { works: Artwork[]; link: (slug: string, id: string) => WorkLink }) {
   const { lang } = useLanguage();
@@ -55,7 +55,8 @@ export function RecentWorks({ works, link }: { works: Artwork[]; link: (slug: st
     <section ref={root} className="recent-works" data-entrance="recent" data-dir={dir}
       data-held={hover || focus || away || undefined} aria-roledescription="carousel" aria-label={t('catalog.recent')}
       onPointerEnter={(e) => e.pointerType === 'mouse' && setHover(true)} onPointerLeave={() => setHover(false)}
-      onFocus={() => setFocus(true)} onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocus(false)}>
+      onFocus={(e) => e.target.matches(':focus-visible') && setFocus(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setFocus(false)}>
       <header className="recent-head">
         <span>{t('catalog.recent')}</span>
         {many && <b aria-hidden="true">{two(at + 1)} <i>/</i> {two(works.length)}</b>}
