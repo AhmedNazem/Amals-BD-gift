@@ -2,7 +2,8 @@
 .gallery-header .wordmark { pointer-events: auto; }
 .gallery-header .ml-mark { width: 38px; height: 33px; }
 .menu-overlay .ml-door, .ink-menu .ml-door, .ink-menu .ml-morning { filter: brightness(1.7) drop-shadow(0 0 1px #f5eada); }
-.loading-signature .ml-candle { width: clamp(150px, 24vw, 280px); height: auto; margin-inline: auto; }
+.loading-signature .wordmark { display: flex; width: 100%; justify-content: center; }
+.loading-signature .ml-candle { width: 65%; height: auto; margin: 0; }
 .site-footer .ml-morning { width: 76px; height: auto; }
 .artist-plaque {
   margin: auto; inset: 0; width: min(89vw, 640px); max-height: 88dvh; max-width: none;
@@ -35,36 +36,16 @@
 .artist-plaque footer { display: flex; flex-wrap: wrap; column-gap: 20px; border-top: 1px solid #ad998555; }
 .artist-plaque footer a { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; font-size: 14px; }
 .artist-plaque-close { position: absolute; top: 9px; inset-inline-end: 14px; z-index: 2; min-height: 44px; padding: 0 12px; color: #342b27; background: #f8efdf; }
-.plaque-petals { position: relative; height: 0; pointer-events: none; z-index: 1; }
-.plaque-petals i { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   .artist-plaque[open]:not([data-settled]) article { animation: paper-approach .72s cubic-bezier(.18,.75,.2,1) both; }
   .artist-plaque[open]:not([data-settled]) .artist-plaque-mark { animation: signature-ink 1.5s .35s ease-in-out both, signature-glint .7s 1.65s; }
   .artist-plaque[open]:not([data-settled]) h2 { animation: signature-ink 1s .96s ease both; }
-  .artist-plaque[open]:not([data-settled]) .plaque-petals i {
-    display: block; position: absolute; inset-inline-start: 0; top: 0; width: 16px; height: 10px;
-    background: radial-gradient(ellipse at 25% 20%,#f3c9c3,#c77e89 66%,#95485b);
-    border-radius: 86% 18% 74% 22%; animation: drift-petal 1.9s 1.28s both;
-  }
-  .artist-plaque[open] .plaque-petals i:nth-child(2) { scale: .72; top: 1.3em; animation-delay: 1.55s; }
-  .artist-plaque[open] .plaque-petals i:nth-child(3) { scale: .9; top: 1.9em; animation: settle-petal 2.45s 1.65s both; }
+
 }
 [dir='rtl'] .plaque-copy { --closed: inset(0 0 0 100%); --drift: -1; }
 @keyframes paper-approach { from { opacity: 0; transform: translate(var(--from-x),var(--from-y)) scale(.16) rotate(-6deg); } 80% { opacity: 1; } }
 @keyframes signature-ink { from { clip-path: var(--closed,inset(0 100% 0 0)); } to { clip-path: inset(0); } }
 @keyframes signature-glint { 50% { color: #9b653c; } }
-@keyframes drift-petal {
-  0% { opacity: 0; transform: translateY(4px); }
-  20% { opacity: 1; }
-  65% { transform: translate(calc(var(--drift,1)*70px),-16px) rotate(83deg) rotateX(54deg); }
-  100% { opacity: 0; transform: translate(calc(var(--drift,1)*140px),18px) rotate(156deg); }
-}
-@keyframes settle-petal {
-  0% { opacity: 0; }
-  30% { opacity: 1; }
-  62% { transform: translate(calc(var(--drift,1)*clamp(80px,18vw,160px)),12px) rotate(94deg) rotateX(52deg); }
-  100% { opacity: .85; transform: translate(calc(var(--drift,1)*clamp(140px,35vw,340px)),4em) rotate(157deg); }
-}
 @media (max-width: 620px) {
   .gallery-header .ml-mark { width: 25px; height: 28px; }
   .plaque-copy { padding-top: 38px; }
@@ -73,4 +54,33 @@
   .gallery-experience header.site-header.gallery-header { top: 54px; padding-block: 0; gap: 4px; }
   .gallery-header .wordmark { margin-inline-end: auto; }
   .gallery-header button { white-space: nowrap; }
+}
+.rose-bed { position: relative; height: clamp(110px,18vh,155px); margin: 8px 0 0; overflow: hidden; }
+.rose-bed .plaque-rose { position: absolute; bottom: 0; inset-inline-end: 0; margin: 0; transform-origin: 58% 92%; }
+.rose-fall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.rose-fall i, .rose-bed b {
+  position: absolute; left: 0; top: 0; width: 15px; height: 10px; opacity: 0;
+  border-radius: 85% 24% 76% 18%;
+  background: radial-gradient(ellipse at 20% 16%,#ffdbd1 0%,#db99a2 38%,#ad606e 70%,#955369 98%);
+  box-shadow: inset 0 -.6px 1px #87394b66, 0 1px 1px #6d454125;
+}
+.rose-fall i:nth-child(3n) { width: 11px; height: 8px; filter: saturate(.82); }
+.rose-fall i:nth-child(4n) { width: 18px; height: 12px; border-radius: 40% 78% 20% 76%; }
+.rose-bed b { left: auto; inset-inline-end: 18%; top: 45%; }
+.rose-bed b:nth-of-type(2) { inset-inline-end: 30%; top: 61%; }
+.rose-bed b:nth-of-type(3) { inset-inline-end: 23%; top: 69%; }
+@media (prefers-reduced-motion: no-preference) {
+  .artist-plaque[open] .plaque-rose { animation: rose-breathe 7s ease-in-out infinite alternate; }
+  .artist-plaque[open] .rose-bed b { animation: rose-air 6s 2.7s ease-in-out infinite; }
+  .artist-plaque[open] .rose-bed b:nth-of-type(2) { animation-delay: 4.3s; }
+  .artist-plaque[open] .rose-bed b:nth-of-type(3) { animation-delay: 6.1s; }
+}
+@keyframes rose-breathe { to { transform: rotate(-3deg) scale(1.04); } }
+@keyframes rose-air {
+  0%,100% { opacity: 0; transform: translateY(18px) rotate(22deg) scale(.55); }
+  35% { opacity: .8; }
+  82% { opacity: 0; transform: translate(calc(var(--drift,1)*-62px),-35px) rotate(140deg) scale(.78); }
+}
+@media (max-height: 430px) {
+  .entrance-cover .loading-signature { width: min(80vw,74vh); }
 }

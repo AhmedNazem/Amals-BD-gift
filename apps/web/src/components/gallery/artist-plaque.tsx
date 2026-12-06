@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { PlaquePetals } from './plaque-petals';
 import { writeStatement } from './write-statement';
 import { ArrowUpRight } from 'lucide-react';
 import type { GallerySettings, Language } from '@amal/shared';
@@ -74,13 +75,9 @@ export function ArtistPlaque({
           <div className="plaque-copy">
             <span className="artist-plaque-mark" aria-hidden="true">{t('nav.artistName')}</span>
             <h2 id="artist-plaque-title">{pick(lang, settings.title, settings.titleAr)}</h2>
-            <div className="plaque-petals" aria-hidden="true">
-              <i />
-              <i />
-              <i />
-            </div>
             <p ref={statement}>{pick(lang, settings.statement, settings.statementAr)}</p>
-            <div className="plaque-rose" aria-hidden="true" />
+            <div className="rose-bed" aria-hidden="true"><div className="plaque-rose" /><b /><b /><b /></div>
+            <PlaquePetals />
             {links.length > 0 && (
               <footer>
                 {links.map((link) => (

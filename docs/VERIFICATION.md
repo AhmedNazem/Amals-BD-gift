@@ -131,3 +131,7 @@ Chrome on Windows opened the hall card in English at 1280 × 800 and in Arabic a
 ### Artist identity and signed plaque
 
 Chrome checked the English hall at 1280 × 800 and the Arabic hall at 390 × 844 with touch emulation and reduced motion. Keyboard open, Escape, focus restoration, reopening, a long scrollable statement and the catalog footer passed. At phone width the test also measured clearance between the gallery monogram and the artist login.
+
+### Candle sizing and petal motion
+
+Chrome measured the candle SVG at 65% of the progress bar width and centered within 1.1 CSS pixels in English at 1280 × 800 and Arabic at 390 × 844. Both viewport checks opened the card, observed petals during the reveal, counted 38 petals, moved the pointer over a settled petal and observed displacement. Reopening with reduced motion produced the still arrangement.

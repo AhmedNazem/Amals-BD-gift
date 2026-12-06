@@ -85,3 +85,7 @@ The hall plaque opens an ivory artist folio with a generated rose studio study. 
 ## Artist identity review branch
 
 The artist-identity-light branch builds on artist-plaque-paper. Candle Signature introduces the gallery, Open Door appears in the header, and First Morning closes the catalog and ink menu. The hall plaque now travels from the tap point into a single sheet with the localized name, a line-by-line statement and rose petals. Selecting the sheet settles the motion immediately. The original three motion studies are in references/ml-motion.
+
+## Petal garden review branch
+
+Artist-petal-garden enlarges and centers the candle on the gallery loader. The artist card releases petals along the localized name into a bounded bed beneath the statement. Pointer movement stirs settled petals, while the graphite rose and three drifting petals continue a gentle loop. Reduced motion opens with a still arrangement.
