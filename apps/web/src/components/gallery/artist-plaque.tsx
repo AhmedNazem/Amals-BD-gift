@@ -1,6 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
-import Image from 'next/image';
+import { writeStatement } from './write-statement';
 import { ArrowUpRight } from 'lucide-react';
 import type { GallerySettings, Language } from '@amal/shared';
 import { useTranslation } from 'react-i18next';
@@ -8,7 +8,8 @@ import { pick } from '@/lib/locale';
 
 // The plaque is a mesh in the hall's 3D scene, which renders apart from the page's React tree: it asks with a page event.
 const opening = 'amal:artist-plaque';
-export const openArtistPlaque = () => window.dispatchEvent(new Event(opening));
+type Point = { x: number; y: number };
+export const openArtistPlaque = (point?: Point) => window.dispatchEvent(new CustomEvent(opening, { detail: point }));
 /** The wall plaque, brought close: the artist's name, her words and where to find her. */
 export function ArtistPlaque({
   settings,
@@ -23,16 +24,29 @@ export function ArtistPlaque({
 }) {
   const { t } = useTranslation('visitor');
   const card = useRef<HTMLDialogElement>(null);
+  const statement = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
-    const open = () => {
+    const open = (event: Event) => {
       if (!card.current || card.current.open) return;
       clearInput();
-      card.current.showModal();
+      const dialog = card.current;
+      delete dialog.dataset.settled;
+      const point = (event as CustomEvent<Point>).detail;
+      dialog.style.setProperty('--from-x', point ? point.x - innerWidth / 2 + 'px' : '0px');
+      dialog.style.setProperty('--from-y', point ? point.y - innerHeight / 2 + 'px' : '20px');
+      dialog.showModal();
+      if (statement.current && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+        writeStatement(statement.current, lang === 'ar');
       onOpenChange(true);
     };
     window.addEventListener(opening, open);
     return () => window.removeEventListener(opening, open);
-  }, [clearInput, onOpenChange]);
+  }, [clearInput, onOpenChange, lang]);
+  const settle = () => {
+    if (!card.current) return;
+    card.current.dataset.settled = 'true';
+    statement.current?.getAnimations().forEach(animation => animation.cancel());
+  };
   const close = () => card.current?.close();
   const links = [
     settings.instagram && { href: settings.instagram, label: 'Instagram', away: true },
@@ -49,34 +63,24 @@ export function ArtistPlaque({
       ref={card}
       className="artist-plaque"
       aria-labelledby="artist-plaque-title"
-      onClose={() => onOpenChange(false)}
+      onClose={() => { settle(); onOpenChange(false); }}
       onClick={(e) => e.target === e.currentTarget && close()}
     >
-      <article>
+      <article onClick={settle}>
         <button type="button" className="text-link artist-plaque-close" onClick={close}>
           {t('nav.close')}
         </button>
         <div className="plaque-pages">
-          <div className="plaque-print">
-            <Image
-              src="/artist-rose-study.webp"
-              width={800}
-              height={1200}
-              unoptimized
-              alt={t('gallery.artistStudy')}
-            />
-          </div>
           <div className="plaque-copy">
-            <span className="artist-plaque-mark" dir="ltr" aria-hidden="true">
-              Amal.
-            </span>
+            <span className="artist-plaque-mark" aria-hidden="true">{t('nav.artistName')}</span>
             <h2 id="artist-plaque-title">{pick(lang, settings.title, settings.titleAr)}</h2>
             <div className="plaque-petals" aria-hidden="true">
               <i />
               <i />
               <i />
             </div>
-            <p>{pick(lang, settings.statement, settings.statementAr)}</p>
+            <p ref={statement}>{pick(lang, settings.statement, settings.statementAr)}</p>
+            <div className="plaque-rose" aria-hidden="true" />
             {links.length > 0 && (
               <footer>
                 {links.map((link) => (

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -8 184 138" style="color:#fff2df;--gold:#f3ba7a;--ground:#eee7dc">
+<style>@keyframes ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes kindle{from{opacity:0;transform:scale(.25)}to{opacity:1;transform:scale(1)}}@media(prefers-reduced-motion:no-preference){.line{stroke-dasharray:1;animation:ink 1.2s ease both}.flame,.weight{transform-origin:152px 18px;animation:kindle .55s .72s both}}</style>
+<path class="line" pathLength="1" d="M30 100 C38 103 46 91 52 83 C58 74 62 69 65 72 C68 76 58 95 55 99 C65 86 79 65 84 69 C89 74 72 95 77 98 C82 99 96 73 103 72 C110 71 91 97 99 99 C107 101 124 83 136 64 C157 33 160 12 149 19 C134 27 118 70 118 91 C118 111 132 112 151 97 C168 84 177 84 186 87 C171 87 157 106 128 114 C106 120 92 119 86 117" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/>
+<path class="weight" fill="currentColor" d="M148 20 C134 31 116 79 118 96 Q120 104 123 105 C117 92 134 43 148 20Z"/>
+<defs>
+<radialGradient id="halo-candle">
+<stop stop-color="#ffc787" stop-opacity=".54"/>
+<stop offset="1" stop-color="#e5a168" stop-opacity="0"/>
+</radialGradient>
+</defs>
+<g class="light flame">
+<ellipse class="halo" cx="152" cy="9" rx="26" ry="24" fill="url(#halo-candle)"/>
+<path d="M152 18 C143 15 145 10 149 5 Q153 0 152 -5 C163 4 162 12 152 18Z" fill="var(--gold)"/>
+<path d="M152 16 Q149 12 154 6 Q157 13 152 16Z" fill="#ffefd2"/>
+</g>
+</svg>

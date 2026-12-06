@@ -119,7 +119,7 @@ export function InkMenu({
         </div>
         <InkPreview preview={preview} active={active} imageFailed={imageFailed} onSelect={onSelect}/>
       </div>
-      <footer className="menu-footer">
+      <footer className="menu-footer"><Wordmark link={false} mark="morning" />
         <div>
           <button type="button" className="text-link" aria-pressed={music.enabled} onClick={music.toggle}>
             {music.enabled ? t('gallery.musicOn') : t('gallery.musicOff')}

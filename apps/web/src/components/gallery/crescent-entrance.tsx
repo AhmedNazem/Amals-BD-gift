@@ -80,7 +80,7 @@ export function CrescentEntrance(props: SceneProps) {
           ))}
           {/* The plaque opens as a card of her name and words, like a painting opens; a drag stays a walk. */}
           <group position={[label.x, 1.57, label.z]} rotation-y={Math.PI / 2 - plaque.a} scale={plaque.scale}
-            onClick={(e) => { e.stopPropagation(); if (e.delta <= 8) openArtistPlaque(); }}
+            onClick={(e) => { e.stopPropagation(); if (e.delta <= 8) openArtistPlaque({ x: e.clientX, y: e.clientY }); }}
             onPointerOver={() => { document.body.style.cursor = 'pointer'; }}
             onPointerOut={() => { document.body.style.cursor = ''; }}>
             <WallPlaque title={props.settings.title} statement={props.settings.statement} birthday={birthday}/>

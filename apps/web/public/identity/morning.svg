@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -8 184 138" style="color:#302723;--gold:#b56b36;--ground:#eee7dc">
+<style>@keyframes unfold{from{transform:scaleX(.08) skewY(-12deg)}to{transform:none}}@keyframes rise{from{transform:translateY(27px)}to{transform:none}}@media(prefers-reduced-motion:no-preference){.hinge{transform-origin:114px 33px;animation:unfold .9s ease-out both}.sun{animation:rise .75s .48s ease-in-out both}}</style>
+<g class="ribbon">
+<path fill="currentColor" d="M26 104 L48 37 L63 33 L42 103Z"/>
+<path fill="#b78988" d="M48 37 L63 33 L90 67 L77 80Z"/>
+<path fill="currentColor" d="M77 80 L90 67 L114 33 L130 30 L96 83Z"/>
+<g class="hinge">
+<path fill="#bc858c" d="M114 33 L130 30 L125 92 L110 103Z"/>
+<path fill="currentColor" d="M110 103 L125 92 L176 88 L185 96Z"/>
+<path fill="#eac2bb" d="M110 103 L185 96 L179 100 L115 106Z"/>
+</g>
+</g>
+<defs>
+<clipPath id="horizon-morning">
+<path d="M132 45 H175 V88 L132 92Z"/>
+</clipPath>
+</defs>
+<g class="light dawn" clip-path="url(#horizon-morning)">
+<g class="sun">
+<circle cx="154" cy="93" r="17" fill="var(--gold)"/>
+<path d="M154 68v-5 M139 73l-3-4 M169 73l4-4" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/>
+</g>
+</g>
+</svg>

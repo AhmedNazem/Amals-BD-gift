@@ -7,7 +7,7 @@ export function GalleryEntranceCover({progress, browse}: {progress: number; brow
   return (
         <div className="entrance-cover">
           <div className="loading-signature">
-            <Wordmark link={false} />
+            <Wordmark link={false} mark="candle" />
             <div
               role="progressbar"
               aria-label={t('gallery.preparing')}

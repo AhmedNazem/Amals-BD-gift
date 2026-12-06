@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Amal — Monogram studies</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4efe7;color:#302925;font:16px/1.5 Arial,sans-serif}
+main{max-width:1600px;margin:auto;padding:clamp(22px,5vw,80px)}header{display:flex;align-items:end;justify-content:space-between;gap:24px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid #c5b9af}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0;letter-spacing:-.045em}h1{font-size:clamp(38px,5.6vw,80px);line-height:1.1}h2{font-size:clamp(26px,2.2vw,40px)}
+button{font:inherit;color:inherit;background:transparent;border:1px solid #bcaea4;border-radius:40px;padding:9px 17px;cursor:pointer}
+button:hover{background:#e8ded2}button:focus-visible,input:focus-visible{outline:3px solid #94556a;outline-offset:3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2.5vw,40px);margin-top:32px}
+.stage{width:100%;height:auto;aspect-ratio:1.15;display:block;background:radial-gradient(ellipse at 45% 40%,#39302d,#221e1c 85%);color:#fff2df}
+.meta,.bar,.transport{display:flex;align-items:center;justify-content:space-between;gap:12px}.meta{margin:14px 0 5px}.meta button{font-size:14px;padding:7px 13px;min-height:40px}
+article p{margin:4px 0 18px;color:#5b504b;font-size:15px;max-width:38ch}.bar{border-block:1px solid #cabfb5;min-height:58px;font-size:13px;color:#665a54}
+.small{width:46px;height:32px;color:#332a28}.transport{justify-content:flex-start;flex-wrap:wrap;border-top:1px solid #c5b9af;margin-top:38px;padding-top:20px;font-size:14px}
+input[type=range]{width:min(40vw,330px);accent-color:#975669;direction:ltr}.actions{display:flex;align-items:center;gap:16px}.actions label{font-size:14px}input[type=checkbox]{accent-color:#804758}
+@media(max-width:760px){main{padding:20px}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.meta{align-items:flex-start;flex-direction:column}.meta h2{font-size:clamp(16px,4vw,25px)}article p{font-size:13px}.bar{flex-direction:column;justify-content:center;gap:0;font-size:11px}.small{height:27px}.transport{margin-top:20px}}
+.stage{--gold:#f3ba7a}.small{--gold:#a85425}.small .halo{display:none}
+.flame{transform-origin:152px 18px}.doorway{transform-origin:113px 97px}
+</style>
+<main><header><h1>Amal <span style="color:#ab7982">/</span> Monogram studies</h1><div class="actions"><label><input id="loop" type="checkbox"> Loop all</label><button id="replay">↻ Replay all</button></div></header>
+<section class="grid" aria-label="Three animated ML monograms"></section>
+<div class="transport"><button id="pause">Pause</button><label for="time">Compare frame</label><input id="time" type="range" min="0" max="2400" value="0" step="10"><output id="clock" for="time">0.00 s</output></div></main>
+<script>
+const flame = '<defs><radialGradient id="halo-ID"><stop stop-color="#ffc787" stop-opacity=".54"/><stop offset="1" stop-color="#e5a168" stop-opacity="0"/></radialGradient></defs><g class="light flame"><ellipse class="halo" cx="152" cy="9" rx="26" ry="24" fill="url(#halo-ID)"/><path d="M152 18 C143 15 145 10 149 5 Q153 0 152 -5 C163 4 162 12 152 18Z" fill="var(--gold)"/><path d="M152 16 Q149 12 154 6 Q157 13 152 16Z" fill="#ffefd2"/></g>';
+const threshold = '<defs><linearGradient id="beam-ID" x1="0" y1="0" x2="1" y2=".65" gradientUnits="objectBoundingBox"><stop stop-color="#f4b68a" stop-opacity=".7"/><stop offset="1" stop-color="#edb085" stop-opacity=".04"/></linearGradient></defs><g class="light doorway"><path class="halo" d="M112 99 L119 96 L181 112 L173 121Z" fill="url(#beam-ID)"/><path d="M111 99 L117 49 L119 45 L117 96Z" fill="var(--gold)"/><path d="M111 99 L117 96 L165 111Z" fill="var(--gold)" opacity=".78"/></g>';
+const sunrise = '<defs><clipPath id="horizon-ID"><path d="M132 45 H175 V88 L132 92Z"/></clipPath></defs><g class="light dawn" clip-path="url(#horizon-ID)"><g class="sun"><circle cx="154" cy="93" r="17" fill="var(--gold)"/><path d="M154 68v-5 M139 73l-3-4 M169 73l4-4" stroke="var(--gold)" stroke-width="2" stroke-linecap="round"/></g></g>';
+const signature='M30 100 C38 103 46 91 52 83 C58 74 62 69 65 72 C68 76 58 95 55 99 C65 86 79 65 84 69 C89 74 72 95 77 98 C82 99 96 73 103 72 C110 71 91 97 99 99 C107 101 124 83 136 64 C157 33 160 12 149 19 C134 27 118 70 118 91 C118 111 132 112 151 97 C168 84 177 84 186 87 C171 87 157 106 128 114 C106 120 92 119 86 117';
+const brush='M28 107 L57 37 L83 75 L117 32 L111 99 Q142 99 182 90';
+const brushShape='M23 111 L55 33 L61 34 L85 65 L116 28 L124 26 L118 93 Q144 96 191 85 L179 99 Q140 108 102 105 L108 53 L82 87 L58 51 L34 103 Z';
+const studies=[
+ {name:'Candle signature',symbol:flame,desc:'The pen climbs into the l. A small flame catches at its tip and settles.',art:`<path class="line" d="${signature}" fill="none" stroke="currentColor" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round"/><path class="weight" fill="currentColor" d="M148 20 C134 31 116 79 118 96 Q120 104 123 105 C117 92 134 43 148 20Z"/>`},
+ {name:'Open door',symbol:threshold,desc:'Light slips through the upright of the L and stretches across the gallery floor.',art:`<defs><mask id="mask-ID"><path class="line" d="${brush}" fill="none" stroke="white" stroke-width="32" stroke-linecap="square" stroke-linejoin="round"/></mask></defs><g mask="url(#mask-ID)"><path fill="currentColor" d="${brushShape}"/><path fill="none" stroke="var(--ground)" stroke-width="1.25" d="M109 103 Q145 103 185 91 M30 102 L46 60 M121 32 L116 69"/></g>`},
+ {name:'First morning',symbol:sunrise,desc:'The rose fold opens into a horizon. A little sun rises from the foot of the L.',art:`<g class="ribbon"><path fill="currentColor" d="M26 104 L48 37 L63 33 L42 103Z"/><path fill="#b78988" d="M48 37 L63 33 L90 67 L77 80Z"/><path fill="currentColor" d="M77 80 L90 67 L114 33 L130 30 L96 83Z"/><g class="hinge"><path fill="#bc858c" d="M114 33 L130 30 L125 92 L110 103Z"/><path fill="currentColor" d="M110 103 L125 92 L176 88 L185 96Z"/><path fill="#eac2bb" d="M110 103 L185 96 L179 100 L115 106Z"/></g></g>`}
+];
+const grid=document.querySelector('.grid'),slider=document.querySelector('#time'),pause=document.querySelector('#pause'),clock=document.querySelector('#clock');
+const motion=matchMedia('(prefers-reduced-motion:reduce)'),duration=2400;
+const cards=studies.map((study,i)=>{
+ const article=document.createElement('article');
+ const svg=(type)=>`<svg class="${type}" aria-hidden="true" viewBox="0 0 216 144" style="--ground:${type==='stage'?'#2c2522':'#f4efe7'}"><g>${(study.art+study.symbol).replaceAll('ID',type+i)}</g></svg>`;
+ article.innerHTML=svg('stage')+`<div class="meta"><h2>${study.name}</h2><button aria-label="Replay ${study.name}">↻ Replay</button></div><p>${study.desc}</p><div class="bar">${svg('small')}<span>Header size</span></div>`;
+ grid.append(article);
+ const stage=article.querySelector('.stage'),line=stage.querySelector('.line'),length=line?.getTotalLength();
+ if(line)line.style.strokeDasharray=String(length);
+ article.querySelector('button').onclick=()=>play(i);
+ return {light:stage.querySelector(".light"),sun:stage.querySelector(".sun"),stage,line,length,weight:stage.querySelector('.weight'),ribbon:stage.querySelector('.ribbon'),hinge:stage.querySelector('.hinge')};
+});
+const clamp=x=>Math.max(0,Math.min(1,x));
+function draw(card,t){
+ const progress=clamp((t-120)/1580),ease=progress*progress*(3-2*progress);
+ if(card.line)card.line.style.strokeDashoffset=String(card.length*(1-ease));
+ if(card.weight)card.weight.style.opacity=clamp((t-1090)/390);
+ const rise=clamp((t-1030)/940),light=rise*rise*(3-2*rise);
+ card.light.style.opacity=light;
+ if(card.sun)card.sun.setAttribute('transform','translate(0 '+((1-light)*27)+')');
+ else if(card.light.classList.contains('flame')){
+  const sway=Math.sin(light*Math.PI*2)*(1-light)*10;
+  card.light.style.transform='rotate('+sway+'deg) scale('+(.25+.75*light)+')';
+ }else card.light.style.transform='scaleX('+(.12+.88*light)+')';
+ if(card.ribbon){
+  const arrival=1-(1-clamp(t/760))**3,turn=1-(1-clamp((t-520)/1050))**3;
+  card.ribbon.style.opacity=arrival; card.ribbon.setAttribute('transform',`translate(0 ${8*(1-arrival)})`);
+  card.hinge.setAttribute('transform',`translate(114 33) skewY(${-14*(1-turn)}) scale(${.045+.955*turn} 1) translate(-114 -33)`);
+ }
+}
+let frame=0,elapsed=duration,selection=null,running=false,start=0;
+function render(t){cards.forEach((card,i)=>draw(card,selection===null||i===selection?t:duration));slider.value=t;clock.textContent=(t/1000).toFixed(2)+' s'}
+function stop(){cancelAnimationFrame(frame);running=false;pause.textContent='Play'}
+function tick(now){elapsed=Math.min(duration,now-start);render(elapsed);if(elapsed<duration){frame=requestAnimationFrame(tick);return}
+ if(document.querySelector('#loop').checked&&selection===null){start=now;frame=requestAnimationFrame(tick)}else stop()}
+function resume(){running=true;pause.textContent='Pause';start=performance.now()-elapsed;frame=requestAnimationFrame(tick)}
+function play(i=null){stop();selection=i;elapsed=0;render(0);resume()}
+document.querySelector('#replay').onclick=()=>play();pause.onclick=()=>{if(running)stop();else if(elapsed>=duration)play(selection);else resume()};
+slider.oninput=()=>{stop();selection=null;elapsed=Number(slider.value);render(elapsed)};
+document.querySelector('#loop').onchange=e=>{if(e.target.checked)play()};
+motion.onchange=()=>{if(motion.matches){stop();selection=null;elapsed=duration;render(duration)}};
+if(motion.matches){stop();render(duration)}else play();
+</script></html>

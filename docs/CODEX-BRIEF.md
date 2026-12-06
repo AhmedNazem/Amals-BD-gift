@@ -71,3 +71,5 @@ Work in this order, one branch each. Show the owner, and only the owner merges. 
 Approve the 30 daily notes and replace note 30's placeholder invitation. Then empty the `NoteDelivery` table before Amal uses the site.
 
 The artist-plaque-paper branch prepares the public hall identification card for owner review. See the artist plaque entry in HANDOFF.md.
+
+The owner selected all three ML studies. The artist-identity-light review branch integrates them and the revised wall plaque. See the latest HANDOFF.md entry.

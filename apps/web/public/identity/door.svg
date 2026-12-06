@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="14 -8 184 138" style="color:#302723;--gold:#b56b36;--ground:#eee7dc">
+<style>@keyframes stroke{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes light{from{opacity:0}to{opacity:1}}@media(prefers-reduced-motion:no-preference){.line{stroke-dasharray:1;animation:stroke .85s ease both}.light{animation:light .45s .63s both}}</style>
+<defs>
+<mask id="mask-door">
+<path class="line" pathLength="1" d="M28 107 L57 37 L83 75 L117 32 L111 99 Q142 99 182 90" fill="none" stroke="white" stroke-width="32" stroke-linecap="square" stroke-linejoin="round"/>
+</mask>
+</defs>
+<g mask="url(#mask-door)">
+<path fill="currentColor" d="M23 111 L55 33 L61 34 L85 65 L116 28 L124 26 L118 93 Q144 96 191 85 L179 99 Q140 108 102 105 L108 53 L82 87 L58 51 L34 103 Z"/>
+<path fill="none" stroke="var(--ground)" stroke-width="1.25" d="M109 103 Q145 103 185 91 M30 102 L46 60 M121 32 L116 69"/>
+</g>
+<defs>
+<linearGradient id="beam-door" x1="0" y1="0" x2="1" y2=".65" gradientUnits="objectBoundingBox">
+<stop stop-color="#f4b68a" stop-opacity=".7"/>
+<stop offset="1" stop-color="#edb085" stop-opacity=".04"/>
+</linearGradient>
+</defs>
+<g class="light doorway">
+<path class="halo" d="M112 99 L119 96 L181 112 L173 121Z" fill="url(#beam-door)"/>
+<path d="M111 99 L117 49 L119 45 L117 96Z" fill="var(--gold)"/>
+<path d="M111 99 L117 96 L165 111Z" fill="var(--gold)" opacity=".78"/>
+</g>
+</svg>

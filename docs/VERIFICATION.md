@@ -127,3 +127,7 @@ Chrome at 390 × 844 with touch emulation exercised the three-position editor ag
 ### Public artist card
 
 Chrome on Windows opened the hall card in English at 1280 × 800 and in Arabic at 390 × 844 with touch emulation and reduced motion. The generated image decoded, keyboard activation opened the native dialog, Escape returned focus to its opener, and the card reopened. With an artificially lengthened statement, the content scrolled inside the paper and Close remained reachable. These checks used the keyboard gallery entry point.
+
+### Artist identity and signed plaque
+
+Chrome checked the English hall at 1280 × 800 and the Arabic hall at 390 × 844 with touch emulation and reduced motion. Keyboard open, Escape, focus restoration, reopening, a long scrollable statement and the catalog footer passed. At phone width the test also measured clearance between the gallery monogram and the artist login.

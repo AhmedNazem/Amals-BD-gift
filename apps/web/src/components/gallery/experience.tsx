@@ -18,6 +18,7 @@ import { GalleryEntranceCover } from './gallery-entrance-cover';
 import { GalleryOverlays } from './gallery-overlays';
 import { SceneBoundary } from './scene-boundary';
 import { ArtistPlaque, openArtistPlaque } from './artist-plaque';
+import { Wordmark } from '../brand';
 import { LanguageSwitch } from '../language-switch';
 
 export function GalleryExperience({
@@ -69,7 +70,7 @@ export function GalleryExperience({
         {t('nav.skipToCollection')}
       </a>
       {room === 'home' && !overlay && <div className="plaque-transcript"><h1>{pick(lang, data.settings.title, data.settings.titleAr)}</h1><p>{pick(lang, data.settings.statement, data.settings.statementAr)}</p></div>}
-      <header className="site-header gallery-header" inert={overlay}>
+      <header className="site-header gallery-header" inert={overlay}><Wordmark />
         {room === 'home' && (
           <button className="folio-menu" onClick={() => changeRoom('gallery')}>{t('gallery.galleryButton')}</button>
         )}
@@ -131,7 +132,7 @@ export function GalleryExperience({
             ))}
           </nav>
       )}
-      {room === 'home' && !overlay && <button className="skip-link" onClick={openArtistPlaque}>{t('nav.aboutArtist')}</button>}
+      {room === 'home' && !overlay && <button className="skip-link" onClick={() => openArtistPlaque()}>{t('nav.aboutArtist')}</button>}
       <ArtistPlaque settings={data.settings} lang={lang} onOpenChange={setPlaqueOpen} clearInput={clearInput} />
       <GalleryOverlays
         {...{dialog, menu, room, music, data, setMenu, select, changeRoom, setFallback,

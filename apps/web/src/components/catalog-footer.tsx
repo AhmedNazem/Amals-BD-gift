@@ -10,7 +10,7 @@ export function CatalogFooter() {
   const { t } = useTranslation('visitor');
   return (
     <footer className="site-footer">
-      <Wordmark />
+      <Wordmark mark="morning" />
       <p>{t('catalog.tagline')}</p>
       <Link href={href('/admin')}>
         {t('nav.artistSpace')}

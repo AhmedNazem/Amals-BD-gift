@@ -81,3 +81,7 @@ The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approv
 ## Artist plaque review branch
 
 The hall plaque opens an ivory artist folio with a generated rose studio study. Its native dialog pauses gallery input. The image, localized heading and statement appear in sequence, with decorative petals during the text reveal. The keyboard opener is About the artist. Reduced motion shows the finished card immediately. The separate birthday-letter sequence remains a future task.
+
+## Artist identity review branch
+
+The artist-identity-light branch builds on artist-plaque-paper. Candle Signature introduces the gallery, Open Door appears in the header, and First Morning closes the catalog and ink menu. The hall plaque now travels from the tap point into a single sheet with the localized name, a line-by-line statement and rose petals. Selecting the sheet settles the motion immediately. The original three motion studies are in references/ml-motion.
