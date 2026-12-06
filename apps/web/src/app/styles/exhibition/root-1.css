@@ -1,5 +1,5 @@
 :root {
-  --body: Arial, Helvetica, sans-serif;
+  --body: 'Noto Sans Arabic', Arial, Helvetica, sans-serif;
 }
 .gallery-experience .gallery-header {
   position: absolute;

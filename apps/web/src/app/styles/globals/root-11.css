@@ -5,8 +5,9 @@
   --muted: oklch(52% 0.014 300);
   --line: oklch(76% 0.009 300 / 0.48);
   --rose: oklch(66% 0.047 352);
-  --display: 'Bodoni Moda', Georgia, serif;
-  --arabic: 'Aref Ruqaa', serif;
+  /* Noto Sans Arabic carries Arabic letters only (see arabic-fonts.css): English text keeps Bodoni and Arial. */
+  --display: 'Noto Sans Arabic', 'Bodoni Moda', Georgia, serif;
+  --arabic: 'Aref Ruqaa', 'Noto Sans Arabic', serif;
   --body: 'Noto Sans Arabic', Arial, sans-serif;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }

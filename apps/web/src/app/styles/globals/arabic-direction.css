@@ -18,6 +18,10 @@
 :root :is(.gallery-header .folio-menu, .gallery-header .folio-music, .inspection-close, .wall-return, .door-letter):lang(ar) {
   letter-spacing: 0;
 }
+/* Painting titles and the letter's note are drawn in Noto Sans Arabic, where the English tightening squeezes the joins. */
+:root :is(.detail-label h1, .museum-label h1, .catalog-work-label h2, .letter-private-label):lang(ar) {
+  letter-spacing: 0;
+}
 
 /* Back, previous and next point the reading way. Diagonal "open" arrows stay as they are. */
 [dir='rtl'] :is(.lucide-arrow-left, .lucide-arrow-right) {
