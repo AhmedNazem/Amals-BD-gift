@@ -2,13 +2,14 @@
 import { useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { MathUtils, Vector3 } from 'three';
-import { atArc, inner, polar } from '@/lib/crescent';
+import { atArc, outer, polar } from '@/lib/crescent';
 import type { SceneProps } from './scene';
 
 const duration = 4.4;
-// High and wide near the inner wall, back where the crescent begins, looking ahead along the paintings.
-const high = { a: -1.22, r: inner + 0.45, y: 3.2 };
-const ahead = { a: 0.5, r: 7.35, y: 1.25 };
+// High against the outer wall, back where the crescent begins, looking down across the hall to her and the first
+// painting. The concave wall keeps the whole curve in view; the line of sight passes well clear of the inner wall.
+const high = { a: -1.15, r: outer - 0.7, y: 3.15 };
+const ahead = { a: 0.22, r: 6.5, y: 1.0 };
 const smoother = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 const eye = new Vector3(), aim = new Vector3();
 const place = (out: Vector3, a: number, r: number, y: number) => {
