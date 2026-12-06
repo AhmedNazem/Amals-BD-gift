@@ -18,6 +18,9 @@ import { HallLights } from './hall-lights';
 import { useBirthday } from '@/lib/birthday';
 export { crescentMaps };
 
+// The hall's light falls from the ceiling's inner glow: her shadow leans the same way along the curve as before.
+const shadowToward = (pose: { x: number; z: number }) => Math.PI / 2 - pathCoordinates(pose).a - 0.58;
+
 export function CrescentEntrance(props: SceneProps) {
   const { runtime, selected, paused, reduced } = props;
   const { gl, size } = useThree();
@@ -38,7 +41,7 @@ export function CrescentEntrance(props: SceneProps) {
   useEffect(() => () => maps.forEach((m) => m.dispose()), [maps]);
   const works = useMemo(() => entranceWorks(props.artworks, props.settings.roomLayout).slice(0, 3),
     [props.artworks, props.settings.roomLayout]);
-  const cast = useCrescentMovement(props, works);
+  useCrescentMovement(props, works);
   useHallIntro(props);
   const down = useRef({ x: 0, y: 0 });
   // On a slim (portrait) screen, judged as the camera judges it, the plaque beside the entrance falls outside the view.
@@ -82,25 +85,8 @@ export function CrescentEntrance(props: SceneProps) {
             onPointerOut={() => { document.body.style.cursor = ''; }}>
             <WallPlaque title={props.settings.title} statement={props.settings.statement} birthday={birthday}/>
           </group>
-          <group ref={cast}>
-            <mesh rotation-x={Math.PI / 2} position={[0, 0, 0.62]} renderOrder={1}>
-              <planeGeometry args={[0.81, 1.36]} />
-              <shaderMaterial
-                transparent
-                depthWrite={false}
-                side={THREE.DoubleSide}
-                uniforms={{ mask: { value: maps[3] } }}
-                vertexShader={
-                  'varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'
-                }
-                fragmentShader={
-                  'uniform sampler2D mask;varying vec2 p;void main(){float a=texture2D(mask,p).r*(.24-.15*p.y);gl_FragColor=vec4(.15,.119,.094,a);}'
-                }
-              />
-            </mesh>
-          </group>
           <Footprints runtime={runtime} room="home" />
-          <Avatar runtime={runtime} reduced={reduced} />
+          <Avatar runtime={runtime} reduced={reduced} shadowToward={shadowToward} />
         </>
       )}
     </>

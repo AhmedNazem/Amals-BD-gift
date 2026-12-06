@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { footPose } from '@/lib/avatar-gait';
 import type { RuntimeRef } from './types';
 import { gaitIntensity, strideLength } from '@/lib/scene-motion';
+import { AvatarShadow } from './avatar-shadow';
 
 export const portraitAtlas = '/characters/rose-stride.webp';
 const width = 420 / 760;
@@ -27,10 +28,11 @@ function sleeveWeights(rest: Float32Array, view: number) {
   return weights;
 }
 
-export function Avatar({ runtime, reduced }: {
+export function Avatar({ runtime, reduced, shadowToward }: {
   runtime: RuntimeRef;
-
   reduced: boolean;
+  /** Where her cast shadow points on the floor; without it she has only the soft contact shade. */
+  shadowToward?: (pose: { x: number; z: number }) => number;
 }) {
   const body = useRef<THREE.Group>(null);
   const ground = useRef<THREE.Mesh>(null);
@@ -132,6 +134,7 @@ export function Avatar({ runtime, reduced }: {
         vertexShader={'varying vec2 p; void main(){p=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}'}
         fragmentShader={'varying vec2 p; void main(){gl_FragColor=vec4(.12,.10,.13,.22*pow(max(0.,1.-dot(p,p)),2.));}'} />
     </mesh>
+    {shadowToward && <AvatarShadow layers={layers} body={body} runtime={runtime} toward={shadowToward} />}
     <group ref={body}>
       {layers.map(({ geometry, map }, row) => <mesh key={row} geometry={geometry} renderOrder={row === 0 ? 3 : row}>
         <meshBasicMaterial map={map} toneMapped={false} transparent alphaTest={.035} depthWrite={false} />
