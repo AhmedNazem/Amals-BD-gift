@@ -6,6 +6,7 @@ import '../globals.css';
 import '../enquiries.css';
 import '../exhibition.css';
 import { ArtistEntry } from '@/components/artist-entry';
+import { InkScroll } from '@/components/ink-scroll';
 import { LanguageProvider } from '@/lib/i18n';
 import { directionOf, isLocale } from '@/lib/locale';
 import { getTranslation } from '@/i18n/server';
@@ -38,6 +39,7 @@ export default async function RootLayout({ children, params }: Props) {
         <LanguageProvider key={lang} locale={lang}>
           <ArtistEntry />
           {children}
+          <InkScroll />
         </LanguageProvider>
       </body>
     </html>

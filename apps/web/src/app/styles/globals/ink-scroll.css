@@ -1,0 +1,85 @@
+/* Scrollbars: an ink stroke on pages that scroll, thin rose rails on everything that scrolls inside them. */
+:where(*) {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(66% 0.047 352 / 0.5) transparent;
+}
+html.ink-scroll {
+  scrollbar-width: none;
+}
+html.ink-scroll::-webkit-scrollbar {
+  display: none;
+}
+/* Lenis's own rules (lenis/dist/lenis.css). */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.ink-scrollbar {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-end: 0;
+  z-index: 30;
+  width: 16px;
+  touch-action: none;
+}
+.ink-scrollbar[hidden] {
+  display: none;
+}
+.ink-scrollbar::before {
+  content: '';
+  position: absolute;
+  inset-block: 6px;
+  inset-inline-end: 7px;
+  width: 1px;
+  background: var(--line);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease);
+}
+.ink-scrollbar > span {
+  position: absolute;
+  top: 0;
+  inset-inline-end: 5px;
+  width: 4px;
+  border-radius: 99px;
+  background: linear-gradient(oklch(72% 0.06 352), oklch(40% 0.03 330));
+  box-shadow: 0 0 0 1px oklch(100% 0 0 / 0.35);
+  opacity: 0.3;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  transition:
+    opacity 0.6s var(--ease),
+    width 0.35s var(--ease),
+    inset-inline-end 0.35s var(--ease),
+    background 0.35s;
+}
+.ink-scrollbar[data-moving] > span {
+  opacity: 0.85;
+  transition-duration: 0.2s, 0.35s, 0.35s, 0.35s;
+}
+.ink-scrollbar:hover::before,
+.ink-scrollbar[data-dragging]::before {
+  opacity: 1;
+}
+.ink-scrollbar:hover > span,
+.ink-scrollbar[data-dragging] > span {
+  opacity: 1;
+  width: 8px;
+  inset-inline-end: 3px;
+  cursor: grab;
+}
+.ink-scrollbar[data-dragging] > span {
+  cursor: grabbing;
+  background: linear-gradient(oklch(64% 0.08 352), oklch(30% 0.03 330));
+}
+@media (prefers-reduced-motion: reduce) {
+  .ink-scrollbar > span,
+  .ink-scrollbar::before {
+    transition: none;
+  }
+}
