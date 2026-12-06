@@ -18,7 +18,7 @@ export { crescentMaps };
 
 export function CrescentEntrance(props: SceneProps) {
   const { runtime, selected, paused, reduced } = props;
-  const { gl } = useThree();
+  const { gl, size } = useThree();
   const textures = useTexture(crescentMaps);
   const maps = useMemo(
     () =>
@@ -38,7 +38,10 @@ export function CrescentEntrance(props: SceneProps) {
     [props.artworks, props.settings.roomLayout]);
   const cast = useCrescentMovement(props, works);
   const down = useRef({ x: 0, y: 0 });
-  const label = atArc(-0.075, outer - 0.036);
+  // On a slim (portrait) screen, judged as the camera judges it, the plaque beside the entrance falls outside the view.
+  // There it hangs a little larger between the first two paintings, clear of the visitor, where she meets it walking in.
+  const plaque = size.width / size.height < 0.8 ? { a: 0.62, scale: 1.3 } : { a: -0.075, scale: 1 };
+  const label = atArc(plaque.a, outer - 0.036);
   const birthday = useBirthday();
   return (
     <>
@@ -69,7 +72,7 @@ export function CrescentEntrance(props: SceneProps) {
               near={props.nearby === art.slug}
             />
           ))}
-          <group position={[label.x, 1.57, label.z]} rotation-y={Math.PI / 2 + .075}>
+          <group position={[label.x, 1.57, label.z]} rotation-y={Math.PI / 2 - plaque.a} scale={plaque.scale}>
             <WallPlaque title={props.settings.title} statement={props.settings.statement} birthday={birthday}/>
           </group>
           <group ref={cast}>
