@@ -46,7 +46,9 @@ try {
     pass(`${device}: back, previous and next arrows point the Arabic way`);
 
     assert.equal(await page.locator('.art-caption span[dir="auto"]').count(), art.dimensions ? 1 : 0, 'caption dimensions isolated');
-    assert.match(await page.locator('.quote-price').innerText(), /[٠-٩]/, 'artwork price in Arabic digits');
+    const price = await page.locator('.quote-price').textContent();
+    assert.match(price, /[٠-٩]/, 'artwork price in Arabic digits');
+    if (art.currency === 'USD') assert(price.includes('\u2066US$\u2069'), 'US$ kept whole in Arabic');
     pass(`${device}: dimensions are isolated and the price uses Arabic digits`);
 
     await page.goto(`${base}/en/gallery/${art.slug}`, { waitUntil: 'networkidle' });

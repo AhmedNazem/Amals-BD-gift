@@ -54,12 +54,18 @@ export function money(value: string, currency: string, lang: Language = 'en') {
         : 0,
   );
   try {
-    return new Intl.NumberFormat(lang === 'ar' ? 'ar-IQ' : 'en-US', {
+    const format = new Intl.NumberFormat(lang === 'ar' ? 'ar-IQ' : 'en-US', {
       style: 'currency',
       currency,
       minimumFractionDigits: fraction,
       maximumFractionDigits: Math.max(fraction, 2),
-    }).format(Number(value));
+    });
+    if (lang !== 'ar') return format.format(Number(value));
+    // Isolate Latin symbols such as US$ so right-to-left text does not split them into $US.
+    return format
+      .formatToParts(Number(value))
+      .map((part) => (part.type === 'currency' && /[A-Za-z]/.test(part.value) ? `\u2066${part.value}\u2069` : part.value))
+      .join('');
   } catch {
     return `${value} ${currency}`;
   }
