@@ -15,7 +15,7 @@
 }
 /* Bodoni has no Arabic letters: the Arabic statement reads in the calm text face instead of a system fallback. */
 .catalog-statement:lang(ar) {
-  font: 400 clamp(1.15rem, 1.9vw, 1.85rem)/1.85 'Noto Sans Arabic', var(--body);
+  font: 400 clamp(1.2rem, 2.2vw, 2.2rem)/1.8 'Noto Sans Arabic', var(--body);
 }
 .catalog-work-label { flex-wrap: wrap; }
 .catalog-work-label h2 { overflow-wrap: anywhere; }
