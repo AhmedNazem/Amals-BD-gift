@@ -123,3 +123,7 @@ Run `npm run verify:journey` with the local gallery running. Set `GALLERY_VERIFY
 ### Entrance curation
 
 Chrome at 390 × 844 with touch emulation exercised the three-position editor against a dedicated local PostgreSQL database and private media bucket. A fixture supplied the owner session for this focused walkthrough. The private draft survived reload, rendered in the walkthrough and left the live room unchanged. Publication rejected an assigned draft painting. After artwork publication, the room published with the second position empty and catalog order intact. Withdrawing the first painting cleared its public position, and restoring the previous room succeeded. A physical phone check remains open.
+
+### Public artist card
+
+Chrome on Windows opened the hall card in English at 1280 × 800 and in Arabic at 390 × 844 with touch emulation and reduced motion. The generated image decoded, keyboard activation opened the native dialog, Escape returned focus to its opener, and the card reopened. With an artificially lengthened statement, the content scrolled inside the paper and Close remained reachable. These checks used the keyboard gallery entry point.

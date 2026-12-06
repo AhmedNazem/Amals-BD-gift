@@ -1,5 +1,6 @@
 {
   "nav": {
+    "aboutArtist": "About the artist",
     "atelier": "The atelier",
     "backToRoom": "Back to the room",
     "collection": "Collection",
@@ -74,6 +75,7 @@
     "failed": "Please try again."
   },
   "gallery": {
+    "artistStudy": "A hand sketches a rose beside a blush-pink bloom in a glass vase.",
     "choosePainting": "Choose a painting",
     "galleryButton": "Gallery",
     "menu": "Menu",

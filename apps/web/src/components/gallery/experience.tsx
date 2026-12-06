@@ -17,6 +17,7 @@ import { GalleryFallback } from './gallery-fallback';
 import { GalleryEntranceCover } from './gallery-entrance-cover';
 import { GalleryOverlays } from './gallery-overlays';
 import { SceneBoundary } from './scene-boundary';
+import { ArtistPlaque, openArtistPlaque } from './artist-plaque';
 import { LanguageSwitch } from '../language-switch';
 
 export function GalleryExperience({
@@ -47,7 +48,8 @@ export function GalleryExperience({
   const { cover, crossing, changeRoom, door, openGalleryEnd } = useGalleryCrossing(
     data.settings.roomLayout, reduced, controls, setRoom, setMenu, setRestore,
   );
-  const paused = menu || cover || fallback;
+  const [plaqueOpen, setPlaqueOpen] = useState(false);
+  const paused = plaqueOpen || menu || cover || fallback;
   const overlay = !!selected || menu;
   const dialog = useGalleryDialogFocus(overlay, menu, selectedSlug);
   const { pointerDown, pointerMove } = useGalleryInput({
@@ -129,6 +131,8 @@ export function GalleryExperience({
             ))}
           </nav>
       )}
+      {room === 'home' && !overlay && <button className="skip-link" onClick={openArtistPlaque}>{t('nav.aboutArtist')}</button>}
+      <ArtistPlaque settings={data.settings} lang={lang} onOpenChange={setPlaqueOpen} clearInput={clearInput} />
       <GalleryOverlays
         {...{dialog, menu, room, music, data, setMenu, select, changeRoom, setFallback,
           selected, lang, index, preview, closeWork}}

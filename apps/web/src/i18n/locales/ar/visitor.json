@@ -1,5 +1,6 @@
 {
   "nav": {
+    "aboutArtist": "عن الفنانة",
     "atelier": "المرسم",
     "backToRoom": "العودة إلى الغرفة",
     "collection": "المجموعة",
@@ -74,6 +75,7 @@
     "failed": "يُرجى المحاولة مجدداً."
   },
   "gallery": {
+    "artistStudy": "يد ترسم وردة بجانب زهرة وردية في مزهرية زجاجية.",
     "choosePainting": "اختيار لوحة",
     "galleryButton": "المعرض",
     "menu": "القائمة",

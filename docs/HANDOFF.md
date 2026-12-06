@@ -77,3 +77,7 @@ The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approv
 7. **Codex · Animated bilingual logo** (details in the brief). Amal means hope. The logo reads "Amal" in English and "أمل" in Arabic, switching with the site language, and its animation expresses hope in both versions. It replaces the plain "Amal." wordmark in the header. The owner has not designed it yet: ask before starting.
 8. **Codex · Loading screen to match.** The cover shown on refresh becomes colourful and reflects the name's meaning (hope), in Arabic and English, sharing the logo's animation language. Keep it light on phones and honour reduced motion.
 9. **Codex · Fonts the artist chooses in the dashboard.** Several curated, licensed pairs (an Arabic text face, an Arabic display face, Latin text and display) she can pick in Settings, applied through the `--display`, `--body` and `--arabic` variables. Today: Bodoni Moda and Arial for English, Aref Ruqaa for Arabic headings, Noto Sans Arabic for all other Arabic text.
+
+## Artist plaque review branch
+
+The hall plaque opens an ivory artist folio with a generated rose studio study. Its native dialog pauses gallery input. The image, localized heading and statement appear in sequence, with decorative petals during the text reveal. The keyboard opener is About the artist. Reduced motion shows the finished card immediately. The separate birthday-letter sequence remains a future task.
