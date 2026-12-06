@@ -97,7 +97,7 @@ node scripts/verify-firefox.mjs
 - `apps/web/src/components/gallery/`: persistent scene, original avatar, visitor controller, menu masks and wardrobe.
 - `apps/web/src/components/admin/`: login, MFA setup, collection editor, settings and private letter.
 - `apps/api/src/`: separate NestJS API, owner policy, processing, publication snapshots and authentication hooks.
-- `apps/api/prisma/migrations/`: three applied PostgreSQL migrations.
+- `apps/api/prisma/migrations/`: PostgreSQL migrations, applied with `npm run db:migrate`.
 - `packages/shared/src/index.ts`: public artwork and settings contracts.
 - `assets/studies/`: original ChatGPT generated samples and exact generation prompts.
 
@@ -137,6 +137,19 @@ Nothing is indexed until launch. The Next.js process reads two variables at run 
 The artist space (`/en/admin`, `/ar/admin`) and `/artist-status` always send `noindex`. Responses forwarded to the API under `/api/` do not get Next.js headers; after launch `robots.txt` keeps `/api/auth/` and `/api/v1/admin/` out of crawling, and those need a signed-in session anyway. Painting images under `/api/v1/media/` stay crawlable for image search. Sample studies are left out of the sitemap, marked `noindex` and never given a price offer.
 
 Launch order: replace the sample studies with real works, set `REVEAL_PUBLISHED=true` on the API, set `SITE_URL` and `SITE_INDEXABLE=true` on the web process, then submit `https://<site>/sitemap.xml` in Google Search Console and Bing Webmaster Tools and check one artwork page with Google's Rich Results Test. To check a server, run `npm run verify:seo` with `GALLERY_VERIFY_URL` (the server), `EXPECT_SITE_URL` (its `SITE_URL`) and, after launch, `EXPECT_INDEXABLE=true`.
+
+## Daily notes
+
+Thirty notes for Amal, one per day she opens her artist space, in order; a day she does not visit uses no note. Each note has English and Arabic text and she sees her dashboard language. The day follows `NOTES_TIME_ZONE` (default `Asia/Baghdad`).
+
+The notes live in a private file that is never committed: `.data/daily-notes.json` (or the path in `NOTES_FILE`), a list of up to thirty `{ "text", "textAr", "signature", "signatureAr" }`. Load or update them with:
+
+```bash
+npm run db:migrate
+npm run notes:load
+```
+
+The command prints counts only. It refuses a file that would remove a note she has already received. There is deliberately no screen for writing notes in her dashboard, so she cannot read them ahead of time.
 
 ## Personalization still to supply
 
