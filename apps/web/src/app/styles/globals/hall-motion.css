@@ -5,7 +5,21 @@
 .hall-nav .hall-controls { display: flex; align-items: center; justify-content: end; gap: clamp(6px,1.1vw,16px); }
 .hall-nav .wordmark { margin: 0; }
 .hall-nav .folio-music { display: grid; place-items: center; min-width: 44px; height: 44px; }
-body:has(.hall-nav) .artist-entry.floating-entry { inset-block-start: clamp(62px,6.4vw,88px); }
+.hall-access { display: flex; align-items: center; gap: clamp(4px,1vw,16px); }
+.hall-access .header-entry { position: static; padding: 0; background: transparent; pointer-events: auto; white-space: nowrap; }
+.room-home .hall-access .header-entry a { color: #fffaf2; text-shadow: 0 1px 4px #21170f,0 0 8px #372c26; }
+@media(max-width: 540px) {
+  .gallery-experience header.hall-nav { gap: 4px; }
+  .hall-access { gap: 1px; }
+  .hall-nav .hall-access a { padding-inline: 3px; }
+}
+@media(max-width: 420px) {
+  .gallery-experience header.site-header.gallery-header.hall-nav { column-gap: 4px; padding-inline: 8px; }
+  .hall-nav .hall-controls button { padding-inline: 3px; }
+}
+@media(max-width: 360px) {
+  .hall-nav .hall-controls .folio-music { min-width: 33px; }
+}
 .artist-plaque { filter: none; }
 .artist-plaque article::before { box-shadow: inset 0 -2px 7px #7c604322; }
 .artist-plaque[open]:not([data-settled]) article { will-change: transform, opacity; }
@@ -41,4 +55,19 @@ body:has(.hall-nav) .artist-entry.floating-entry { inset-block-start: clamp(62px
 @media(pointer:coarse) {
   .hall-controls .touch-shift { display: grid; place-items: center; pointer-events: auto; height: 44px; min-width: 34px; background: transparent; border: 0; color: inherit; font-size: 19px; }
   .touch-shift[aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px; }
+}
+
+/* The wide paper reserves its lower outer corner for the full graphite drawing. */
+.artist-plaque .rose-bed { overflow: visible; }
+.artist-plaque .rose-bed .plaque-rose {
+  height: auto; width: clamp(158px, 33vw, 236px); max-width: 49%;
+  bottom: 2%; background-size: contain;
+}
+@media(min-width: 621px) {
+  .artist-plaque .rose-bed .plaque-rose { inset-inline-end: -34px; }
+  .artist-plaque .plaque-copy > :is(h2,p) { padding-inline-end: 43%; }
+}
+@media(max-width: 620px) {
+  .artist-plaque .rose-bed { height: clamp(142px, 21dvh, 178px); }
+  .artist-plaque .rose-bed .plaque-rose { max-width: 62%; max-height: 100%; }
 }

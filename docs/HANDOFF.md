@@ -97,3 +97,7 @@ The sakura-hall-reveal branch synchronizes the first camera glide with a composi
 ## Gallery motion polish
 
 Hold Shift while walking, or toggle ⇧ on touch devices, for a 23% faster walk with the gown gathered on one side. The gallery header places the logo at the left in Arabic and the right in English. The language switch occupies the opposite edge. The Arabic blossom sprig sways and unfolds on hover, focus or tap. The plaque uses a single transparent canvas for the 108 petals, and the inscription uses opacity and translation. The hall observes initial WebGL frames under the cover and can lower its starting resolution before the fade.
+
+## Graphite rose and artist access
+
+The plaque-rose-header-access branch gives the graphite drawing more room in the lower corner and groups the hall language switch and artist access in one row. The shared artist link continues to follow the visitor session.

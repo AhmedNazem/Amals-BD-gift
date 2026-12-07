@@ -79,3 +79,5 @@ The artist-petal-garden branch refines the loader sizing and adds interactive bi
 The sakura-hall-reveal review branch refines the cover-to-hall transition and the Arabic artist card composition.
 
 Gallery-motion-polish updates the hall header, uses a canvas for sakura petals, warms the renderer before the fade and adds a gathered-hem walk. See HANDOFF.md for controls and verification.
+
+The plaque-rose-header-access branch updates the lower rose and the hall login placement for owner review.

@@ -4,6 +4,7 @@ import type { RuntimeRef } from './types';
 import { Volume2, VolumeX } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { Wordmark } from '../brand';
+import { ArtistEntrySlot } from '../artist-entry';
 import { LanguageSwitch } from '../language-switch';
 import type { Room } from '@/lib/journey';
 
@@ -15,7 +16,7 @@ export function HallHeader({ runtime, room, overlay, music, gallery, menu }: {
   const [gathered,setGathered] = useState(!!runtime.current.gatheredWalk);
   const Icon = music.enabled ? Volume2 : VolumeX;
   return <header className="site-header gallery-header hall-nav" inert={overlay}>
-    <LanguageSwitch />
+    <div className="hall-access"><LanguageSwitch /><ArtistEntrySlot /></div>
     <div className="hall-controls">
       {room === 'home' && <button className="folio-menu" onClick={gallery}>{t('gallery.galleryButton')}</button>}
       <button className="touch-shift" type="button" aria-label={t('gallery.gatherDress')} aria-pressed={gathered}

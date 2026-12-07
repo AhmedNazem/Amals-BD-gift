@@ -5,7 +5,7 @@ import '@fontsource/bodoni-moda/400-italic.css';
 import '../globals.css';
 import '../enquiries.css';
 import '../exhibition.css';
-import { ArtistEntry } from '@/components/artist-entry';
+import { ArtistAccessLayout } from '@/components/artist-entry';
 import { InkScroll } from '@/components/ink-scroll';
 import { LanguageProvider } from '@/lib/i18n';
 import { directionOf, isLocale } from '@/lib/locale';
@@ -37,8 +37,7 @@ export default async function RootLayout({ children, params }: Props) {
     <html lang={lang} dir={directionOf(lang)} suppressHydrationWarning>
       <body>
         <LanguageProvider key={lang} locale={lang}>
-          <ArtistEntry />
-          {children}
+          <ArtistAccessLayout>{children}</ArtistAccessLayout>
           <InkScroll />
         </LanguageProvider>
       </body>

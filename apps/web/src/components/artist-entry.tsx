@@ -1,12 +1,27 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { splitLocale } from '@/lib/locale';
 
-export function ArtistEntry() {
+const HeaderSlot = createContext<(node: HTMLDivElement | null) => void>(() => {});
+export function ArtistEntrySlot() {
+  const slot = useContext(HeaderSlot);
+  return <div ref={slot} className="hall-artist-slot" />;
+}
+
+export function ArtistAccessLayout({children}: {children: ReactNode}) {
+  const [slot, setSlot] = useState<HTMLDivElement | null>(null);
+  return <HeaderSlot.Provider value={setSlot}>
+    <ArtistEntry slot={slot} />
+    {children}
+  </HeaderSlot.Provider>;
+}
+
+function ArtistEntry({slot}: {slot: HTMLDivElement | null}) {
   const pathname = usePathname();
   const { href } = useLanguage();
   const { t } = useTranslation('visitor');
@@ -31,7 +46,8 @@ export function ArtistEntry() {
     return () => { current?.abort(); window.removeEventListener('focus', refresh); window.removeEventListener('pageshow', refresh); };
   }, [pathname, admin]);
   if (admin) return null;
-  return <nav className={'artist-entry' + (page === '/' ? ' floating-entry' : '')} aria-label={t('nav.artistAccess')}>
+  const entry = <nav className={'artist-entry' + (slot ? ' header-entry' : page === '/' ? ' floating-entry' : '')} aria-label={t('nav.artistAccess')}>
     <Link href={href('/admin')} prefetch={false}>{canManage ? t('nav.artistCms') : t('nav.artistLogin')}</Link>
   </nav>;
+  return slot ? createPortal(entry, slot) : entry;
 }
