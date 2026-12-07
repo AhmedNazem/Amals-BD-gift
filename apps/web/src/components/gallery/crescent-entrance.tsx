@@ -8,7 +8,7 @@ import { entranceWorks } from '@/lib/entrance-works';
 import { Avatar } from './avatar';
 import { Footprints } from './architecture';
 import { CrescentShell, crescentMaps } from './crescent-materials';
-import { atArc, pathCoordinates, walkPath, floorPoint, outer } from '@/lib/crescent';
+import { atArc, pathCoordinates, walkPath, floorPoint, outer, stations } from '@/lib/crescent';
 import { useCrescentMovement } from './use-crescent-movement';
 import { useHallIntro } from './use-hall-intro';
 import { WallPlaque } from './framing';
@@ -46,7 +46,9 @@ export function CrescentEntrance(props: SceneProps) {
   const down = useRef({ x: 0, y: 0 });
   // On a slim (portrait) screen, judged as the camera judges it, the plaque beside the entrance falls outside the view.
   // There it hangs a little larger between the first two paintings, clear of the visitor, where she meets it walking in.
-  const plaque = size.width / size.height < 0.8 ? { a: 0.62, scale: 1.3 } : { a: -0.075, scale: 1 };
+  const plaque = size.width / size.height < 0.8
+    ? { a: (stations[0] + stations[1]) / 2, scale: 1.3 }
+    : { a: -0.075, scale: 1 };
   const label = atArc(plaque.a, outer - 0.036);
   const birthday = useBirthday();
   return (

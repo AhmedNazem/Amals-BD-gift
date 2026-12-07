@@ -125,3 +125,5 @@ Finishing storefront: the candle viewBox now contains the entire halo. Both hall
 Public artist preview: /ar/admin and /en/admin now show the animated ML welcome page in storefront mode, with an explicit coming-soon message. Management APIs stay authenticated. Portrait camera follows from farther back and eases its direction of view toward movement.
 
 Gallery regression fix: portrait gallery uses a small constant viewing offset, preventing forward movement from pushing the avatar to the edge. Painting prompts remain anchored to the artwork and hide outside the viewport instead of sticking to its edge.
+
+Portrait artist inscription now uses the midpoint between the first two painting stations, so its placement follows the same wall geometry as the paintings.
