@@ -7,9 +7,13 @@ export async function request<T>(path: string, method = 'GET', body?: unknown): 
   });
   if (!response.ok) {
     const data = await response.json().catch(() => ({ message: 'The request could not be completed.' }));
-    throw new Error(
+    throw new AdminRequestError(
       Array.isArray(data.message) ? data.message.join(', ') : data.message || 'Please try again.',
+      response.status,
     );
   }
   return response.json();
+}
+export class AdminRequestError extends Error {
+  constructor(message: string, readonly status: number) { super(message); }
 }

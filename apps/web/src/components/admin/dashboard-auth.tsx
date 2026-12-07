@@ -8,11 +8,12 @@ import type { Owner } from './dashboard-types';
 import { useLanguage } from '@/lib/i18n';
 import { LanguageSwitch } from '../language-switch';
 
-export function DashboardAuth({owner, checking, load}: {
+export function DashboardAuth({owner, checking, load, error}: {
   owner: Owner | null;
   checking: boolean;
   load: () => void;
   signOut: () => void;
+  error: string;
 }) {
   const { t, href } = useLanguage();
   const heading = (
@@ -51,7 +52,11 @@ export function DashboardAuth({owner, checking, load}: {
               <em>{t('you’ll create.', 'ستبدعينه.')}</em>
             </p>
           </div>
-          <ArtistLogin onSuccess={load} />
+          <div>
+            {error && <div className="admin-message error" role="alert"><span>{error}</span>
+              <button onClick={load}>{t('Try again', 'حاولي مجدداً')}</button></div>}
+            <ArtistLogin onSuccess={load} />
+          </div>
         </div>
         <footer className="auth-footer">
           <span>{t('An invitation-only space for the artist.', 'مساحة خاصة بالفنانة المدعوة.')}</span>

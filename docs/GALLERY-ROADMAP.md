@@ -75,3 +75,21 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 ## Post-launch study · Themed halls
 
 - [ ] Compare Gothic and cyberpunk treatments on the same entrance and side-gallery route. Preview independent room palettes in Room Studio. Review art color, readability and phone performance before deciding whether to build section themes or a site-wide theme.
+
+## Dashboard phase 1 · Reliable email-code access
+
+- [x] Replace authenticator enrollment with invited email-code sign-in. Verify code delivery locally, invalid-code rejection, single use, CMS authorization and sign-out.
+- [x] First task · Make session loading and recovery consistent. Distinguish an expired or forbidden session from an unavailable API. Clear private account data after confirmed loss of access. Offer a clear retry after a connection failure.
+- [x] Prevent an earlier request from restoring private state after sign-out or overwriting a newer session result.
+- [x] Make failed sign-out visible and provide a retry.
+- [ ] Verify initial loading, successful sign-in, reload, expired session, API outage and sign-out at phone and desktop sizes in both languages.
+- [ ] Complete this checkpoint before extending dashboard navigation or editors. Keep handwritten source files within 150 lines.
+
+## Future phase · Visitor analytics
+
+- [ ] Confirm Google Analytics as the visitor reporting service and provision the owner's analytics property when this phase starts.
+- [ ] Define visits, painting views, collection browsing and enquiry-intent events.
+- [ ] Exclude admin, authentication, private previews, notes and personal data from events and page tracking.
+- [ ] Review consent requirements before enabling tracking.
+- [ ] Add a mobile-friendly overview of visitor trends, popular paintings and traffic sources with date filters.
+- [ ] Verify analytics loading and event delivery preserve gallery performance.

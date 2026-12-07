@@ -131,3 +131,7 @@ Portrait artist inscription now uses the midpoint between the first two painting
 Artist email-code sign-in: six digits, five-minute expiry, hashed storage, three attempts, three code requests per minute. Only server-created email-code sessions can access CMS endpoints. Legacy password and MFA routes are disabled. Existing account data remains compatible. SETUP.md includes production Resend SMTP settings.
 
 Verification: 96 unit tests, lint, type checks and production builds passed. Real Mailpit email delivery, invalid-code rejection, single-use codes, desktop and phone sign-in, Arabic login, publication and private access checks passed locally. The CMS suite now dismisses the daily envelope and targets only the scene canvas in walkthroughs.
+
+Dashboard phase-one plan: stabilize session state before extending editors. The current data hook can retain the owner after a failed refresh, so expired-session recovery is the first task. Future visitor analytics are recorded in the blueprint, product requirements and roadmap, with private-route exclusions and performance criteria.
+
+First session checkpoint implemented: one initial/reload path, status-aware API errors, private-state clearing on confirmed 401/403, request generations guarding sign-out races, guarded pagination and visible sign-out failures. Phone-sized Chrome checks cover an API outage and retry, session expiry, failed sign-out and a delayed session response after sign-out. Lint, types, 96 tests and the web production build passed.

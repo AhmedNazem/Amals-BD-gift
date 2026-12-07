@@ -105,3 +105,5 @@ The shareable artist welcome is accessible from the header. Real account managem
 Portrait gallery framing and offscreen painting prompts are corrected in fix-gallery-forward-framing.
 
 Artist email OTP replaces authenticator enrollment. Apply the additive session migration. Local mail goes to Mailpit; production SMTP can use Resend.
+
+Next dashboard checkpoint: reliable session loading, expired-session recovery and sign-out races. Visitor analytics are deferred in Blueprint.md, PRODUCT.md and GALLERY-ROADMAP.md. Google Analytics is the proposed reporting service.

@@ -72,7 +72,7 @@ Use Prisma Decimal or currency-aware minor units. Serialize decimal money as a s
 
 ## Security and publishing
 
-- Use one invite-only owner account and optionally one separate account for Ahmed. Require MFA and maintained authentication. Verify authorization server-side on every CMS request, including draft media. Use secure HTTP-only cookies and CSRF protection for cookie-authenticated writes. Visitors browse anonymously.
+- Use one invite-only owner account and optionally one separate account for Ahmed. Use single-use email codes for artist sign-in and maintained authentication. Verify authorization server-side on every CMS request, including draft media. Use secure HTTP-only cookies and CSRF protection for cookie-authenticated writes. Visitors browse anonymously.
 - Enable S3 Block Public Access. Keep drafts and originals outside the public delivery prefix. Restrict CloudFront Origin Access Control to published derivatives. Keep protected preview responses and media outside shared caches and use authenticated delivery for the gift.
 - On unpublish, withdraw the public record, remove or revoke the published object keys at origin, and invalidate public caches. Track pending cleanup and retry failures. Invalidation by itself leaves allowed origin objects retrievable. Confirm that the old CDN URL eventually stops serving and document the revocation window.
 - Put CloudFront and AWS WAF in front of the public deployment. Restrict direct origin access so traffic cannot bypass edge protections. Cache published gallery reads and versioned derivatives. Keep normal browsing free of tight global throttles. Use targeted WAF rate rules for abusive volumes and stricter controls for login attempts, upload authorization and mutations. Monitor and tune against legitimate usage, including shared networks.
@@ -95,3 +95,11 @@ Reference docs: [NestJS guards](https://docs.nestjs.com/guards), [NestJS rate li
 | CMS and public flow | Sign in, upload, price, preview, publish to both views, verify enquiry, replace the image without changing URL, and unpublish. Test concurrent edits, forbidden admin operations, draft asset access, origin restriction and anonymous browsing during throttling. |
 
 The release is complete when a visitor can open a painting and enquire from a phone, and the artist can maintain prices, images and publication entirely through the CMS.
+
+## Future visitor analytics
+
+Visitor analytics are a later delivery phase. Google Analytics is the proposed service for visitor reports, subject to confirming the owner's account and reporting needs when implementation starts.
+
+Measure visits, painting views, collection browsing and enquiry intent across phone, tablet and desktop. Plan a compact artist dashboard view showing trends, popular paintings and traffic sources with a date filter. Keep analytics loading independent of the 3D experience.
+
+Exclude artist login, CMS pages, draft previews, private letters, daily notes, email codes, contact form contents and customer email addresses from collection. Review consent and regional requirements before enabling collection. Keep all analytics code and tracking disabled until this phase is explicitly started.
