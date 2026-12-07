@@ -117,3 +117,5 @@ Mobile walking uses a pressure-independent analog thumbstick. Drag farther for f
 Missing pages and unexpected failures share a keyboard-operable reversible art study with reduced-motion styling. Root errors render independently of gallery providers. The preview admin URL uses the visitor 404 while API requests retain plain error responses.
 
 The unlisted /ar/preview/500 and /en/preview/500 links display the actual recovery folio on a healthy route. Retry returns to the atelier. The failure boundaries retain their own retry behavior.
+
+404 keeps its artwork in one viewport and omits the visible flip caption. Both 500 boundaries and the preview use a dedicated broken-signal design.

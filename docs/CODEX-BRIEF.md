@@ -95,3 +95,5 @@ The mobile-thumbstick branch adds proportional thumb steering to both visitor ro
 The gallery-recovery-pages branch adds bilingual recovery folios and widens handheld camera framing by three degrees.
 
 Phone review: use /ar/preview/500 for the unexpected-error design and /ar/missing-frame for an actual 404.
+
+The missing-room layout and server-failure console now have independent compositions.
