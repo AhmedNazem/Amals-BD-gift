@@ -1,33 +1,52 @@
 'use client';
-import { Plus, LockKeyhole } from 'lucide-react';
+import { Plus, LockKeyhole, Search } from 'lucide-react';
+import { useState } from 'react';
 import { CollectionRow, type CollectionRowActions } from './collection-row';
 import type { AdminArtwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
 
-export function DashboardCollection({works, total, busy, actions, loadMore, filter, setFilter}: {
+export function DashboardCollection({works, total, busy, actions, loadMore, filter, setFilter, query, setQuery, loading}: {
   works: AdminArtwork[];
   total: number;
   busy: string;
   actions: CollectionRowActions;
-  loadMore: () => void;
+  loadMore: () => Promise<void>;
   filter: string;
   setFilter: (value: string) => void;
+  query: string;
+  setQuery: (value: string) => void;
+  loading: boolean;
 }) {
   const {t} = useLanguage();
   const {setEditor} = actions;
+  const [loadingMore, setLoadingMore] = useState(false);
+  const results = works.map((a, i) => ({a, i})).filter(({a}) =>
+    (filter === 'all' || a.status === filter) &&
+    [a.title, a.titleAr, a.medium, a.mediumAr].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  const reset = () => { setQuery(''); setFilter('all'); };
   return (
-    <section className="collection-admin">
+    <section className="collection-admin" aria-busy={loading}>
       <header className="section-heading">
         <div>
           <p className="eyebrow">{t('A LITTLE CARE FOR YOUR ART', 'قليل من العناية بفنكِ')}</p>
           <h1>{t('Your collection.', 'أعمالكِ.')}</h1>
           <p>{t('A living wall for everything you make.', 'جدار حي لكل ما تبدعينه.')}</p>
         </div>
-        <button className="button dark" onClick={() => setEditor('new')}>
+        <button className="button dark" disabled={!!busy || loading} onClick={() => setEditor('new')}>
           <Plus size={17} />
           {t('Add a work', 'أضيفي عملاً')}
         </button>
       </header>
+      <label className="collection-search">
+        <Search size={18} aria-hidden="true"/>
+        <input type="search" value={query} onChange={e => setQuery(e.target.value)}
+          aria-label={t('Search your collection', 'البحث في أعمالكِ')}
+          placeholder={t('Search by title or medium', 'ابحثي بالعنوان أو الخامة')}/>
+      </label>
+      <p className="collection-results" role="status">
+        {loading ? t('Loading your collection…', 'جارٍ تحميل أعمالكِ…') : t(`${results.length} matching · ${works.length} of ${total} works loaded`,
+          `${results.length} نتيجة · تم تحميل ${works.length} من ${total} عملاً`)}
+      </p>
       <div className="admin-list-heading">
         <nav aria-label={t('Filter artworks', 'تصفية الأعمال')}>
           {[
@@ -38,6 +57,7 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
             <button
               key={value}
               className={filter === value ? 'active' : ''}
+              aria-pressed={filter === value}
               onClick={() => setFilter(value)}
             >
               {t(en, ar)}
@@ -50,13 +70,15 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
         <span>{t('Order sets the gallery wall', 'الترتيب يحدد مواضع اللوحات')}</span>
       </div>
       <div className="artwork-list">
-        {works
-          .filter((a) => filter === 'all' || a.status === filter)
-          .map((a, i) => (
+        {results.map(({a, i}) => (
             <CollectionRow key={a.id} a={a} i={i} count={works.length} busy={busy} actions={actions} />
           ))}
       </div>
-      {!works.length && (
+      {!loading && !!works.length && !results.length && <div className="empty-state">
+        <h2>{t('No matching works.', 'لا توجد أعمال مطابقة.')}</h2>
+        <button className="button outline" onClick={reset}>{t('Clear search and filters', 'مسح البحث والتصفية')}</button>
+      </div>}
+      {!loading && !works.length && (
         <div className="empty-state">
           <h2>{t('Your first work belongs here.', 'مكان عملكِ الأول هنا.')}</h2>
           <button className="button outline" onClick={() => setEditor('new')}>
@@ -67,9 +89,13 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
       {total > works.length && (
         <button
           className="button outline"
-          onClick={loadMore}
+          disabled={loadingMore || !!busy}
+          onClick={async () => {
+            setLoadingMore(true);
+            try { await loadMore(); } finally { setLoadingMore(false); }
+          }}
         >
-          {t('Load more', 'تحميل المزيد')}
+          {loadingMore ? t('Loading…', 'جارٍ التحميل…') : t('Load more', 'تحميل المزيد')}
         </button>
       )}
       <p className="admin-collection-note">

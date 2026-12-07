@@ -26,6 +26,7 @@ export function ArtistDashboard() {
   const [tab, setTab] = useState<Tab>(tabFromAddress);
   const [editor, setEditor] = useState<AdminArtwork | 'new' | null>(null);
   const [filter, setFilter] = useState('all');
+  const [query, setQuery] = useState('');
   const [notice, setNotice] = useState('');
   const {owner, checking, works, total, settings, error, setError, load, signOut, loadMore} =
     useDashboardData(() => {
@@ -87,7 +88,8 @@ export function ArtistDashboard() {
             }}
           />
         ) : tab === 'collection' ? (
-          <DashboardCollection {...{works, total, busy, filter, setFilter, loadMore}}
+          <DashboardCollection {...{works, total, busy, filter, setFilter, loadMore, query, setQuery}}
+            loading={checking}
             actions={{setEditor, setDeleting, publication, unpublish, reorder}} />
         ) : tab === 'studio' && settings ? <RoomStudio settings={settings} works={works} loadMore={works.length < total ? loadMore : undefined}/> : tab === 'inbox' ? <Inbox/> : tab === 'settings' && settings ? (
           <GallerySettingsForm

@@ -109,3 +109,5 @@ Artist email OTP replaces authenticator enrollment. Apply the additive session m
 Next dashboard checkpoint: reliable session loading, expired-session recovery and sign-out races. Visitor analytics are deferred in Blueprint.md, PRODUCT.md and GALLERY-ROADMAP.md. Google Analytics is the proposed reporting service.
 
 Dashboard phase 1 access checks passed. Next focus is dashboard navigation and collection structure. Visitor analytics remain deferred.
+
+Dashboard navigation and collection improved. Search applies to loaded rows, with counts disclosed. Next editor focus is unsaved changes and upload recovery.

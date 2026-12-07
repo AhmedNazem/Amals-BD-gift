@@ -151,3 +151,9 @@ The production web build passed controlled-response Chrome checks in English and
 Covered email and code entry, automatic code focus, resend cooldown, invalid codes, rate-limit feedback, change-email focus, successful sign-in, reload, session expiry, API outage and recovery, failed sign-out and successful sign-out. Private dashboard content is removed after confirmed expiry. Checked horizontal overflow and page errors.
 
 The fixture controls API responses and sends no mail. Real local code delivery and single-use verification were checked in the preceding email-OTP integration task. Physical-phone and production mail delivery remain separate deployment checks. Lint, type checks, 96 unit tests and the production web build passed.
+
+## Dashboard navigation and collection checkpoint
+
+Run npm run verify:dashboard-collection against the local CMS build. Chrome checks passed in English and Arabic at 1366 × 900, 390 × 844 and 320 × 844 with controlled API responses. This suite verifies filtered reorder payloads and real positions, search and filter reset, search preservation across editor visits, pagination progress, tab restoration on reload, current navigation state, touch-target sizes and horizontal overflow. The checks emulate phones and use fixture writes. Production data is untouched.
+
+Search currently covers loaded rows, and the interface reports loaded rows against the full collection total. The roadmap tracks full server-side search separately. Desktop and phone screenshots were reviewed locally. Lint, type checks, the production build and 96 unit tests passed.

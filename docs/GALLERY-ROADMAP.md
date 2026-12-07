@@ -93,3 +93,15 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [ ] Review consent requirements before enabling tracking.
 - [ ] Add a mobile-friendly overview of visitor trends, popular paintings and traffic sources with date filters.
 - [ ] Verify analytics loading and event delivery preserve gallery performance.
+
+## Dashboard phase 2 · Navigation and collection
+
+- [x] Define section identities and labels in one navigation registry. Mark the active section and preserve the selected tab on reload and language change.
+- [x] Improve the phone tab bar, visible account controls and artwork action touch targets.
+- [x] Search loaded paintings by English or Arabic title and medium, with clear loaded counts, status filters and an empty-results reset.
+- [x] Preserve search and filters when opening and closing the artwork editor.
+- [x] Use actual collection positions for ordering filtered rows, including correct first/last button states.
+- [x] Show collection loading and pagination progress, and block conflicting row actions during publication or reordering.
+- [x] Verify controlled-response browsing in both languages at desktop, 390px and 320px widths.
+- [ ] Extend search and status counts across the complete server-side collection when adding large-collection filtering.
+- [ ] Next editor checkpoint · Warn before abandoning unsaved changes and harden image replacement and upload recovery.
