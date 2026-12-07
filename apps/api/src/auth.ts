@@ -1,11 +1,11 @@
 import { betterAuth } from 'better-auth';
 import { prismaAdapter } from 'better-auth/adapters/prisma';
-import { twoFactor } from 'better-auth/plugins';
+import { emailOTP } from 'better-auth/plugins';
 import { createAuthMiddleware, APIError } from 'better-auth/api';
 import nodemailer from 'nodemailer';
 import { db } from './db.js';
 import { local, siteUrl } from './config.js';
-import { canManage } from './policy.js';
+
 const transport = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
   port: Number(process.env.SMTP_PORT || 587),
@@ -22,82 +22,47 @@ export function createAuth(provision = false) {
     secret: process.env.BETTER_AUTH_SECRET,
     database: prismaAdapter(db, { provider: 'postgresql' }),
     trustedOrigins: [siteUrl],
-    emailAndPassword: {
-      enabled: true,
-      disableSignUp: !provision,
-      requireEmailVerification: true,
-      autoSignIn: false,
-      minPasswordLength: 12,
-    },
-    emailVerification: {
-      sendOnSignIn: true,
-      autoSignInAfterVerification: false,
-      sendVerificationEmail: async ({ user, url }) => {
-        await transport.sendMail({
-          from: process.env.MAIL_FROM,
-          to: user.email,
-          subject: 'Verify your Amal Gallery artist account',
-          text: `Verify your artist email to continue:\n${url}\n\nIf you did not request this, ignore this message.`,
-        });
-      },
-    },
+    emailAndPassword: { enabled: provision, disableSignUp: !provision, minPasswordLength: 12 },
     session: {
       expiresIn: 60 * 60 * 12,
       updateAge: 60 * 30,
       cookieCache: { enabled: false },
-      additionalFields: { mfaVerifiedAt: { type: 'date', required: false, input: false } },
+      additionalFields: { emailOtpVerifiedAt: { type: 'date', required: false, input: false } },
     },
-    user: { additionalFields: { mfaEnrolledAt: { type: 'date', required: false, input: false } } },
-    databaseHooks: {
-      user: {
-        update: {
-          before: async (data) => {
-            if ('twoFactorEnabled' in data)
-              return { data: { ...data, mfaEnrolledAt: data.twoFactorEnabled ? new Date() : null } };
-            return { data };
-          },
-        },
+    plugins: [emailOTP({
+      disableSignUp: true,
+      otpLength: 6,
+      expiresIn: 300,
+      allowedAttempts: 3,
+      storeOTP: 'hashed',
+      rateLimit: { window: 60, max: 3 },
+      async sendVerificationOTP({ email, otp, type }) {
+        if (type !== 'sign-in') return;
+        const user = await db.user.findUnique({ where: { email: email.toLowerCase() } });
+        const owner = user && await db.owner.findUnique({ where: { userId: user.id } });
+        if (!owner?.enabled) return;
+        await transport.sendMail({
+          from: process.env.MAIL_FROM,
+          to: email,
+          subject: 'Your Amal Gallery sign-in code',
+          text: `Your artist sign-in code is ${otp}.
+
+It expires in 5 minutes and works once. If you did not request it, ignore this email.`,
+        });
       },
-    },
-    plugins: [twoFactor({ issuer: 'Amal Gallery' })],
+    })],
     hooks: {
-      before: createAuthMiddleware(async (ctx) => {
-        if (ctx.body?.trustDevice === true)
-          throw new APIError('BAD_REQUEST', {
-            message: 'Use an authenticator code for each artist sign-in.',
-          });
-        const challengePaths = [
-          '/get-session',
-          '/sign-in/email',
-          '/sign-out',
-          '/two-factor/verify-totp',
-          '/two-factor/verify-backup-code',
-          '/verify-email',
-        ];
-        if (!challengePaths.includes(ctx.path) && ctx.headers) {
-          const session = await auth.api.getSession({ headers: ctx.headers });
-          if (session?.user.twoFactorEnabled && !canManage(session.user, session.session, session.user.id)) {
-            throw new APIError('FORBIDDEN', {
-              message: 'Complete two-factor sign-in before changing account security.',
-            });
-          }
-        }
+      before: createAuthMiddleware(async ctx => {
+        const allowed = ['/email-otp/send-verification-otp', '/sign-in/email-otp', '/get-session', '/sign-out'];
+        if (!provision && !allowed.includes(ctx.path))
+          throw new APIError('NOT_FOUND', { message: 'Use an email code to sign in.' });
+        if (ctx.path === '/email-otp/send-verification-otp' && ctx.body?.type !== 'sign-in')
+          throw new APIError('BAD_REQUEST', { message: 'Request a sign-in code.' });
       }),
-      after: createAuthMiddleware(async (ctx) => {
-        if (
-          ['/two-factor/verify-totp', '/two-factor/verify-backup-code'].includes(ctx.path) &&
-          ctx.context.newSession
-        ) {
-          // A server-created replacement session proves that the second factor succeeded.
-          // Better Auth can preserve createdAt when replacing the enrollment session.
-          const verified = ctx.context.newSession.session;
-          await db.$transaction(async (tx) => {
-            await tx.session.update({ where: { id: verified.id }, data: { mfaVerifiedAt: new Date() } });
-            await tx.session.deleteMany({
-              where: { userId: verified.userId, id: { not: verified.id }, mfaVerifiedAt: null },
-            });
-          });
-        }
+      after: createAuthMiddleware(async ctx => {
+        if (ctx.path !== '/sign-in/email-otp' || !ctx.context.newSession) return;
+        const session = ctx.context.newSession.session;
+        await db.session.update({ where: { id: session.id }, data: { emailOtpVerifiedAt: new Date() } });
       }),
     },
     advanced: { useSecureCookies: !local },

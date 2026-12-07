@@ -5,7 +5,7 @@ const base = process.env.GALLERY_VERIFY_URL || 'http://127.0.0.1:3000';
 const gallery = await (await fetch(base + '/api/v1/gallery')).json();
 const items = gallery.artworks.map((a, i) => ({ ...a, imageId: 'x' + i, status: 'PUBLISHED', revision: 1, hasUnpublishedChanges: false }));
 const fixtures = {
-  session: { name: 'Artist', email: 'artist@amal.test', twoFactorEnabled: true, role: 'artist' },
+  session: { name: 'Artist', email: 'artist@amal.test', emailVerified: true, role: 'artist' },
   settings: gallery.settings,
   artworks: { items, total: items.length },
   enquiries: { enquiries: [] },

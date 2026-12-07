@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { ArrowUpRight, LogOut } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import { Wordmark } from '../brand';
 import { ArtistLogin } from './login';
 import { InkBloom } from './ink-bloom';
@@ -8,7 +8,7 @@ import type { Owner } from './dashboard-types';
 import { useLanguage } from '@/lib/i18n';
 import { LanguageSwitch } from '../language-switch';
 
-export function DashboardAuth({owner, checking, load, signOut}: {
+export function DashboardAuth({owner, checking, load}: {
   owner: Owner | null;
   checking: boolean;
   load: () => void;
@@ -60,26 +60,6 @@ export function DashboardAuth({owner, checking, load, signOut}: {
             <ArrowUpRight size={13} />
           </Link>
         </footer>
-      </main>
-    );
-  if (!owner.twoFactorEnabled)
-    return (
-      <main className="admin-auth-page">
-        <InkBloom />
-        {heading}
-        <div className="auth-composition">
-          <div className="auth-art">
-            <p>
-              <span>{t('Yours to', 'مساحة')}</span>
-              <em>{t('make & keep.', 'لكِ وحدكِ.')}</em>
-            </p>
-          </div>
-          <ArtistLogin enroll onSuccess={load} />
-        </div>
-        <button className="auth-signout text-link" onClick={signOut}>
-          <LogOut size={15} />
-          {t('Sign out', 'تسجيل الخروج')}
-        </button>
       </main>
     );
   return null;

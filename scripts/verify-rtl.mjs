@@ -67,7 +67,7 @@ try {
   const page = await browser.newPage(devices.desktop);
   const items = gallery.artworks.map((a, i) => ({ ...a, imageId: 'x' + i, status: 'PUBLISHED', revision: 1, hasUnpublishedChanges: false }));
   const fixtures = {
-    session: { name: 'Artist', email: 'artist@amal.test', twoFactorEnabled: true, role: 'artist' },
+    session: { name: 'Artist', email: 'artist@amal.test', emailVerified: true, role: 'artist' },
     settings: gallery.settings,
     artworks: { items, total: items.length },
     enquiries: { enquiries: [{ id: 'e1', email: 'visitor@example.test', title: 'Rose study', dimensions: '30 × 40 cm', price: '120', currency: 'USD', message: 'Still available?', readAt: null, createdAt: new Date().toISOString() }] },

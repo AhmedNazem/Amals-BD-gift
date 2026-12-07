@@ -12,8 +12,6 @@ if (await db.user.findUnique({ where: { email } })) {
   process.exit(0);
 }
 const password = process.env.OWNER_INITIAL_PASSWORD || randomBytes(20).toString('base64url');
-if (!local && !process.env.OWNER_INITIAL_PASSWORD)
-  throw new Error('Set OWNER_INITIAL_PASSWORD privately for production provisioning.');
 const result = await createAuth(true).api.signUpEmail({
   body: { name: 'Amal', email, password, callbackURL: `${siteUrl}/admin` },
 });
@@ -23,11 +21,11 @@ if (local) {
   await mkdir(folder, { recursive: true });
   await writeFile(
     path.join(folder, 'owner-access.txt'),
-    `LOCAL TEST ACCOUNT ONLY\nSign in: ${siteUrl}/admin\nEmail: ${email}\nPassword: ${password}\nVerify email through http://127.0.0.1:8025, then enroll an authenticator.\n`,
+    `LOCAL TEST ACCOUNT ONLY\nSign in: ${siteUrl}/admin\nEmail: ${email}\nPassword: ${password}\nRequest a sign-in code and read it at http://127.0.0.1:8025.\n`,
     { mode: 0o600 },
   );
   console.log(
-    'Local test identity provisioned. Credentials saved to .data/owner-access.txt. Verify the email in Mailpit and enroll MFA.',
+    'Local test identity provisioned. Credentials saved to .data/owner-access.txt. Request the sign-in code and read it in Mailpit.',
   );
-} else console.log('Invited artist created. Email verification and MFA enrollment are required.');
+} else console.log('Invited artist created. Sign in using an email code.');
 await db.$disconnect();

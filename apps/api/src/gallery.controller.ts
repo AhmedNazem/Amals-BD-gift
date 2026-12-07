@@ -34,11 +34,11 @@ export class GalleryController {
     return this.gallery.published(slug);
   }
   @Get('admin/session') async session(@Req() req: Request) {
-    const data = await ownerSession(req, true);
+    const data = await ownerSession(req);
     return {
       name: data.user.name,
       email: data.user.email,
-      twoFactorEnabled: data.user.twoFactorEnabled,
+      emailVerified: data.user.emailVerified,
       role: data.owner.role,
     };
   }

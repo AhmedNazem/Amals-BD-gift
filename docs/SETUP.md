@@ -1,6 +1,6 @@
 # Run Amal's gallery
 
-The preview stays on this computer. There is no public deployment. Next.js serves the visitor gallery and artist dashboard; the separate NestJS API owns authentication, publication and media access.
+The public Vercel preview serves the bundled sample storefront and artist welcome. The working CMS runs locally until its API is hosted. Next.js serves the gallery and dashboard; the separate NestJS API owns authentication, publication and media access.
 
 ## Requirements
 
@@ -27,15 +27,26 @@ Open the gallery at `http://127.0.0.1:3000/en`, catalog at `/en/catalog`, and ar
 
 PostgreSQL is on port 54329. S3 compatible storage is on port 9000 with its console on 9001. Mailpit's test inbox is `http://127.0.0.1:8025`. Mailpit captures mail locally; no email goes to Amal or another real person.
 
-## Local artist access
+## Artist sign-in with an email code
 
-The generated test account uses `artist@amal.test`. Its random password is saved only in `.data/owner-access.txt`, which is ignored by Git and Docker. It is not included in public responses or frontend code.
+The invited artist enters her email address and receives a six-digit sign-in code. The code expires after five minutes, is single-use and permits three attempts. Resending creates a new code. Signup is disabled and CMS requests require an enabled owner record and a session proved by an email code. Existing authenticator and password sessions must sign in again.
 
-On a fresh setup, sign in, open the verification message in Mailpit, follow its link, and sign in again. Connect an authenticator app by scanning the displayed QR code. Download the recovery codes privately and enter a current authenticator code. CMS operations and the private note remain forbidden until verification and MFA are complete.
+Locally, request the code at http://127.0.0.1:3000/en/admin and read the message at http://127.0.0.1:8025. The provisioned test email is recorded in the ignored .data/owner-access.txt. The legacy password in that file is for old provisioning records. The running application accepts email codes.
 
-The delivery checks have already verified the local email account. They reset their temporary authenticator enrollment at the end, allowing you to enroll your own app. The private note starts with replaceable, respectful sample text. Edit it from **A note for you**. Its contents come from an authenticated API endpoint, never a public page or static asset.
+Provision the artist with OWNER_EMAIL and npm run owner:provision on the API. A supplied OWNER_INITIAL_PASSWORD is optional for the provisioning utility. The artist signs in using her inbox. Keep the owner enabled only while she should have access.
 
-To provision Amal later, use a fresh production database, set `OWNER_EMAIL` and a private `OWNER_INITIAL_PASSWORD` in the server environment, and run the provisioning command. Signup stays disabled in the running API. Do not copy the local test identity into production. Production SMTP must deliver verification email to her real address, once she agrees to provide it. Server administrators can disable an invitation through the `Owner.enabled` field; every CMS call checks that record.
+For Resend delivery, verify a sending domain and create a sending API key, then configure the API server environment.
+
+    SMTP_HOST=smtp.resend.com
+    SMTP_PORT=465
+    SMTP_SECURE=true
+    SMTP_USER=resend
+    SMTP_PASSWORD=<private Resend API key>
+    MAIL_FROM=Amal Gallery <atelier@your-verified-domain>
+
+Resend SMTP setup is documented at https://resend.com/docs/send-with-smtp. Its free plan currently permits 100 messages per day. Check https://resend.com/pricing for current limits. Set SITE_URL to the actual frontend origin for secure cookies and origin checks. The public storefront preview continues to show its welcome card until the API is hosted and configured.
+
+After pulling this change, run npm run db:generate and npm run db:migrate before starting the API. The additive emailOtpVerifiedAt session field leaves old account and authenticator data intact. It grants access only after a successful code sign-in.
 
 ## Optimized preview
 

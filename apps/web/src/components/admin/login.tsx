@@ -1,113 +1,68 @@
 'use client';
-import { useState, type FormEvent } from 'react';
-import { LockKeyhole, ShieldCheck, Mail } from 'lucide-react';
-import QRCode from 'qrcode';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { Mail } from 'lucide-react';
 import { authClient } from '@/lib/auth-client';
 import { useLanguage } from '@/lib/i18n';
-import { LoginForm } from './login-form';
 
-export function ArtistLogin({ onSuccess, enroll = false }: { onSuccess: () => void; enroll?: boolean }) {
+export function ArtistLogin({ onSuccess }: { onSuccess: () => void }) {
   const { t } = useLanguage();
-  const [stage, setStage] = useState<'password' | 'totp' | 'enroll'>(enroll ? 'enroll' : 'password');
   const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
   const [code, setCode] = useState('');
-  const [error, setError] = useState('');
+  const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [qr, setQr] = useState('');
-  const [secretUri, setSecretUri] = useState('');
-  const [backupCodes, setBackupCodes] = useState<string[]>([]);
-  const [recovery, setRecovery] = useState(false);
-  const submit = async (e: FormEvent) => {
-    e.preventDefault();
-    setBusy(true);
-    setError('');
+  const [cooldown, setCooldown] = useState(0);
+  const [error, setError] = useState('');
+  const lock = useRef(false);
+  const codeInput = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!cooldown) return;
+    const timer = setTimeout(() => setCooldown(n => n - 1), 1000);
+    return () => clearTimeout(timer);
+  }, [cooldown]);
+  useEffect(() => { if (sent) codeInput.current?.focus(); }, [sent]);
+  async function send() {
+    const result = await authClient.emailOtp.sendVerificationOtp({ email: email.trim().toLowerCase(), type: 'sign-in' });
+    if (result.error) throw new Error(t('Could not send the code. Please try again shortly.', 'تعذّر إرسال الرمز. حاولي مجدداً بعد قليل.'));
+    setSent(true);
+    setCode('');
+    setCooldown(60);
+  }
+  async function act(verify: boolean) {
+    if (lock.current) return;
+    lock.current = true; setBusy(true); setError('');
     try {
-      if (stage === 'password') {
-        const result = await authClient.signIn.email({ email, password, callbackURL: '/admin' });
-        if (result.error) throw new Error(result.error.message);
-        if (result.data && 'twoFactorRedirect' in result.data && result.data.twoFactorRedirect) {
-          setStage('totp');
-          setPassword('');
-        } else onSuccess();
-      } else if (stage === 'enroll' && !qr) {
-        const result = await authClient.twoFactor.enable({ password });
-        if (result.error) throw new Error(result.error.message);
-        if (result.data && 'totpURI' in result.data) {
-          setSecretUri(result.data.totpURI);
-          setQr(
-            await QRCode.toDataURL(result.data.totpURI, {
-              margin: 2,
-              width: 220,
-              color: { dark: '#29262e', light: '#f5f3f6' },
-            }),
-          );
-          setBackupCodes(result.data.backupCodes);
-          setPassword('');
-        }
-      } else {
-        const result = recovery
-          ? await authClient.twoFactor.verifyBackupCode({ code, disableSession: false, trustDevice: false })
-          : await authClient.twoFactor.verifyTotp({ code, trustDevice: false });
-        if (result.error) throw new Error(result.error.message);
+      if (verify) {
+        const result = await authClient.signIn.emailOtp({ email: email.trim().toLowerCase(), otp: code });
+        if (result.error) throw new Error(t('The code is invalid or has expired. Try again or request a new code.', 'الرمز غير صحيح أو انتهت صلاحيته. حاولي مجدداً أو اطلبي رمزاً جديداً.'));
         onSuccess();
-      }
+      } else await send();
     } catch (err) {
       setError(err instanceof Error ? err.message : t('Please try again.', 'حاولي مجدداً.'));
-    } finally {
-      setBusy(false);
-    }
-  };
-  return (
-    <section className="artist-login">
-      <div className="login-icon">
-        {stage === 'password' ? <LockKeyhole size={22} /> : <ShieldCheck size={24} />}
-      </div>
-      <p className="eyebrow">{t('THE ARTIST’S SPACE', 'مساحة الفنانة')}</p>
-      <h1>
-        {stage === 'password'
-          ? t('Hello, Amal.', 'مرحباً أمل.')
-          : stage === 'enroll'
-            ? t('Keep this space yours.', 'لتبقى مساحتكِ آمنة.')
-            : t('One little check.', 'خطوة تحقق صغيرة.')}
-      </h1>
-      <p className="login-description">
-        {stage === 'password'
-          ? t(
-              'A quiet place to care for your collection. Sign in with your invited, verified artist account.',
-              'مساحة هادئة للعناية بأعمالكِ. سجّلي الدخول بحساب الفنانة المدعو والمُتحقق منه.',
-            )
-          : stage === 'enroll'
-            ? t(
-                'Connect an authenticator app before opening your collection and private note.',
-                'اربطي تطبيق المصادقة قبل فتح أعمالكِ ورسالتكِ الخاصة.',
-              )
-            : t('Enter the code from your authenticator app.', 'أدخلي الرمز من تطبيق المصادقة.')}
-      </p>
-      <LoginForm
-        stage={stage}
-        email={email}
-        setEmail={setEmail}
-        password={password}
-        setPassword={setPassword}
-        qr={qr}
-        secretUri={secretUri}
-        backupCodes={backupCodes}
-        recovery={recovery}
-        setRecovery={setRecovery}
-        code={code}
-        setCode={setCode}
-        error={error}
-        busy={busy}
-        submit={submit}
-      />
-      <p className="login-note">
-        <Mail size={13} />
-        {t(
-          'Email verification and two-factor authentication protect this space.',
-          'التحقق من البريد والمصادقة الثنائية يحميان هذه المساحة.',
-        )}
-      </p>
-    </section>
-  );
+    } finally { lock.current = false; setBusy(false); }
+  }
+  function submit(event: FormEvent) { event.preventDefault(); void act(sent); }
+  return <section className="artist-login">
+    <div className="login-icon"><Mail size={23}/></div>
+    <p className="eyebrow">{t('THE ARTIST’S SPACE', 'مساحة الفنانة')}</p>
+    <h1>{sent ? t('Check your inbox.', 'راجعي بريدكِ.') : t('Hello, Amal.', 'مرحباً أمل.')}</h1>
+    <p className="login-description">{sent
+      ? t('If this email belongs to an invited artist, a six-digit code is on its way. It is valid for five minutes.', 'إذا كان البريد لحساب فنانة مدعوة، سيصلكِ رمز من ستة أرقام صالح لخمس دقائق.')
+      : t('Enter your invited email address. We’ll send you a code to open your space.', 'أدخلي بريدكِ المدعو وسنرسل لكِ رمزاً لفتح مساحتكِ.')}</p>
+    <form onSubmit={submit}>
+      <label>{t('Email address', 'البريد الإلكتروني')}<input type="email" autoComplete="email" required maxLength={254}
+        value={email} readOnly={sent} disabled={busy} onChange={e => setEmail(e.target.value)}/></label>
+      {sent && <label>{t('Email code', 'رمز البريد')}<input ref={codeInput} className="totp-input" dir="ltr"
+        inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required
+        value={code} disabled={busy} onChange={e => setCode(e.target.value.replace(/[^0-9]/g, ''))}/></label>}
+      {error && <p className="form-error" role="alert">{error}</p>}
+      <button className="button dark" disabled={busy}>{busy ? t('Please wait…', 'انتظري…') : sent
+        ? t('Open your space', 'افتحي مساحتكِ') : t('Send sign-in code', 'إرسال رمز الدخول')}</button>
+      {sent && <div className="login-note">
+        <button className="text-link" type="button" disabled={busy || cooldown > 0} onClick={() => void act(false)}>
+          {cooldown ? t('Resend in', 'إعادة الإرسال بعد') + ' ' + cooldown : t('Resend code', 'إعادة إرسال الرمز')}</button>
+        <button className="text-link" type="button" disabled={busy} onClick={() => { setSent(false); setCode(''); setError(''); }}>
+          {t('Change email', 'تغيير البريد')}</button>
+      </div>}
+    </form>
+  </section>;
 }

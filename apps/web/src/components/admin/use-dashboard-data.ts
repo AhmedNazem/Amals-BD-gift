@@ -18,7 +18,7 @@ export function useDashboardData(onSignOut: () => void) {
     try {
       const session = await request<Owner>('session');
       setOwner(session);
-      if (session.twoFactorEnabled) {
+      if (session.emailVerified) {
         const [list, config] = await Promise.all([
           request<{ items: AdminArtwork[]; total: number }>('artworks'),
           request<GallerySettings>('settings'),
@@ -41,7 +41,7 @@ export function useDashboardData(onSignOut: () => void) {
         const session = await request<Owner>('session');
         if (!active) return;
         setOwner(session);
-        if (session.twoFactorEnabled) {
+        if (session.emailVerified) {
           const [list, config] = await Promise.all([
             request<{ items: AdminArtwork[]; total: number }>('artworks'),
             request<GallerySettings>('settings'),

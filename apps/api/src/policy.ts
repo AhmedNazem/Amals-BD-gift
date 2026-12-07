@@ -1,23 +1,11 @@
-type AuthUser = {
-  id: string;
-  emailVerified: boolean;
-  twoFactorEnabled?: boolean | null;
-  mfaEnrolledAt?: Date | string | null;
-};
+type AuthUser = { id: string; emailVerified: boolean };
 export function canManage(
   user: AuthUser,
-  session: { userId: string; createdAt: Date | string; mfaVerifiedAt?: Date | string | null },
+  session: { userId: string; emailOtpVerifiedAt?: Date | string | null },
   ownerId: string,
 ) {
-  return (
-    user.id === ownerId &&
-    session.userId === ownerId &&
-    user.emailVerified &&
-    user.twoFactorEnabled === true &&
-    !!user.mfaEnrolledAt &&
-    !!session.mfaVerifiedAt &&
-    new Date(session.mfaVerifiedAt).getTime() >= new Date(user.mfaEnrolledAt).getTime()
-  );
+  return user.id === ownerId && session.userId === ownerId && user.emailVerified &&
+    !!session.emailOtpVerifiedAt && Number.isFinite(new Date(session.emailOtpVerifiedAt).getTime());
 }
 export function validPrice(value: string, currency: string) {
   if (!/^(0|[1-9]\d{0,10})(\.\d{1,4})?$/.test(value)) return false;

@@ -34,8 +34,8 @@ export function ArtistDashboard() {
     });
   const {busy, deleting, setDeleting, publication, unpublish, reorder, remove} =
     useCollectionActions(works, load, setError, setNotice);
-  const daily = useDailyNote(!!owner?.twoFactorEnabled);
-  if (!owner?.twoFactorEnabled) return <DashboardAuth {...{owner, checking, load, signOut}} />;
+  const daily = useDailyNote(!!owner);
+  if (!owner) return <DashboardAuth {...{owner, checking, load, signOut}} />;
   return (
     <main className="admin-shell">
       <DashboardSidebar owner={owner} tab={tab} editing={!!editor} selectTab={(value) => {

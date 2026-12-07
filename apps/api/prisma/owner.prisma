@@ -36,6 +36,7 @@ model Session {
   ipAddress String?
   userAgent String?
   mfaVerifiedAt DateTime?
+  emailOtpVerifiedAt DateTime?
   userId String
   user User @relation(fields:[userId],references:[id],onDelete:Cascade)
   @@index([userId])

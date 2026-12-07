@@ -127,3 +127,7 @@ Public artist preview: /ar/admin and /en/admin now show the animated ML welcome 
 Gallery regression fix: portrait gallery uses a small constant viewing offset, preventing forward movement from pushing the avatar to the edge. Painting prompts remain anchored to the artwork and hide outside the viewport instead of sticking to its edge.
 
 Portrait artist inscription now uses the midpoint between the first two painting stations, so its placement follows the same wall geometry as the paintings.
+
+Artist email-code sign-in: six digits, five-minute expiry, hashed storage, three attempts, three code requests per minute. Only server-created email-code sessions can access CMS endpoints. Legacy password and MFA routes are disabled. Existing account data remains compatible. SETUP.md includes production Resend SMTP settings.
+
+Verification: 96 unit tests, lint, type checks and production builds passed. Real Mailpit email delivery, invalid-code rejection, single-use codes, desktop and phone sign-in, Arabic login, publication and private access checks passed locally. The CMS suite now dismisses the daily envelope and targets only the scene canvas in walkthroughs.

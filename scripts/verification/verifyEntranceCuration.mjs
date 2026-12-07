@@ -19,7 +19,7 @@ export async function checkEntranceDraft({ page, base, work }) {
   await page.getByText('Publish every assigned painting or clear its wall position.').waitFor();
   await button('Walk through draft').click();
   const preview = page.frameLocator('iframe[title="Private room walkthrough"]');
-  await preview.locator('canvas').waitFor();
+  await preview.locator('.scene-surface canvas').waitFor();
   await preview.locator('.entrance-cover').waitFor({state:'detached',timeout:45000});
   await button('Back to editing').click();
   await button('Your collection').click();

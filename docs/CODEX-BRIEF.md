@@ -4,7 +4,7 @@ One page to resume from. Read this, then the decisions and "Suggested next tasks
 
 ## Where things stand
 
-Everything below is merged to `main` and runs locally (web on port 3000, API on 4000; setup in [SETUP.md](SETUP.md)). The visitor path works end to end in English and Arabic: the curved hall, the side-view gallery, the menu, All works, painting pages, enquiries. The artist dashboard works with two-factor sign-in, publishing, Room Studio and the 30 daily notes.
+Everything below is merged to `main` and runs locally (web on port 3000, API on 4000; setup in [SETUP.md](SETUP.md)). The visitor path works end to end in English and Arabic: the curved hall, the side-view gallery, the menu, All works, painting pages, enquiries. The artist dashboard works with email-code sign-in, publishing, Room Studio and the 30 daily notes.
 
 ## What changed on 6 December (Claude, at the owner's request)
 
@@ -103,3 +103,5 @@ The final storefront checkpoint fixes candle glow clipping, exposes the About ca
 The shareable artist welcome is accessible from the header. Real account management still uses the hosted API when configured.
 
 Portrait gallery framing and offscreen painting prompts are corrected in fix-gallery-forward-framing.
+
+Artist email OTP replaces authenticator enrollment. Apply the additive session migration. Local mail goes to Mailpit; production SMTP can use Resend.

@@ -1,35 +1,19 @@
 import { describe, it, expect } from 'vitest';
 import { canManage, validPrice, publicArtwork } from '../apps/api/src/policy';
 describe('private gallery boundaries', () => {
-  it('binds MFA to this session even when the auth library preserves its original creation time', () => {
-    const user = { id: 'artist', emailVerified: true, twoFactorEnabled: true, mfaEnrolledAt: new Date(2000) };
-    expect(
-      canManage(
-        user,
-        { userId: 'artist', createdAt: new Date(1000), mfaVerifiedAt: new Date(3000) },
-        'artist',
-      ),
-    ).toBe(true);
-    expect(canManage(user, { userId: 'artist', createdAt: new Date(3000) }, 'artist')).toBe(false);
+  it('requires a session proved by email OTP', () => {
+    const user = { id: 'artist', emailVerified: true };
+    expect(canManage(user, { userId: 'artist', emailOtpVerifiedAt: new Date() }, 'artist')).toBe(true);
+    expect(canManage(user, { userId: 'artist' }, 'artist')).toBe(false);
   });
-  it('rejects password-only and stale pre-enrollment sessions', () => {
-    const user = { id: 'artist', emailVerified: true, twoFactorEnabled: true, mfaEnrolledAt: new Date(2000) };
-    expect(canManage(user, { userId: 'artist', createdAt: new Date(1000) }, 'artist')).toBe(false);
-    expect(
-      canManage(
-        { ...user, twoFactorEnabled: false },
-        { userId: 'artist', createdAt: new Date(3000) },
-        'artist',
-      ),
-    ).toBe(false);
-    expect(
-      canManage(
-        user,
-        { userId: 'artist', createdAt: new Date(3000), mfaVerifiedAt: new Date(3000) },
-        'artist',
-      ),
-    ).toBe(true);
-    expect(canManage(user, { userId: 'artist', createdAt: new Date(3000) }, 'someone-else')).toBe(false);
+  it('rejects legacy sessions, unverified users, invalid proof and other identities', () => {
+    const user = { id: 'artist', emailVerified: true };
+    const proof = { userId: 'artist', emailOtpVerifiedAt: new Date() };
+    expect(canManage(user, { userId: 'artist' }, 'artist')).toBe(false);
+    expect(canManage({ ...user, emailVerified: false }, proof, 'artist')).toBe(false);
+    expect(canManage(user, { ...proof, emailOtpVerifiedAt: 'invalid' }, 'artist')).toBe(false);
+    expect(canManage(user, { ...proof, userId: 'other' }, 'artist')).toBe(false);
+    expect(canManage(user, proof, 'other')).toBe(false);
   });
   it('validates exact currency precision without floating point money', () => {
     expect(validPrice('125.50', 'USD')).toBe(true);
