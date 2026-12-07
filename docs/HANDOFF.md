@@ -109,3 +109,5 @@ The English sprig mirrors the Arabic one. Click, tap or keyboard activation scat
 The ml-ink-sign-in branch shapes the sign-in watercolour around the Open Door ML silhouette. Pointer movement stirs the wash and pausing lets it gather again.
 
 Painting menu polish: the room URL carries view=menu while the list is open. Desktop previews use the space above the list and a shared caption/action row to fit larger artwork at its original ratio. Check with scripts/verify-paper-menu.mjs.
+
+Vercel storefront preview uses three published sample studies and their WebP derivatives. Deployment settings and the transition to the hosted API are in SETUP.md.

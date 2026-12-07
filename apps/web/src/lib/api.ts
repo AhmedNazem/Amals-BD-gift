@@ -1,6 +1,9 @@
 import type { GalleryData, Artwork } from '@amal/shared';
+import { previewCollection } from './preview-collection';
+import { storefrontPreview } from './storefront-mode';
 const internal = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
 export async function getGallery(): Promise<GalleryData | null> {
+  if (storefrontPreview) return previewCollection;
   try {
     const res = await fetch(`${internal}/v1/gallery`, {
       cache: 'no-store',
@@ -26,6 +29,7 @@ export async function getGallery(): Promise<GalleryData | null> {
   }
 }
 export async function getArtwork(slug: string): Promise<Artwork | null> {
+  if (storefrontPreview) return previewCollection.artworks.find(work => work.slug === slug) ?? null;
   try {
     const res = await fetch(`${internal}/v1/artworks/${encodeURIComponent(slug)}`, {
       cache: 'no-store',

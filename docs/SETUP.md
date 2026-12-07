@@ -162,3 +162,9 @@ For the first real collection, add Amal's paintings as new works and remove the 
 Apply the room-layout migration with the existing database migration command. After artist sign-in, open **Room Studio**. Choose the atelier proportions and featured painting, tap the floor plan or use the position sliders to place the cabinet, turn it and adjust the roses. Save a private draft or walk through the arrangement. Publish a draft artwork separately before featuring it in the public room. **Publish room** applies the arrangement. **Restore previous room** switches the live room back to the preceding published layout.
 
 Crescent Gallery is the default entrance for an unconfigured room. Select **Crescent Gallery** in Room Studio to preview or publish the curved layout for a previously customized room. It displays up to three works in the entrance, starting with the featured work, and connects to Stone Court. The cabinet and planting controls apply to the two atelier layouts.
+
+## Vercel storefront preview
+
+Use the Next.js preset with project root `apps/web` and the repository lockfile. Keep workspace sources outside the project root available for `@amal/shared`. The web project's vercel.json sets NEXT_PUBLIC_STOREFRONT_PREVIEW=1 for the build and runtime. The preview needs only the three bundled sample works. Artist access, private routes and enquiry submission are disabled. Both languages, sizes, prices and the interactive rooms are available. Anyone with the shared public URL can visit.
+
+To test locally, set NEXT_PUBLIC_STOREFRONT_PREVIEW=1 before building and starting the web workspace. For a future live CMS deployment, remove the preview flag from the build and runtime, configure API_INTERNAL_URL and SITE_URL, and rebuild. Keep search indexing off until the artist approves the public launch.

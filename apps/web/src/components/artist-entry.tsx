@@ -6,6 +6,7 @@ import { createPortal } from 'react-dom';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { splitLocale } from '@/lib/locale';
+import { storefrontPreview } from '@/lib/storefront-mode';
 
 const HeaderSlot = createContext<(node: HTMLDivElement | null) => void>(() => {});
 export function ArtistEntrySlot() {
@@ -16,7 +17,7 @@ export function ArtistEntrySlot() {
 export function ArtistAccessLayout({children}: {children: ReactNode}) {
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   return <HeaderSlot.Provider value={setSlot}>
-    <ArtistEntry slot={slot} />
+    {!storefrontPreview && <ArtistEntry slot={slot} />}
     {children}
   </HeaderSlot.Provider>;
 }

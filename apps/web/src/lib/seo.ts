@@ -1,5 +1,6 @@
 import type { Artwork } from '@amal/shared';
 import { localePath, locales, pick, type Locale } from './locale';
+import { storefrontPreview } from './storefront-mode';
 
 export { pick };
 
@@ -10,12 +11,12 @@ const ogLocales: Record<Locale, string> = { en: 'en_US', ar: 'ar_AR' };
 
 /** Public origin of the site, from SITE_URL on the Next.js runtime. */
 export function siteUrl(): string {
-  return (process.env.SITE_URL || localSite).replace(/\/+$/, '');
+  return (process.env.SITE_URL || (process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`) || localSite).replace(/\/+$/, '');
 }
 
 /** Search engines may index public pages only when SITE_INDEXABLE is exactly "true". */
 export function isIndexable(): boolean {
-  return process.env.SITE_INDEXABLE === 'true';
+  return !storefrontPreview && process.env.SITE_INDEXABLE === 'true';
 }
 
 export function robotsMeta(): { index: boolean; follow: boolean } {

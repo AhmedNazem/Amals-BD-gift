@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { localeCookie, localePath, needsLocale, preferredLocale, splitLocale } from '@/lib/locale';
 import { robotsHeader } from '@/lib/seo';
+import { storefrontPreview } from '@/lib/storefront-mode';
 
 export function proxy(request: NextRequest) {
   const expected = process.env.EDGE_ORIGIN_SECRET;
@@ -10,6 +11,8 @@ export function proxy(request: NextRequest) {
       headers: { 'Cache-Control': 'no-store' },
     });
   const { pathname } = request.nextUrl;
+  if (storefrontPreview && /^\/(?:(?:en\/|ar\/)?admin|api|artist-status)(?:\/|$)/.test(pathname))
+    return new NextResponse(null, { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
   const remembered = request.cookies.get(localeCookie)?.value;
   let response = NextResponse.next();
   if (needsLocale(pathname)) {
