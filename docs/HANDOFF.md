@@ -107,3 +107,5 @@ The plaque-rose-header-access branch gives the graphite drawing more room in the
 The English sprig mirrors the Arabic one. Click, tap or keyboard activation scatters a burst; holding a primary pointer releases successive small showers. Reduced motion retains the branch toggle. Scrollbars are visually hidden on the hall and plaque while long statements remain scrollable.
 
 The ml-ink-sign-in branch shapes the sign-in watercolour around the Open Door ML silhouette. Pointer movement stirs the wash and pausing lets it gather again.
+
+Painting menu polish: the room URL carries view=menu while the list is open. Desktop previews use the space above the list and a shared caption/action row to fit larger artwork at its original ratio. Check with scripts/verify-paper-menu.mjs.

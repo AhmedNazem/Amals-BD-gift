@@ -85,3 +85,5 @@ The plaque-rose-header-access branch updates the lower rose and the hall login p
 The bilingual-sakura-interaction review branch enables the artist card sprig in both languages and adds click and hold petal scattering.
 
 The ml-ink-sign-in branch updates the artist sign-in background in both languages.
+
+The approved ML sign-in checkpoint is on main. The painting-menu-polish branch restores the painting menu on refresh and enlarges wide-screen previews.

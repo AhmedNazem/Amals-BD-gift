@@ -24,17 +24,26 @@ export function GalleryExperience({
   data,
   initialSlug,
   initialRoom = 'home',
+  initialMenu = false,
   preview = false,
 }: {
   data: GalleryData;
   initialSlug?: string;
   initialRoom?: Room;
+  initialMenu?: boolean;
   preview?: boolean;
 }) {
   const { lang, href } = useLanguage();
   const { t } = useTranslation('visitor');
   const [room, setRoom] = useState<Room>(initialRoom);
-  const [menu, setMenu] = useState(false);
+  const [menu, showMenu] = useState(initialMenu);
+  function setMenu(open: boolean) {
+    const url = new URL(window.location.href);
+    if (open) url.searchParams.set('view', 'menu');
+    else url.searchParams.delete('view');
+    window.history.replaceState(window.history.state, '', url);
+    showMenu(open);
+  }
   const [near, setNear] = useState<string | null>(null);
   const music = useAtelierMusic();
   const controls = useGalleryRuntime(initialRoom);
@@ -63,8 +72,8 @@ export function GalleryExperience({
     }} />
   );
   return (<>
-    <div hidden={!!selected}>{catalog}</div>
-    {(!fallback || selected) && <main className={`gallery-experience room-${room} ${overlay ? 'has-overlay' : ''}`}>
+    <div hidden={overlay}>{catalog}</div>
+    {(!fallback || overlay) && <main className={`gallery-experience room-${room} ${overlay ? 'has-overlay' : ''}`}>
       <a href={href('/catalog')} className="skip-link">
         {t('nav.skipToCollection')}
       </a>
@@ -130,7 +139,7 @@ export function GalleryExperience({
           selected, lang, index, preview, closeWork}}
       />
       {cover && <RoomWash key={crossing} crossing={crossing} />}
-      {!ready && !fallback && (
+      {!ready && !fallback && !overlay && (
         <GalleryEntranceCover progress={progress} onRevealed={() => setReady(true)} browse={() => {
           setReady(true);
           setFallback(true);

@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 
 type Props = {
   params: Promise<{ lang: string }>;
-  searchParams: Promise<{ work?: string; room?: string }>;
+  searchParams: Promise<{ work?: string; room?: string; view?: string }>;
 };
 
 export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
@@ -28,6 +28,7 @@ export default async function Page({ params, searchParams }: Props) {
         <GalleryExperience
           data={data}
           initialSlug={query.work}
+          initialMenu={query.view === 'menu'}
           initialRoom={query.room === 'gallery' ? 'gallery' : 'home'}
         />
       ) : (

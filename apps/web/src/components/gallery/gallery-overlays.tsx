@@ -44,8 +44,8 @@ export function GalleryOverlays({
               changeRoom(destination);
             }}
             onCatalog={() => {
-              enterCatalogAddress(localePath(lang, '/catalog'));
               setMenu(false);
+              enterCatalogAddress(localePath(lang, '/catalog'));
               setFallback(true);
             }}
           /></div>

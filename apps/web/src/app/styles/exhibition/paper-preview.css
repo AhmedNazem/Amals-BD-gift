@@ -44,6 +44,17 @@
 .ink-preview .preview-label { margin: 0; }
 .ink-preview .preview-label h2 { margin: 2px auto; }
 .ink-preview .preview-label button { min-height: 44px; }
+@media (min-width: 900px) and (min-height: 461px) {
+  .ink-menu .ink-preview { margin-block-start: calc(6px - clamp(14px, 7dvh, 72px)); }
+  .ink-menu .preview-label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 18px;
+  }
+  .ink-menu .preview-label h2 { margin: 0; }
+}
 .ink-menu .menu-footer { padding: 2px 4% max(4px, env(safe-area-inset-bottom)); }
 .ink-menu .menu-footer > div { flex-wrap: wrap; gap: 4px 16px; }
 .paper-impact { animation: paper-impact .72s both; }
