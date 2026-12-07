@@ -11,7 +11,13 @@ export function proxy(request: NextRequest) {
       headers: { 'Cache-Control': 'no-store' },
     });
   const { pathname } = request.nextUrl;
-  if (storefrontPreview && /^\/(?:(?:en\/|ar\/)?admin|api|artist-status)(?:\/|$)/.test(pathname))
+  const { locale, rest } = splitLocale(pathname);
+  if (storefrontPreview && locale && /^\/admin(?:\/|$)/.test(rest)) {
+    const missing = request.nextUrl.clone();
+    missing.pathname = localePath(locale, '/unavailable');
+    return NextResponse.rewrite(missing, { headers: { 'X-Robots-Tag': 'noindex' } });
+  }
+  if (storefrontPreview && /^\/(?:api|artist-status)(?:\/|$)/.test(pathname))
     return new NextResponse(null, { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
   const remembered = request.cookies.get(localeCookie)?.value;
   let response = NextResponse.next();

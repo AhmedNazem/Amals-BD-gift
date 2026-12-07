@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 const config: NextConfig = {
   devIndicators: false,
+  experimental: { globalNotFound: true },
   transpilePackages: ['@amal/shared'],
   async rewrites() {
     if (process.env.NEXT_PUBLIC_STOREFRONT_PREVIEW === '1') return [];

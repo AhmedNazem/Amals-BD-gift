@@ -3,6 +3,7 @@ import { useEffect, useMemo, useRef, type RefObject } from 'react';
 import { useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { menuOffset } from '@/lib/scene-motion';
+import { handheldFov } from '@/lib/camera-framing';
 import type { Runtime } from './types';
 import type { SceneProps } from './scene';
 
@@ -13,7 +14,7 @@ export function useWorldCamera(
   const { width, height } = useThree((state) => state.size);
   useEffect(() => {
     if (!(camera instanceof THREE.PerspectiveCamera)) return;
-    camera.fov = room === 'home' && width / height < 0.85 ? 62 : 43;
+    camera.fov = handheldFov(width, height, room === 'home' && width / height < 0.85 ? 62 : 43);
     camera.updateProjectionMatrix();
   }, [camera, width, height, room]);
   const phase = useRef(0);
@@ -50,7 +51,7 @@ export function useWorldCamera(
         const aspect = (camera as THREE.PerspectiveCamera).aspect;
         const distance = Math.max(10.4, 5.3 / aspect);
         const lead = Math.min(3.75, 2.15 * aspect);
-        const halfView = distance * Math.tan(THREE.MathUtils.degToRad(43 / 2)) * aspect;
+        const halfView = distance * Math.tan(THREE.MathUtils.degToRad((camera as THREE.PerspectiveCamera).fov / 2)) * aspect;
         const centerX = Math.min(state.pose.x + lead, wall + menuOffset - Math.min(3.2, halfView * .53));
         v1.set(centerX, 3.8, distance - 0.8);
         look.lerp(lookTarget.set(centerX, 3.02, -1.2), 1 - Math.exp(-5 * dt));

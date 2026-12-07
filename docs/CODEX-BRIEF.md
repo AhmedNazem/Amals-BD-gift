@@ -91,3 +91,5 @@ The approved ML sign-in checkpoint is on main. The painting-menu-polish branch r
 The vercel-storefront-preview branch lets the owner share the bilingual storefront independently of the local API.
 
 The mobile-thumbstick branch adds proportional thumb steering to both visitor rooms.
+
+The gallery-recovery-pages branch adds bilingual recovery folios and widens handheld camera framing by three degrees.

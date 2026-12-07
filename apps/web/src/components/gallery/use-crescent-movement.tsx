@@ -5,6 +5,7 @@ import type { Artwork } from '@amal/shared';
 import * as THREE from 'three';
 import { pathFrame, pathCoordinates, walkPath, stations, passageEnd, exitAngle, outer, radius } from '@/lib/crescent';
 import { walkingSpeed } from '@/lib/scene-motion';
+import { handheldFov } from '@/lib/camera-framing';
 import type { SceneProps } from './scene';
 
 export function useCrescentMovement(props: SceneProps, works: (Artwork | null)[]) {
@@ -44,7 +45,7 @@ export function useCrescentMovement(props: SceneProps, works: (Artwork | null)[]
   }, [restore, runtime]);
   useEffect(() => {
     if (camera instanceof THREE.PerspectiveCamera) {
-      camera.fov = size.width / size.height < 0.8 ? 62 : 48;
+      camera.fov = handheldFov(size.width, size.height, size.width / size.height < 0.8 ? 62 : 48);
       camera.updateProjectionMatrix();
     }
   }, [camera, size.width, size.height]);
