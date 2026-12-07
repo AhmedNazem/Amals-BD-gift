@@ -19,10 +19,9 @@ import { GalleryOverlays } from './gallery-overlays';
 import { SceneBoundary } from './scene-boundary';
 import { ArtistPlaque, openArtistPlaque } from './artist-plaque';
 import { HallHeader } from './hall-header';
-
+import { WalkStick } from './walk-stick';
 export function GalleryExperience({
-  data,
-  initialSlug,
+  data, initialSlug,
   initialRoom = 'home',
   initialMenu = false,
   preview = false,
@@ -119,6 +118,7 @@ export function GalleryExperience({
           </SceneBoundary>
         )}
       </div>
+      {ready && !paused && !selected && <WalkStick runtime={runtime} room={room} lang={lang} />}
       {!overlay && (
           <nav className="accessible-artworks" aria-label={t('gallery.choosePainting')}>
             {data.artworks.map((a) => (

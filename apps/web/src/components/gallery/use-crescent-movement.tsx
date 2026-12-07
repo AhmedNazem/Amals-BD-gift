@@ -56,6 +56,7 @@ export function useCrescentMovement(props: SceneProps, works: (Artwork | null)[]
       k = s.keys;
     let forward = Number(k.has('w') || k.has('ArrowUp')) - Number(k.has('s') || k.has('ArrowDown'));
     let outward = Number(k.has('a') || k.has('ArrowLeft')) - Number(k.has('d') || k.has('ArrowRight'));
+    if (s.stick) { forward = -s.stick.y; outward = -s.stick.x; }
     if (forward || outward) s.moveTo = null;
     let remaining = Infinity;
     if (s.moveTo) {
@@ -66,7 +67,8 @@ export function useCrescentMovement(props: SceneProps, works: (Artwork | null)[]
     }
     const magnitude = Math.hypot(forward, outward);
     if (!paused && !selected) {
-      s.velocity = THREE.MathUtils.damp(s.velocity, magnitude > 0.001 ? walkingSpeed('home', s.keys.has('Shift') || s.gatheredWalk) : 0, 9, dt);
+      const throttle = s.stick ? magnitude : 1;
+      s.velocity = THREE.MathUtils.damp(s.velocity, magnitude > 0.001 ? throttle * walkingSpeed('home', s.keys.has('Shift') || s.gatheredWalk) : 0, 9, dt);
       if (magnitude > 0.001) {
         const step = Math.min(s.velocity * dt, remaining) / magnitude;
         s.pose = walkPath(from.a + (forward * step) / (from.a >= exitAngle ? radius : from.r), from.r + outward * step);

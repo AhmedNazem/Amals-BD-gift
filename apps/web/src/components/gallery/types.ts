@@ -4,6 +4,7 @@ export type Runtime = {
   pose: Pose;
   velocity: number;
   gatheredWalk?: boolean;
+  stick?: { x: number; y: number };
   facing: number;
   keys: Set<string>;
   moveTo: Pose | null;

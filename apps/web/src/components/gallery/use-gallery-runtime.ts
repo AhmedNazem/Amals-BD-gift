@@ -22,6 +22,7 @@ export function useGalleryRuntime(initialRoom: Room) {
   });
   const clearInput = useCallback(() => {
     runtime.current.keys.clear();
+    runtime.current.stick = undefined;
     runtime.current.moveTo = null;
   }, []);
   return { runtime, surface, timers, drag, journey, clearInput };

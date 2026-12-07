@@ -111,3 +111,5 @@ The ml-ink-sign-in branch shapes the sign-in watercolour around the Open Door ML
 Painting menu polish: the room URL carries view=menu while the list is open. Desktop previews use the space above the list and a shared caption/action row to fit larger artwork at its original ratio. Check with scripts/verify-paper-menu.mjs.
 
 Vercel storefront preview uses three published sample studies and their WebP derivatives. Deployment settings and the transition to the hosted API are in SETUP.md.
+
+Mobile walking uses a pressure-independent analog thumbstick. Drag farther for faster walking, steer in two axes in the hall, and follow the horizontal axis in the gallery. Releasing or leaving the room clears the input.

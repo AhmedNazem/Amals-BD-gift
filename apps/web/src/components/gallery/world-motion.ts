@@ -33,6 +33,7 @@ export function stepWorldMotion({
     const k = state.keys;
     dx = (k.has('ArrowRight') || k.has('d') ? 1 : 0) - (k.has('ArrowLeft') || k.has('a') ? 1 : 0);
     dz = (k.has('ArrowDown') || k.has('s') ? 1 : 0) - (k.has('ArrowUp') || k.has('w') ? 1 : 0);
+    if (state.stick) { dx = state.stick.x; dz = room === 'gallery' ? 0 : state.stick.y; }
     if (dx || dz) state.moveTo = null;
     if (state.moveTo) {
       if(route.current.target!==state.moveTo){
@@ -54,7 +55,8 @@ export function stepWorldMotion({
       dz /= length;
     }
   }
-  const speed = !disabled && (dx || dz) ? walkingSpeed(room, state.keys.has('Shift') || state.gatheredWalk) : 0;
+  const throttle = state.stick ? Math.hypot(state.stick.x, room === 'gallery' ? 0 : state.stick.y) : 1;
+  const speed = !disabled && (dx || dz) ? throttle * walkingSpeed(room, state.keys.has('Shift') || state.gatheredWalk) : 0;
   const previousX = state.pose.x,
     previousZ = state.pose.z;
   state.velocity = THREE.MathUtils.damp(state.velocity, speed, speed ? 8 : 20, dt);

@@ -89,3 +89,5 @@ The ml-ink-sign-in branch updates the artist sign-in background in both language
 The approved ML sign-in checkpoint is on main. The painting-menu-polish branch restores the painting menu on refresh and enlarges wide-screen previews.
 
 The vercel-storefront-preview branch lets the owner share the bilingual storefront independently of the local API.
+
+The mobile-thumbstick branch adds proportional thumb steering to both visitor rooms.
