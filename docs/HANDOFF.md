@@ -121,3 +121,5 @@ The unlisted /ar/preview/500 and /en/preview/500 links display the actual recove
 404 keeps its artwork in one viewport and omits the visible flip caption. Both 500 boundaries and the preview use a dedicated broken-signal design.
 
 Finishing storefront: the candle viewBox now contains the entire halo. Both hall headers have an About the artist link. The default artist-card heading is Where hope blooms / حيث يُزهر الأمل. Custom CMS headings remain supported. Owner authorized merging all reviewed storefront branches into main.
+
+Public artist preview: /ar/admin and /en/admin now show the animated ML welcome page in storefront mode, with an explicit coming-soon message. Management APIs stay authenticated. Portrait camera follows from farther back and eases its direction of view toward movement.

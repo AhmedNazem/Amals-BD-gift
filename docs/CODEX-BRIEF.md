@@ -99,3 +99,5 @@ Phone review: use /ar/preview/500 for the unexpected-error design and /ar/missin
 The missing-room layout and server-failure console now have independent compositions.
 
 The final storefront checkpoint fixes candle glow clipping, exposes the About card, and gives its default heading a hope theme.
+
+The shareable artist welcome is accessible from the header. Real account management still uses the hosted API when configured.

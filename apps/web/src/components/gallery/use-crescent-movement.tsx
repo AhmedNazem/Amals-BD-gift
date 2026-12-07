@@ -15,6 +15,7 @@ export function useCrescentMovement(props: SceneProps, works: (Artwork | null)[]
     doorTriggered = useRef(false);
   const cast = useRef<THREE.Group>(null);
   const initialized = useRef(false);
+  const tracking = useRef({ angle: 0, lead: 0 });
   const aim = useMemo(() => new THREE.Vector3(), []),
     eye = useMemo(() => new THREE.Vector3(), []),
     look = useMemo(() => new THREE.Vector3(), []);
@@ -106,16 +107,20 @@ export function useCrescentMovement(props: SceneProps, works: (Artwork | null)[]
       onNear(nearest);
     }
     const slim = size.width / size.height < 0.8;
-    const cam = pathFrame(a - (slim ? 0.81 : 0.77), radius + 0.16 + (r - radius) * 0.44);
-    const target = pathFrame(a + (slim ? 0.13 : 0.25), radius + (slim ? 0.64 : 0.86) + (r - radius) * 0.26);
-    eye.set(cam.x, 2.06, cam.z);
+    const direction = Math.sign(a - tracking.current.angle);
+    const lead = slim && s.velocity > .05 ? direction * .13 : 0;
+    tracking.current.lead = THREE.MathUtils.damp(tracking.current.lead, lead, 2.8, dt);
+    tracking.current.angle = a;
+    const cam = pathFrame(a - (slim ? 0.94 : 0.77), radius + 0.16 + (r - radius) * 0.44);
+    const target = pathFrame(a + (slim ? 0.13 + tracking.current.lead : 0.25), radius + (slim ? 0.64 : 0.86) + (r - radius) * 0.26);
+    eye.set(cam.x, slim ? 2.30 : 2.06, cam.z);
     aim.set(target.x, 1.48, target.z);
     if (reduced || !initialized.current) {
       camera.position.copy(eye);
       look.copy(aim);
       initialized.current = true;
     } else {
-      const f = 1 - Math.exp(-8 * dt);
+      const f = 1 - Math.exp(-(slim ? 4.5 : 8) * dt);
       camera.position.lerp(eye, f);
       look.lerp(aim, f);
     }

@@ -12,7 +12,7 @@ export function proxy(request: NextRequest) {
     });
   const { pathname } = request.nextUrl;
   const { locale, rest } = splitLocale(pathname);
-  if (storefrontPreview && locale && /^\/admin(?:\/|$)/.test(rest)) {
+  if (storefrontPreview && locale && rest.startsWith('/admin/')) {
     const missing = request.nextUrl.clone();
     missing.pathname = localePath(locale, '/unavailable');
     return NextResponse.rewrite(missing, { headers: { 'X-Robots-Tag': 'noindex' } });

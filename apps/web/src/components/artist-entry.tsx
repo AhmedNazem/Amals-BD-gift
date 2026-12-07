@@ -17,7 +17,7 @@ export function ArtistEntrySlot() {
 export function ArtistAccessLayout({children}: {children: ReactNode}) {
   const [slot, setSlot] = useState<HTMLDivElement | null>(null);
   return <HeaderSlot.Provider value={setSlot}>
-    {!storefrontPreview && <ArtistEntry slot={slot} />}
+    <ArtistEntry slot={slot} />
     {children}
   </HeaderSlot.Provider>;
 }
@@ -30,7 +30,7 @@ function ArtistEntry({slot}: {slot: HTMLDivElement | null}) {
   const admin = page === '/admin' || page.startsWith('/admin/');
   const [canManage, setCanManage] = useState(false);
   useEffect(() => {
-    if (admin) return;
+    if (admin || storefrontPreview) return;
     let current: AbortController | undefined;
     function refresh() {
       current?.abort();
