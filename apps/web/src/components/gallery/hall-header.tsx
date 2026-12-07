@@ -7,6 +7,7 @@ import { Wordmark } from '../brand';
 import { ArtistEntrySlot } from '../artist-entry';
 import { LanguageSwitch } from '../language-switch';
 import type { Room } from '@/lib/journey';
+import { openArtistPlaque } from './artist-plaque';
 
 export function HallHeader({ runtime, room, overlay, music, gallery, menu }: {
   runtime: RuntimeRef; room: Room; overlay: boolean; gallery: () => void; menu: () => void;
@@ -26,5 +27,9 @@ export function HallHeader({ runtime, room, overlay, music, gallery, menu }: {
       <button className="folio-menu" id="open-menu" onClick={menu}>{t('gallery.menu')}</button>
     </div>
     <Wordmark />
+    <a className="hall-about" href="#about-the-artist" onClick={event => {
+      event.preventDefault();
+      openArtistPlaque();
+    }}>{t('nav.aboutArtist')}</a>
   </header>;
 }

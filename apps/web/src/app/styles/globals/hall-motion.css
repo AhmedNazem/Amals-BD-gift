@@ -81,3 +81,11 @@ html:has(.gallery-experience)::-webkit-scrollbar, body:has(.gallery-experience):
   position: absolute; aspect-ratio: 1.48; border-radius: 85% 26% 75% 20%;
   background: linear-gradient(140deg,#ffe3eb,#e7adbf 48%,#bf718b);
 }
+.hall-about {
+  position:absolute; inset-inline-start:clamp(16px,3.5vw,46px); top:calc(100% - 4px);
+  pointer-events:auto; padding:6px 0; min-height:36px;
+  font:500 12px/1.5 var(--body); text-decoration:underline; text-underline-offset:4px;
+}
+.room-home .hall-about { color:#fffaf2; text-shadow:0 1px 4px #21170f,0 0 8px #372c26; }
+.hall-about:focus-visible { outline:2px solid currentColor; outline-offset:4px; }
+@media(max-width:420px) { .hall-about { inset-inline-start:12px; } }

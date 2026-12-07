@@ -119,3 +119,5 @@ Missing pages and unexpected failures share a keyboard-operable reversible art s
 The unlisted /ar/preview/500 and /en/preview/500 links display the actual recovery folio on a healthy route. Retry returns to the atelier. The failure boundaries retain their own retry behavior.
 
 404 keeps its artwork in one viewport and omits the visible flip caption. Both 500 boundaries and the preview use a dedicated broken-signal design.
+
+Finishing storefront: the candle viewBox now contains the entire halo. Both hall headers have an About the artist link. The default artist-card heading is Where hope blooms / حيث يُزهر الأمل. Custom CMS headings remain supported. Owner authorized merging all reviewed storefront branches into main.

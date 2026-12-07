@@ -25,6 +25,9 @@ export function ArtistPlaque({
   onOpenChange: (open: boolean) => void;
 }) {
   const { t } = useTranslation('visitor');
+  const title = lang === 'ar'
+    ? settings.titleAr === 'مساحة لأمل' ? 'حيث يُزهر الأمل' : settings.titleAr
+    : settings.title === 'A room for Amal' ? 'Where hope blooms' : settings.title;
   const card = useRef<HTMLDialogElement>(null);
   const statement = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
@@ -64,6 +67,7 @@ export function ArtistPlaque({
     // A click on the dim backdrop lands on the dialog itself and closes it; clicks on the card do not.
     <dialog
       ref={card}
+      id="about-the-artist"
       className="artist-plaque"
       aria-labelledby="artist-plaque-title"
       onClose={() => { settle(); onOpenChange(false); }}
@@ -77,7 +81,7 @@ export function ArtistPlaque({
           <div className="plaque-copy">
             <SakuraSprig />
             <span className="artist-plaque-mark" aria-hidden="true">{t('nav.artistName')}</span>
-            <h2 id="artist-plaque-title">{pick(lang, settings.title, settings.titleAr)}</h2>
+            <h2 id="artist-plaque-title">{title}</h2>
             <p ref={statement}>{pick(lang, settings.statement, settings.statementAr)}</p>
             <div className="rose-bed" aria-hidden="true"><div className="plaque-rose" /><b /><b /><b /></div>
             <PlaquePetals />
