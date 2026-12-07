@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef } from 'react';
+import { SakuraSprig } from './sakura-sprig';
 import { PlaquePetals } from './plaque-petals';
 import { writeStatement } from './write-statement';
 import { ArrowUpRight } from 'lucide-react';
@@ -74,7 +75,7 @@ export function ArtistPlaque({
         </button>
         <div className="plaque-pages">
           <div className="plaque-copy">
-            {lang === 'ar' && <button type="button" className="sakura-sprig" aria-pressed={false} aria-label={t('gallery.sakura')} onClick={e => { e.stopPropagation(); const button = e.currentTarget; button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true')); }}><i /><b /></button>}
+            <SakuraSprig />
             <span className="artist-plaque-mark" aria-hidden="true">{t('nav.artistName')}</span>
             <h2 id="artist-plaque-title">{pick(lang, settings.title, settings.titleAr)}</h2>
             <p ref={statement}>{pick(lang, settings.statement, settings.statementAr)}</p>

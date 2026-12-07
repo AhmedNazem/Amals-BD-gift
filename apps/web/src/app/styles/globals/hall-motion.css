@@ -71,3 +71,13 @@
   .artist-plaque .rose-bed { height: clamp(142px, 21dvh, 178px); }
   .artist-plaque .rose-bed .plaque-rose { max-width: 62%; max-height: 100%; }
 }
+.artist-plaque .plaque-pages,
+html:has(.gallery-experience), body:has(.gallery-experience) { scrollbar-width: none; }
+.artist-plaque .plaque-pages::-webkit-scrollbar,
+html:has(.gallery-experience)::-webkit-scrollbar, body:has(.gallery-experience)::-webkit-scrollbar { display: none; }
+[dir='ltr'] .sakura-sprig { left: auto; right: 1.5%; transform: scaleX(-1); }
+.sprig-trail { position: absolute; inset: 0; pointer-events: none; }
+.sprig-trail > span {
+  position: absolute; aspect-ratio: 1.48; border-radius: 85% 26% 75% 20%;
+  background: linear-gradient(140deg,#ffe3eb,#e7adbf 48%,#bf718b);
+}

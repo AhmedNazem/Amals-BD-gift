@@ -101,3 +101,7 @@ Hold Shift while walking, or toggle ⇧ on touch devices, for a 23% faster walk 
 ## Graphite rose and artist access
 
 The plaque-rose-header-access branch gives the graphite drawing more room in the lower corner and groups the hall language switch and artist access in one row. The shared artist link continues to follow the visitor session.
+
+## Bilingual sakura interaction
+
+The English sprig mirrors the Arabic one. Click, tap or keyboard activation scatters a burst; holding a primary pointer releases successive small showers. Reduced motion retains the branch toggle. Scrollbars are visually hidden on the hall and plaque while long statements remain scrollable.
