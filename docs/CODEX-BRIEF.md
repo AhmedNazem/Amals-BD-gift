@@ -93,3 +93,5 @@ The vercel-storefront-preview branch lets the owner share the bilingual storefro
 The mobile-thumbstick branch adds proportional thumb steering to both visitor rooms.
 
 The gallery-recovery-pages branch adds bilingual recovery folios and widens handheld camera framing by three degrees.
+
+Phone review: use /ar/preview/500 for the unexpected-error design and /ar/missing-frame for an actual 404.

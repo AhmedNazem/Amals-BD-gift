@@ -115,3 +115,5 @@ Vercel storefront preview uses three published sample studies and their WebP der
 Mobile walking uses a pressure-independent analog thumbstick. Drag farther for faster walking, steer in two axes in the hall, and follow the horizontal axis in the gallery. Releasing or leaving the room clears the input.
 
 Missing pages and unexpected failures share a keyboard-operable reversible art study with reduced-motion styling. Root errors render independently of gallery providers. The preview admin URL uses the visitor 404 while API requests retain plain error responses.
+
+The unlisted /ar/preview/500 and /en/preview/500 links display the actual recovery folio on a healthy route. Retry returns to the atelier. The failure boundaries retain their own retry behavior.
