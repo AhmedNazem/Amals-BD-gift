@@ -14,6 +14,7 @@ export function ArtistLogin({ onSuccess }: { onSuccess: () => void }) {
   const [error, setError] = useState('');
   const lock = useRef(false);
   const codeInput = useRef<HTMLInputElement>(null);
+  const emailInput = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!cooldown) return;
     const timer = setTimeout(() => setCooldown(n => n - 1), 1000);
@@ -33,7 +34,9 @@ export function ArtistLogin({ onSuccess }: { onSuccess: () => void }) {
     try {
       if (verify) {
         const result = await authClient.signIn.emailOtp({ email: email.trim().toLowerCase(), otp: code });
-        if (result.error) throw new Error(t('The code is invalid or has expired. Try again or request a new code.', 'الرمز غير صحيح أو انتهت صلاحيته. حاولي مجدداً أو اطلبي رمزاً جديداً.'));
+        if (result.error) throw new Error(result.error.status === 429
+          ? t('Please wait a minute before trying again.', 'انتظري دقيقة قبل المحاولة مجدداً.')
+          : t('The code is invalid or has expired. Try again or request a new code.', 'الرمز غير صحيح أو انتهت صلاحيته. حاولي مجدداً أو اطلبي رمزاً جديداً.'));
         onSuccess();
       } else await send();
     } catch (err) {
@@ -49,7 +52,7 @@ export function ArtistLogin({ onSuccess }: { onSuccess: () => void }) {
       ? t('If this email belongs to an invited artist, a six-digit code is on its way. It is valid for five minutes.', 'إذا كان البريد لحساب فنانة مدعوة، سيصلكِ رمز من ستة أرقام صالح لخمس دقائق.')
       : t('Enter your invited email address. We’ll send you a code to open your space.', 'أدخلي بريدكِ المدعو وسنرسل لكِ رمزاً لفتح مساحتكِ.')}</p>
     <form onSubmit={submit}>
-      <label>{t('Email address', 'البريد الإلكتروني')}<input type="email" autoComplete="email" required maxLength={254}
+      <label>{t('Email address', 'البريد الإلكتروني')}<input ref={emailInput} type="email" autoComplete="email" required maxLength={254}
         value={email} readOnly={sent} disabled={busy} onChange={e => setEmail(e.target.value)}/></label>
       {sent && <label>{t('Email code', 'رمز البريد')}<input ref={codeInput} className="totp-input" dir="ltr"
         inputMode="numeric" autoComplete="one-time-code" pattern="[0-9]{6}" maxLength={6} required
@@ -60,7 +63,10 @@ export function ArtistLogin({ onSuccess }: { onSuccess: () => void }) {
       {sent && <div className="login-note">
         <button className="text-link" type="button" disabled={busy || cooldown > 0} onClick={() => void act(false)}>
           {cooldown ? t('Resend in', 'إعادة الإرسال بعد') + ' ' + cooldown : t('Resend code', 'إعادة إرسال الرمز')}</button>
-        <button className="text-link" type="button" disabled={busy} onClick={() => { setSent(false); setCode(''); setError(''); }}>
+        <button className="text-link" type="button" disabled={busy} onClick={() => {
+          setSent(false); setCode(''); setError('');
+          requestAnimationFrame(() => emailInput.current?.focus());
+        }}>
           {t('Change email', 'تغيير البريد')}</button>
       </div>}
     </form>

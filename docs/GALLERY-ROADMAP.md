@@ -82,8 +82,8 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] First task · Make session loading and recovery consistent. Distinguish an expired or forbidden session from an unavailable API. Clear private account data after confirmed loss of access. Offer a clear retry after a connection failure.
 - [x] Prevent an earlier request from restoring private state after sign-out or overwriting a newer session result.
 - [x] Make failed sign-out visible and provide a retry.
-- [ ] Verify initial loading, successful sign-in, reload, expired session, API outage and sign-out at phone and desktop sizes in both languages.
-- [ ] Complete this checkpoint before extending dashboard navigation or editors. Keep handwritten source files within 150 lines.
+- [x] Verify initial loading, successful sign-in, reload, expired session, API outage and sign-out at phone and desktop sizes in both languages. Run npm run verify:artist-access against the local CMS build.
+- [x] Complete this checkpoint before extending dashboard navigation or editors. Keep handwritten source files within 150 lines.
 
 ## Future phase · Visitor analytics
 

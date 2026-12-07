@@ -143,3 +143,11 @@ Chrome observed the WebGL canvas at fade start, intermediate cover opacity, and 
 ### Gallery motion and gathered hem
 
 Local headless Chrome at 1366 × 608 sampled requestAnimationFrame intervals during the fade and the first four seconds of the Arabic plaque. Baseline p95 was 18 ms during the fade and 150 ms for the plaque. The final sample recorded 17 ms for each, with an 83 ms worst plaque frame. These are local samples. Physical mobile frame pacing remains unverified. Chrome also exercised English desktop and Arabic 390 × 844 touch emulation, header order, sound toggle, keyboard walking with Shift, the touch gait toggle, blossom expansion, rendered particles, lower rose bounds and Escape dismissal.
+
+## Bilingual artist access checkpoint
+
+The production web build passed controlled-response Chrome checks in English and Arabic at 1366 × 900, 390 × 844 and 320 × 568. Run npm run verify:artist-access with GALLERY_VERIFY_URL pointing to a local CMS build. These checks emulate touch at phone sizes and use reduced motion.
+
+Covered email and code entry, automatic code focus, resend cooldown, invalid codes, rate-limit feedback, change-email focus, successful sign-in, reload, session expiry, API outage and recovery, failed sign-out and successful sign-out. Private dashboard content is removed after confirmed expiry. Checked horizontal overflow and page errors.
+
+The fixture controls API responses and sends no mail. Real local code delivery and single-use verification were checked in the preceding email-OTP integration task. Physical-phone and production mail delivery remain separate deployment checks. Lint, type checks, 96 unit tests and the production web build passed.

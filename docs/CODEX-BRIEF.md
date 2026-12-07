@@ -107,3 +107,5 @@ Portrait gallery framing and offscreen painting prompts are corrected in fix-gal
 Artist email OTP replaces authenticator enrollment. Apply the additive session migration. Local mail goes to Mailpit; production SMTP can use Resend.
 
 Next dashboard checkpoint: reliable session loading, expired-session recovery and sign-out races. Visitor analytics are deferred in Blueprint.md, PRODUCT.md and GALLERY-ROADMAP.md. Google Analytics is the proposed reporting service.
+
+Dashboard phase 1 access checks passed. Next focus is dashboard navigation and collection structure. Visitor analytics remain deferred.
