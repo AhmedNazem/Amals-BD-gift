@@ -83,3 +83,5 @@ Gallery-motion-polish updates the hall header, uses a canvas for sakura petals, 
 The plaque-rose-header-access branch updates the lower rose and the hall login placement for owner review.
 
 The bilingual-sakura-interaction review branch enables the artist card sprig in both languages and adds click and hold petal scattering.
+
+The ml-ink-sign-in branch updates the artist sign-in background in both languages.

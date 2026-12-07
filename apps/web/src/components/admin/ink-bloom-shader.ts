@@ -20,6 +20,8 @@ uniform float time;
 uniform float grow;
 uniform float stir;
 uniform vec2 pointer;
+uniform vec2 center;
+uniform sampler2D mark;
 
 float hash(vec2 p) {
   p = fract(p * vec2(123.34, 456.21));
@@ -60,10 +62,17 @@ void main() {
   float smoke = smoothstep(edgeCoal, edgeCoal + 0.26, coal);
   float smokeRim = smoothstep(edgeCoal - 0.01, edgeCoal + 0.02, coal) - smoothstep(edgeCoal + 0.02, edgeCoal + 0.09, coal);
 
+  float width = min(aspect * 0.85, 1.35);
+  vec2 shift = (r - 0.5) * (0.009 + 0.52 * stir);
+  vec2 sampleAt = (p - center * vec2(aspect, 1.0) + shift) / (width * vec2(1.0, 102.0 / 184.0)) + 0.5;
+  float pigment = texture2D(mark, sampleAt).a * grow;
+  float spread = min(1.0, stir * 0.84);
   vec3 col = vec3(0.937, 0.933, 0.945);
   col = mix(col, vec3(0.73, 0.6, 0.64), wash * 0.55);
   col = mix(col, vec3(0.56, 0.38, 0.45), rim * 0.32);
   col = mix(col, vec3(0.24, 0.22, 0.26), smoke * 0.26 + smokeRim * 0.16);
+  col = mix(vec3(0.937, 0.933, 0.945), col, 0.1 + 0.9 * max(spread, pigment));
+  col = mix(col, vec3(0.60, 0.41, 0.47), pigment * (0.25 + rose * 0.38));
   col *= 1.0 - (hash(gl_FragCoord.xy) - 0.5) * 0.03;
   col *= 1.0 - 0.06 * smoothstep(0.55, 1.25, length((uv - 0.5) * vec2(1.2, 1.0)) * 1.5);
   gl_FragColor = vec4(col, 1.0);
