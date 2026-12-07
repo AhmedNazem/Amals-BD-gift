@@ -101,3 +101,5 @@ The missing-room layout and server-failure console now have independent composit
 The final storefront checkpoint fixes candle glow clipping, exposes the About card, and gives its default heading a hope theme.
 
 The shareable artist welcome is accessible from the header. Real account management still uses the hosted API when configured.
+
+Portrait gallery framing and offscreen painting prompts are corrected in fix-gallery-forward-framing.

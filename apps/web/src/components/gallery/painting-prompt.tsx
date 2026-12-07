@@ -61,18 +61,20 @@ export function PaintingPrompt({ slug, position, onSelect }: {
   const id = 'approach-' + slug;
   const place = useRef<Group>(null);
   const label3d = useRef<Group>(null);
+  const button = useRef<HTMLButtonElement>(null);
   // Seen along a wall, a camera-facing label would dip into it, and near the screen edge it would slide off.
   // Draw it a little nearer on the same line of sight (same size on screen, as it ignores distance),
-  // and keep it inside the screen.
+  // Hide it when its painting leaves the viewport, keeping the label anchored to the artwork.
   useFrame(({ camera, size }) => {
     if (!place.current || !label3d.current) return;
     place.current.getWorldPosition(anchor);
     const distance = anchor.distanceTo(camera.position);
     anchor.project(camera);
-    if (anchor.z > 1) return;
     const x = (width / 2 + margin) / (size.width / 2), y = (height / 2 + margin) / (size.height / 2);
-    anchor.x = Math.min(1 - x, Math.max(x - 1, anchor.x));
-    anchor.y = Math.min(1 - y, Math.max(y - 1, anchor.y));
+    const visible = anchor.z >= -1 && anchor.z <= 1 && Math.abs(anchor.x) <= 1 - x && Math.abs(anchor.y) <= 1 - y;
+    label3d.current.visible = visible;
+    if (button.current) button.current.style.display = visible ? 'block' : 'none';
+    if (!visible) return;
     ray.set(anchor.x, anchor.y, 0.5).unproject(camera).sub(camera.position).normalize();
     ray.multiplyScalar(Math.max(distance * 0.72, Math.min(distance, 1.2))).add(camera.position);
     label3d.current.position.copy(place.current.worldToLocal(ray));
@@ -86,7 +88,7 @@ export function PaintingPrompt({ slug, position, onSelect }: {
         depthTest={false} depthWrite={false}/>
     </sprite>
     <Html center zIndexRange={[5, 2]}>
-      <button id={id} aria-label={label}
+      <button ref={button} id={id} aria-label={label}
         style={{ display: 'block', width, height: 44, opacity: 0, cursor: 'pointer' }}
         onFocus={() => setFocused(true)} onBlur={() => setFocused(false)}
         onClick={() => onSelect(slug, id)}>{label}</button>

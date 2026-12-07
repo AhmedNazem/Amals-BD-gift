@@ -19,7 +19,6 @@ export function useWorldCamera(
   }, [camera, width, height, room]);
   const phase = useRef(0);
   const restorePhase = useRef(false);
-  const mobileLead = useRef(0);
   const lookTarget=useMemo(()=>new THREE.Vector3(),[]);
   const v1 = useMemo(() => new THREE.Vector3(), []);
   const look = useMemo(() => new THREE.Vector3(...runtime.current.look), [runtime]);
@@ -51,12 +50,9 @@ export function useWorldCamera(
       } else {
         const aspect = (camera as THREE.PerspectiveCamera).aspect;
         const slim = aspect < .85;
-        const moving = state.velocity > .05;
-        const direction = Math.sin(state.facing);
-        mobileLead.current = THREE.MathUtils.damp(mobileLead.current, moving ? direction * 1.25 : 0, 2.8, dt);
         const distance = Math.max(10.4, 5.3 / aspect) + (slim ? .65 : 0);
-        const lead = Math.min(3.75, 2.15 * aspect) + (slim ? mobileLead.current : 0);
         const halfView = distance * Math.tan(THREE.MathUtils.degToRad((camera as THREE.PerspectiveCamera).fov / 2)) * aspect;
+        const lead = slim ? Math.min(.6, halfView * .28) : Math.min(3.75, 2.15 * aspect);
         const centerX = Math.min(state.pose.x + lead, wall + menuOffset - Math.min(3.2, halfView * .53));
         v1.set(centerX, 3.8, distance - 0.8);
         look.lerp(lookTarget.set(centerX, 3.02, -1.2), 1 - Math.exp(-5 * dt));

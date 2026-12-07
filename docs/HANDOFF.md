@@ -123,3 +123,5 @@ The unlisted /ar/preview/500 and /en/preview/500 links display the actual recove
 Finishing storefront: the candle viewBox now contains the entire halo. Both hall headers have an About the artist link. The default artist-card heading is Where hope blooms / حيث يُزهر الأمل. Custom CMS headings remain supported. Owner authorized merging all reviewed storefront branches into main.
 
 Public artist preview: /ar/admin and /en/admin now show the animated ML welcome page in storefront mode, with an explicit coming-soon message. Management APIs stay authenticated. Portrait camera follows from farther back and eases its direction of view toward movement.
+
+Gallery regression fix: portrait gallery uses a small constant viewing offset, preventing forward movement from pushing the avatar to the edge. Painting prompts remain anchored to the artwork and hide outside the viewport instead of sticking to its edge.
