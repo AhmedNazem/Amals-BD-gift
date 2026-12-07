@@ -9,14 +9,24 @@ const fraction = (index: number, seed: number) => {
 };
 
 export function PlaquePetals() {
-  const ref = useRef<HTMLDivElement>(null);
+  const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const layer = ref.current!;
     const paper = layer.parentElement!;
     const dialog = paper.closest('dialog')!;
     const name = paper.querySelector<HTMLElement>('.artist-plaque-mark')!;
     const bed = paper.querySelector<HTMLElement>('.rose-bed')!;
-    const petals = Array.from(layer.children) as HTMLElement[];
+    const ctx = layer.getContext('2d');
+    if (!ctx) return;
+    const brush = document.createElement('canvas');
+    brush.width = 18; brush.height = 12;
+    const ink = brush.getContext('2d')!;
+    const blush = ink.createLinearGradient(0,0,16,11);
+    blush.addColorStop(0,'#ffe4eb'); blush.addColorStop(.5,'#e9b1c0'); blush.addColorStop(1,'#b56781');
+    ink.fillStyle = blush;
+    ink.beginPath(); ink.moveTo(1,10); ink.bezierCurveTo(0,2,9,-1,13,2);
+    ink.lineTo(15,1); ink.bezierCurveTo(21,5,10,14,1,10); ink.fill();
+    let scale = 1;
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0, opened = 0, previous = 0;
     let pointer: {x: number; y: number} | null = null;
@@ -27,14 +37,17 @@ export function PlaquePetals() {
       right = left + bed.offsetWidth - 20;
       top = bed.offsetTop;
       const rtl = getComputedStyle(name).direction === 'rtl';
-      return petals.map((el, i) => {
+      scale = Math.min(window.devicePixelRatio || 1, 1.5, 2048 / Math.max(1, layer.clientHeight));
+      layer.width = Math.max(1,Math.round(layer.clientWidth*scale));
+      layer.height = Math.max(1,Math.round(layer.clientHeight*scale));
+      return Array.from({length:count}, (_, i) => {
         const along = i / (count - 1);
         const phase = along * along * (3 - 2 * along);
         const sx = name.offsetLeft + name.offsetWidth * (rtl ? 1 - phase : phase);
         const sy = name.offsetTop + name.offsetHeight * (.48 + .16 * Math.sin(i * .55));
         const x = left + fraction(i, 41) * (right - left);
         const floor = top + bed.offsetHeight - 14 - fraction(i, 31) * 28;
-        return {el, sx, sy, x, y:floor, floor, vx:0, vy:0, angle:i*47, spin:0, along, lastTransform:'', lastOpacity:''};
+        return {sx, sy, x, y:floor, floor, vx:0, vy:0, angle:i*47, spin:0, along, size:4.5+fraction(i,17)*4};
       });
     }
     function paint(time: number) {
@@ -44,6 +57,8 @@ export function PlaquePetals() {
       const elapsed = time - opened;
       const finished = motion.matches || dialog.hasAttribute('data-settled');
       let active = false;
+      const ink = ctx!;
+      ink.setTransform(1,0,0,1,0,0); ink.clearRect(0,0,layer.width,layer.height);
       for (const p of particles) {
         const age = finished ? 1 : clamp((elapsed - 350 - p.along * 1500) / (2100 + 850*fraction(Math.round(p.along*(count-1)),53)), 0, 1);
         let x = p.x, y = p.y, rotation = p.angle;
@@ -73,10 +88,12 @@ export function PlaquePetals() {
           x=p.x; y=p.y; rotation=p.angle;
           active ||= Math.abs(p.vx)+Math.abs(p.vy)+Math.abs(p.spin)>.5 || p.y<p.floor;
         }
-        const opacity = Math.min(1,age*9).toFixed(2);
-        if (opacity !== p.lastOpacity) p.el.style.opacity = p.lastOpacity = opacity;
-        const transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) rotate(${rotation.toFixed(1)}deg) scaleY(${1-.46*Math.sin(age*Math.PI*3)**2})`;
-        if (transform !== p.lastTransform) p.el.style.transform = p.lastTransform = transform;
+        if (age === 0) continue;
+        const theta = rotation*Math.PI/180, cos=Math.cos(theta)*scale, sin=Math.sin(theta)*scale;
+        ink.setTransform(cos,sin,-sin,cos,x*scale,y*scale);
+        ink.globalAlpha=Math.min(1,age*9);
+        const height=p.size*(.55+.14*Math.cos(age*6));
+        ink.drawImage(brush,-p.size/2,-height/2,p.size,height);
       }
       if (active && dialog.open) frame=requestAnimationFrame(paint);
     }
@@ -102,7 +119,5 @@ export function PlaquePetals() {
       bed.removeEventListener('pointermove',move); bed.removeEventListener('pointerleave',leave);
     };
   },[]);
-  return <div ref={ref} className="rose-fall" aria-hidden="true">
-    {Array.from({length:count},(_,i)=><i key={i} />)}
-  </div>;
+  return <canvas ref={ref} className="rose-fall" aria-hidden="true" />;
 }

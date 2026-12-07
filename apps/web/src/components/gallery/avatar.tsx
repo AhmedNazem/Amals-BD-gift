@@ -37,7 +37,7 @@ export function Avatar({ runtime, reduced, shadowToward }: {
   const body = useRef<THREE.Group>(null);
   const ground = useRef<THREE.Mesh>(null);
   const settledView=useRef(-1);
-  const gait = useRef({ phase: .25, weight: 0, x: NaN, z: NaN, room: '' });
+  const gait = useRef({ phase: .25, weight: 0, gather: 0, x: NaN, z: NaN, room: '' });
   const source = useTexture(portraitAtlas);
   const layers = useMemo(() => Array.from({ length: 3 }, (_, row) => {
     const map = source.clone();
@@ -82,7 +82,8 @@ export function Avatar({ runtime, reduced, shadowToward }: {
     group.rotation.set(0, yaw, 0);
     group.scale.set(mirrored ? -height : height, height, height);
 
-    if (g.weight < .001 && velocity < .001) {
+    g.gather = THREE.MathUtils.damp(g.gather, !reduced && (runtime.current.keys.has('Shift') || runtime.current.gatheredWalk) ? g.weight : 0, 9, Math.min(dt,.1));
+    if (g.gather < .001 && g.weight < .001 && velocity < .001) {
       if(settledView.current===frame)return;
       g.weight=0;
       settledView.current=frame;
@@ -90,6 +91,7 @@ export function Avatar({ runtime, reduced, shadowToward }: {
     const cycle = 2 * Math.PI * g.phase;
     const rise = (.007 + .009 * pace) * (1 - Math.cos(2 * cycle)) * .5 * g.weight;
     const handSwing = Math.cos(cycle - .16) * g.weight * (1 + .22 * pace);
+    const wave = Math.sin(cycle - .6) * g.weight, trailing = Math.cos(cycle - .6) * g.weight;
     layers.forEach(({ map, geometry, rest, sleeves }, row) => {
       map.offset.x = frame / 3;
       const vertices = geometry.attributes.position;
@@ -104,13 +106,15 @@ export function Avatar({ runtime, reduced, shadowToward }: {
         const x = rest[i * 3], y = rest[i * 3 + 1];
         if (row === 0) {
           const skirt = 1 - smooth(y, .13, .63);
-          const sway = (side ? .009 : .006) * Math.sin(cycle - skirt * .65);
+          const sway = (side ? .024 : .018) * (wave - skirt * .55 * trailing);
           // Let the full skirt fall over the boot collars, including on the shorter front edge.
           const frontEdge = side ? smooth(x, -.04, .13) : 0;
           const drape = skirt * (.044 + frontEdge * .041);
           const hand = sleeves[frame][i] * handSwing;
+          const fold = smooth(x,-.025,.14) * skirt;
+          const lift = g.gather * (.049 * fold + .028 * Math.max(0,sleeves[frame][i]));
           vertices.setXY(i, x * (1 + .065 * skirt) + g.weight * (skirt * sway + .003 * Math.sin(cycle))
-            + hand * (side ? .022 : .004), y - drape + rise + hand * (side ? .004 : .009));
+            + hand * (side ? .022 : .004), y - drape + rise + lift + .009 * skirt * trailing * smooth(x,-.12,.12) + hand * (side ? .004 : .009));
         } else {
           // Keep the leather rigid. Blend into the stocking above the boot collar.
           const shin = 1 - smooth(y, .155, .25);

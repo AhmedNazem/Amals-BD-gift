@@ -16,8 +16,8 @@ export function travelSpeed(x: number, z: number, nextX: number, nextZ: number, 
 export function homeExtension(count: number) {
   return Math.max(0, Math.ceil(count / 2) - 2) * 4.8;
 }
-export function walkingSpeed(room: Room) {
-  return room === 'home' ? 1.37 : 1.72;
+export function walkingSpeed(room: Room, gathered = false) {
+  return (room === 'home' ? 1.37 : 1.72) * (gathered ? 1.23 : 1);
 }
 export function gaitIntensity(room: Room, speed: number) {
   return Math.min(1, Math.max(0, speed / walkingSpeed(room)));

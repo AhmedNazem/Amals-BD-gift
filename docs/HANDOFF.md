@@ -93,3 +93,7 @@ Artist-petal-garden enlarges and centers the candle on the gallery loader. The a
 ## Sakura and hall transition
 
 The sakura-hall-reveal branch synchronizes the first camera glide with a compositor opacity fade. The cover dismisses on animation completion. The Arabic plaque has a watercolor cherry sprig opposite the name, and both languages use 108 small pink petals with pointer interaction in the bed.
+
+## Gallery motion polish
+
+Hold Shift while walking, or toggle ⇧ on touch devices, for a 23% faster walk with the gown gathered on one side. The gallery header places the logo at the left in Arabic and the right in English. The language switch occupies the opposite edge. The Arabic blossom sprig sways and unfolds on hover, focus or tap. The plaque uses a single transparent canvas for the 108 petals, and the inscription uses opacity and translation. The hall observes initial WebGL frames under the cover and can lower its starting resolution before the fade.

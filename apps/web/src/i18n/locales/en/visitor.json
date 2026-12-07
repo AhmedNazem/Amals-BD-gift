@@ -76,12 +76,15 @@
     "failed": "Please try again."
   },
   "gallery": {
+    "sakura": "Unfold the cherry blossom sprig",
     "artistStudy": "A hand sketches a rose beside a blush-pink bloom in a glass vase.",
     "choosePainting": "Choose a painting",
     "galleryButton": "Gallery",
     "menu": "Menu",
     "wallMenu": "Menu ↗",
     "wallAtelier": "Atelier ↙",
+    "gatherDress": "Lift the hem and walk faster",
+    "music": "Music",
     "musicOn": "Music on",
     "musicOff": "Music off",
     "movementArea": "Gallery movement area. Arrow keys or WASD to walk, Enter to view a nearby painting.",

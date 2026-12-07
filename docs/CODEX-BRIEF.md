@@ -77,3 +77,5 @@ The owner selected all three ML studies. The artist-identity-light review branch
 The artist-petal-garden branch refines the loader sizing and adds interactive bilingual petal motion to the hall plaque. See HANDOFF.md for details.
 
 The sakura-hall-reveal review branch refines the cover-to-hall transition and the Arabic artist card composition.
+
+Gallery-motion-polish updates the hall header, uses a canvas for sakura petals, warms the renderer before the fade and adds a gathered-hem walk. See HANDOFF.md for controls and verification.

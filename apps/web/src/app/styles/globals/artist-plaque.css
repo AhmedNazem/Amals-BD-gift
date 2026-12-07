@@ -84,12 +84,3 @@
 @media (max-height: 430px) {
   .entrance-cover .loading-signature { width: min(80vw,74vh); }
 }
-
-[dir='rtl'] .plaque-copy::before {
-  content: ''; position: absolute; top: 48px; left: 1.5%; width: 43%; max-width: 266px; aspect-ratio: 2;
-  background: url('/identity/sakura-sprig.webp') left center / contain no-repeat;
-  pointer-events: none; mix-blend-mode: multiply; opacity: .9;
-}
-@media(max-width: 620px) {
-  [dir='rtl'] .plaque-copy::before { top: 46px; width: 41%; }
-}

@@ -24,7 +24,7 @@ export function useCrescentMovement(props: SceneProps, works: (Artwork | null)[]
     r.velocity = 0;
     r.room = 'home';
     r.facing = Math.PI;
-    const frame = requestAnimationFrame(onReady);
+    let frame = requestAnimationFrame(() => { frame = requestAnimationFrame(onReady); });
     const lost = (e: Event) => {
       e.preventDefault();
       onFailure();
@@ -66,7 +66,7 @@ export function useCrescentMovement(props: SceneProps, works: (Artwork | null)[]
     }
     const magnitude = Math.hypot(forward, outward);
     if (!paused && !selected) {
-      s.velocity = THREE.MathUtils.damp(s.velocity, magnitude > 0.001 ? walkingSpeed('home') : 0, 9, dt);
+      s.velocity = THREE.MathUtils.damp(s.velocity, magnitude > 0.001 ? walkingSpeed('home', s.keys.has('Shift') || s.gatheredWalk) : 0, 9, dt);
       if (magnitude > 0.001) {
         const step = Math.min(s.velocity * dt, remaining) / magnitude;
         s.pose = walkPath(from.a + (forward * step) / (from.a >= exitAngle ? radius : from.r), from.r + outward * step);

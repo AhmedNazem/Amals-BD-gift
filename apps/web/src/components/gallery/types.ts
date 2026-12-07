@@ -3,6 +3,7 @@ import type { Room, Pose } from '@/lib/journey';
 export type Runtime = {
   pose: Pose;
   velocity: number;
+  gatheredWalk?: boolean;
   facing: number;
   keys: Set<string>;
   moveTo: Pose | null;

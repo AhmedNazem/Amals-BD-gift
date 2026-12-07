@@ -1,0 +1,44 @@
+.gallery-experience header.site-header.gallery-header.hall-nav {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: clamp(10px,2vw,28px);
+  top: 0; height: auto; padding: clamp(12px,2.4vw,32px) clamp(16px,3.5vw,46px);
+}
+.hall-nav .hall-controls { display: flex; align-items: center; justify-content: end; gap: clamp(6px,1.1vw,16px); }
+.hall-nav .wordmark { margin: 0; }
+.hall-nav .folio-music { display: grid; place-items: center; min-width: 44px; height: 44px; }
+body:has(.hall-nav) .artist-entry.floating-entry { inset-block-start: clamp(62px,6.4vw,88px); }
+.artist-plaque { filter: none; }
+.artist-plaque article::before { box-shadow: inset 0 -2px 7px #7c604322; }
+.artist-plaque[open]:not([data-settled]) article { will-change: transform, opacity; }
+.rose-fall { width: 100%; height: 100%; }
+.rose-bed .plaque-rose {
+  width: auto; height: 93%; bottom: 4%; aspect-ratio: 470/440;
+  margin: 0; background-size: contain; background-repeat: no-repeat;
+}
+.sakura-sprig {
+  position: absolute; top: 52px; left: 1.5%; width: 41%; max-width: 260px; height: clamp(62px,11vw,132px);
+  padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 1;
+}
+.sakura-sprig i,.sakura-sprig b {
+  position: absolute; inset: 0; background: url('/identity/sakura-sprig.webp') left top/contain no-repeat;
+  transform-origin: 4% 28%; pointer-events: none;
+}
+.sakura-sprig b { opacity: 0; inset: 23% 16% 0 14%; transform: rotate(-9deg) scale(.75); }
+.sakura-sprig:is(:focus-visible,[aria-pressed='true']) b { opacity: .88; transform: rotate(15deg) scale(.92); }
+@media (hover:hover) {
+  .sakura-sprig:hover b { opacity: .88; transform: rotate(15deg) scale(.92); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .artist-plaque[open] .sakura-sprig i { animation: sprig-sway 4.8s ease-in-out infinite alternate; }
+  .sakura-sprig b { transition: opacity .55s,transform .75s cubic-bezier(.2,.75,.3,1); }
+}
+@keyframes sprig-sway { from {transform:rotate(-1.4deg)} to {transform:rotate(2deg)} }
+@media(max-width:620px) {
+  .sakura-sprig { top:46px; }
+  .hall-nav .hall-controls { gap:4px; }
+}
+.hall-nav .folio-music[aria-pressed='true']::before { content: none; }
+.touch-shift { display: none; }
+@media(pointer:coarse) {
+  .hall-controls .touch-shift { display: grid; place-items: center; pointer-events: auto; height: 44px; min-width: 34px; background: transparent; border: 0; color: inherit; font-size: 19px; }
+  .touch-shift[aria-pressed=true] { text-decoration: underline; text-underline-offset: 4px; }
+}

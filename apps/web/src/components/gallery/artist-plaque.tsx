@@ -32,6 +32,7 @@ export function ArtistPlaque({
       clearInput();
       const dialog = card.current;
       delete dialog.dataset.settled;
+      dialog.querySelector('.sakura-sprig')?.setAttribute('aria-pressed','false');
       const point = (event as CustomEvent<Point>).detail;
       dialog.style.setProperty('--from-x', point ? point.x - innerWidth / 2 + 'px' : '0px');
       dialog.style.setProperty('--from-y', point ? point.y - innerHeight / 2 + 'px' : '20px');
@@ -73,6 +74,7 @@ export function ArtistPlaque({
         </button>
         <div className="plaque-pages">
           <div className="plaque-copy">
+            {lang === 'ar' && <button type="button" className="sakura-sprig" aria-pressed={false} aria-label={t('gallery.sakura')} onClick={e => { e.stopPropagation(); const button = e.currentTarget; button.setAttribute('aria-pressed', String(button.getAttribute('aria-pressed') !== 'true')); }}><i /><b /></button>}
             <span className="artist-plaque-mark" aria-hidden="true">{t('nav.artistName')}</span>
             <h2 id="artist-plaque-title">{pick(lang, settings.title, settings.titleAr)}</h2>
             <p ref={statement}>{pick(lang, settings.statement, settings.statementAr)}</p>

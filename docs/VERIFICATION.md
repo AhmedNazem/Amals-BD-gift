@@ -139,3 +139,7 @@ Chrome measured the candle SVG at 65% of the progress bar width and centered wit
 ### Sakura plaque and loading cover
 
 Chrome observed the WebGL canvas at fade start, intermediate cover opacity, and completion of the fade during the gallery refresh. The Arabic card was exercised at 1366 × 608 and 390 × 844, and English at 1280 × 800. Browser checks covered the centered 65% loader, 108 miniature petals, pointer displacement, and reopening the card with reduced motion.
+
+### Gallery motion and gathered hem
+
+Local headless Chrome at 1366 × 608 sampled requestAnimationFrame intervals during the fade and the first four seconds of the Arabic plaque. Baseline p95 was 18 ms during the fade and 150 ms for the plaque. The final sample recorded 17 ms for each, with an 83 ms worst plaque frame. These are local samples. Physical mobile frame pacing remains unverified. Chrome also exercised English desktop and Arabic 390 × 844 touch emulation, header order, sound toggle, keyboard walking with Shift, the touch gait toggle, blossom expansion, rendered particles, lower rose bounds and Escape dismissal.

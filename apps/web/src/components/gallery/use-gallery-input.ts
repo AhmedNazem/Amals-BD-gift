@@ -70,6 +70,7 @@ export function useGalleryInput(
         !active?.closest('.accessible-artworks,.gallery-header')
       )
         return;
+      if (event.key === 'Shift') { runtime.current.keys.add('Shift'); return; }
       if (event.key === 'Enter' && nearRef.current && !active?.closest('button,a')) {
         event.preventDefault();
         select(nearRef.current);

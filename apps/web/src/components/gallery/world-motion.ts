@@ -54,7 +54,7 @@ export function stepWorldMotion({
       dz /= length;
     }
   }
-  const speed = !disabled && (dx || dz) ? walkingSpeed(room) : 0;
+  const speed = !disabled && (dx || dz) ? walkingSpeed(room, state.keys.has('Shift') || state.gatheredWalk) : 0;
   const previousX = state.pose.x,
     previousZ = state.pose.z;
   state.velocity = THREE.MathUtils.damp(state.velocity, speed, speed ? 8 : 20, dt);

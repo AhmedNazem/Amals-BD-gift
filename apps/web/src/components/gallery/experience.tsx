@@ -18,8 +18,7 @@ import { GalleryEntranceCover } from './gallery-entrance-cover';
 import { GalleryOverlays } from './gallery-overlays';
 import { SceneBoundary } from './scene-boundary';
 import { ArtistPlaque, openArtistPlaque } from './artist-plaque';
-import { Wordmark } from '../brand';
-import { LanguageSwitch } from '../language-switch';
+import { HallHeader } from './hall-header';
 
 export function GalleryExperience({
   data,
@@ -70,16 +69,8 @@ export function GalleryExperience({
         {t('nav.skipToCollection')}
       </a>
       {room === 'home' && !overlay && <div className="plaque-transcript"><h1>{pick(lang, data.settings.title, data.settings.titleAr)}</h1><p>{pick(lang, data.settings.statement, data.settings.statementAr)}</p></div>}
-      <header className="site-header gallery-header" inert={overlay}><Wordmark />
-        {room === 'home' && (
-          <button className="folio-menu" onClick={() => changeRoom('gallery')}>{t('gallery.galleryButton')}</button>
-        )}
-        <LanguageSwitch />
-        <button className="folio-music" aria-pressed={music.enabled} onClick={music.toggle}>{music.enabled?t('gallery.musicOn'):t('gallery.musicOff')}</button>
-        <button className="folio-menu" id="open-menu" onClick={() => { clearInput(); setMenu(true); }}>
-          {t('gallery.menu')}
-        </button>
-      </header>
+      <HallHeader runtime={runtime} room={room} overlay={overlay} music={music} gallery={() => changeRoom('gallery')}
+        menu={() => { clearInput(); setMenu(true); }} />
       <div
         ref={surface}
         tabIndex={0}

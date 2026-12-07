@@ -1,5 +1,5 @@
 'use client';
-import { Suspense, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { Canvas } from '@react-three/fiber';
 import { useTexture, useProgress, PerformanceMonitor } from '@react-three/drei';
@@ -8,6 +8,7 @@ import type { Room } from '@/lib/journey';
 import { CrescentEntrance, crescentMaps } from './crescent-entrance';
 import { portraitAtlas } from './avatar';
 import type { RuntimeRef, Snapshot } from './types';
+import { WarmRoom } from './warm-room';
 import { World } from './world';
 
 export function resetSceneTextures(artworks: Artwork[]) {
@@ -41,6 +42,8 @@ export type SceneProps = {
 export default function GalleryScene(props: SceneProps) {
   const { t } = useTranslation('visitor');
   const [dpr, setDpr] = useStateDpr();
+  const mounted = useRef(false);
+  const roomMounted = useCallback(() => { mounted.current = true; }, []);
   return (
     <Canvas
       dpr={dpr}
@@ -54,8 +57,9 @@ export default function GalleryScene(props: SceneProps) {
     >
       <LoadingProgress onProgress={props.onProgress} />
       <PerformanceMonitor onDecline={() => setDpr(1)} />
+      <WarmRoom mounted={mounted} ready={props.onReady} lowerResolution={() => setDpr(1)} />
       <Suspense fallback={null}>
-        {props.room==='home' && (props.settings.roomLayout?.shape??'crescent')==='crescent' ? <CrescentEntrance {...props}/> : <World {...props}/>} 
+        {props.room==='home' && (props.settings.roomLayout?.shape??'crescent')==='crescent' ? <CrescentEntrance {...props} onReady={roomMounted}/> : <World {...props} onReady={roomMounted}/>}
       </Suspense>
     </Canvas>
   );
