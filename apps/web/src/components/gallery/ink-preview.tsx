@@ -4,6 +4,7 @@ import type { Artwork } from '@amal/shared';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { PaperPreview } from './paper-preview';
+import { revealPreviewKey } from './reveal-presentation';
 
 export function InkPreview({ preview, active, imageFailed, onSelect }: {
   preview?: Artwork;
@@ -16,7 +17,7 @@ export function InkPreview({ preview, active, imageFailed, onSelect }: {
   return (
     <div className="ink-preview">
       <div className="preview-stage">
-        {preview && <PaperPreview key={preview.id + preview.image.detail} art={preview}
+        {preview && <PaperPreview key={revealPreviewKey(preview)} art={preview}
           alt={(lang === 'ar' && preview.altAr) || preview.alt}/>}
       </div>
       <div className="preview-label">

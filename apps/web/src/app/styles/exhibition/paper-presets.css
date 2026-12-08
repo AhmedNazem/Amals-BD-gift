@@ -1,0 +1,14 @@
+.paper-glow { animation: paper-glow 1s both; }
+.paper-petals > ellipse { animation: paper-petal 1s both; }
+@keyframes paper-glow {
+  0% { opacity: 0; transform: scale(.4); }
+  38% { opacity: .55; }
+  100% { opacity: 0; transform: scale(4); }
+}
+@keyframes paper-petal {
+  0% { opacity: 0; transform: translate(-2px,-52px) rotate(-25deg) scale(.6); }
+  18% { opacity: .85; }
+  72% { opacity: .7; transform: translate(0,0) rotate(15deg) scale(.8,1.1); }
+  100% { opacity: 0; transform: rotate(45deg) scale(2,.6); }
+}
+@media(prefers-reduced-motion:reduce) { .paper-glow,.paper-petals { display:none; } }
