@@ -17,6 +17,8 @@ try{
   const {notes}=await response.json();assert.equal(notes.length,30);
   assert(notes.every(note=>note.text.trim()&&note.textAr.trim()&&isNoteScene(note.illustration)));
   assert.equal(new Set(notes.map(note=>note.illustration)).size,6);
+  assert.equal(new Set(notes.map(note=>note.text)).size,30);assert.equal(new Set(notes.map(note=>note.textAr)).size,30);
+  assert(notes.every(note=>!note.signature&&!note.signatureAr));
   assert.deepEqual(await received(),before);
   console.log('PASS real artist-only 30-note bilingual study, six scenes, no-store and unchanged delivery history');
 }finally{

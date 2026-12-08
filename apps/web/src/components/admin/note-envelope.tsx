@@ -21,7 +21,7 @@ export function NoteEnvelope({ note, onOpened, onClose, navigation,initialLocale
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => clearTimeout(timer.current), []);
   useModalFocus(true, '.note-overlay', onClose);
-  useEffect(()=>{if(stage==='letter')document.querySelector<HTMLElement>('.note-overlay .note-salutation')?.focus({preventScroll:true});},[stage]);
+  useEffect(()=>{if(stage==='letter')document.querySelector<HTMLElement>('.note-overlay .note-reading-title')?.focus({preventScroll:true});},[stage]);
   const open = () => {
     if (stage !== 'sealed') return;
     setStage('opening');

@@ -18,3 +18,5 @@ The reveal registry and timing helpers use `@amal/shared/reveal-presets` and `@a
 Reveal point validation and map geometry use `@amal/shared/reveal-focus`. Coordinates are normalized from the image's left and top, including in Arabic. An omitted `revealFocus` preserves the saved point; explicit null restores the preset default. Repeat `npm run verify:reveal-focus` and `npm run verify:reveal-persistence` when changing this contract.
 
 Private note illustration IDs use `@amal/shared/note-scenes`. Keep personal note copy out of client modules and Git. The full draft collection study is local and artist authenticated; never expose it as the deployed daily-note history or load revised copy into delivered positions during testing. See SETUP.md for the private review file.
+
+The private reader uses measured pages instead of scrolling or clipped text. Keep paragraph/signature content and Arabic graphemes intact. The server owns daily boundaries; clients refresh existing sessions on return and defer new envelopes while a painting edit is active. Repeat `verify:note-folio` and `verify:daily-note-visits` when changing this flow.

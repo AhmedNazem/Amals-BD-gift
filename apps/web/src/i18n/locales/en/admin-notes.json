@@ -6,18 +6,17 @@
   "later": "Later",
   "close": "Close letter",
   "otherLanguage": "العربية",
-  "greeting": "Dear Amal,",
   "number": "Note {{position}} of {{total}}",
   "earlier": "Earlier",
   "earlierLabel": "Earlier note",
   "next": "Next",
   "nextLabel": "Next note",
-  "keep": "Keep it",
+  "keep": "Back to studio",
   "invitation": "And an invitation",
   "invitationPlaceholder": "Your personal invitation goes here.",
   "animateScene": "Animate {{scene}}",
   "touchScene": "Touch to bring this moment to life",
-  "review": "Preview the illustrated notes",
+  "review": "Read the month’s notes",
   "reviewHint": "A private study of 30 messages. Previewing does not deliver or replace any note.",
   "reviewError": "The private study could not load. Please try again.",
   "loading": "Opening the private study…",
@@ -47,5 +46,10 @@
       "title": "Your own direction",
       "caption": "You do not need every answer to begin."
     }
-  }
+  },
+  "readingTitle": "Today’s letter",
+  "pageNavigation": "Letter pages",
+  "previousPage": "Previous page",
+  "nextPage": "Continue reading",
+  "pageCount": "{{page}} / {{total}}"
 }

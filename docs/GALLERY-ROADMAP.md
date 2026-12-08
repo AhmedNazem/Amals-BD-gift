@@ -138,3 +138,6 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] Add an adaptive reading folio, internal language switch, reduced motion, long-copy wrapping and focus restoration.
 - [x] Prepare 30 private English/Iraqi-Arabic drafts and a local authenticated collection study without changing delivered notes.
 - [ ] Owner reviews the wording and chooses whether to load the revised collection. Keep its private source backed up outside Git.
+- [x] Replace repeated salutations/captions and stock sign-offs with a quieter reader and 30 brief original romantic bilingual drafts. Preserve the earlier wording privately.
+- [x] Keep the reader in the viewport with measured page turns for long copy, adaptive artwork and no inner scrolling.
+- [x] Refresh daily notes on dashboard visits, focus/resume and the server day boundary without requiring a new sign-in. Queue an arrival behind an open note or painting edit, and target the correct delivery day when marking an older envelope opened.

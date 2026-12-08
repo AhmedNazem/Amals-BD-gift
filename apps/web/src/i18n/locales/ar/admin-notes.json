@@ -6,18 +6,17 @@
   "later": "بعدين",
   "close": "إغلاق الرسالة",
   "otherLanguage": "English",
-  "greeting": "إلى أمل، بكل لطف",
   "number": "الرسالة {{position}} من {{total}}",
   "earlier": "السابقة",
   "earlierLabel": "الرسالة السابقة",
   "next": "التالية",
   "nextLabel": "الرسالة التالية",
-  "keep": "أحتفظ بيها",
+  "keep": "رجوع للمرسم",
   "invitation": "ودعوة صغيرة",
   "invitationPlaceholder": "هنا مكان دعوتچ الخاصة.",
   "animateScene": "حرّكي مشهد {{scene}}",
   "touchScene": "المسي المشهد وخلي اللحظة تتحرّك",
-  "review": "معاينة الرسائل المصوّرة",
+  "review": "رسائل الشهر",
   "reviewHint": "معاينة خاصة لـ٣٠ رسالة. ما تغيّر رسائلچ الحالية ولا تحسبها مقروءة.",
   "reviewError": "ما قدرنا نفتح المعاينة هسّه. جرّبي مرّة ثانية.",
   "loading": "نفتح المعاينة الخاصة…",
@@ -47,5 +46,10 @@
       "title": "الطريق اللي يشبهچ",
       "caption": "مو لازم تعرفين كل الأجوبة حتى تبدين."
     }
-  }
+  },
+  "readingTitle": "رسالة اليوم",
+  "pageNavigation": "صفحات الرسالة",
+  "previousPage": "الصفحة السابقة",
+  "nextPage": "بقيّة الرسالة",
+  "pageCount": "{{page}} / {{total}}"
 }

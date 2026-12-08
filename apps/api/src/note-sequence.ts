@@ -8,6 +8,14 @@ export function noteDay(now: Date, timeZone: string): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit' }).format(now);
 }
 
+/** Server calendar boundary, including configured zones with daylight-saving changes. */
+export function nextNoteRefresh(now:Date,timeZone:string):string{
+  const format=new Intl.DateTimeFormat('en-CA',{timeZone,year:'numeric',month:'2-digit',day:'2-digit'});
+  const day=format.format(now);let low=now.getTime(),high=low+48*60*60*1000;
+  while(high-low>1000){const mid=Math.floor((low+high)/2);if(format.format(mid)===day)low=mid;else high=mid;}
+  return new Date(Math.ceil(high/1000)*1000).toISOString();
+}
+
 type Slot = { position: number; text: string; textAr: string };
 
 /** The first written note after the last one delivered; null when none is left. */

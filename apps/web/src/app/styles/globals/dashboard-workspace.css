@@ -68,3 +68,9 @@
   .admin-shell .admin-sidebar nav button,.admin-shell .admin-thumbnail { transition:background-color .18s ease; }
 }
 .admin-shell fieldset.editor-fields { min-inline-size:0; margin:0; padding:0; border:0; }
+@media(min-width:768px) and (max-height:650px) {
+  .admin-shell .admin-sidebar { overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; }
+  .admin-shell .admin-sidebar > * { flex-shrink:0; }
+  .admin-shell .admin-sidebar nav { margin-top:24px; }
+  .admin-shell .sidebar-bottom { margin-top:24px; padding-bottom:12px; }
+}

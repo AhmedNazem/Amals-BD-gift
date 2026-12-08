@@ -174,6 +174,16 @@ After approving the wording, the owner may choose to load this file using NOTES_
 
 The six SVG scenes are reusable vector layers, not thirty image downloads. Their motion settles, respects reduced motion, and can be replayed on demand. Personal copy stays in the private API response. Run verify:note-folio for controlled browser checks and verify:note-review-private for the real local authorization and study-file check.
 
+### Daily reading and dashboard visits
+
+The revised private study has 30 brief original messages in English and Iraqi Arabic, with a gently romantic tone. Repeated greetings, illustration captions and stock sign-offs are removed. The previous study is backed up privately as .data/daily-notes-gentle.before-romance.json. Existing delivered notes and the live source remain unchanged until the owner chooses to load approved copy.
+
+The paper is bounded by the viewport and has no inner scrolling. Long custom messages and signatures turn into measured pages with visible page controls; all text remains selectable. Very short portrait screens prioritize reading over the illustration. The return action says Back to studio / رجوع للمرسم. The local review button is Read the month’s notes / رسائل الشهر.
+
+Normal delivery is triggered by visiting the dashboard with an active artist session, not only by signing in. The browser refreshes on focus, page restore, visible-tab return and the server's next day boundary. It makes no requests while hidden, deduplicates in-flight reads and retries transient failures. The existing rule is one new message per day she visits, preserving the next unread note on missed days. It is 30 delivery days, not an automatically expiring calendar month. Same-day opened notes do not repeatedly pop up and remain accessible through Today’s note.
+
+An arriving note waits while a painting is being edited. If yesterday's envelope is already open, today's waits until it closes. Opening an older envelope after midnight marks that delivery day only. Expired access clears the private note and refreshes the dashboard session. Use npm run verify:daily-note-visits for these controlled browser cases. The API's notes/today response includes refreshAt and refreshAfterMs; older clients may ignore them. No migration is needed for this reading/refresh revision.
+
 ## Personalization still to supply
 
 Amal's actual paintings, final titles/descriptions, real prices and currency, chosen contact details, final dedication and signature, and her verified owner email. Replace the sample works through the CMS. Their generated-study labels and prices are intentionally explicit. The interface, room, English typography and character choices are already implemented.

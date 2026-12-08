@@ -1,0 +1,33 @@
+import {chromium,expect} from '@playwright/test';
+import assert from 'node:assert/strict';
+import {revealFixture} from './verification/reveal-fixture.mjs';
+const base=process.env.GALLERY_VERIFY_URL||'http://127.0.0.1:3000';
+const gallery=await(await fetch(base+'/api/v1/gallery')).json();
+const browser=await chromium.launch({channel:'chrome'}),page=await browser.newPage({reducedMotion:'reduce',viewport:{width:1366,height:900}});
+const note=day=>({position:day-7,total:30,day:`2026-12-${String(day).padStart(2,'0')}`,text:'Thinking of you made this ordinary moment warmer.',textAr:'إجيتِ على بالي وصارت اللحظة أحلى.',signature:'',signatureAr:'',illustration:'dawn',openedAt:null});
+let current=note(8),reads=0,expired=false;const opened=[];
+try{
+  await revealFixture(page,gallery);
+  await page.route('**/api/v1/admin/notes/today',route=>{reads++;return expired?route.fulfill({status:401,json:{message:'Expired'}}):route.fulfill({json:{note:current,refreshAfterMs:2000}});});
+  await page.route('**/api/v1/admin/session',route=>expired?route.fulfill({status:401,json:{message:'Expired'}}):route.fallback());
+  await page.route('**/api/v1/admin/notes/today/opened',route=>{const body=route.request().postDataJSON();opened.push(body);if(body.day===current.day)current={...current,openedAt:'2026-12-08T12:00:00Z'};return route.fulfill({json:{ok:true}});});
+  await page.goto(base+'/en/admin');const modal=page.locator('.note-overlay');
+  await expect(modal.locator('.envelope-seal')).toBeVisible();
+  current=note(9);const rolloverReads=reads;await expect.poll(()=>reads,{timeout:5000}).toBeGreaterThan(rolloverReads);
+  await modal.locator('.envelope-seal').press('Enter');await expect(modal.locator('.note-letter')).toBeVisible();
+  await modal.locator('.note-return').click();assert.deepEqual(opened,[{day:'2026-12-08'}]);
+  await expect(modal.locator('.envelope-seal')).toBeVisible({timeout:5000});
+  await modal.locator('.envelope-seal').press('Enter');await expect(modal.locator('.note-letter')).toBeVisible();await modal.locator('.note-return').click();
+  await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await page.waitForTimeout(300);assert.equal(await modal.count(),0);
+  await page.locator('.admin-thumbnail').first().click();await page.getByLabel('Title',{exact:true}).fill('A preserved painting draft');
+  current=note(10);const before=reads;await page.evaluate(()=>window.dispatchEvent(new Event('focus')));
+  await expect.poll(()=>reads).toBeGreaterThan(before);await page.waitForTimeout(150);assert.equal(await modal.count(),0);
+  await expect(page.getByLabel('Title',{exact:true})).toHaveValue('A preserved painting draft');
+  await page.getByRole('button',{name:'Close editor',exact:true}).click();await page.getByRole('button',{name:'Discard and leave',exact:true}).click();
+  await expect(modal.locator('.envelope-seal')).toBeVisible();await modal.locator('.envelope-seal').press('Enter');
+  await expect(modal.locator('.note-letter')).toBeVisible();await modal.locator('.note-return').click();
+  assert.deepEqual(opened.map(item=>item.day),['2026-12-08','2026-12-09','2026-12-10']);
+  expired=true;await page.evaluate(()=>window.dispatchEvent(new Event('focus')));await expect(page.getByLabel('Email address',{exact:true})).toBeVisible({timeout:12000});
+  assert.equal(await page.locator('.note-overlay,.note-button').count(),0);
+  console.log('PASS daily dashboard arrival, same-day deduplication, midnight refresh, return focus, preserved editing and expired access');
+}finally{await browser.close();}

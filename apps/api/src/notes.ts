@@ -37,8 +37,8 @@ export async function todaysNote(now = new Date()) {
 }
 
 /** Marks today's envelope as opened, once. */
-export async function markOpened(now = new Date()) {
-  await db.noteDelivery.updateMany({ where: { day: noteDay(now, noteTimeZone), openedAt: null }, data: { openedAt: now } });
+export async function markOpened(now = new Date(),day=noteDay(now,noteTimeZone)) {
+  await db.noteDelivery.updateMany({ where: { day, openedAt: null }, data: { openedAt: now } });
 }
 
 /** Every note she has received, oldest first. Notes not yet delivered never leave the server. */

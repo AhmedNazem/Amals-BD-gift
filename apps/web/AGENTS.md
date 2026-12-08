@@ -9,3 +9,5 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 <!-- END:nextjs-agent-rules -->
 
 The paper reveal uses explicit SVG filter bounds in user space (0 to 100). The focused map contains nested SVG source crops whose unclipped bounding boxes extend beyond the visible painting. Keep `filterUnits="userSpaceOnUse"` when editing this renderer. Position against the displayed image bounds, and keep the painting pixels and permanent deckle outside map remapping.
+
+The private note reader measures layout with unscaled `scrollHeight`, not transformed bounding rectangles. Keep its grid rows bounded, reading items stretched, and SVGs constrained to the reserved illustration row. Font loading and resizing must remeasure the same paragraph styles used for visible text. Do not restore inner scrolling or hide overflowing letter copy.

@@ -1,5 +1,8 @@
 'use client';
-import { useState, type CSSProperties } from 'react';
+import {useMemo,useState} from 'react';
+import {noteTokens} from './note-page-layout';
+import {useNotePages} from './use-note-pages';
+import {NotePageContent} from './note-page-content';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {useTranslation} from 'react-i18next';
 import {NoteIllustration} from './note-illustration';
@@ -31,7 +34,8 @@ export function NoteLetter({ note: today, onClose,locale,study=false }: { note: 
   const total = today.total ?? note.position;
   // The last note of the set closes the series: petals, and an invitation from its last paragraph.
   const finale = !note.illustration && ((!!today.total && note.position === today.total) || previewingFinale());
-  const { paragraphs, invitation } = letterParts(body, finale);
+  const tokens=useMemo(()=>{const parts=letterParts(body,finale);return noteTokens(parts.paragraphs,signature,parts.invitation);},[body,signature,finale]);
+  const reading=useNotePages(tokens,`${note.position}:${lang}`);
   const browse = async (step: number) => {
     const list = received ?? (await request<{ notes: DailyNote[] }>('notes').then((d) => d.notes).catch(() => null));
     if (!list?.length) return;
@@ -39,7 +43,6 @@ export function NoteLetter({ note: today, onClose,locale,study=false }: { note: 
     const current = index >= 0 ? index : list.findIndex((n) => n.position === today.position);
     setIndex(Math.min(list.length - 1, Math.max(0, (current < 0 ? list.length - 1 : current) + step)));
   };
-  let word = 0;
   return (
     <>
     {finale && <NotePetals />}
@@ -51,32 +54,21 @@ export function NoteLetter({ note: today, onClose,locale,study=false }: { note: 
         <span>{date(note.day, lang)}</span>
       </header>
       <div className="note-folio">{isNoteScene(note.illustration)&&<div className="note-visual"><NoteIllustration scene={note.illustration} lang={lang}/></div>}<div className="note-reading">
-      <h2 id="note-title" tabIndex={-1} data-modal-autofocus className="note-salutation">{t('greeting')}</h2>
-      {paragraphs.map((paragraph, p) => (
-        <p className="note-body" key={p}>
-          {paragraph.split(/\s+/).slice(0,48).map((w, i) => (
-            <span className="note-word" key={i} style={{ '--i': Math.min(word++,48) } as CSSProperties}>
-              {w}{' '}
-            </span>
-          ))}
-          {paragraph.split(/\s+/).length>48&&<span className="note-word note-word-tail" style={{'--i':48} as CSSProperties}>{paragraph.split(/\s+/).slice(48).join(' ')}</span>}
-        </p>
-      ))}
-      {signature && (
-        <p className="note-signature" style={{ '--i': word } as CSSProperties}>
-          {signature}
-        </p>
-      )}
-      {finale && (
-        <aside className="note-invitation" style={{ '--i': word } as CSSProperties}>
-          <span>{t('invitation')}</span>
-          <p>
-            {invitation ??
-              t('invitationPlaceholder')}
-          </p>
-        </aside>
-      )}
+      <h2 id="note-title" tabIndex={-1} data-modal-autofocus className="sr-only note-reading-title">{t('readingTitle')}</h2>
+      <div ref={reading.box} className="note-page-box" onKeyDown={event=>{
+        if(event.key==='PageDown'||event.key==='PageUp'){event.preventDefault();reading.setIndex(current=>Math.max(0,Math.min(reading.pages.length-1,current+(event.key==='PageDown'?1:-1))));}
+      }}>
+        <div key={`${note.position}:${lang}:${reading.index}`} className="note-page-live" data-page={reading.index} aria-live="polite" aria-atomic="true">
+          <NotePageContent tokens={reading.pages[reading.index]??[]}/>
+        </div>
+        <div ref={reading.measure} className="note-page-measure" aria-hidden="true"/>
+      </div>
       </div></div><footer dir={lang === 'ar' ? 'rtl' : 'ltr'}>
+        {reading.pages.length>1&&<nav className="note-page-navigation" aria-label={t('pageNavigation')}>
+          <button type="button" className="text-link" disabled={reading.index===0} aria-label={t('previousPage')} onClick={()=>reading.setIndex(n=>n-1)}><ArrowLeft size={17}/></button>
+          <span aria-live="polite">{t('pageCount',{page:number(reading.index+1,lang),total:number(reading.pages.length,lang)})}</span>
+          <button type="button" className="text-link" disabled={reading.index===reading.pages.length-1} aria-label={t('nextPage')} onClick={()=>reading.setIndex(n=>n+1)}><ArrowRight size={17}/></button>
+        </nav>}
         {!study && (note.position > 1 || (received && index < received.length - 1)) ? (
           <span className="note-browse">
             <button className="text-link" onClick={() => browse(-1)} disabled={index === 0} aria-label={t('earlierLabel')}>
@@ -93,7 +85,7 @@ export function NoteLetter({ note: today, onClose,locale,study=false }: { note: 
         ) : (
           <span />
         )}
-        <button className="button dark" onClick={onClose}>
+        <button className="text-link note-return" onClick={onClose}>
           {t('keep')}
         </button>
       </footer>

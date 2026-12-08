@@ -35,7 +35,7 @@ export function ArtistDashboard() {
     });
   const {busy, deleting, setDeleting, publication, unpublish, reorder, remove} =
     useCollectionActions(works, load, setError, setNotice);
-  const daily = useDailyNote(!!owner);
+  const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editor,load);
   if (!owner) return <DashboardAuth {...{owner, checking, load, signOut, error}} />;
   return (
     <main className="admin-shell">

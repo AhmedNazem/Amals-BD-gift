@@ -27,7 +27,5 @@ export function NoteIllustration({scene,lang}:{scene?:string|null;lang:string}){
       <path d="M14 389V151a146 146 0 0 1 292 0v238" fill="none" stroke="#bca58d" strokeWidth=".7"/>
       <path d="M70 396h180" stroke="#bca58d" strokeWidth=".7"/>
     </svg>
-    <span className="note-scene-caption"><strong>{t(`scenes.${scene}.title`)}</strong><span>{t(`scenes.${scene}.caption`)}</span></span>
-    <span className="note-scene-hint">{t('touchScene')}</span>
   </button>;
 }
