@@ -1,6 +1,7 @@
 'use client';
 import type { Artwork, AdminArtwork } from '@amal/shared';
 import { revealDuration, revealTiming } from '@amal/shared/reveal';
+import { revealVersion } from '@amal/shared/reveal-presets';
 
 export type Draft = {
   title: string;
@@ -17,6 +18,8 @@ export type Draft = {
   currency: string;
   motif: 'rose' | 'leaf' | 'music';
   revealDuration: number;
+  revealPreset: NonNullable<Artwork['revealPreset']> | null;
+  revealVersion: number;
   imageId: string | null;
 };
 const empty: Draft = {
@@ -33,6 +36,8 @@ const empty: Draft = {
   currency: 'USD',
   motif: 'rose',
   revealDuration: revealTiming.default,
+  revealPreset: null,
+  revealVersion,
   imageId: null,
 };
 export function initialArtworkDraft(art?: AdminArtwork): Draft {
@@ -52,6 +57,8 @@ export function initialArtworkDraft(art?: AdminArtwork): Draft {
           currency: art.currency,
           motif: art.motif,
           revealDuration: revealDuration(art.revealDuration),
+          revealPreset: art.revealPreset ?? null,
+          revealVersion: art.revealVersion ?? revealVersion,
           imageId: art.imageId,
         }
       : empty

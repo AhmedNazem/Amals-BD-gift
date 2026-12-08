@@ -1,4 +1,6 @@
 export type Language = 'en' | 'ar';
+import type { RevealPresetId } from './reveal-presets.js';
+export type { RevealPresetId } from './reveal-presets.js';
 export type Motif = 'rose' | 'leaf' | 'music';
 export type Artwork = {
   id: string;
@@ -19,6 +21,8 @@ export type Artwork = {
   motif: Motif;
   /** Seconds for the menu reveal. Older published snapshots use the shared default. */
   revealDuration?: number;
+  revealPreset?: RevealPresetId | null;
+  revealVersion?: number;
   sample: boolean;
   image: { id: string; width: number; height: number; thumbnail: string; texture: string; detail: string };
   /** When the work first entered the collection (ISO 8601). */

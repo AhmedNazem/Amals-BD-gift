@@ -1,6 +1,6 @@
 import { BadRequestException, ConflictException, NotFoundException } from '@nestjs/common';
 import { db } from './db.js';
-import { imageInfo } from './media.js';
+import { artworkSnapshot } from './artwork-snapshot.js';
 import { Prisma } from './generated/prisma/client.js';
 import { z } from 'zod';
 import { validPrice } from './policy.js';
@@ -65,27 +65,7 @@ export async function publish(id: string, revision: number, publish: boolean, ac
         !validPrice(item.price.toString(), item.currency))
     )
       throw new BadRequestException('A title, alt text, valid price and processed image are required.');
-    const snapshot = {
-      id: item.id,
-      slug: item.slug,
-      title: item.title,
-      titleAr: item.titleAr,
-      alt: item.alt,
-      altAr: item.altAr,
-      description: item.description,
-      descriptionAr: item.descriptionAr,
-      medium: item.medium,
-      mediumAr: item.mediumAr,
-      dimensions: item.dimensions,
-      sizeOptions: Array.isArray(item.sizeOptions) ? item.sizeOptions : [],
-      price: item.price.toString(),
-      currency: item.currency,
-      order: item.order,
-      motif: item.motif,
-      revealDuration: item.revealDuration,
-      sample: item.sample,
-      image: item.image ? imageInfo(item.image) : null,
-    };
+    const snapshot = artworkSnapshot(item);
     const changed = await tx.artwork.updateMany({
       where: { id, revision },
       data: {
