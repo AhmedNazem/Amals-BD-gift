@@ -1,3 +1,4 @@
+import {revealPicker} from './verification/reveal-picker.mjs';
 import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
@@ -17,7 +18,7 @@ try{
     const button=name=>page.getByRole('button',{name,exact:true}),panel=page.locator('.artwork-reveal');
     await page.goto(base+'/'+lang+'/admin');
     for(const index of lang==='en'&&width===1366?[0,1,2]:[0]){
-      await page.locator('.admin-thumbnail').nth(index).click();await panel.getByRole('combobox').selectOption('ink-drop');
+      await page.locator('.admin-thumbnail').nth(index).click();await revealPicker(panel).selectOption('ink-drop');
       await button(t.choose).click();const surface=panel.locator('.reveal-focus-surface');await surface.waitFor();
       assert.equal(await panel.locator('animate').count(),0);
       const box=await surface.boundingBox();
@@ -60,7 +61,7 @@ try{
         await button(t.close).click();await page.locator('.leave-draft').waitFor();await button(t.discard).click();
       }
     }
-    await page.locator('.admin-thumbnail').first().click();await panel.getByRole('combobox').selectOption('waterline');
+    await page.locator('.admin-thumbnail').first().click();await revealPicker(panel).selectOption('waterline');
     assert.equal(await page.locator('.reveal-focus-toggle').count(),0);
     assert(await page.locator('.reveal-focus-unavailable').isVisible());
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);

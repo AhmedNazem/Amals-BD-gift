@@ -1,3 +1,4 @@
+import {revealPicker} from './verification/reveal-picker.mjs';
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
@@ -49,7 +50,7 @@ try {
   await row().getByRole('button', { name: 'Edit work', exact: true }).click();
   const panel = page.locator('.artwork-reveal');
   assert.equal(await panel.getByRole('slider').inputValue(), '6.4');
-  await panel.getByRole('combobox').selectOption('rose-unfurl');
+  await revealPicker(panel).selectOption('rose-unfurl');
   await page.getByLabel('From left (%)',{exact:true}).fill('20');await page.getByLabel('From left (%)',{exact:true}).press('Enter');
   await panel.getByRole('slider').focus(); await page.keyboard.press('End');
   await page.getByLabel('From top (%)',{exact:true}).fill('70');
@@ -58,7 +59,7 @@ try {
   await page.reload();
   await row().getByRole('button', { name: 'Edit work', exact: true }).click();
   assert.equal(await panel.getByRole('slider').inputValue(), '8');
-  assert.equal(await panel.getByRole('combobox').inputValue(), 'rose-unfurl');
+  assert.equal(await revealPicker(panel).inputValue(), 'rose-unfurl');
   assert.equal(await page.getByLabel('From left (%)',{exact:true}).inputValue(),'20');
   assert.equal(await page.getByLabel('From top (%)',{exact:true}).inputValue(),'70');
   const old = await page.request.get(base + '/api/v1/artworks/' + work.slug).then(response => response.json());

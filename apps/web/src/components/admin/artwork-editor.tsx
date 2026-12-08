@@ -79,11 +79,11 @@ export function ArtworkEditor({
         </button>
       </header>
       <form onSubmit={save} className="editor-grid">
+<ArtworkRevealPreview art={image ? display : null} {...{ draft, setDraft, saving }} onPendingChange={setPendingFocus}/>
         <div className="editor-media-column">
           <ArtworkImageField {...{image, busy}} progress={upload.progress} status={upload.status}
             upload={file => { setError(''); upload.upload(file); }} retry={upload.retry} retryable={upload.retryable} uploadError={upload.error}
             title={draft.title} alt={draft.alt} onPreview={() => setPreview(true)} />
-          <ArtworkRevealPreview art={image ? display : null} {...{ draft, setDraft, saving }} onPendingChange={setPendingFocus}/>
         </div>
         <ArtworkEditorFields {...{draft, change, setDraft, error, busy, saving}} onClose={close} hasImage={!!image} />
       </form>

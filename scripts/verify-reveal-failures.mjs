@@ -1,3 +1,4 @@
+import {revealPicker} from './verification/reveal-picker.mjs';
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { revealFixture } from './verification/reveal-fixture.mjs';
@@ -17,7 +18,7 @@ try {
       release=()=>route.fulfill({status:404,body:''}).catch(()=>{}).finally(resolve);
     }));
     await page.goto(base+'/en/admin');await page.locator('.admin-thumbnail').first().click();
-    const panel=page.locator('.artwork-reveal'),picker=panel.getByRole('combobox');
+    const panel=page.locator('.artwork-reveal'),picker=revealPicker(panel);
     if(scenario==='rapid-selection')await Promise.all([
       page.waitForRequest(request=>request.url().includes('/ink-drop-')),picker.selectOption('ink-drop'),
     ]);else await picker.selectOption('ink-drop');

@@ -1,3 +1,4 @@
+import {revealPicker} from './reveal-picker.mjs';
 import assert from 'node:assert/strict';
 import { revealFixture } from './reveal-fixture.mjs';
 import { revealPresetIds, revealFamilies } from '@amal/shared/reveal-presets';
@@ -6,7 +7,7 @@ export async function verifyLibraryCase({ browser, base, gallery, lang, width, c
   const page = await browser.newPage({ viewport: { width, height: width < 600 ? 844 : 1000 }, hasTouch: width < 600 });
   const errors = []; page.on('pageerror', error => errors.push(error.message));
   const state = await revealFixture(page, gallery);
-  const panel = page.locator('.artwork-reveal'), picker = panel.getByRole('combobox');
+  const panel = page.locator('.artwork-reveal'), picker = revealPicker(panel);
   const copy = lang === 'ar' ? { close:'إغلاق المحرر', discard:'تجاهل ومغادرة', save:'احفظي المسودة', replay:'إعادة الظهور' }
     : { close:'Close editor', discard:'Discard and leave', save:'Save draft', replay:'Replay reveal' };
   const button = name => page.getByRole('button', { name, exact:true });
@@ -15,7 +16,7 @@ export async function verifyLibraryCase({ browser, base, gallery, lang, width, c
   await page.goto(base + '/' + lang + '/admin');
   for (const index of full ? [0,1,2] : [0]) {
     await page.locator('.admin-thumbnail').nth(index).click();
-    assert.equal(await picker.locator('option').count(), 27);
+    assert.equal(await panel.locator('[data-reveal-family]').count(),7);
     for (const id of ids) {
       await picker.selectOption(id);
       await page.waitForFunction(expected => {
@@ -35,8 +36,7 @@ export async function verifyLibraryCase({ browser, base, gallery, lang, width, c
       await page.waitForFunction(() => !document.querySelector('.artwork-reveal animate'));
       assert.equal(await panel.locator('.paper-art').getAttribute('mask'), null);
     }
-    await panel.locator('.reveal-library > summary').click();
-    assert.equal(await panel.locator('.reveal-choice').count(), 24);
+
     for (const family of revealFamilies) {
       await panel.locator('.reveal-families button').filter({ hasText: new RegExp(lang === 'en'
         ? {ink:'Ink',botanical:'Flowers',water:'Water',portrait:'Figures',gesture:'Strokes',light:'Light'}[family]
@@ -44,7 +44,7 @@ export async function verifyLibraryCase({ browser, base, gallery, lang, width, c
       assert(await panel.locator('.reveal-choice').count() > 0);
     }
     await panel.locator('.reveal-choice').first().click();
-    assert.equal(await panel.locator('.reveal-choice[aria-pressed=true]').count(), 1);
+    assert.equal(await panel.locator('.reveal-choice:has(input:checked)').count(), 1);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     if (capture && index === 0) await panel.screenshot({path:`.preview-logs/reveal-library/picker-${lang}-${width}.png`});
     await button(copy.close).click(); await page.locator('.leave-draft').waitFor();

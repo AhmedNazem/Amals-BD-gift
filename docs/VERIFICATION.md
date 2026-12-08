@@ -205,3 +205,8 @@ Run npm run verify:reveal-focus against the local CMS build. Chrome checked Engl
 The real local verify:reveal-persistence check passed email-code sign-in, API validation, focus input committed by Enter and by the Save button's blur, reload persistence, draft/public isolation, publication, anonymous menu playback, older-client field omission and explicit null reset. It deleted its temporary work and signed out. PostgreSQL inspection confirmed the nullable JSONB column and its coordinate/type constraint.
 
 Regression checks passed the complete 24-effect picker matrix, classic reset, reduced motion, draft/upload recovery, and map failure, unsupported animation and stale-request recovery both with and without a focal override. Lint (including the 150-line limit), type checks, 167 unit tests and API/web production builds passed.
+
+
+## Reveal tray checkpoint
+
+verify:reveal-picker passed English/Arabic at 1366, 768, 390 and 320 pixels in Chrome. The new native radio tray has warm selection/focus states, a small family at a time and no OS dropdown over the image. Checks cover physical keyboard changes, desktop side placement and horizontal overflow. The complete focal-point suite also passed after the workbench moved to the full editor width. Web production build and lint passed. Screenshots are in .preview-logs/reveal-picker.

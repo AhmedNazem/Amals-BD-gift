@@ -37,8 +37,8 @@ export function ArtworkRevealPreview({ art, draft, setDraft, saving, onPendingCh
           <RotateCcw size={16} aria-hidden="true" />{t('replay')}
         </button>
       </header>
-      <RevealFocusStage {...{art,editing,saving,replay}} alt={art ? (lang==='ar'&&art.altAr)||art.alt||t('previewAlt') : t('previewAlt')}
-        onChange={changeFocus} onReset={resetFocus} onDone={finishFocus}/>
+      <div className="reveal-workbench"><div className="reveal-painting-column"><RevealFocusStage {...{art,editing,saving,replay}} alt={art ? (lang==='ar'&&art.altAr)||art.alt||t('previewAlt') : t('previewAlt')}
+        onChange={changeFocus} onReset={resetFocus} onDone={finishFocus}/><p className="fine-print">{t('privacy')}</p><p className="fine-print reveal-motion-note">{t('reducedMotion')}</p></div>
       <fieldset className="reveal-controls" disabled={saving}>
         <RevealPresetPicker {...{ art, draft, setDraft }} onSelect={()=>{setPositioning(false);setResetKey(current=>current+1);}}/>
         <RevealFocusControls {...{draft,setDraft,editing,resetKey,onPendingChange}} hasImage={!!art} onReset={resetFocus}
@@ -49,9 +49,7 @@ export function ArtworkRevealPreview({ art, draft, setDraft, saving, onPendingCh
             value={draft.revealDuration} aria-valuetext={t('seconds', { value: seconds })}
             onChange={event => setDraft(current => ({ ...current, revealDuration: Number(event.target.value) }))} />
         </label>
-      </fieldset>
-      <p className="fine-print">{t('privacy')}</p>
-      <p className="fine-print reveal-motion-note">{t('reducedMotion')}</p>
+      </fieldset></div>
     </section>
   );
 }
