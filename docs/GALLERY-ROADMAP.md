@@ -105,3 +105,14 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] Verify controlled-response browsing in both languages at desktop, 390px and 320px widths.
 - [ ] Extend search and status counts across the complete server-side collection when adding large-collection filtering.
 - [ ] Next editor checkpoint · Warn before abandoning unsaved changes and harden image replacement and upload recovery.
+
+## Dashboard phase 3 · Draft and upload recovery
+
+- [x] Confirm discard on editor close, Cancel, section changes, sign-out and gallery links. Support Keep editing and Escape.
+- [x] Register the native browser warning for reload or document exit while changes or an upload are pending.
+- [x] Preserve draft fields and the current image after transfer or processing failure. Retry a selected file without asking for it again.
+- [x] Retry processing using the same uploaded asset when the transfer already completed.
+- [x] Abort browser upload requests when confirmed navigation unmounts the editor.
+- [x] Lock editor fields during saving and preserve them when a save fails.
+- [x] Verify desktop and phone behavior in both languages with controlled failures.
+- [ ] Follow-up · Protect browser Back and Forward transitions inside the client router. Native document-exit prompts cover reload and leaving the document.

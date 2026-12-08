@@ -4,7 +4,7 @@ import { UploadCloud, ArrowUpRight, Eye, Check } from 'lucide-react';
 import type { Artwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
 
-export function ArtworkImageField({image, alt, title, busy, progress, status, upload, onPreview}: {
+export function ArtworkImageField({image, alt, title, busy, progress, status, upload, onPreview, retry, retryable, uploadError}: {
   image: Artwork['image'] | null;
   alt: string;
   title: string;
@@ -13,6 +13,9 @@ export function ArtworkImageField({image, alt, title, busy, progress, status, up
   status: string;
   upload: (file: File) => void;
   onPreview: () => void;
+  retry: () => void;
+  retryable: boolean;
+  uploadError: string;
 }) {
   const {t} = useLanguage();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -55,12 +58,16 @@ export function ArtworkImageField({image, alt, title, busy, progress, status, up
         aria-label={t('Upload artwork image', 'رفع صورة العمل')}
         type="file"
         accept="image/jpeg,image/png,image/webp"
+        disabled={busy}
         onChange={(e) => {
           const file = e.target.files?.[0];
           if (file) upload(file);
           e.target.value = '';
         }}
       />
+      {uploadError && <p className="form-error" role="alert">{uploadError}</p>}
+      {retryable && <button type="button" className="button outline" disabled={busy} onClick={retry}>
+        {t('Retry image upload', 'إعادة محاولة رفع الصورة')}</button>}
       {(busy || progress > 0) && (
         <div className="upload-progress" role="status">
           <div>

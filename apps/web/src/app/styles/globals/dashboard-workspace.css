@@ -67,3 +67,4 @@
 @media(prefers-reduced-motion:no-preference) {
   .admin-shell .admin-sidebar nav button,.admin-shell .admin-thumbnail { transition:background-color .18s ease; }
 }
+.admin-shell fieldset.editor-fields { min-inline-size:0; margin:0; padding:0; border:0; }

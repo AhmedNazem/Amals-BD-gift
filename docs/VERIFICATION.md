@@ -157,3 +157,11 @@ The fixture controls API responses and sends no mail. Real local code delivery a
 Run npm run verify:dashboard-collection against the local CMS build. Chrome checks passed in English and Arabic at 1366 × 900, 390 × 844 and 320 × 844 with controlled API responses. This suite verifies filtered reorder payloads and real positions, search and filter reset, search preservation across editor visits, pagination progress, tab restoration on reload, current navigation state, touch-target sizes and horizontal overflow. The checks emulate phones and use fixture writes. Production data is untouched.
 
 Search currently covers loaded rows, and the interface reports loaded rows against the full collection total. The roadmap tracks full server-side search separately. Desktop and phone screenshots were reviewed locally. Lint, type checks, the production build and 96 unit tests passed.
+
+## Artwork draft and upload recovery
+
+Run npm run verify:artwork-recovery against a local CMS build. Controlled-response Chrome checks passed in English and Arabic at 1366 × 900 and 390 × 844. They cover unchanged editor exit, discard confirmation, Escape and Keep editing, section and gallery-link navigation, cancelled native reload, failed transfer, failed processing, retry using the selected file, preservation of the original image, cancelled active transfer, failed save and confirmed sign-out.
+
+The fixture verifies that processing retry makes no second upload and that a discarded in-flight transfer cannot start processing. Draft fields are disabled while saving, and discarding is blocked until the save resolves. Files are retained in editor memory for retry. Leaving after confirmation discards that in-memory state. Native exit prompts depend on browser support. Client-router Back and Forward confirmation remains a follow-up. The Navigation API cannot cancel browser history traversal. See https://developer.chrome.com/docs/web-platform/navigation-api.
+
+The local integration run verified real presigned image transfer, private preview, draft persistence, republished prices, reorder, unpublish and revocation of public media. The publication check's fixed delays were replaced with response waits after an eventual-read timing failure. Temporary test artwork and QA contact/title settings were restored.

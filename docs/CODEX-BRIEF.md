@@ -111,3 +111,5 @@ Next dashboard checkpoint: reliable session loading, expired-session recovery an
 Dashboard phase 1 access checks passed. Next focus is dashboard navigation and collection structure. Visitor analytics remain deferred.
 
 Dashboard navigation and collection improved. Search applies to loaded rows, with counts disclosed. Next editor focus is unsaved changes and upload recovery.
+
+Artwork editor now protects unsaved changes and supports upload/processing retries. Client-router Back and Forward confirmation remains a separate follow-up.

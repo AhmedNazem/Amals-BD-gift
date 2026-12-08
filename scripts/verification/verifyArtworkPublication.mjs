@@ -47,8 +47,10 @@ export async function verifyArtworkPublication({ page, base, stale, check }) {
   );
   await checkEntranceDraft({page,base,work});
   const row = () => page.locator('.admin-artwork-row').filter({ hasText: 'A test of persistence' });
-  await row().getByRole('button', { name: 'Publish', exact: true }).click();
-  await page.waitForTimeout(500);
+  await Promise.all([
+    page.waitForResponse(r => r.url().endsWith('/artworks/' + work.id + '/publication') && r.request().method() === 'POST'),
+    row().getByRole('button', { name: 'Publish', exact: true }).click(),
+  ]);
   const published = await page.request.get(base + '/api/v1/artworks/' + work.slug).then((r) => r.json());
   assert.equal(published.price, '125.5');
   await row().getByRole('button', { name: 'Edit work', exact: true }).click();
@@ -64,8 +66,10 @@ export async function verifyArtworkPublication({ page, base, stale, check }) {
     data: { ...work, price: '129', revision: 1 },
   });
   assert.equal(staleEdit.status(), 409);
-  await row().getByRole('button', { name: 'Publish edits', exact: true }).click();
-  await page.waitForTimeout(400);
+  await Promise.all([
+    page.waitForResponse(r => r.url().endsWith('/artworks/' + work.id + '/publication') && r.request().method() === 'POST'),
+    row().getByRole('button', { name: 'Publish edits', exact: true }).click(),
+  ]);
   assert.equal(
     (await page.request.get(base + '/api/v1/artworks/' + work.slug).then((r) => r.json())).price,
     '130.55',

@@ -6,7 +6,7 @@ import { ArtworkSizeOptions } from './artwork-size-options';
 import { useLanguage } from '@/lib/i18n';
 import { ArabicField } from './arabic-field';
 
-export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasImage, onClose}: {
+export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasImage, onClose, saving}: {
   draft: Draft;
   change: (key: keyof Draft, value: string) => void;
   setDraft: Dispatch<SetStateAction<Draft>>;
@@ -14,10 +14,11 @@ export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasIm
   busy: boolean;
   hasImage: boolean;
   onClose: () => void;
+  saving: boolean;
 }) {
   const {t} = useLanguage();
   return (
-    <div className="editor-fields">
+    <fieldset className="editor-fields" disabled={saving}>
       <div className="field-pair">
         <label>
           {t('Title', 'العنوان · إنجليزي')}
@@ -121,6 +122,6 @@ export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasIm
           {t('Cancel', 'إلغاء')}
         </button>
       </div>
-    </div>
+    </fieldset>
   );
 }
