@@ -17,6 +17,8 @@ export type Artwork = {
   currency: string;
   order: number;
   motif: Motif;
+  /** Seconds for the menu reveal. Older published snapshots use the shared default. */
+  revealDuration?: number;
   sample: boolean;
   image: { id: string; width: number; height: number; thumbnail: string; texture: string; detail: string };
   /** When the work first entered the collection (ISO 8601). */

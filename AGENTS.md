@@ -10,3 +10,5 @@ Read Blueprint.md in full for architecture, CMS, privacy, and delivery. Read Mot
 2. Implement the continuous journey described in Motion.md. Test restoring position and focus before adding more paintings.
 3. Connect persistent artwork records, owner authentication, image uploads, draft previews, editing, reordering, publishing, and contact settings. Verify changes survive a reload and appear consistently in the room, index and detail route. Keep media and draft routes private before the reveal. Sales end with an enquiry to the artist.
 4. Complete mobile controls, reduced motion, the 2D fallback and error recovery. Run lint, type checks and a production build. Record actual device/browser checks, missing personal assets, and setup steps including migrations and owner provisioning. Deliver a working local preview.
+
+Runtime settings shared by the Node API and web can use the JavaScript entry at `@amal/shared/reveal`, with its TypeScript declaration. The package root exports TypeScript types directly, so keep API runtime imports on the JavaScript entry unless a shared compilation step is introduced.

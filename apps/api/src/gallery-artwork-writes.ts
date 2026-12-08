@@ -82,6 +82,7 @@ export async function publish(id: string, revision: number, publish: boolean, ac
       currency: item.currency,
       order: item.order,
       motif: item.motif,
+      revealDuration: item.revealDuration,
       sample: item.sample,
       image: item.image ? imageInfo(item.image) : null,
     };

@@ -113,3 +113,5 @@ Dashboard phase 1 access checks passed. Next focus is dashboard navigation and c
 Dashboard navigation and collection improved. Search applies to loaded rows, with counts disclosed. Next editor focus is unsaved changes and upload recovery.
 
 Artwork editor now protects unsaved changes and supports upload/processing retries. Client-router Back and Forward confirmation is implemented and checked with npm run verify:editor-history.
+
+Artwork reveal preview now shares the visitor menu renderer. Rose, leaf and melody presets have a saved duration from 2 to 8 seconds, defaulting to 3.4 for older paintings. Apply the additive artwork reveal migration. Repeat UI checks with npm run verify:artwork-reveal and real local publication checks with npm run verify:reveal-persistence. The larger preset library is still a future task.

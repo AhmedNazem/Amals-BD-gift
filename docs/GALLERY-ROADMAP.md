@@ -104,7 +104,7 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] Show collection loading and pagination progress, and block conflicting row actions during publication or reordering.
 - [x] Verify controlled-response browsing in both languages at desktop, 390px and 320px widths.
 - [ ] Extend search and status counts across the complete server-side collection when adding large-collection filtering.
-- [ ] Next editor checkpoint · Warn before abandoning unsaved changes and harden image replacement and upload recovery.
+- [x] Next editor checkpoint · Warn before abandoning unsaved changes and harden image replacement and upload recovery.
 
 ## Dashboard phase 3 · Draft and upload recovery
 
@@ -116,3 +116,12 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] Lock editor fields during saving and preserve them when a save fails.
 - [x] Verify desktop and phone behavior in both languages with controlled failures.
 - [x] Protect browser Back and Forward transitions inside the client router, keeping edited fields and selected upload files until discard is confirmed. Native document-exit prompts cover reload and leaving the document.
+
+## Dashboard phase 4 · Painting menu reveals
+
+- [x] Preview the uploaded painting with the public menu renderer and its original aspect ratio.
+- [x] Offer rose, leaf and melody presets, replay and a 2 to 8 second duration control.
+- [x] Persist settings in drafts and published snapshots. Preserve default timing for older snapshots.
+- [x] Respect reduced motion, keyboard access, saving locks and unsaved-change confirmation.
+- [x] Verify desktop, 390px and 320px layouts in both languages and real local publication isolation.
+- [ ] Extend the curated preset library toward the requested 20 to 25 effects after reviewing this preview workflow.

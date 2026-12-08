@@ -1,0 +1,15 @@
+{
+  "eyebrow": "THE PAINTING MENU",
+  "heading": "A moment to bloom.",
+  "replay": "Replay reveal",
+  "previewAlt": "Artwork reveal preview",
+  "empty": "Upload a painting to see how it will appear in the menu.",
+  "shape": "Reveal shape",
+  "rose": "Rose",
+  "leaf": "Leaf",
+  "music": "Melody",
+  "duration": "Reveal duration",
+  "seconds": "{{value}} seconds",
+  "privacy": "Save with your draft. Visitors see these settings after you publish.",
+  "reducedMotion": "Reduced motion is enabled. The finished painting is shown without the reveal."
+}

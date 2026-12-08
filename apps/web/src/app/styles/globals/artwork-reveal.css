@@ -1,0 +1,44 @@
+.editor-media-column { min-width: 0; display: flex; flex-direction: column; gap: 30px; }
+.artwork-reveal { min-width: 0; border: 1px solid var(--line); background: var(--paper); }
+.artwork-reveal > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding: 20px;
+}
+.artwork-reveal h2 { font-family: var(--display); font-size: 26px; line-height: 1.4; }
+.artwork-reveal .eyebrow { color: var(--muted); margin-bottom: 6px; }
+.artwork-reveal .text-link { min-height: 44px; gap: 8px; }
+.artwork-reveal button:disabled { opacity: .45; cursor: default; }
+.artwork-reveal .reveal-stage {
+  height: clamp(240px, 34vw, 360px);
+  margin: 0 20px;
+  border: 1px solid #ffffff12;
+  background: #17151a;
+  overflow: hidden;
+}
+.artwork-reveal .paper-preview {
+  width: min(92cqw, calc(92cqh * var(--paper-ratio)));
+  max-width: none;
+  max-height: none;
+}
+.reveal-empty { color: #e8e0d7; padding: 30px; max-width: 28ch; text-align: center; line-height: 1.8; }
+.reveal-controls { border: 0; padding: 20px; margin: 0; min-inline-size: 0; display: grid; gap: 20px; }
+.reveal-controls label { display: grid; gap: 10px; font-size: var(--admin-ui); }
+.reveal-controls select {
+  width: 100%; min-width: 0; min-height: 44px; padding: 10px;
+  color: inherit; background: transparent; border: 1px solid var(--line);
+}
+.reveal-duration > span { display: flex; justify-content: space-between; gap: 12px; }
+.reveal-duration output { color: var(--muted); font-variant-numeric: tabular-nums; }
+.reveal-duration input { width: 100%; min-height: 44px; accent-color: var(--rose); cursor: pointer; }
+.artwork-reveal > .fine-print { margin: 0; padding: 0 20px 20px; color: var(--muted); line-height: 1.8; }
+.reveal-motion-note { display: none; }
+@media (prefers-reduced-motion: reduce) { .reveal-motion-note { display: block; } }
+@media (max-width: 600px) {
+  .artwork-reveal > header, .reveal-controls { padding: 16px; }
+  .artwork-reveal .reveal-stage { margin-inline: 16px; height: 280px; }
+  .artwork-reveal h2 { font-size: 24px; }
+}

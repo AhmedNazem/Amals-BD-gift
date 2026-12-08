@@ -179,3 +179,9 @@ Crescent Gallery is the default entrance for an unconfigured room. Select **Cres
 Use the Next.js preset with project root `apps/web` and the repository lockfile. Keep workspace sources outside the project root available for `@amal/shared`. The web project's vercel.json sets NEXT_PUBLIC_STOREFRONT_PREVIEW=1 for the build and runtime. The preview needs only the three bundled sample works. Artist access, private routes and enquiry submission are disabled. Both languages, sizes, prices and the interactive rooms are available. Anyone with the shared public URL can visit.
 
 To test locally, set NEXT_PUBLIC_STOREFRONT_PREVIEW=1 before building and starting the web workspace. For a future live CMS deployment, remove the preview flag from the build and runtime, configure API_INTERNAL_URL and SITE_URL, and rebuild. Keep search indexing off until the artist approves the public launch.
+
+## Artwork reveal settings
+
+Run npm run db:generate and npm run db:migrate before starting the updated API. Migration 202612080002_artwork_reveal_duration adds a duration with a default of 3.4 seconds and a database check for the supported 2 to 8 second range. Existing published snapshots continue using 3.4 seconds until republished.
+
+In Your collection, edit a painting and find A moment to bloom below the upload panel. Choose its shape and duration, then replay it. Save draft keeps the change private. Publish edits applies it to the visitor menu. Reduced motion shows the completed image. The three current effects are rose, leaf and melody.

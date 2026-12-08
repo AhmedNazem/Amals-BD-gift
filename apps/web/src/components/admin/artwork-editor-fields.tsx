@@ -100,14 +100,6 @@ export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasIm
       <p className="fine-print">
         {t('Arabic fields are optional. Arabic pages show the English text when one is empty.', 'الحقول العربية اختيارية، وتظهر النسخة الإنجليزية في الصفحات العربية عند تركها فارغة.')}
       </p>
-      <label>
-        {t('Menu reveal shape', 'شكل ظهور المعاينة')}
-        <select value={draft.motif} onChange={(e) => change('motif', e.target.value)}>
-          <option value="rose">{t('Rose', 'وردة')}</option>
-          <option value="leaf">{t('Leaf', 'ورقة')}</option>
-          <option value="music">{t('Melody', 'لحن')}</option>
-        </select>
-      </label>
       {error && (
         <p role="alert" className="form-error">
           {error}

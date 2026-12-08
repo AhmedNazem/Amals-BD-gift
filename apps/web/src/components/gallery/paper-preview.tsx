@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import type { Artwork } from '@amal/shared';
+import { revealDuration, revealTiming } from '@amal/shared/reveal';
 
 const motifs = {
   leaf: { map: 'ginkgo', x: 50, y: 61 },
@@ -12,6 +13,7 @@ export function PaperPreview({ art, alt }: { art: Artwork; alt: string }) {
   const id = useId();
   const motif = motifs[art.motif];
   const ratio = art.image.width / art.image.height;
+  const duration = revealDuration(art.revealDuration);
   const sweep = useRef<SVGAnimateElement>(null);
   const [ready, setReady] = useState(false);
   const [finished, setFinished] = useState(false);
@@ -45,7 +47,7 @@ export function PaperPreview({ art, alt }: { art: Artwork; alt: string }) {
           <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>
           <feComponentTransfer>
             <feFuncA type="linear" slope="14" intercept="-14">
-              <animate ref={sweep} attributeName="intercept" begin="indefinite" dur="3.4s"
+              <animate ref={sweep} attributeName="intercept" begin="indefinite" dur={`${duration}s`}
                 values="-14;-14;-10;-5;1" keyTimes="0;.14;.40;.68;1" fill="freeze"/>
             </feFuncA>
           </feComponentTransfer>
@@ -59,7 +61,8 @@ export function PaperPreview({ art, alt }: { art: Artwork; alt: string }) {
       <image className="paper-art" href={art.image.detail} width="100" height="100"
         preserveAspectRatio="none" mask={finished ? undefined : `url(#${id}-ink)`}/>
       </g>
-      {ready && !finished && <g style={{ transformOrigin: `${motif.x}px ${motif.y}px` }} className="paper-impact" aria-hidden="true">
+      {ready && !finished && <g style={{ transformOrigin: `${motif.x}px ${motif.y}px`,
+        animationDuration: `${.72 * duration / revealTiming.default}s` }} className="paper-impact" aria-hidden="true">
         <ellipse cx={motif.x} cy={motif.y} rx=".55" ry=".77" fill="#d7cbb3"/>
       </g>}
     </svg>

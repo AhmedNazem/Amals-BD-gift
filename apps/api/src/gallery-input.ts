@@ -1,5 +1,6 @@
 import { BadRequestException } from '@nestjs/common';
 import { z } from 'zod';
+import { revealTiming } from '@amal/shared/reveal';
 export const fields = z.object({
   title: z.string().trim().min(1).max(160),
   titleAr: z.string().max(160).default(''),
@@ -14,6 +15,7 @@ export const fields = z.object({
   price: z.string(),
   currency: z.string().length(3),
   motif: z.enum(['rose', 'leaf', 'music']).default('rose'),
+  revealDuration: z.number().min(revealTiming.min).max(revealTiming.max).default(revealTiming.default),
   imageId: z.string().uuid().nullable().optional(),
   revision: z.number().int().positive().optional(),
 });

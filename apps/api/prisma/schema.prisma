@@ -23,6 +23,7 @@ model Artwork {
   currency String @default("USD")
   order Int @default(0)
   motif String @default("rose")
+  revealDuration Float @default(3.4)
   sample Boolean @default(false)
   status String @default("DRAFT")
   imageId String?

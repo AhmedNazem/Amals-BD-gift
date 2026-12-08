@@ -36,6 +36,8 @@
     "verify:dashboard-collection": "node scripts/verify-dashboard-collection.mjs",
     "verify:artwork-recovery": "node scripts/verify-artwork-recovery.mjs",
     "verify:editor-history": "node scripts/verify-editor-history.mjs",
+    "verify:artwork-reveal": "node scripts/verify-artwork-reveal.mjs",
+    "verify:reveal-persistence": "node scripts/verify-reveal-persistence.mjs",
     "verify:rtl": "node scripts/verify-rtl.mjs",
     "verify:touch": "node scripts/verify-touch.mjs",
     "format": "prettier --write \"apps/web/src/**/*.{ts,tsx,css}\" \"apps/api/src/**/*.ts\" \"packages/shared/src/**/*.ts\" \"tests/**/*.ts\" \"scripts/*.mjs\""

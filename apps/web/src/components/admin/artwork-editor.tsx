@@ -12,6 +12,7 @@ import { ArtworkEditorFields } from './artwork-editor-fields';
 import { useArtworkUpload } from './use-artwork-upload';
 import { useDraftNavigation } from './use-draft-navigation';
 import { LeaveDraftDialog } from './leave-draft-dialog';
+import { ArtworkRevealPreview } from './artwork-reveal-preview';
 
 export function ArtworkEditor({
   art,
@@ -77,9 +78,12 @@ export function ArtworkEditor({
         </button>
       </header>
       <form onSubmit={save} className="editor-grid">
-        <ArtworkImageField {...{image, busy}} progress={upload.progress} status={upload.status}
-          upload={file => { setError(''); upload.upload(file); }} retry={upload.retry} retryable={upload.retryable} uploadError={upload.error}
-          title={draft.title} alt={draft.alt} onPreview={() => setPreview(true)} />
+        <div className="editor-media-column">
+          <ArtworkImageField {...{image, busy}} progress={upload.progress} status={upload.status}
+            upload={file => { setError(''); upload.upload(file); }} retry={upload.retry} retryable={upload.retryable} uploadError={upload.error}
+            title={draft.title} alt={draft.alt} onPreview={() => setPreview(true)} />
+          <ArtworkRevealPreview art={image ? display : null} {...{ draft, setDraft, saving }} />
+        </div>
         <ArtworkEditorFields {...{draft, change, setDraft, error, busy, saving}} onClose={close} hasImage={!!image} />
       </form>
       {preview && image && (
