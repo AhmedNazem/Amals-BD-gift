@@ -3,10 +3,12 @@ import { revealMap } from '/shared/reveal-presets.js';
 import { createRenderer } from './renderer.mjs';
 import { createReference } from './reference.mjs';
 import { t, percent, groupLabel, initialState } from './locale.mjs';
+import { createIntroMotion } from './intro-motion.mjs';
 const $ = selector => document.querySelector(selector);
 const media = matchMedia('(prefers-reduced-motion: reduce)');
 const duration = $('#duration'), timeline = $('#timeline'), pause = $('#pause'), status = $('#status');
 const grid = $('#studies'), compare = $('#compare'), batchSelect = $('#batch');
+const intro = createIntroMotion();
 let artwork = 0, batch = 0, requestedArt = 0, requestedBatch = 0, progress = 0, playing = false, frame = 0, started = 0;
 let previousFrame = 0, selected = null, switchGeneration = 0, ready = false, studies = [], players = [];
 let currentDuration = Number(duration.value), savedShortlist = [];
@@ -23,6 +25,7 @@ function draw(player, value) {
 }
 function render(value, force = false) {
   progress = Math.max(0, Math.min(1, value));
+  intro.render(progress);
   for (const player of players) {
     if (!selected || player.id === selected) player.progress = progress;
     if (force || player.visible) draw(player, player.progress);
@@ -55,7 +58,7 @@ function mount(visible, work) {
     <header class="study-heading"><span class="study-letter">${study.letter}</span><h2>${study.title}</h2><button type="button" data-replay="${study.id}" aria-label="${t('replayOne',{name:study.title})}">${t('replay')} ↻</button></header>
     <div class="stage-pair"><div class="artboard reference" data-caption="${t('current')}"></div>
     <div class="artboard candidate" data-caption="${study.letter} / ${study.title.toUpperCase()}"></div></div>
-    <div class="study-description"><p>${study.description}</p><button type="button" data-pick="${study.id}" aria-pressed="${shortlist.has(study.id)}">${t(shortlist.has(study.id) ? 'shortlisted' : 'shortlist')}</button></div>
+    <div class="study-description"><details class="study-note"><summary>${t('motionInfo')}</summary><p>${study.description}</p></details><button type="button" data-pick="${study.id}" aria-pressed="${shortlist.has(study.id)}">${t(shortlist.has(study.id) ? 'shortlisted' : 'shortlist')}</button></div>
   </article>`).join('');
   players = visible.map(study => {
     const element = $(`[data-study="${study.id}"]`);
@@ -64,6 +67,7 @@ function mount(visible, work) {
       reference: createReference(element.querySelector('.reference'), work, study.id) };
   });
   players.forEach(player => observer.observe(player.element));
+  intro.prepare(work, visible[0]);
 }
 async function changeSelection(index = requestedArt, nextBatch = requestedBatch) {
   if (studies.length !== 24 || !Number.isInteger(index) || !artworks[index] || !Number.isInteger(nextBatch) || nextBatch < 0 || nextBatch > 5) return;

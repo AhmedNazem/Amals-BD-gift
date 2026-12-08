@@ -6,6 +6,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="/review.css">
   <link rel="stylesheet" href="/rtl.css">
+  <link rel="stylesheet" href="/intro-motion.css">
 </head>
 <body>
   <header class="masthead"><a href="#top" aria-label="Reveal studies home" data-copy-label="homeLabel">M<span>L</span></a>
@@ -14,7 +15,28 @@
   <main id="top">
     <section class="introduction"><p class="eyebrow" data-copy="eyebrow">THE NEXT CHAPTER</p>
       <h1><span data-copy="heading">Let the painting</span><br><em data-copy="headingEm">find its way into view.</em></h1>
-      <p class="intro-copy" data-copy="intro">Twenty-four motion studies, four at a time.</p>
+      <aside class="intro-aside">
+        <div class="intro-motion">
+          <div class="intro-frame">
+            <span class="intro-corner corner-one" aria-hidden="true"></span><span class="intro-corner corner-two" aria-hidden="true"></span>
+            <span class="intro-sheen" aria-hidden="true"></span>
+            <svg class="intro-lines" viewBox="0 0 360 154" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M29 78 C53 78 54 49 76 53 S91 107 113 79 M247 79 C272 50 281 107 305 88 S321 78 331 78" />
+              <path d="M48 78 C72 104 86 49 109 67 M251 91 C274 111 296 52 313 73" stroke-dasharray="1 5" />
+              <circle cx="29" cy="78" r="5"/><circle cx="331" cy="78" r="5"/>
+            </svg>
+            <div class="intro-art" aria-hidden="true"></div>
+            <span class="intro-dust dust-one" aria-hidden="true"></span><span class="intro-dust dust-two" aria-hidden="true"></span>
+          </div>
+          <p class="intro-copy" data-copy="intro">Try the three moments of a reveal.</p>
+          <div class="intro-phases" role="group" data-copy-label="phaseLabel" aria-label="Reveal moments">
+            <button type="button" data-phase="0.18" aria-pressed="false" disabled><span class="phase-index">01</span><span data-copy="phaseDrop">Drop</span></button>
+            <button type="button" data-phase="0.48" aria-pressed="false" disabled><span class="phase-index">02</span><span data-copy="phaseBloom">Bloom</span></button>
+            <button type="button" data-phase="1" aria-pressed="false" disabled><span class="phase-index">03</span><span data-copy="phaseStill">Still</span></button>
+          </div>
+          <div class="intro-flow" aria-hidden="true"><span></span></div>
+        </div>
+      </aside>
     </section>
     <section class="review-controls" aria-label="Review controls" data-copy-label="controlsLabel">
       <fieldset class="artwork-switch"><legend data-copy="composition">Try another composition</legend>
@@ -33,8 +55,10 @@
       <p class="motion-notice" role="status" data-copy="reducedMotion">Reduced motion is enabled.</p>
     </section>
     <section id="studies" class="studies" aria-label="Four of twenty-four reveal animations" data-copy-label="studiesLabel"></section>
-    <footer class="review-footer"><p><strong data-copy="lookFor">What to look for</strong><span data-copy="guidance">A natural spreading edge, readable artwork, a composed finish.</span></p>
-      <p data-copy="footer">Browse all six groups and try each composition.</p></footer>
+    <details class="review-guide"><summary data-copy="reviewGuide">Review notes</summary>
+      <footer class="review-footer"><p><strong data-copy="lookFor">What to look for</strong><span data-copy="guidance">A natural spreading edge, readable artwork, a composed finish.</span></p>
+        <p data-copy="footer">Browse all six groups and try each composition.</p></footer>
+    </details>
     <p id="status" role="status" aria-live="polite" data-copy="preparing">Preparing the studies…</p>
   </main>
   <script type="module" src="/review.mjs"></script>

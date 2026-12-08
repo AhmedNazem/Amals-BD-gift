@@ -1,7 +1,8 @@
 {
   "pageTitle": "Amal · Reveal studies", "homeLabel": "Reveal studies home", "brand": "AMAL ATELIER", "edition": "/ MOTION STUDIES · 24", "reviewTag": "For your review", "language": "العربية",
   "eyebrow": "THE NEXT CHAPTER", "heading": "Let the painting", "headingEm": "find its way into view.",
-  "intro": "Twenty-four motion studies, four at a time. Watch the first touch, the spreading edge, and the quiet moment when the artwork settles. Choose the movements you would like to take further.",
+  "intro": "Try the three moments of a reveal.",
+  "phaseLabel": "Reveal moments", "phaseDrop": "Drop", "phaseBloom": "Bloom", "phaseStill": "Still", "motionInfo": "About this motion", "reviewGuide": "Review notes",
   "controlsLabel": "Review controls", "composition": "Try another composition", "square": "Square study", "portrait": "Portrait study", "landscape": "Landscape study",
   "batchLabel": "Review group", "batch": "Group {number} · {letters}", "replayAll": "Replay all", "replay": "Replay", "replayOne": "Replay {name}", "play": "Play", "pause": "Pause",
   "duration": "Duration", "seconds": "{value} seconds", "progress": "Reveal progress", "revealed": "{value} revealed", "compare": "Show the current reveal beside each study",

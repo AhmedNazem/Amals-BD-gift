@@ -119,3 +119,5 @@ Artwork reveal preview shares the visitor menu renderer. The library now has 24 
 The owner approved the full 24-effect library after the four motion studies. The standalone review at port 3050 now browses all 24 in six groups of four using the production flow maps. Run node scripts/serve-reveal-study.mjs. Artist origin, contour, softness, spread and accent controls remain later studio work.
 
 The review header now switches English/Arabic with RTL fonts and preserves its selected artwork, group, timing and shortlist. The CMS language link remains visible during editing and uses the existing draft confirmation. The next requested studio task is an artist-selected focal point with a keyboard alternative and preview before publication.
+
+The review introduction now uses a framed interactive miniature instead of the long paragraph. Three phase buttons seek the existing timeline. Effect descriptions and review notes expand on demand. The gallery application is unchanged by this review polish. Verify with npm run verify:review-intro.

@@ -2,8 +2,8 @@ import { revealReach } from '/shared/reveal-curves.js';
 import { revealMap } from '/shared/reveal-presets.js';
 import { t } from './locale.mjs';
 // Production arrival maps encode 1 - field, giving clamp(14 * (reach - field)).
-export function createRenderer(container, work, study) {
-  const id = `flow-${study.id}`;
+export function createRenderer(container, work, study, scope = '') {
+  const id = `flow-${scope}${study.id}`;
   container.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="${t('studyLabel',{name:study.title})}">
     <defs><mask id="${id}-deckle"><image href="/reveals/deckle.png" width="100" height="100"/></mask>
     <filter id="${id}-wash" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">

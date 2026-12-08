@@ -39,6 +39,7 @@
     "verify:artwork-reveal": "node scripts/verify-artwork-reveal.mjs",
     "verify:reveal-library": "node scripts/verify-reveal-library.mjs",
     "verify:review-language": "node scripts/verify-review-language.mjs",
+    "verify:review-intro": "node scripts/verify-review-intro.mjs",
     "verify:editor-language": "node scripts/verify-editor-language.mjs",
     "verify:reveal-failures": "node scripts/verify-reveal-failures.mjs",
     "build:reveal-library": "node scripts/build-reveal-library.mjs",
