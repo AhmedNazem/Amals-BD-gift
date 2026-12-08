@@ -5,14 +5,14 @@ import { revealFamilies, revealPresets, revealStencil, revealVersion, type Revea
 import type { Artwork } from '@amal/shared';
 import type { Draft } from './artwork-draft';
 
-export function RevealPresetPicker({ art, draft, setDraft }: {
-  art: Artwork | null; draft: Draft; setDraft: Dispatch<SetStateAction<Draft>>;
+export function RevealPresetPicker({ art, draft, setDraft, onSelect }: {
+  art: Artwork | null; draft: Draft; setDraft: Dispatch<SetStateAction<Draft>>; onSelect?:()=>void;
 }) {
   const { t } = useTranslation('adminReveal');
   const [family, setFamily] = useState<RevealFamily | 'all'>('all');
-  const select = (value: string) => setDraft(current => value.startsWith('classic:')
+  const select = (value: string) => { onSelect?.(); setDraft(current => value.startsWith('classic:')
     ? { ...current, motif: value.slice(8) as Draft['motif'], revealPreset: null, revealVersion }
-    : { ...current, revealPreset: value as NonNullable<Draft['revealPreset']>, revealVersion });
+    : { ...current, revealPreset: value as NonNullable<Draft['revealPreset']>, revealVersion }); };
   const options = family === 'all' ? revealPresets : revealPresets.filter(preset => preset.family === family);
   const ratio = art ? art.image.width / art.image.height : 1;
   return <div className="reveal-picker">

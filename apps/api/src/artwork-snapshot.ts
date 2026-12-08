@@ -22,6 +22,7 @@ export function artworkSnapshot(item: Artwork & { image: ImageAsset | null }) {
     revealDuration: item.revealDuration,
     revealPreset: item.revealPreset,
     revealVersion: item.revealVersion,
+    revealFocus: item.revealFocus,
     sample: item.sample,
     image: item.image ? imageInfo(item.image) : null,
   };

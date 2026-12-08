@@ -4,8 +4,9 @@ import type { Artwork } from '@amal/shared';
 import { revealDuration } from '@amal/shared/reveal';
 import { revealPresentation } from './reveal-presentation';
 import { PaperImpact } from './paper-impact';
+import { PaperFlowMap } from './paper-flow-map';
 
-export function PaperPreview({ art, alt }: { art: Artwork; alt: string }) {
+export function PaperPreview({ art, alt, still = false }: { art: Artwork; alt: string; still?:boolean }) {
   const id = useId();
   const presentation = revealPresentation(art);
   const ratio = art.image.width / art.image.height;
@@ -13,6 +14,7 @@ export function PaperPreview({ art, alt }: { art: Artwork; alt: string }) {
   const sweep = useRef<SVGAnimateElement>(null);
   const [ready, setReady] = useState(false);
   const [finished, setFinished] = useState(false);
+  const settled = finished || still;
   useEffect(() => {
     const media = matchMedia('(prefers-reduced-motion: reduce)');
     const settle = () => { if (media.matches) setFinished(true); };
@@ -21,14 +23,14 @@ export function PaperPreview({ art, alt }: { art: Artwork; alt: string }) {
     return () => media.removeEventListener('change', settle);
   }, []);
   useEffect(() => {
-    if (!ready || finished) return;
+    if (!ready || settled) return;
     const animation = sweep.current;
     if (!animation?.beginElement) { setFinished(true); return; }
     const finish = () => setFinished(true);
     animation.addEventListener('endEvent', finish);
     animation.beginElement();
     return () => animation.removeEventListener('endEvent', finish);
-  }, [ready, finished]);
+  }, [ready, settled]);
   return (
     <svg className="paper-preview" data-motif={art.motif} data-reveal-preset={presentation.id} role="img" aria-label={alt}
       style={{ '--paper-ratio': ratio, aspectRatio: ratio } as CSSProperties}
@@ -38,8 +40,8 @@ export function PaperPreview({ art, alt }: { art: Artwork; alt: string }) {
           <image href="/reveals/deckle.png" width="100" height="100"/>
         </mask>
       </defs>
-      {!finished && <defs>
-        <filter id={id + '-wash'} x="0" y="0" width="100%" height="100%" colorInterpolationFilters="sRGB">
+      {!settled && <defs>
+        <filter id={id + '-wash'} filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100" colorInterpolationFilters="sRGB">
           <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>
           <feComponentTransfer>
             <feFuncA type="linear" slope="14" intercept="-14">
@@ -49,15 +51,15 @@ export function PaperPreview({ art, alt }: { art: Artwork; alt: string }) {
           </feComponentTransfer>
         </filter>
         <mask id={id + '-ink'} maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100">
-          <image href={presentation.map} width="100" height="100"
-            filter={`url(#${id}-wash)`} onLoad={() => setReady(true)} onError={() => setFinished(true)}/>
+          <PaperFlowMap map={presentation.map} filter={`url(#${id}-wash)`} warp={presentation.warp}
+            onReady={() => setReady(true)} onFailure={() => setFinished(true)}/>
         </mask>
       </defs>}
       <g mask={`url(#${id}-deckle)`}>
       <image className="paper-art" href={art.image.detail} width="100" height="100"
-        preserveAspectRatio="none" mask={finished ? undefined : `url(#${id}-ink)`}/>
+        preserveAspectRatio="none" mask={settled ? undefined : `url(#${id}-ink)`}/>
       </g>
-      {ready && !finished && <PaperImpact mode={presentation.impact} x={presentation.x} y={presentation.y} duration={duration} />}
+      {ready && !settled && <PaperImpact mode={presentation.impact} x={presentation.x} y={presentation.y} duration={duration} warp={presentation.warp} />}
     </svg>
   );
 }

@@ -59,7 +59,7 @@
 .ink-menu .menu-footer > div { flex-wrap: wrap; gap: 4px 16px; }
 .paper-impact { animation: paper-impact .72s both; }
 @keyframes paper-impact {
-  0% { opacity: 0; transform: translateY(-61px) scale(.6,.7); }
+  0% { opacity: 0; transform: translateY(var(--paper-fall,-61px)) scale(.6,.7); }
   18% { opacity: 1; animation-timing-function: ease-in; }
   68% { opacity: 1; transform: translateY(0) scale(.72,1.6); }
   80% { opacity: .85; transform: scale(1.95,.55); }

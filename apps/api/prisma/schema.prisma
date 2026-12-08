@@ -26,6 +26,7 @@ model Artwork {
   revealDuration Float @default(3.4)
   revealPreset String?
   revealVersion Int @default(1)
+  revealFocus Json?
   sample Boolean @default(false)
   status String @default("DRAFT")
   imageId String?

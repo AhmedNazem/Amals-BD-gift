@@ -188,6 +188,14 @@ Migration 202612080003_reveal_library adds an optional preset ID and version. Ol
 
 In Your collection, edit a painting and find A moment to bloom below the upload panel. Use the select or expand Browse 24 reveal studies to see actual-artwork swatches and filter six families. The select also offers the original rose, leaf and melody as classics. Choose a shape and duration, then replay it. Save draft keeps the change private. Publish edits applies it to the visitor menu. Reduced motion or a failed flow asset shows the completed image. Selecting a classic clears the new preset.
 
-The standalone local review uses node scripts/serve-reveal-study.mjs on port 3050, with all 24 effects in groups of four. It has no API or database connection. Artist-controlled origins, contours and other visual parameters are a later studio enhancement.
+The standalone local review uses node scripts/serve-reveal-study.mjs on port 3050, with all 24 effects in groups of four. It has no API or database connection. Artist-controlled focal points are available in the CMS; contours and other visual parameters are later studio enhancements.
 
 Open http://127.0.0.1:3050/?lang=ar for the Arabic review, or use the header's Arabic/English link. The review preserves its current selections when switching. The CMS language link also stays available while editing; save or confirm discard before leaving an unsaved draft.
+
+### Reveal focal point
+
+Apply migration 202612080004_reveal_focus using npm run db:migrate and regenerate Prisma with npm run db:generate before starting the API. It adds nullable JSONB coordinates with a database constraint. Older published snapshots and drafts retain their default origin.
+
+Edit a painting, select a point-based effect such as Ink Drop, and choose **Set focal point**. Tap the painting, use arrow keys (Shift moves 10%, Home resets), or enter percentages from the left and top between 5 and 95. Enter or leaving a numeric field applies a valid value; invalid values prevent saving. **Preview this point** or Escape replays the animation. **Reset to default** clears the override. Save draft, then Publish edits when approved. Fourteen new effects and classic rose/melody support this control; fixed directional effects keep their designed path. Switching presets retains the stored override, so reset it when a new default is desired.
+
+The stored point reshapes only the existing arrival map and moves its impact accents. It does not crop/stretch the artwork or change released version-1 assets. Run npm run verify:reveal-focus for controlled browser checks, and verify:reveal-persistence for real local email-code, database and publication checks.

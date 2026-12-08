@@ -1,0 +1,11 @@
+export type RevealFocusPoint = { x:number; y:number };
+export type RevealFocusArtwork = { motif:string; revealPreset?:string|null; revealVersion?:number; revealFocus?:unknown };
+export type RevealFocusWarp = { from:RevealFocusPoint; to:RevealFocusPoint };
+export const revealFocusBounds: Readonly<{ min:number; max:number; step:number }>;
+export function isRevealFocus(value:unknown): value is RevealFocusPoint;
+export function revealFocusAnchor(art:RevealFocusArtwork): RevealFocusPoint|null;
+export function revealFocusPoint(art:RevealFocusArtwork): RevealFocusPoint|null;
+export function revealFocusWarp(art:RevealFocusArtwork): RevealFocusWarp|null;
+export function boundRevealFocus(point:RevealFocusPoint): RevealFocusPoint;
+export function remapRevealPoint(point:RevealFocusPoint, from:RevealFocusPoint, to:RevealFocusPoint): RevealFocusPoint;
+export function revealFocusSlices(from:RevealFocusPoint,to:RevealFocusPoint): { x:number; y:number; width:number; height:number; viewBox:string }[];

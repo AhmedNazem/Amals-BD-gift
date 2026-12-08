@@ -37,7 +37,7 @@ try {
     });
     assert.equal(response.status(), 400);
   }
-  for (const values of [{revealPreset:'unknown'}, {revealVersion:99}]) {
+  for (const values of [{revealPreset:'unknown'}, {revealVersion:99}, {revealFocus:{x:0,y:.5}}, {revealFocus:{x:.5,y:1}}, {revealFocus:{x:'0.5',y:.4}}]) {
     const invalid = await page.request.patch(base + endpoint + '/' + work.id, {
       headers:{Origin:base}, data:{...work,price:'125',...values},
     });
@@ -49,17 +49,22 @@ try {
   await row().getByRole('button', { name: 'Edit work', exact: true }).click();
   const panel = page.locator('.artwork-reveal');
   assert.equal(await panel.getByRole('slider').inputValue(), '6.4');
-  await panel.getByRole('combobox').selectOption('tidal-wash');
+  await panel.getByRole('combobox').selectOption('rose-unfurl');
+  await page.getByLabel('From left (%)',{exact:true}).fill('20');await page.getByLabel('From left (%)',{exact:true}).press('Enter');
   await panel.getByRole('slider').focus(); await page.keyboard.press('End');
+  await page.getByLabel('From top (%)',{exact:true}).fill('70');
   await page.getByRole('button', { name: 'Save draft', exact: true }).click();
   await row().waitFor();
   await page.reload();
   await row().getByRole('button', { name: 'Edit work', exact: true }).click();
   assert.equal(await panel.getByRole('slider').inputValue(), '8');
-  assert.equal(await panel.getByRole('combobox').inputValue(), 'tidal-wash');
+  assert.equal(await panel.getByRole('combobox').inputValue(), 'rose-unfurl');
+  assert.equal(await page.getByLabel('From left (%)',{exact:true}).inputValue(),'20');
+  assert.equal(await page.getByLabel('From top (%)',{exact:true}).inputValue(),'70');
   const old = await page.request.get(base + '/api/v1/artworks/' + work.slug).then(response => response.json());
   assert.equal(old.revealDuration, 6.4); assert.equal(old.motif, 'leaf');
   assert.equal(old.revealPreset,'ink-drop'); assert.equal(old.revealVersion,1);
+  assert.equal(old.revealFocus,null);
   await page.getByRole('button', { name: 'Close editor', exact: true }).click();
   await Promise.all([
     page.waitForResponse(response => response.url().endsWith('/' + work.id + '/publication') && response.request().method() === 'POST'),
@@ -68,14 +73,25 @@ try {
   const visitor = await browser.newContext();
   const publicPage = await visitor.newPage();
   const published = await publicPage.request.get(base + '/api/v1/artworks/' + work.slug).then(response => response.json());
-  assert.equal(published.revealDuration, 8); assert.equal(published.revealPreset, 'tidal-wash'); assert.equal(published.revealVersion,1);
+  assert.equal(published.revealDuration, 8); assert.equal(published.revealPreset, 'rose-unfurl'); assert.equal(published.revealVersion,1);
+  assert.deepEqual(published.revealFocus,{x:.2,y:.7});
   assert.equal((await publicPage.request.get(base + endpoint)).status(), 401);
   await publicPage.goto(base + '/en?room=gallery&view=menu');
   await publicPage.locator('.menu-works').getByRole('button', { name: new RegExp(work.title) }).hover();
-  await publicPage.waitForFunction(() => document.querySelector('.ink-preview .paper-preview')?.getAttribute('data-reveal-preset') === 'tidal-wash');
+  await publicPage.waitForFunction(() => document.querySelector('.ink-preview .paper-preview')?.getAttribute('data-reveal-preset') === 'rose-unfurl');
   assert.equal(await publicPage.locator('.ink-preview animate').getAttribute('dur'), '8s');
+  assert.equal(await publicPage.locator('.ink-preview [data-focus-map] > svg').count(),4);
+  const {revealFocus:previousFocus,...legacyInput}=await current();assert.deepEqual(previousFocus,{x:.2,y:.7});
+  const preserved=await mutation(endpoint+'/'+work.id,'PATCH',{...legacyInput,price:'125'});
+  assert.deepEqual(preserved.revealFocus,{x:.2,y:.7});
+  const cleared=await mutation(endpoint+'/'+work.id,'PATCH',{...preserved,price:'125',revealFocus:null});
+  assert.equal(cleared.revealFocus,null);
+  const stillPublished=await publicPage.request.get(base+'/api/v1/artworks/'+work.slug).then(response=>response.json());
+  assert.deepEqual(stillPublished.revealFocus,{x:.2,y:.7});
+  await mutation(endpoint+'/'+work.id+'/publication','POST',{revision:cleared.revision,publish:true});
+  assert.equal((await publicPage.request.get(base+'/api/v1/artworks/'+work.slug).then(response=>response.json())).revealFocus,null);
   await visitor.close();
-  console.log('PASS real database reload, API validation, draft isolation, publication and anonymous menu timing');
+  console.log('PASS real focus reload, last numeric edit, publication isolation, anonymous remapping, legacy omission and default reset');
 } finally {
   if (work) {
     const latest = await current();

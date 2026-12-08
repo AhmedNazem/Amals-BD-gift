@@ -5,6 +5,11 @@
   "familyLabel": "Filter reveal families",
   "libraryLabel": "Choose a reveal",
   "previewHint": "Choose a study to play it above. These thumbnails stay still while you browse.",
+  "focusHeading": "Reveal focal point", "focusChoose": "Set focal point", "focusPreview": "Preview this point", "focusReset": "Reset to default",
+  "focusX": "From left (%)", "focusY": "From top (%)", "focusSurface": "Painting focal point. Use arrow keys to move, Shift for larger steps, Home to reset and Escape to preview",
+  "focusPosition": "{{x}}% from left, {{y}}% from top", "focusHint": "Choose on the painting or enter 5–95%. Press Enter to apply a number.",
+  "focusEditingHint": "Tap the painting or use arrow keys. Shift moves farther. Home resets. Escape previews.",
+  "focusFixed": "This effect follows a fixed path. Point-based effects offer a focal-point control.",
   "families": { "ink": "Ink & paper", "botanical": "Flowers & leaves", "water": "Water & weather", "portrait": "Figures & contours", "gesture": "Strokes & rhythm", "light": "Light & night" },
   "presets": {
     "ink-drop": { "name": "Ink Drop", "description": "One falling bead opens into an irregular, feathered pool." },

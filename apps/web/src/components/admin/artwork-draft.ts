@@ -20,6 +20,7 @@ export type Draft = {
   revealDuration: number;
   revealPreset: NonNullable<Artwork['revealPreset']> | null;
   revealVersion: number;
+  revealFocus: NonNullable<Artwork['revealFocus']> | null;
   imageId: string | null;
 };
 const empty: Draft = {
@@ -38,6 +39,7 @@ const empty: Draft = {
   revealDuration: revealTiming.default,
   revealPreset: null,
   revealVersion,
+  revealFocus: null,
   imageId: null,
 };
 export function initialArtworkDraft(art?: AdminArtwork): Draft {
@@ -59,6 +61,7 @@ export function initialArtworkDraft(art?: AdminArtwork): Draft {
           revealDuration: revealDuration(art.revealDuration),
           revealPreset: art.revealPreset ?? null,
           revealVersion: art.revealVersion ?? revealVersion,
+          revealFocus: art.revealFocus ?? null,
           imageId: art.imageId,
         }
       : empty

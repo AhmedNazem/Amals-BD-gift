@@ -1,0 +1,18 @@
+.artwork-reveal .reveal-stage { position:relative; }
+.reveal-focus-surface { position:absolute; padding:0; margin:0; border:0; background:transparent; cursor:crosshair; touch-action:manipulation; }
+.reveal-focus-surface:focus-visible { outline:2px solid #f0d5dd; outline-offset:4px; }
+.reveal-focus-marker { position:absolute; width:30px; height:30px; border:2px solid #fff; border-radius:50%; transform:translate(-50%,-50%); box-shadow:0 0 0 1px #3c292e,0 2px 6px #0005; pointer-events:none; }
+.reveal-focus-marker::before,.reveal-focus-marker::after { content:''; position:absolute; background:#fff; box-shadow:0 0 1px #36252e; }
+.reveal-focus-marker::before { width:2px; height:8px; left:12px; top:9px; }
+.reveal-focus-marker::after { height:2px; width:8px; top:12px; left:9px; }
+.reveal-focus-controls { border-top:1px solid var(--line); padding-top:14px; }
+.reveal-focus-heading,.reveal-focus-footer { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+.reveal-focus-heading > span { font-size:var(--admin-ui); }
+.reveal-focus-controls .field-pair { margin-top:12px; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.reveal-focus-controls input { width:100%; min-width:0; min-height:44px; border:1px solid var(--line); padding:9px 10px; background:transparent; color:inherit; font-size:16px; }
+.reveal-focus-controls input[aria-invalid=true] { border-color:var(--rose); outline:1px solid var(--rose); }
+.reveal-focus-footer { margin-top:10px; align-items:start; }
+.reveal-focus-footer p { margin:0; color:var(--muted); line-height:1.8; flex:1 1 190px; }
+.reveal-focus-footer button { flex-shrink:0; }
+.reveal-focus-unavailable { margin:0; color:var(--muted); line-height:1.8; }
+.reveal-focus-toggle[aria-pressed=true] { color:var(--rose); }

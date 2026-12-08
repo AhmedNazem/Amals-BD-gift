@@ -1,5 +1,6 @@
 export type Language = 'en' | 'ar';
 import type { RevealPresetId } from './reveal-presets.js';
+import type { RevealFocusPoint } from './reveal-focus.js';
 export type { RevealPresetId } from './reveal-presets.js';
 export type Motif = 'rose' | 'leaf' | 'music';
 export type Artwork = {
@@ -23,6 +24,7 @@ export type Artwork = {
   revealDuration?: number;
   revealPreset?: RevealPresetId | null;
   revealVersion?: number;
+  revealFocus?: RevealFocusPoint | null;
   sample: boolean;
   image: { id: string; width: number; height: number; thumbnail: string; texture: string; detail: string };
   /** When the work first entered the collection (ISO 8601). */

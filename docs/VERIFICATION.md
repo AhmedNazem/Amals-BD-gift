@@ -197,3 +197,11 @@ Run npm run verify:editor-language for the CMS switch while an artwork editor is
 ## Framed review introduction
 
 Run npm run verify:review-intro. Chrome checks passed in English and Arabic at 1440, 768, 390 and 320 pixels. The miniature follows three artwork proportions, matches the group's reveal progress and keeps SVG mask IDs unique. Phase buttons, keyboard disclosures, reduced motion, pointer tilt/reset and horizontal overflow passed. Arabic desktop placement confirms the frame sits to the left of the heading. Longer descriptions and footer notes start collapsed. The language/state preservation checks also passed after the refinement. Screenshots are in .preview-logs/review-intro. Lint, file length and syntax checks passed. This change is confined to the standalone review page.
+
+## Artwork reveal focal point · 8 December 2026
+
+Run npm run verify:reveal-focus against the local CMS build. Chrome checked English and Arabic at 1366, 768, 390 and 320 pixels, touch emulation, three painting proportions, physical-direction keyboard steps, still positioning, numeric entry, reset and fixed-path messaging. Geometry checks cover 5/95% corners. Native SVG animation is sampled and rasterized with its current animated filter value: the chosen point appears before the opposite corner, and the near-complete reveal covers the painting within its deckled border. Reduced-motion checks cover precise defaults, pending invalid edits, native reload protection and independent numeric fields. Screenshots are in .preview-logs/reveal-focus. Physical-device testing remains outstanding.
+
+The real local verify:reveal-persistence check passed email-code sign-in, API validation, focus input committed by Enter and by the Save button's blur, reload persistence, draft/public isolation, publication, anonymous menu playback, older-client field omission and explicit null reset. It deleted its temporary work and signed out. PostgreSQL inspection confirmed the nullable JSONB column and its coordinate/type constraint.
+
+Regression checks passed the complete 24-effect picker matrix, classic reset, reduced motion, draft/upload recovery, and map failure, unsupported animation and stale-request recovery both with and without a focal override. Lint (including the 150-line limit), type checks, 167 unit tests and API/web production builds passed.

@@ -31,13 +31,14 @@ export function ArtworkEditor({
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
   const [preview, setPreview] = useState(false);
+  const [pendingFocus,setPendingFocus]=useState(false);
   const [initial] = useState(() => JSON.stringify(initialArtworkDraft(art)));
   const upload = useArtworkUpload(processed => {
     setImage(processed);
     setDraft(current => ({ ...current, imageId: processed.id }));
   });
   const busy = saving || upload.busy;
-  const navigation = useDraftNavigation(JSON.stringify(draft) !== initial || busy || upload.retryable);
+  const navigation = useDraftNavigation(JSON.stringify(draft) !== initial || busy || upload.retryable || pendingFocus);
   const close = () => navigation.leave(onClose);
   useModalFocus(preview, '.private-preview', () => setPreview(false));
   const change = (key: keyof Draft, value: string) => setDraft(current => ({ ...current, [key]: value }));
@@ -82,7 +83,7 @@ export function ArtworkEditor({
           <ArtworkImageField {...{image, busy}} progress={upload.progress} status={upload.status}
             upload={file => { setError(''); upload.upload(file); }} retry={upload.retry} retryable={upload.retryable} uploadError={upload.error}
             title={draft.title} alt={draft.alt} onPreview={() => setPreview(true)} />
-          <ArtworkRevealPreview art={image ? display : null} {...{ draft, setDraft, saving }} />
+          <ArtworkRevealPreview art={image ? display : null} {...{ draft, setDraft, saving }} onPendingChange={setPendingFocus}/>
         </div>
         <ArtworkEditorFields {...{draft, change, setDraft, error, busy, saving}} onClose={close} hasImage={!!image} />
       </form>
