@@ -162,6 +162,12 @@ Search currently covers loaded rows, and the interface reports loaded rows again
 
 Run npm run verify:artwork-recovery against a local CMS build. Controlled-response Chrome checks passed in English and Arabic at 1366 × 900 and 390 × 844. They cover unchanged editor exit, discard confirmation, Escape and Keep editing, section and gallery-link navigation, cancelled native reload, failed transfer, failed processing, retry using the selected file, preservation of the original image, cancelled active transfer, failed save and confirmed sign-out.
 
-The fixture verifies that processing retry makes no second upload and that a discarded in-flight transfer cannot start processing. Draft fields are disabled while saving, and discarding is blocked until the save resolves. Files are retained in editor memory for retry. Leaving after confirmation discards that in-memory state. Native exit prompts depend on browser support. Client-router Back and Forward confirmation remains a follow-up. The Navigation API cannot cancel browser history traversal. See https://developer.chrome.com/docs/web-platform/navigation-api.
+The fixture verifies that processing retry makes no second upload and that a discarded in-flight transfer cannot start processing. Draft fields are disabled while saving, and discarding is blocked until the save resolves. Files are retained in editor memory for retry. Leaving after confirmation discards that in-memory state. Native exit prompts depend on browser support. Client-router Back and Forward confirmation now uses the application history tracker described below.
 
 The local integration run verified real presigned image transfer, private preview, draft persistence, republished prices, reorder, unpublish and revocation of public media. The publication check's fixed delays were replaced with response waits after an eventual-read timing failure. Temporary test artwork and QA contact/title settings were restored.
+
+## Browser history and unsaved drafts
+
+Run npm run verify:editor-history against a local CMS build. Controlled-response Chrome checks passed in English and Arabic at 1366 × 900 and 390 × 844. Clean navigation proceeds normally. Dirty Back and Forward traversal restores the active address before displaying the existing discard dialog. Keep editing preserves the draft and selected upload file. Discard goes to the requested entry. Repeated Back presses show one dialog and keep history length unchanged.
+
+The history tracker preserves Next.js state and annotates real entries without adding duplicate entries. It is installed before the router's popstate listener. Native reload and cross-document exit still use browser confirmation. Browser checks emulate phones and do not represent physical-device testing.

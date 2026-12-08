@@ -1,11 +1,18 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { registerHistoryCheck } from '@/lib/navigation/history-guard';
 
 export function useDraftNavigation(dirty: boolean) {
   const [pending,setPending] = useState<(() => void)|null>(null);
+  const [historyPending,setHistoryPending] = useState(false);
+  const decision = useRef<((accept:boolean) => void)|null>(null);
   const bypass = useRef(false);
   useEffect(() => {
     if (!dirty) return;
+    const unregister = registerHistoryCheck(() => new Promise<boolean>(resolve => {
+      decision.current = resolve;
+      setHistoryPending(true);
+    }));
     const beforeUnload = (event:BeforeUnloadEvent) => { event.preventDefault(); event.returnValue = ''; };
     const click = (event:MouseEvent) => {
       if (bypass.current || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -21,14 +28,25 @@ export function useDraftNavigation(dirty: boolean) {
     window.addEventListener('beforeunload',beforeUnload);
     document.addEventListener('click',click,true);
     return () => {
+      unregister();
+      decision.current?.(false);
+      decision.current = null;
       window.removeEventListener('beforeunload',beforeUnload);
       document.removeEventListener('click',click,true);
     };
   }, [dirty]);
+  const resolveHistory = (accept:boolean) => {
+    decision.current?.(accept);
+    decision.current = null;
+    setHistoryPending(false);
+  };
   return {
-    pending: !!pending,
+    pending: !!pending || historyPending,
     leave: (action:() => void) => { if (dirty) setPending(() => action); else action(); },
-    stay: () => setPending(null),
-    discard: () => { const action = pending; setPending(null); action?.(); },
+    stay: () => { setPending(null); resolveHistory(false); },
+    discard: () => {
+      if (historyPending) { resolveHistory(true); return; }
+      const action = pending; setPending(null); action?.();
+    },
   };
 }

@@ -115,4 +115,4 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] Abort browser upload requests when confirmed navigation unmounts the editor.
 - [x] Lock editor fields during saving and preserve them when a save fails.
 - [x] Verify desktop and phone behavior in both languages with controlled failures.
-- [ ] Follow-up · Protect browser Back and Forward transitions inside the client router. Native document-exit prompts cover reload and leaving the document.
+- [x] Protect browser Back and Forward transitions inside the client router, keeping edited fields and selected upload files until discard is confirmed. Native document-exit prompts cover reload and leaving the document.

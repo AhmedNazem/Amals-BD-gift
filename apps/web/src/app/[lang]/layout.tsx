@@ -7,6 +7,7 @@ import '../enquiries.css';
 import '../exhibition.css';
 import { ArtistAccessLayout } from '@/components/artist-entry';
 import { InkScroll } from '@/components/ink-scroll';
+import { HistoryTracking } from '@/components/history-tracking';
 import { LanguageProvider } from '@/lib/i18n';
 import { directionOf, isLocale } from '@/lib/locale';
 import { getTranslation } from '@/i18n/server';
@@ -36,6 +37,7 @@ export default async function RootLayout({ children, params }: Props) {
   return (
     <html lang={lang} dir={directionOf(lang)} suppressHydrationWarning>
       <body>
+        <HistoryTracking />
         <LanguageProvider key={lang} locale={lang}>
           <ArtistAccessLayout>{children}</ArtistAccessLayout>
           <InkScroll />
