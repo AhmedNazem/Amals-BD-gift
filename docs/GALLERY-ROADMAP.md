@@ -43,7 +43,7 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 - [ ] Check entrance editing on a physical phone. The local walkthrough uses Chrome touch emulation.
 - [ ] Extend the phone editor with lore, structured physical dimensions and approved commission sizes. Validate pricing and show a preview of each size and price.
 - [ ] Build the wall preview, size comparison and live reveal player. Support replay, focal point, spread, direction, softness, duration, accent and final coverage.
-- [ ] Deliver four representative reveal presets. Review with the artist before completing the 24-preset library. Verify old works render with an inherited default.
+- [x] Review four representative reveals and deliver the approved 24-preset library. Preserve the original three as classic options for old works.
 - [ ] Verify size and price consistency after reload, publish, replacement and unpublish. Test email, WhatsApp and Instagram individually with test contacts.
 - [ ] Add the private first-visit birthday letter and daily welcome notes. Verify unopened, opened and revisit behavior, next-day rotation with an existing session, consistent notes across devices, dismissal, opt-out and denial to visitors and customer accounts. Confirm the letter can always be reopened by the verified artist.
 - [ ] Confirm Gmail-address verification versus Google sign-in before changing owner authentication. Verify real OTP delivery, expiry, retry limits and owner-only birthday-letter access in staging.
@@ -124,4 +124,7 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] Persist settings in drafts and published snapshots. Preserve default timing for older snapshots.
 - [x] Respect reduced motion, keyboard access, saving locks and unsaved-change confirmation.
 - [x] Verify desktop, 390px and 320px layouts in both languages and real local publication isolation.
-- [ ] Extend the curated preset library toward the requested 20 to 25 effects after reviewing this preview workflow.
+- [x] Deliver 24 distinct effects after owner approval, with three aspect variants, bilingual names and descriptions, static visual swatches and family filtering.
+- [x] Persist the preset and version with private drafts and published snapshots. Cache versioned flow assets and load only the selected effect.
+- [x] Verify all effects, original image proportions, saving, publication, classic reset, reduced motion, failed assets and rapid selection.
+- [ ] Add artist-selected focal points and hand-placed contour paths, followed by spread, direction, edge softness and accent controls. Add exhibition defaults with per-artwork overrides.

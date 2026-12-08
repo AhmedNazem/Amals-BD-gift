@@ -36,14 +36,14 @@ try {
     }
     await page.locator('.admin-thumbnail').first().click();
     for (const motif of ['rose', 'leaf', 'music']) {
-      await panel.getByRole('combobox').selectOption(motif);
+      await panel.getByRole('combobox').selectOption(`classic:${motif}`);
       assert.equal(await panel.locator('.paper-preview').getAttribute('data-motif'), motif);
       await panel.locator('animate').waitFor({ state: 'attached' });
       const before = await panel.locator('.paper-preview').elementHandle();
       await button(text.replay).click();
       assert.equal(await before.evaluate(node => node.isConnected), false, 'Replay creates a fresh animation');
     }
-    await panel.getByRole('combobox').selectOption('leaf');
+    await panel.getByRole('combobox').selectOption('classic:leaf');
     await slider.focus(); await page.keyboard.press('End');
     assert.equal(await slider.inputValue(), '8');
     assert.equal(await panel.locator('animate').getAttribute('dur'), '8s');
@@ -57,7 +57,7 @@ try {
     assert.equal(state.saved.revealDuration, 8); assert.equal(state.saved.motif, 'leaf');
     await page.reload(); await page.locator('.admin-thumbnail').first().click();
     assert.equal(await slider.inputValue(), '8');
-    assert.equal(await panel.getByRole('combobox').inputValue(), 'leaf');
+    assert.equal(await panel.getByRole('combobox').inputValue(), 'classic:leaf');
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await button(text.replay).click();
     await page.waitForFunction(() => !document.querySelector('.artwork-reveal animate'));

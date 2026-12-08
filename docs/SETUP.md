@@ -184,4 +184,8 @@ To test locally, set NEXT_PUBLIC_STOREFRONT_PREVIEW=1 before building and starti
 
 Run npm run db:generate and npm run db:migrate before starting the updated API. Migration 202612080002_artwork_reveal_duration adds a duration with a default of 3.4 seconds and a database check for the supported 2 to 8 second range. Existing published snapshots continue using 3.4 seconds until republished.
 
-In Your collection, edit a painting and find A moment to bloom below the upload panel. Choose its shape and duration, then replay it. Save draft keeps the change private. Publish edits applies it to the visitor menu. Reduced motion shows the completed image. The three current effects are rose, leaf and melody.
+Migration 202612080003_reveal_library adds an optional preset ID and version. Older snapshots keep their existing classic effect. Current presets use version 1. All flow assets are committed, so deployment does not run the generator. When preparing assets, npm run build:reveal-library generates all 24 effects; the generator also accepts selected preset IDs. Released versioned files are cached as immutable and must remain stable.
+
+In Your collection, edit a painting and find A moment to bloom below the upload panel. Use the select or expand Browse 24 reveal studies to see actual-artwork swatches and filter six families. The select also offers the original rose, leaf and melody as classics. Choose a shape and duration, then replay it. Save draft keeps the change private. Publish edits applies it to the visitor menu. Reduced motion or a failed flow asset shows the completed image. Selecting a classic clears the new preset.
+
+The standalone local review uses node scripts/serve-reveal-study.mjs on port 3050, with all 24 effects in groups of four. It has no API or database connection. Artist-controlled origins, contours and other visual parameters are a later studio enhancement.

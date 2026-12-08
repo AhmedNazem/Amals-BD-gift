@@ -28,7 +28,7 @@ try {
   const sample = gallery.artworks[0];
   work = await mutation(endpoint, 'POST', {
     title: 'Reveal timing verification ' + Date.now(), alt: 'Temporary local reveal test', price: '125', currency: 'USD',
-    imageId: sample.image.id, motif: 'leaf', revealDuration: 6.4,
+    imageId: sample.image.id, motif: 'leaf', revealDuration: 6.4, revealPreset: 'ink-drop', revealVersion: 1,
   });
   assert.equal((await page.request.get(base + '/api/v1/artworks/' + work.slug)).status(), 404);
   for (const revealDuration of [1, 9, '6']) {
@@ -37,22 +37,29 @@ try {
     });
     assert.equal(response.status(), 400);
   }
+  for (const values of [{revealPreset:'unknown'}, {revealVersion:99}]) {
+    const invalid = await page.request.patch(base + endpoint + '/' + work.id, {
+      headers:{Origin:base}, data:{...work,price:'125',...values},
+    });
+    assert.equal(invalid.status(),400);
+  }
   await mutation(endpoint + '/' + work.id + '/publication', 'POST', { revision: work.revision, publish: true });
   await page.reload();
   const row = () => page.locator('.admin-artwork-row').filter({ hasText: work.title });
   await row().getByRole('button', { name: 'Edit work', exact: true }).click();
   const panel = page.locator('.artwork-reveal');
   assert.equal(await panel.getByRole('slider').inputValue(), '6.4');
-  await panel.getByRole('combobox').selectOption('music');
+  await panel.getByRole('combobox').selectOption('tidal-wash');
   await panel.getByRole('slider').focus(); await page.keyboard.press('End');
   await page.getByRole('button', { name: 'Save draft', exact: true }).click();
   await row().waitFor();
   await page.reload();
   await row().getByRole('button', { name: 'Edit work', exact: true }).click();
   assert.equal(await panel.getByRole('slider').inputValue(), '8');
-  assert.equal(await panel.getByRole('combobox').inputValue(), 'music');
+  assert.equal(await panel.getByRole('combobox').inputValue(), 'tidal-wash');
   const old = await page.request.get(base + '/api/v1/artworks/' + work.slug).then(response => response.json());
   assert.equal(old.revealDuration, 6.4); assert.equal(old.motif, 'leaf');
+  assert.equal(old.revealPreset,'ink-drop'); assert.equal(old.revealVersion,1);
   await page.getByRole('button', { name: 'Close editor', exact: true }).click();
   await Promise.all([
     page.waitForResponse(response => response.url().endsWith('/' + work.id + '/publication') && response.request().method() === 'POST'),
@@ -61,11 +68,11 @@ try {
   const visitor = await browser.newContext();
   const publicPage = await visitor.newPage();
   const published = await publicPage.request.get(base + '/api/v1/artworks/' + work.slug).then(response => response.json());
-  assert.equal(published.revealDuration, 8); assert.equal(published.motif, 'music');
+  assert.equal(published.revealDuration, 8); assert.equal(published.revealPreset, 'tidal-wash'); assert.equal(published.revealVersion,1);
   assert.equal((await publicPage.request.get(base + endpoint)).status(), 401);
   await publicPage.goto(base + '/en?room=gallery&view=menu');
   await publicPage.locator('.menu-works').getByRole('button', { name: new RegExp(work.title) }).hover();
-  await publicPage.waitForFunction(() => document.querySelector('.ink-preview .paper-preview')?.getAttribute('data-motif') === 'music');
+  await publicPage.waitForFunction(() => document.querySelector('.ink-preview .paper-preview')?.getAttribute('data-reveal-preset') === 'tidal-wash');
   assert.equal(await publicPage.locator('.ink-preview animate').getAttribute('dur'), '8s');
   await visitor.close();
   console.log('PASS real database reload, API validation, draft isolation, publication and anonymous menu timing');

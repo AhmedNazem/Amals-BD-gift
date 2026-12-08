@@ -48,7 +48,7 @@ select { min-height:44px; background:transparent; padding:7px 24px 7px 10px; bor
 .stage-pair { display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:#3b3539; }
 .artboard { height:340px; display:grid; place-items:center; container-type:size; position:relative; background:#1b191c; overflow:hidden; }
 .artboard::after { content:attr(data-caption); position:absolute; bottom:10px; left:15px; color:#c4b9b1; font-size:9px; letter-spacing:1.6px; pointer-events:none; }
-.artboard canvas,.artboard svg,.artboard > img { display:block; width:min(90cqw,calc(87cqh * var(--ratio))); height:auto; aspect-ratio:var(--ratio); }
+.artboard svg { display:block; width:min(90cqw,calc(87cqh * var(--ratio))); height:auto; aspect-ratio:var(--ratio); }
 .reference { display:none; }
 .comparing .stage-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
 .comparing .reference { display:grid; }
@@ -68,6 +68,7 @@ select { min-height:44px; background:transparent; padding:7px 24px 7px 10px; bor
 }
 @media(max-width:540px) {
   .studies { grid-template-columns:minmax(0,1fr); gap:27px; }
+  .study h2 { font-size:22px; } .study-heading { gap:10px; }
   .masthead { min-height:72px; } .review-tag { font-size:10px; padding-inline:10px; }
   .masthead p { letter-spacing:1px; font-size:9px; }
   .artwork-switch { gap:0; } .artwork-switch button { padding-inline:8px; }

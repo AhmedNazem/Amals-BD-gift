@@ -12,3 +12,5 @@ Read Blueprint.md in full for architecture, CMS, privacy, and delivery. Read Mot
 4. Complete mobile controls, reduced motion, the 2D fallback and error recovery. Run lint, type checks and a production build. Record actual device/browser checks, missing personal assets, and setup steps including migrations and owner provisioning. Deliver a working local preview.
 
 Runtime settings shared by the Node API and web can use the JavaScript entry at `@amal/shared/reveal`, with its TypeScript declaration. The package root exports TypeScript types directly, so keep API runtime imports on the JavaScript entry unless a shared compilation step is introduced.
+
+The reveal registry and timing helpers use `@amal/shared/reveal-presets` and `@amal/shared/reveal-curves`. Published snapshots store a preset ID and version. Treat assets under `public/reveals/presets/v1` as immutable after release. A later visual revision needs a new asset version while retaining support for existing published versions.

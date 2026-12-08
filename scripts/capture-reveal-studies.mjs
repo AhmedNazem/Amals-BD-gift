@@ -7,6 +7,7 @@ const browser = await chromium.launch({ channel: 'chrome' });
 try {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1600 }, reducedMotion: 'reduce' });
   await page.goto(base); await page.waitForFunction(() => window.revealReview?.ready);
+  await page.evaluate(() => window.revealReview.changeBatch(0));
   await page.addStyleTag({ content: '.masthead,.introduction,.review-controls,.review-footer,#status{display:none}main{padding:24px 3%}.artboard{height:235px}.studies{gap:22px}.study-description p{font-size:11px}.study-description button{display:none}.study-heading{margin-bottom:8px}.study-heading button{display:none}.study h2{font-size:24px}.study-description{padding-top:9px}.study-description p{max-width:none}' });
   await page.evaluate(() => window.revealReview.changeArtwork(1));
   await page.waitForFunction(() => window.revealReview.ready && window.revealReview.artwork === 1);

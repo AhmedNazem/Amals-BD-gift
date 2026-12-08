@@ -114,6 +114,6 @@ Dashboard navigation and collection improved. Search applies to loaded rows, wit
 
 Artwork editor now protects unsaved changes and supports upload/processing retries. Client-router Back and Forward confirmation is implemented and checked with npm run verify:editor-history.
 
-Artwork reveal preview now shares the visitor menu renderer. Rose, leaf and melody presets have a saved duration from 2 to 8 seconds, defaulting to 3.4 for older paintings. Apply the additive artwork reveal migration. Repeat UI checks with npm run verify:artwork-reveal and real local publication checks with npm run verify:reveal-persistence. The larger preset library is still a future task.
+Artwork reveal preview shares the visitor menu renderer. The library now has 24 versioned effects and keeps the original rose, leaf and melody as classic options. Duration remains 2 to 8 seconds, defaulting to 3.4 for older paintings. Apply both additive reveal migrations. Repeat full picker checks with npm run verify:reveal-library and real local publication checks with npm run verify:reveal-persistence.
 
-The reveal-motion-studies branch is a visual approval study only. It serves four standalone candidates on port 3050 using node scripts/serve-reveal-study.mjs. Review Ink Drop, Rose Unfurl, Tidal Wash and Portrait Halo before integrating any new effect into the CMS or visitor menu. The app checkpoint remains a695ae9.
+The owner approved the full 24-effect library after the four motion studies. The standalone review at port 3050 now browses all 24 in six groups of four using the production flow maps. Run node scripts/serve-reveal-study.mjs. Artist origin, contour, softness, spread and accent controls remain later studio work.

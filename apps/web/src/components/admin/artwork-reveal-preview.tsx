@@ -7,6 +7,8 @@ import type { Artwork } from '@amal/shared';
 import type { Draft } from './artwork-draft';
 import { useLanguage } from '@/lib/i18n';
 import { PaperPreview } from '../gallery/paper-preview';
+import { revealPreviewKey } from '../gallery/reveal-presentation';
+import { RevealPresetPicker } from './reveal-preset-picker';
 
 export function ArtworkRevealPreview({ art, draft, setDraft, saving }: {
   art: Artwork | null;
@@ -28,19 +30,12 @@ export function ArtworkRevealPreview({ art, draft, setDraft, saving }: {
         </button>
       </header>
       <div className="reveal-stage preview-stage">
-        {art ? <PaperPreview key={`${art.image.id}-${draft.motif}-${draft.revealDuration}-${replay}`}
+        {art ? <PaperPreview key={`${revealPreviewKey(art)}-${replay}`}
           art={art} alt={(lang === 'ar' && art.altAr) || art.alt || t('previewAlt')} />
           : <p className="reveal-empty">{t('empty')}</p>}
       </div>
       <fieldset className="reveal-controls" disabled={saving}>
-        <label>{t('shape')}
-          <select value={draft.motif}
-            onChange={event => setDraft(current => ({ ...current, motif: event.target.value as Draft['motif'] }))}>
-            <option value="rose">{t('rose')}</option>
-            <option value="leaf">{t('leaf')}</option>
-            <option value="music">{t('music')}</option>
-          </select>
-        </label>
+        <RevealPresetPicker {...{ art, draft, setDraft }} />
         <label className="reveal-duration">
           <span>{t('duration')}<output>{t('seconds', { count: draft.revealDuration, value: seconds })}</output></span>
           <input type="range" min={revealTiming.min} max={revealTiming.max} step={revealTiming.step}
