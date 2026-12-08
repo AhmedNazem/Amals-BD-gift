@@ -42,6 +42,7 @@
     "verify:review-intro": "node scripts/verify-review-intro.mjs",
     "verify:editor-language": "node scripts/verify-editor-language.mjs",
     "verify:reveal-failures": "node scripts/verify-reveal-failures.mjs",
+    "verify:unique-note-scenes": "node scripts/verify-unique-note-scenes.mjs",
     "verify:daily-note-visits": "node scripts/verify-daily-note-visits.mjs",
     "verify:note-folio": "node scripts/verify-note-folio.mjs",
     "verify:note-review-private": "node scripts/verify-note-review-private.mjs",

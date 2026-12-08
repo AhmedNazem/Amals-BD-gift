@@ -1,0 +1,97 @@
+.note-scene-art [class*="study-"] { transform-box:fill-box; transform-origin:center; }
+.study-sun { animation:study-sun 3s ease-out both; }
+.study-rays,.study-gift-spark,.study-telescope-star,.study-stars,.study-garland-stars { animation:study-spark 3.2s ease-out both; }
+.study-paper { animation:study-paper 2.8s var(--ease) both; }
+.study-steam { animation:study-steam 3.4s ease-out both; }
+.study-rose,.study-chair-blossom { animation:study-small-bloom 2.8s ease-out both; }
+.study-book { animation:study-book 3s var(--ease) both; }
+.study-conversation,.study-conversation-glow { animation:study-conversation 3s ease-out both; }
+.study-umbrella { animation:study-umbrella 3s ease-in-out both; }
+.study-rain { animation:study-rain 3s ease-out both; }
+.study-ripples { animation:study-ripple 3.2s ease-out both; }
+.study-lily { animation:study-lily 2.8s var(--ease) both; }
+.study-locket { animation:study-locket 3s ease-in-out both; }
+.study-kite { animation:study-kite 3.5s ease-out both; }
+.study-writing { stroke-dasharray:400; animation:study-write 3s ease-out both; }
+.study-pen { animation:study-pen 3s ease-in-out both; }
+.study-leaf { animation:study-leaf 3.4s ease-in-out both; }
+.study-bloom { animation:study-bloom 3s var(--ease) both; }
+.study-pollen { animation:study-pollen 3s ease-out both; }
+.study-curtain { transform-origin:50% 0!important; animation:study-curtain 3.2s ease-in-out both; }
+.study-ribbon { animation:study-ribbon 3s var(--ease) both; }
+.study-bird { animation:study-bird 2.8s ease-out both; }
+.study-song { animation:study-song 3.5s ease-out both; }
+.study-flame { transform-origin:50% 100%!important; animation:study-flame 3s ease-in-out both; }
+.study-door-light { animation:study-door-light 3s ease-out both; }
+.study-door { transform-origin:0 50%!important; animation:study-door 3s var(--ease) both; }
+.study-telescope { animation:study-telescope 3s ease-out both; }
+.study-flight-path { stroke-dasharray:4 6; animation:study-flight-path 3s linear both; }
+.study-plane { animation:study-plane 3.2s var(--ease) both; }
+.study-map { animation:study-map 3s var(--ease) both; }
+.study-bottle { animation:study-bottle 3.2s ease-in-out both; }
+.study-arch-blossoms { animation:study-arch-blossoms 3.4s ease-out both; }
+.study-falling-petal { animation:study-falling-petal 3.4s ease-out both; }
+.study-music-lid { transform-origin:50% 100%!important; animation:study-music-lid 3s var(--ease) both; }
+.study-music-turn { animation:study-music-turn 3s ease-out both; }
+.study-music-sparks { animation:study-music-sparks 3s ease-out both; }
+.study-bridge-thread { animation:study-bridge-thread 3.2s ease-out both; }
+.study-hammock { transform-origin:50% 0!important; animation:study-hammock 3.5s ease-in-out both; }
+.study-moon { animation:study-moon 3s ease-out both; }
+.study-bouquet { animation:study-bouquet 3.2s ease-out both; }
+.study-spectrum { animation:study-spectrum 3.2s ease-out both; }
+.study-glass-glint { animation:study-glass-glint 3.2s ease-out both; }
+.study-chimes { transform-origin:50% 0!important; animation:study-chimes 3s ease-in-out both; }
+.study-chime-leaf { transform-origin:50% 0!important; animation:study-chime-leaf 3s ease-in-out both; }
+.study-breeze { animation:study-breeze 3s ease-out both; }
+.study-heart { animation:study-heart 3.2s ease-out both; }
+.study-heart-stitch { stroke-dasharray:3 4; animation:study-heart-stitch 3s ease-out both; }
+.study-lamp-light,.study-lamp-glow { animation:study-lamp 3s ease-out both; }
+.study-garland { animation:study-garland 3.5s ease-in-out both; }
+@keyframes study-sun { from { opacity:.4; transform:translateY(22px); } }
+@keyframes study-spark { 0% { opacity:0; transform:scale(.6); } 50% { opacity:.8; } }
+@keyframes study-paper { from { transform:translateY(46px) rotate(-3deg); } }
+@keyframes study-steam { from { opacity:0; transform:translateY(15px) scaleX(.8); } to { opacity:.7; } }
+@keyframes study-small-bloom { from { transform:scale(.82); } }
+@keyframes study-book { from { opacity:.6; transform:scaleX(.75) translateY(8px); } }
+@keyframes study-conversation { from { opacity:.1; transform:translateY(12px); } }
+@keyframes study-umbrella { 0% { transform:rotate(-3deg); } 55% { transform:rotate(1deg); } }
+@keyframes study-rain { from { opacity:0; transform:translate(6px,-22px); } }
+@keyframes study-ripple { from { opacity:0; transform:scale(.7); } to { opacity:.65; } }
+@keyframes study-lily { from { transform:translateY(7px) scale(.9); } }
+@keyframes study-locket { from { transform:rotate(-5deg) scaleX(.85); } }
+@keyframes study-kite { from { transform:translate(-23px,15px) rotate(-8deg); } }
+@keyframes study-write { from { stroke-dashoffset:400; } to { stroke-dashoffset:0; } }
+@keyframes study-pen { 0% { transform:translate(-9px,-9px) rotate(-5deg); } 65% { transform:translate(4px,2px); } }
+@keyframes study-leaf { 0%,70% { transform:rotate(-3deg); } 35% { transform:rotate(2deg); } }
+@keyframes study-bloom { from { transform:scale(.62) rotate(-8deg); } }
+@keyframes study-pollen { from { opacity:.2; transform:scale(.5); } }
+@keyframes study-curtain { 0%,75% { transform:skewX(-2deg); } 35% { transform:skewX(2deg); } }
+@keyframes study-ribbon { from { transform:scaleX(.7) translateY(6px); } }
+@keyframes study-bird { from { transform:translateY(-14px) rotate(-4deg); } }
+@keyframes study-song { from { opacity:0; transform:translate(-8px,18px); } }
+@keyframes study-flame { 30%,70% { transform:scaleX(.8) rotate(6deg); } 50% { transform:rotate(-5deg); } }
+@keyframes study-door-light { from { opacity:.3; } }
+@keyframes study-door { from { transform:scaleX(1.23); } }
+@keyframes study-telescope { from { transform:rotate(-7deg); } }
+@keyframes study-flight-path { from { opacity:0; stroke-dashoffset:60; } to { opacity:.7; stroke-dashoffset:0; } }
+@keyframes study-plane { from { opacity:.2; transform:translate(-32px,23px) rotate(-8deg); } }
+@keyframes study-map { from { transform:scaleX(.7); } }
+@keyframes study-bottle { 0% { transform:translateY(7px) rotate(-3deg); } 50% { transform:translateY(-3px) rotate(2deg); } }
+@keyframes study-arch-blossoms { from { opacity:.3; transform:scale(.94); } }
+@keyframes study-falling-petal { from { opacity:0; transform:translate(-12px,-48px) rotate(-30deg); } }
+@keyframes study-music-lid { from { transform:scaleY(.7); } }
+@keyframes study-music-turn { from { transform:rotate(-15deg); } }
+@keyframes study-music-sparks { from { opacity:0; transform:translateY(30px); } }
+@keyframes study-bridge-thread { from { opacity:0; transform:translate(-35px,16px) rotate(-10deg); } }
+@keyframes study-hammock { 0%,75% { transform:rotate(-2deg); } 40% { transform:rotate(2deg); } }
+@keyframes study-moon { from { opacity:.3; transform:translateY(15px); } }
+@keyframes study-bouquet { from { transform:translateY(12px) rotate(-5deg); } }
+@keyframes study-spectrum { from { opacity:0; transform:scaleX(.2); } }
+@keyframes study-glass-glint { from { opacity:0; transform:translateX(-8px); } }
+@keyframes study-chimes { 0% { transform:rotate(-3deg); } 45% { transform:rotate(3deg); } 75% { transform:rotate(-1deg); } }
+@keyframes study-chime-leaf { 0% { transform:rotate(-8deg); } 50% { transform:rotate(9deg); } }
+@keyframes study-breeze { from { opacity:0; transform:translateX(-15px); } }
+@keyframes study-heart { from { transform:scale(.94); } 45% { transform:scale(1.02); } }
+@keyframes study-heart-stitch { from { stroke-dashoffset:35; } to { stroke-dashoffset:0; } }
+@keyframes study-lamp { from { opacity:.05; } }
+@keyframes study-garland { 0% { transform:rotate(-2deg); } 45% { transform:rotate(1.5deg); } }

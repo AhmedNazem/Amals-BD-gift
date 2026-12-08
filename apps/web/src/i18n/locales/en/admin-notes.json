@@ -45,6 +45,96 @@
     "constellation": {
       "title": "Your own direction",
       "caption": "You do not need every answer to begin."
+    },
+    "sunlit-letter": {
+      "title": "Sunlit letter"
+    },
+    "rose-tea": {
+      "title": "Rose tea"
+    },
+    "conversation-book": {
+      "title": "A book of conversations"
+    },
+    "umbrella-bench": {
+      "title": "A sheltered bench"
+    },
+    "lily-pond": {
+      "title": "A quiet lily pond"
+    },
+    "keepsake-locket": {
+      "title": "Keepsake locket"
+    },
+    "drifting-kite": {
+      "title": "A drifting kite"
+    },
+    "fountain-letter": {
+      "title": "Ink on a letter"
+    },
+    "opening-flower": {
+      "title": "A flower opening"
+    },
+    "curtain-window": {
+      "title": "Curtains in the breeze"
+    },
+    "ribbon-parcel": {
+      "title": "A ribboned parcel"
+    },
+    "songbird": {
+      "title": "A songbird"
+    },
+    "candle-paper": {
+      "title": "Candle and paper"
+    },
+    "warm-doorway": {
+      "title": "A warmly lit doorway"
+    },
+    "telescope": {
+      "title": "A telescope and star"
+    },
+    "paper-plane": {
+      "title": "A paper plane"
+    },
+    "travel-case": {
+      "title": "A little travel case"
+    },
+    "bottle-message": {
+      "title": "A message in a bottle"
+    },
+    "blossom-arch": {
+      "title": "An arch in blossom"
+    },
+    "music-box": {
+      "title": "A music box"
+    },
+    "garden-bridge": {
+      "title": "A garden bridge"
+    },
+    "hammock": {
+      "title": "A resting hammock"
+    },
+    "moon-balcony": {
+      "title": "A moonlit balcony"
+    },
+    "ribbon-bouquet": {
+      "title": "A ribboned bouquet"
+    },
+    "glass-prism": {
+      "title": "Light through a prism"
+    },
+    "wind-chimes": {
+      "title": "Wind chimes"
+    },
+    "facing-chairs": {
+      "title": "Two facing chairs"
+    },
+    "velvet-heart": {
+      "title": "A velvet heart"
+    },
+    "reading-lamp": {
+      "title": "A reading lamp"
+    },
+    "letter-garland": {
+      "title": "A garland of letters"
     }
   },
   "readingTitle": "Today’s letter",

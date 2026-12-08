@@ -19,4 +19,6 @@ Reveal point validation and map geometry use `@amal/shared/reveal-focus`. Coordi
 
 Private note illustration IDs use `@amal/shared/note-scenes`. Keep personal note copy out of client modules and Git. The full draft collection study is local and artist authenticated; never expose it as the deployed daily-note history or load revised copy into delivered positions during testing. See SETUP.md for the private review file.
 
+When adding note illustration IDs, update the shared registry, exhaustive renderer map, bilingual labels and database constraint together. Keep prior IDs renderable. Artwork is assigned explicitly with the private text; do not derive it from a note's position.
+
 The private reader uses measured pages instead of scrolling or clipped text. Keep paragraph/signature content and Arabic graphemes intact. The server owns daily boundaries; clients refresh existing sessions on return and defer new envelopes while a painting edit is active. Repeat `verify:note-folio` and `verify:daily-note-visits` when changing this flow.

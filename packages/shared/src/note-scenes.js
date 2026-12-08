@@ -1,2 +1,36 @@
-export const noteScenes=Object.freeze(['dawn','lantern','steps','shelter','tide','constellation']);
+export const legacyNoteScenes=Object.freeze(["dawn", "lantern", "steps", "shelter", "tide", "constellation"]);
+export const uniqueNoteScenes=Object.freeze([
+  "sunlit-letter",
+  "rose-tea",
+  "conversation-book",
+  "umbrella-bench",
+  "lily-pond",
+  "keepsake-locket",
+  "drifting-kite",
+  "fountain-letter",
+  "opening-flower",
+  "curtain-window",
+  "ribbon-parcel",
+  "songbird",
+  "candle-paper",
+  "warm-doorway",
+  "telescope",
+  "paper-plane",
+  "travel-case",
+  "bottle-message",
+  "blossom-arch",
+  "music-box",
+  "garden-bridge",
+  "hammock",
+  "moon-balcony",
+  "ribbon-bouquet",
+  "glass-prism",
+  "wind-chimes",
+  "facing-chairs",
+  "velvet-heart",
+  "reading-lamp",
+  "letter-garland",
+]);
+export const noteScenes=Object.freeze([...legacyNoteScenes,...uniqueNoteScenes]);
 export const isNoteScene=value=>typeof value==='string'&&noteScenes.includes(value);
+export const isUniqueNoteScene=value=>typeof value==='string'&&uniqueNoteScenes.includes(value);

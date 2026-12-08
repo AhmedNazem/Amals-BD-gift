@@ -134,7 +134,7 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 
 ## Illustrated daily notes
 
-- [x] Add six reusable vector scenes matched by explicit private note metadata, with finite layered motion and hover/touch/keyboard replay.
+- [x] Add thirty distinct message-specific vector scenes matched by explicit private note metadata, with finite layered motion and hover/touch/keyboard replay. Retain the six earlier scene IDs for existing records.
 - [x] Add an adaptive reading folio, internal language switch, reduced motion, long-copy wrapping and focus restoration.
 - [x] Prepare 30 private English/Iraqi-Arabic drafts and a local authenticated collection study without changing delivered notes.
 - [ ] Owner reviews the wording and chooses whether to load the revised collection. Keep its private source backed up outside Git.

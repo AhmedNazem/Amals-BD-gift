@@ -45,6 +45,96 @@
     "constellation": {
       "title": "الطريق اللي يشبهچ",
       "caption": "مو لازم تعرفين كل الأجوبة حتى تبدين."
+    },
+    "sunlit-letter": {
+      "title": "رسالة وضو شمس"
+    },
+    "rose-tea": {
+      "title": "وردة وفنجان چاي"
+    },
+    "conversation-book": {
+      "title": "كتاب للأحاديث"
+    },
+    "umbrella-bench": {
+      "title": "مقعد يحميه ظل"
+    },
+    "lily-pond": {
+      "title": "بركة زنبق هادئة"
+    },
+    "keepsake-locket": {
+      "title": "قلادة للذكريات"
+    },
+    "drifting-kite": {
+      "title": "طائرة ورقية بالهوا"
+    },
+    "fountain-letter": {
+      "title": "حبر على رسالة"
+    },
+    "opening-flower": {
+      "title": "وردة تتفتّح"
+    },
+    "curtain-window": {
+      "title": "ستارة يحرّكها الهوا"
+    },
+    "ribbon-parcel": {
+      "title": "هديّة بشريط"
+    },
+    "songbird": {
+      "title": "عصفور يغنّي"
+    },
+    "candle-paper": {
+      "title": "شمعة وورقة"
+    },
+    "warm-doorway": {
+      "title": "باب بضو دافي"
+    },
+    "telescope": {
+      "title": "منظار ونجمة"
+    },
+    "paper-plane": {
+      "title": "طيّارة من ورق"
+    },
+    "travel-case": {
+      "title": "حقيبة سفرة صغيرة"
+    },
+    "bottle-message": {
+      "title": "رسالة بقنّينة"
+    },
+    "blossom-arch": {
+      "title": "قوس مزهر"
+    },
+    "music-box": {
+      "title": "صندوق موسيقى"
+    },
+    "garden-bridge": {
+      "title": "جسر بالحديقة"
+    },
+    "hammock": {
+      "title": "أرجوحة للراحة"
+    },
+    "moon-balcony": {
+      "title": "شرفة بضو القمر"
+    },
+    "ribbon-bouquet": {
+      "title": "باقة بشريط"
+    },
+    "glass-prism": {
+      "title": "ضو يمرّ من منشور"
+    },
+    "wind-chimes": {
+      "title": "أجراس الهوا"
+    },
+    "facing-chairs": {
+      "title": "كرسيّين يتحاچون"
+    },
+    "velvet-heart": {
+      "title": "قلب من مخمل"
+    },
+    "reading-lamp": {
+      "title": "مصباح للقراءة"
+    },
+    "letter-garland": {
+      "title": "عقد من الرسائل"
     }
   },
   "readingTitle": "رسالة اليوم",

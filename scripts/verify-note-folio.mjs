@@ -2,7 +2,7 @@ import {chromium,expect} from '@playwright/test';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
 import {revealFixture} from './verification/reveal-fixture.mjs';
-import {noteScenes} from '@amal/shared/note-scenes';
+import {legacyNoteScenes as noteScenes} from '@amal/shared/note-scenes';
 const base=process.env.GALLERY_VERIFY_URL||'http://127.0.0.1:3000';
 const gallery=await(await fetch(base+'/api/v1/gallery')).json();
 const notes=Array.from({length:30},(_,i)=>({position:i+1,total:30,day:'2026-12-08',openedAt:null,

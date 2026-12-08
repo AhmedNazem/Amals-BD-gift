@@ -172,7 +172,9 @@ For review, sign in at http://127.0.0.1:3000/en/admin?tab=letter and select **Pr
 
 After approving the wording, the owner may choose to load this file using NOTES_FILE and the existing notes:load command. Do not load it during development without approval: changing the file updates existing positions, including already delivered notes. There is no automatic promotion from preview. Normal daily delivery remains artist-only and sends only received notes to the browser.
 
-The six SVG scenes are reusable vector layers, not thirty image downloads. Their motion settles, respects reduced motion, and can be replayed on demand. Personal copy stays in the private API response. Run verify:note-folio for controlled browser checks and verify:note-review-private for the real local authorization and study-file check.
+The private study now uses thirty distinct SVG compositions, one assigned explicitly to each message. They use vector layers with no image downloads. Their motion settles, respects reduced motion, and can be replayed on demand. Personal copy stays in the private API response. Run verify:note-folio for controlled browser checks and verify:note-review-private for the real local authorization and study-file check.
+
+Migration 202612080006_unique_note_scenes extends the scene constraint to the thirty new IDs and retains the six earlier IDs. Apply it with npm run db:migrate before deploying the updated API. The private draft's previous illustration assignments are backed up in .data/daily-notes-before-unique-scenes.json; its text and signatures were not changed, and no live notes were loaded. The same meaning-matched artwork serves both translations. Review all thirty generic subjects in references/note-illustrations/contact-sheet.png. Run npm run verify:unique-note-scenes to check every composition and regenerate that sheet locally.
 
 ### Daily reading and dashboard visits
 
