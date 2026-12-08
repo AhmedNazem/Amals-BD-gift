@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { request } from './api';
 
 export type DailyNote = {
+  illustration?:string|null;
   position: number;
   total?: number;
   day: string;

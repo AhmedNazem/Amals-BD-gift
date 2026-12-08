@@ -210,3 +210,11 @@ Regression checks passed the complete 24-effect picker matrix, classic reset, re
 ## Reveal tray checkpoint
 
 verify:reveal-picker passed English/Arabic at 1366, 768, 390 and 320 pixels in Chrome. The new native radio tray has warm selection/focus states, a small family at a time and no OS dropdown over the image. Checks cover physical keyboard changes, desktop side placement and horizontal overflow. The complete focal-point suite also passed after the workbench moved to the full editor width. Web production build and lint passed. Screenshots are in .preview-logs/reveal-picker.
+
+## Illustrated private notes checkpoint
+
+verify:note-folio passed in Chrome for English/Arabic at 1440, 768, 390 and 320 pixels. Checks cover seal activation, reading-heading focus, touch/click replay, all six scenes, language choice retained across note navigation, long-message wrapping/scrolling, no horizontal overflow, keyboard focus trapping, Escape, reopening and focus restored to the study opener. The 320px cases use reduced motion. The fixture confirms browsing makes no note mutation requests. Screenshots are in .preview-logs/note-folio; these checks emulate devices, not physical phones.
+
+verify:note-review-private passed with real local email-code sign-in and the ignored 30-note file. It checked anonymous rejection, authenticated bilingual content, six valid scene IDs, private no-store responses and unchanged received-note history, then signed out. A separate API process check with remote SITE_URL confirmed reviewNotes returns 404 before reading the file. PostgreSQL inspection confirmed the additive scene column and constraint. The existing note source and live notes were not replaced or loaded.
+
+The code review found a long-tail wrapping issue and focus restoration across keyed preview envelopes; both were corrected and included in browser assertions. The complete 24-effect picker matrix, focal point suite, upload recovery and focused/unfocused missing-map/stale-animation recovery passed. Lint, the 150-line limit, type checks, 170 unit tests and API/web production builds passed.

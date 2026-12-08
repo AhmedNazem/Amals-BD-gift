@@ -17,8 +17,8 @@ Keep the sealed envelope and private daily delivery. Add a quiet layered SVG ill
 
 Prepare 30 new English/Iraqi-Arabic pairs in an ignored private draft file, with the matching scene field. Use kind, respectful language and small everyday encouragement; no pressure, promises or invented personal facts. Do not overwrite the existing private file or delivered notes. Let the owner review drafts locally before choosing to load them. Generic visual labels can be committed as localized UI copy, but personal letters must stay out of public bundles and Git.
 
-- [ ] Extend the optional illustration contract, private file parser, additive database migration and artist-only response; verify legacy compatibility and validation.
-- [ ] Add six layered illustration scenes, keyboard/touch replay and adaptive paper composition with Arabic UI strings.
-- [ ] Prepare and validate 30 private bilingual drafts with theme assignments and a private review path inside the signed-in dashboard.
-- [ ] Verify modal accessibility, long copy, mobile/RTL/reduced motion, illustration switching and private-route denial. Run lint, type checks, tests and builds.
-- [ ] Update setup and handoff, commit/push, merge main and leave the local preview running.
+- [x] Extend the optional illustration contract, private file parser, additive database migration and artist-only response; verify legacy compatibility and validation.
+- [x] Add six layered illustration scenes, keyboard/touch replay and adaptive paper composition with Arabic UI strings.
+- [x] Prepare and validate 30 private bilingual drafts with theme assignments and a private review path inside the signed-in dashboard.
+- [x] Verify modal accessibility, long copy, mobile/RTL/reduced motion, illustration switching and private-route denial. Run lint, type checks, tests and builds.
+- [x] Update setup and handoff, commit/push, merge main and leave the local preview running.

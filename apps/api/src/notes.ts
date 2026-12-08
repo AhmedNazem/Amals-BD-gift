@@ -5,7 +5,7 @@ import { nextPosition, noteDay } from './note-sequence.js';
 export const noteTimeZone = process.env.NOTES_TIME_ZONE || 'Asia/Baghdad';
 noteDay(new Date(), noteTimeZone); // An unknown time zone stops the API at start, not on her first visit.
 
-type Delivered = { position: number; day: string; openedAt: Date | null; note: { text: string; textAr: string; signature: string; signatureAr: string } };
+type Delivered = { position: number; day: string; openedAt: Date | null; note: { text: string; textAr: string; signature: string; signatureAr: string;illustration?:string|null } };
 const view = (d: Delivered) => ({
   position: d.position,
   day: d.day,
@@ -13,6 +13,7 @@ const view = (d: Delivered) => ({
   textAr: d.note.textAr,
   signature: d.note.signature,
   signatureAr: d.note.signatureAr,
+  illustration:d.note.illustration??null,
   openedAt: d.openedAt,
 });
 const today = (now: Date) => db.noteDelivery.findUnique({ where: { day: noteDay(now, noteTimeZone) }, include: { note: true } });

@@ -42,6 +42,8 @@
     "verify:review-intro": "node scripts/verify-review-intro.mjs",
     "verify:editor-language": "node scripts/verify-editor-language.mjs",
     "verify:reveal-failures": "node scripts/verify-reveal-failures.mjs",
+    "verify:note-folio": "node scripts/verify-note-folio.mjs",
+    "verify:note-review-private": "node scripts/verify-note-review-private.mjs",
     "verify:reveal-picker": "node scripts/verify-reveal-picker.mjs",
     "verify:reveal-focus": "node scripts/verify-reveal-focus.mjs",
     "build:reveal-library": "node scripts/build-reveal-library.mjs",

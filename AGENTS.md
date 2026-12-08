@@ -16,3 +16,5 @@ Runtime settings shared by the Node API and web can use the JavaScript entry at 
 The reveal registry and timing helpers use `@amal/shared/reveal-presets` and `@amal/shared/reveal-curves`. Published snapshots store a preset ID and version. Treat assets under `public/reveals/presets/v1` as immutable after release. A later visual revision needs a new asset version while retaining support for existing published versions.
 
 Reveal point validation and map geometry use `@amal/shared/reveal-focus`. Coordinates are normalized from the image's left and top, including in Arabic. An omitted `revealFocus` preserves the saved point; explicit null restores the preset default. Repeat `npm run verify:reveal-focus` and `npm run verify:reveal-persistence` when changing this contract.
+
+Private note illustration IDs use `@amal/shared/note-scenes`. Keep personal note copy out of client modules and Git. The full draft collection study is local and artist authenticated; never expose it as the deployed daily-note history or load revised copy into delivered positions during testing. See SETUP.md for the private review file.

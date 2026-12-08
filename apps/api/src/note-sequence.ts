@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import {noteScenes} from '@amal/shared/note-scenes';
 
 export const noteLimit = 30;
 
@@ -19,6 +20,7 @@ export function nextPosition(notes: Slot[], delivered: number[]): number | null 
 }
 
 const fileNote = z.object({
+  illustration:z.enum(noteScenes).optional(),
   text: z.string().max(6000).default(''),
   textAr: z.string().max(6000).default(''),
   signature: z.string().max(200).default(''),
@@ -31,6 +33,7 @@ export function parseNoteFile(data: unknown) {
   return notes.map((note, index) => {
     const clean = {
       position: index + 1,
+      ...(note.illustration?{illustration:note.illustration}:{}),
       text: note.text.trim(),
       textAr: note.textAr.trim(),
       signature: note.signature.trim(),

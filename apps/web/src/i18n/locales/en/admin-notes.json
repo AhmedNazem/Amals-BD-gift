@@ -1,0 +1,51 @@
+{
+  "arrived": "A letter arrived for you.",
+  "birthdayArrived": "A birthday letter arrived for you.",
+  "open": "Open the letter",
+  "hint": "Tap the seal to open it",
+  "later": "Later",
+  "close": "Close letter",
+  "otherLanguage": "العربية",
+  "greeting": "Dear Amal,",
+  "number": "Note {{position}} of {{total}}",
+  "earlier": "Earlier",
+  "earlierLabel": "Earlier note",
+  "next": "Next",
+  "nextLabel": "Next note",
+  "keep": "Keep it",
+  "invitation": "And an invitation",
+  "invitationPlaceholder": "Your personal invitation goes here.",
+  "animateScene": "Animate {{scene}}",
+  "touchScene": "Touch to bring this moment to life",
+  "review": "Preview the illustrated notes",
+  "reviewHint": "A private study of 30 messages. Previewing does not deliver or replace any note.",
+  "reviewError": "The private study could not load. Please try again.",
+  "loading": "Opening the private study…",
+  "reviewPosition": "Study {{position}} of {{total}}",
+  "scenes": {
+    "dawn": {
+      "title": "A little beginning",
+      "caption": "The day can open gently."
+    },
+    "lantern": {
+      "title": "Enough light for now",
+      "caption": "One small light can show the next step."
+    },
+    "steps": {
+      "title": "At your own pace",
+      "caption": "Small steps still take you somewhere."
+    },
+    "shelter": {
+      "title": "Room to breathe",
+      "caption": "Rest belongs to the journey, too."
+    },
+    "tide": {
+      "title": "Let the day settle",
+      "caption": "Even the sea returns to quiet."
+    },
+    "constellation": {
+      "title": "Your own direction",
+      "caption": "You do not need every answer to begin."
+    }
+  }
+}

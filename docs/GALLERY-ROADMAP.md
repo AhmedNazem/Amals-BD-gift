@@ -128,5 +128,13 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] Persist the preset and version with private drafts and published snapshots. Cache versioned flow assets and load only the selected effect.
 - [x] Verify all effects, original image proportions, saving, publication, classic reset, reduced motion, failed assets and rapid selection.
 - [x] Add a visible Arabic/English switch to the standalone review and retain the CMS switch during editing, with draft protection.
+- [x] Replace the covering native dropdown with small families of themed radio swatches. Keep preview and controls alongside on desktop and stacked on phones.
 - [x] Let the artist choose the reveal's focal point by tapping the painting, with arrow-key and percentage alternatives, reset, draft saving and private preview before publication. Fourteen origin-based effects and two classics support positioning; fixed paths retain their composition.
 - [ ] Add hand-placed contour paths, then spread, direction, edge softness and accent controls. Add exhibition defaults with per-artwork overrides.
+
+## Illustrated daily notes
+
+- [x] Add six reusable vector scenes matched by explicit private note metadata, with finite layered motion and hover/touch/keyboard replay.
+- [x] Add an adaptive reading folio, internal language switch, reduced motion, long-copy wrapping and focus restoration.
+- [x] Prepare 30 private English/Iraqi-Arabic drafts and a local authenticated collection study without changing delivered notes.
+- [ ] Owner reviews the wording and chooses whether to load the revised collection. Keep its private source backed up outside Git.

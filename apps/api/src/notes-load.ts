@@ -9,7 +9,10 @@ const delivered = await db.noteDelivery.findMany({ select: { position: true } })
 const dropped = delivered.filter((d) => d.position > notes.length).map((d) => d.position);
 if (dropped.length) throw new Error(`Notes ${dropped.join(', ')} were already delivered; keep them in the file.`);
 await db.$transaction([
-  ...notes.map((note) => db.dailyNote.upsert({ where: { position: note.position }, create: note, update: note })),
+  ...notes.map(note=>{
+    const data={...note,illustration:note.illustration??null};
+    return db.dailyNote.upsert({where:{position:note.position},create:data,update:data});
+  }),
   db.dailyNote.deleteMany({ where: { position: { gt: notes.length } } }),
 ]);
 console.log(`Loaded ${notes.length} notes from ${path.basename(file)}. Already delivered: ${delivered.length}.`);

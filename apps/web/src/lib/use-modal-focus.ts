@@ -13,7 +13,7 @@ export function useModalFocus(active: boolean, selector: string, onClose: () => 
           'button:not([disabled]),a[href],input,textarea,select,[tabindex="0"]',
         ) || [],
       ).filter((el) => el.getClientRects().length);
-    const timer = setTimeout(() => controls()[0]?.focus({ preventScroll: true }), 30);
+    const timer = setTimeout(() => (modal?.querySelector<HTMLElement>('[data-modal-autofocus]')??controls()[0])?.focus({ preventScroll: true }), 30);
     const key = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
         event.preventDefault();

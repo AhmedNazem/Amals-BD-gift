@@ -1,4 +1,5 @@
 model DailyNote {
+  illustration String?
   position Int @id
   text String @default("")
   textAr String @default("")

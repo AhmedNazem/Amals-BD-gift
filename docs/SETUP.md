@@ -162,6 +162,18 @@ npm run notes:load
 
 The command prints counts only. It refuses a file that would remove a note she has already received. There is deliberately no screen for writing notes in her dashboard, so she cannot read them ahead of time.
 
+### Illustrated note study
+
+Migration 202612080005_note_illustration adds an optional scene to DailyNote. Run npm run db:generate and npm run db:migrate before starting the API. Private note files may include illustration with one of dawn, lantern, steps, shelter, tide or constellation. Missing metadata keeps the original text-only presentation. Loading a file without a scene clears an older scene assignment.
+
+Thirty revised English and Iraqi-Arabic messages are prepared locally in the ignored .data/daily-notes-illustrated.draft.json. They do not replace .data/daily-notes.json or any database records. Keep a private backup when moving machines; this file is deliberately absent from Git and Vercel.
+
+For review, sign in at http://127.0.0.1:3000/en/admin?tab=letter and select **Preview the illustrated notes**. Break the seal, switch language inside the envelope, and use Earlier/Next to inspect the collection. Tap, hover or press Enter on an illustration to replay its layers. Long messages scroll inside the paper. This study never marks a note delivered/opened. It is restricted to the local configured SITE_URL and the authenticated artist, with no-store responses; the review entry is absent on remote hosts. NOTES_REVIEW_FILE can select a different private file on the local API.
+
+After approving the wording, the owner may choose to load this file using NOTES_FILE and the existing notes:load command. Do not load it during development without approval: changing the file updates existing positions, including already delivered notes. There is no automatic promotion from preview. Normal daily delivery remains artist-only and sends only received notes to the browser.
+
+The six SVG scenes are reusable vector layers, not thirty image downloads. Their motion settles, respects reduced motion, and can be replayed on demand. Personal copy stays in the private API response. Run verify:note-folio for controlled browser checks and verify:note-review-private for the real local authorization and study-file check.
+
 ## Personalization still to supply
 
 Amal's actual paintings, final titles/descriptions, real prices and currency, chosen contact details, final dedication and signature, and her verified owner email. Replace the sample works through the CMS. Their generated-study labels and prices are intentionally explicit. The interface, room, English typography and character choices are already implemented.

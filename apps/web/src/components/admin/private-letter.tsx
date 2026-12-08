@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Check, LockKeyhole, Pencil } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
+import {NoteCollectionPreview} from './note-collection-preview';
 
 export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
   const { t, lang } = useLanguage();
@@ -35,6 +36,7 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
   };
   return (
     <section className="letter-admin">
+      <NoteCollectionPreview/>
       <div className="letter-private-label">
         <LockKeyhole size={12} />
         {t('JUST FOR THE VERIFIED ARTIST', 'للفنانة المُتحقّق منها فقط')}
