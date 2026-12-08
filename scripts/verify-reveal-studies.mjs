@@ -19,10 +19,11 @@ async function coverage(page, value) {
         }));
         node.setAttribute('href', await window.coverageImages[url]);
       }));
-      const image = new Image(); image.src = 'data:image/svg+xml;base64,' + btoa(new XMLSerializer().serializeToString(svg)); await image.decode();
+      const source = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svg)], { type:'image/svg+xml;charset=utf-8' }));
+      const image = new Image(); image.src = source; await image.decode();
       const canvas = document.createElement('canvas'); canvas.width = canvas.height = 180;
       const context = canvas.getContext('2d'); context.drawImage(image, 0, 0);
-      const pixels = context.getImageData(0, 0, 180, 180).data; let visible = 0;
+      URL.revokeObjectURL(source); const pixels = context.getImageData(0, 0, 180, 180).data; let visible = 0;
       for (let index = 3; index < pixels.length; index += 4) if (pixels[index] > 127) visible++;
       return visible / (180 * 180);
     }));

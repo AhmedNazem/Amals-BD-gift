@@ -10,9 +10,13 @@ const types = { '.html':'text/html', '.css':'text/css', '.mjs':'text/javascript'
 const font = resolve(root, 'node_modules/@fontsource/bodoni-moda/files/bodoni-moda-latin-400-normal.woff2');
 const aliases = new Map([
   ['/fonts/display.woff2', font],
+  ['/fonts/arabic-body.woff2', resolve(root, 'node_modules/@fontsource/noto-sans-arabic/files/noto-sans-arabic-arabic-400-normal.woff2')],
+  ['/fonts/arabic-display.woff2', resolve(root, 'node_modules/@fontsource/aref-ruqaa/files/aref-ruqaa-arabic-400-normal.woff2')],
   ['/shared/reveal-presets.js', resolve(root, 'packages/shared/src/reveal-presets.js')],
   ['/shared/reveal-curves.js', resolve(root, 'packages/shared/src/reveal-curves.js')],
   ['/copy/reveal-presets.json', resolve(root, 'apps/web/src/i18n/locales/en/reveal-presets.json')],
+  ['/copy/en/reveal-presets.json', resolve(root, 'apps/web/src/i18n/locales/en/reveal-presets.json')],
+  ['/copy/ar/reveal-presets.json', resolve(root, 'apps/web/src/i18n/locales/ar/reveal-presets.json')],
 ]);
 const server = createServer(async (request, response) => {
   try {

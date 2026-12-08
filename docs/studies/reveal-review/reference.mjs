@@ -1,6 +1,7 @@
 // Mirrors PaperPreview's current masks, threshold curve and permanent deckled edge.
+import { t } from './locale.mjs';
 export function createReference(container, art, id) {
-  container.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Current published reveal">
+  container.innerHTML = `<svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="${t('currentLabel')}">
     <defs><mask id="deckle-${id}"><image href="/reveals/deckle.png" width="100" height="100"/></mask>
     <filter id="wash-${id}" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
     <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>

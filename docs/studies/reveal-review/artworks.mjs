@@ -4,10 +4,11 @@ export const artworks = [
   { title: 'A little nocturne', slug: 'a-little-nocturne', ratio: 1.5, map: 'nocturne', focus: [.58, .5] },
 ];
 import { revealPresets } from '/shared/reveal-presets.js';
+import { lang, t } from './locale.mjs';
 const first = ['ink-drop', 'rose-unfurl', 'tidal-wash', 'portrait-halo'];
 export async function loadStudies() {
-  const response = await fetch('/copy/reveal-presets.json');
-  if (!response.ok) throw new Error('Study names unavailable.');
+  const response = await fetch(`/copy/${lang}/reveal-presets.json`);
+  if (!response.ok) throw new Error(t('namesFailed'));
   const { presets } = await response.json();
   return [...first.map(id => revealPresets.find(study => study.id === id)), ...revealPresets.filter(study => !first.includes(study.id))]
     .map((study, index) => ({ ...study, letter: String.fromCharCode(65 + index), title: presets[study.id].name, description: presets[study.id].description }));

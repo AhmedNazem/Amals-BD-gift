@@ -1,0 +1,16 @@
+{
+  "pageTitle": "Amal · Reveal studies", "homeLabel": "Reveal studies home", "brand": "AMAL ATELIER", "edition": "/ MOTION STUDIES · 24", "reviewTag": "For your review", "language": "العربية",
+  "eyebrow": "THE NEXT CHAPTER", "heading": "Let the painting", "headingEm": "find its way into view.",
+  "intro": "Twenty-four motion studies, four at a time. Watch the first touch, the spreading edge, and the quiet moment when the artwork settles. Choose the movements you would like to take further.",
+  "controlsLabel": "Review controls", "composition": "Try another composition", "square": "Square study", "portrait": "Portrait study", "landscape": "Landscape study",
+  "batchLabel": "Review group", "batch": "Group {number} · {letters}", "replayAll": "Replay all", "replay": "Replay", "replayOne": "Replay {name}", "play": "Play", "pause": "Pause",
+  "duration": "Duration", "seconds": "{value} seconds", "progress": "Reveal progress", "revealed": "{value} revealed", "compare": "Show the current reveal beside each study",
+  "reducedMotion": "Reduced motion is enabled. Use the timeline to inspect still moments.", "studiesLabel": "Four of twenty-four reveal animations",
+  "lookFor": "What to look for", "guidance": "A natural spreading edge, readable artwork, a composed finish. Tell me the letters you like and anything that feels too fast, too soft or too busy.",
+  "footer": "This isolated review uses the production flow maps and timing curves. Browse all six groups and try each composition. Your shortlist stays in this browser.",
+  "preparing": "Preparing the studies…", "paused": "Paused. Use the timeline or press Play to continue.", "settled": "Settled. Replay, compare or shortlist your favourites.",
+  "playingOne": "Playing {name}.", "playingGroup": "Playing this group of four studies.", "preparingMaps": "Preparing the painting and four reveal maps…", "ready": "Ready. Use the timeline to inspect this group.",
+  "loadFailed": "A painting or reveal map could not load. Choose a group or composition to retry.", "startFailed": "The preview could not start. Please reload.", "namesFailed": "Study names are unavailable.",
+  "current": "CURRENT REVEAL", "currentLabel": "Current published reveal", "studyLabel": "{name} motion study",
+  "shortlisted": "Shortlisted ✓", "shortlist": "Shortlist +", "shortlistSaved": "Your shortlist is saved in this browser.", "shortlistTemporary": "Shortlisted for this visit. Browser storage is unavailable."
+}

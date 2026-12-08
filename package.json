@@ -38,6 +38,8 @@
     "verify:editor-history": "node scripts/verify-editor-history.mjs",
     "verify:artwork-reveal": "node scripts/verify-artwork-reveal.mjs",
     "verify:reveal-library": "node scripts/verify-reveal-library.mjs",
+    "verify:review-language": "node scripts/verify-review-language.mjs",
+    "verify:editor-language": "node scripts/verify-editor-language.mjs",
     "verify:reveal-failures": "node scripts/verify-reveal-failures.mjs",
     "build:reveal-library": "node scripts/build-reveal-library.mjs",
     "verify:reveal-persistence": "node scripts/verify-reveal-persistence.mjs",

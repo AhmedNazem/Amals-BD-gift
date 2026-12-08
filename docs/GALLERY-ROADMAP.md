@@ -127,4 +127,6 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] Deliver 24 distinct effects after owner approval, with three aspect variants, bilingual names and descriptions, static visual swatches and family filtering.
 - [x] Persist the preset and version with private drafts and published snapshots. Cache versioned flow assets and load only the selected effect.
 - [x] Verify all effects, original image proportions, saving, publication, classic reset, reduced motion, failed assets and rapid selection.
-- [ ] Add artist-selected focal points and hand-placed contour paths, followed by spread, direction, edge softness and accent controls. Add exhibition defaults with per-artwork overrides.
+- [x] Add a visible Arabic/English switch to the standalone review and retain the CMS switch during editing, with draft protection.
+- [ ] Next studio task · Let the artist choose the reveal's focal point by tapping the painting, with a keyboard alternative, draft saving and private preview before publication.
+- [ ] Add hand-placed contour paths, then spread, direction, edge softness and accent controls. Add exhibition defaults with per-artwork overrides.

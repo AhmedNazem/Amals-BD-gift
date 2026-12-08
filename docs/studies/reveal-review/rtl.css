@@ -1,0 +1,23 @@
+@font-face { font-family:ReviewArabic; src:url('/fonts/arabic-body.woff2') format('woff2'); font-display:swap; }
+@font-face { font-family:ReviewArabicDisplay; src:url('/fonts/arabic-display.woff2') format('woff2'); font-display:swap; }
+.masthead > .review-language { min-height:44px; display:inline-flex; align-items:center; padding:8px; color:var(--ink); font:400 14px/1.6 Arial,sans-serif; letter-spacing:0; width:auto; text-decoration:none; white-space:nowrap; }
+.masthead > .review-language[lang=ar] { font-family:ReviewArabic,Arial,sans-serif; }
+[dir=rtl] body { font-family:ReviewArabic,Arial,sans-serif; line-height:1.9; }
+[dir=rtl] :is(.eyebrow,.masthead p,.artboard::after) { letter-spacing:0; }
+[dir=rtl] h1 { font-family:ReviewArabicDisplay,serif; line-height:1.5; letter-spacing:0; }
+[dir=rtl] h1 em { font-style:normal; }
+[dir=rtl] .study h2 { font-family:ReviewArabicDisplay,serif; font-size:29px; line-height:1.6; }
+[dir=rtl] .study-letter { direction:ltr; }
+[dir=rtl] .masthead > a:first-child { direction:ltr; }
+[dir=rtl] .artboard::after { left:auto; right:15px; }
+[dir=rtl] .study-description p { font-size:13px; }
+[dir=rtl] .introduction { align-items:center; }
+[dir=rtl] .intro-copy { line-height:2; }
+.masthead p .brand-label { color:var(--ink); display:inline; }
+.solid-button > span[data-copy] { font-size:13px; line-height:1.6; }
+@media(max-width:540px) {
+  .masthead .review-tag { display:none; }
+  .review-language { margin-inline-start:auto; }
+  [dir=rtl] .masthead p { font-size:11px; }
+  [dir=rtl] h1 { font-size:38px; }
+}

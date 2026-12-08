@@ -43,7 +43,7 @@ export function DashboardSidebar({owner, tab, editing, selectTab, signOut, openN
               {t('Today’s note', 'رسالة اليوم')}
             </button>
           )}
-          {!editing && <LanguageSwitch />}
+          <LanguageSwitch />
           <Link href={href('/')} className="text-link">
             {t('Visit your gallery', 'زوري معرضكِ')}
             <ArrowUpRight size={15} />

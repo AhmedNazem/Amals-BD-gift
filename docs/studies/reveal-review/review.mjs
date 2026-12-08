@@ -2,6 +2,7 @@ import { artworks, loadStudies, loadImage } from './artworks.mjs';
 import { revealMap } from '/shared/reveal-presets.js';
 import { createRenderer } from './renderer.mjs';
 import { createReference } from './reference.mjs';
+import { t, percent, groupLabel, initialState } from './locale.mjs';
 const $ = selector => document.querySelector(selector);
 const media = matchMedia('(prefers-reduced-motion: reduce)');
 const duration = $('#duration'), timeline = $('#timeline'), pause = $('#pause'), status = $('#status');
@@ -26,15 +27,15 @@ function render(value, force = false) {
     if (!selected || player.id === selected) player.progress = progress;
     if (force || player.visible) draw(player, player.progress);
   }
-  timeline.value = String(progress * 100); $('#progress').value = Math.round(progress * 100) + '%';
-  timeline.setAttribute('aria-valuetext', Math.round(progress * 100) + '% revealed');
+  timeline.value = String(progress * 100); $('#progress').value = percent(progress);
+  timeline.setAttribute('aria-valuetext', t('revealed', { value:percent(progress) }));
 }
-function stop() { cancelAnimationFrame(frame); playing = false; pause.textContent = 'Play'; status.textContent = 'Paused. Use the timeline or press Play to continue.'; }
+function stop() { cancelAnimationFrame(frame); playing = false; pause.textContent = t('play'); status.textContent = t('paused'); }
 function tick(now) {
   if (!playing) return;
   if (now - previousFrame >= 1000 / 30) {
     previousFrame = now; render((now - started) / (currentDuration * 1000));
-    if (progress >= 1) { stop(); status.textContent = 'Settled. Replay, compare or shortlist your favourites.'; return; }
+    if (progress >= 1) { stop(); status.textContent = t('settled'); return; }
   }
   frame = requestAnimationFrame(tick);
 }
@@ -44,17 +45,17 @@ function play(id = null, resume = false) {
   if (media.matches) { render(1, true); return; }
   stop();
   if (!resume || progress >= 1) render(0, true);
-  playing = true; pause.textContent = 'Pause'; started = performance.now() - progress * currentDuration * 1000;
-  status.textContent = id ? 'Playing ' + studies.find(study => study.id === id).title + '.' : 'Playing this group of four studies.';
+  playing = true; pause.textContent = t('pause'); started = performance.now() - progress * currentDuration * 1000;
+  status.textContent = id ? t('playingOne', { name:studies.find(study => study.id === id).title }) : t('playingGroup');
   frame = requestAnimationFrame(tick);
 }
 function mount(visible, work) {
   observer.disconnect();
   grid.innerHTML = visible.map(study => `<article class="study" data-study="${study.id}" style="--ratio:${work.ratio}">
-    <header class="study-heading"><span class="study-letter">${study.letter}</span><h2>${study.title}</h2><button type="button" data-replay="${study.id}" aria-label="Replay ${study.title}">Replay ↻</button></header>
-    <div class="stage-pair"><div class="artboard reference" data-caption="CURRENT REVEAL"></div>
+    <header class="study-heading"><span class="study-letter">${study.letter}</span><h2>${study.title}</h2><button type="button" data-replay="${study.id}" aria-label="${t('replayOne',{name:study.title})}">${t('replay')} ↻</button></header>
+    <div class="stage-pair"><div class="artboard reference" data-caption="${t('current')}"></div>
     <div class="artboard candidate" data-caption="${study.letter} / ${study.title.toUpperCase()}"></div></div>
-    <div class="study-description"><p>${study.description}</p><button type="button" data-pick="${study.id}" aria-pressed="${shortlist.has(study.id)}">${shortlist.has(study.id) ? 'Shortlisted ✓' : 'Shortlist +'}</button></div>
+    <div class="study-description"><p>${study.description}</p><button type="button" data-pick="${study.id}" aria-pressed="${shortlist.has(study.id)}">${t(shortlist.has(study.id) ? 'shortlisted' : 'shortlist')}</button></div>
   </article>`).join('');
   players = visible.map(study => {
     const element = $(`[data-study="${study.id}"]`);
@@ -68,7 +69,7 @@ async function changeSelection(index = requestedArt, nextBatch = requestedBatch)
   if (studies.length !== 24 || !Number.isInteger(index) || !artworks[index] || !Number.isInteger(nextBatch) || nextBatch < 0 || nextBatch > 5) return;
   requestedArt = index; requestedBatch = nextBatch; stop(); ready = false;
   const generation = ++switchGeneration, work = artworks[index], visible = studies.slice(nextBatch * 4, nextBatch * 4 + 4);
-  status.textContent = 'Preparing the painting and four reveal maps…';
+  status.textContent = t('preparingMaps');
   try {
     await Promise.all([`/studies/${work.slug}/detail.webp`, '/reveals/deckle.png', `/reveals/${work.map}-arrival.png`,
       ...visible.map(study => revealMap(study.id, work.ratio))].map(loadImage));
@@ -76,11 +77,11 @@ async function changeSelection(index = requestedArt, nextBatch = requestedBatch)
     mount(visible, work); artwork = index; batch = nextBatch; selected = null;
     document.querySelectorAll('[data-art]').forEach(button => button.setAttribute('aria-pressed', String(Number(button.dataset.art) === index)));
     batchSelect.value = String(batch); ready = true; render(1, true);
-    if (media.matches) status.textContent = 'Ready. Use the timeline to inspect this group.'; else play();
+    if (media.matches) status.textContent = t('ready'); else play();
   } catch {
     if (generation !== switchGeneration) return;
     requestedArt = artwork; requestedBatch = batch; batchSelect.value = String(batch); ready = players.length > 0;
-    status.textContent = 'A painting or reveal map could not load. Choose a group or composition to retry.';
+    status.textContent = t('loadFailed');
   }
 }
 document.querySelectorAll('[data-art]').forEach(button => button.addEventListener('click', () => changeSelection(Number(button.dataset.art))));
@@ -90,9 +91,9 @@ grid.addEventListener('click', event => {
   if (button.dataset.replay) play(button.dataset.replay);
   if (button.dataset.pick) {
     const id = button.dataset.pick; shortlist.has(id) ? shortlist.delete(id) : shortlist.add(id);
-    button.setAttribute('aria-pressed', String(shortlist.has(id))); button.textContent = shortlist.has(id) ? 'Shortlisted ✓' : 'Shortlist +';
-    try { localStorage.setItem('amal-reveal-shortlist', JSON.stringify([...shortlist])); status.textContent = 'Your shortlist is saved in this browser.'; }
-    catch { status.textContent = 'Shortlisted for this visit. Browser storage is unavailable.'; }
+    button.setAttribute('aria-pressed', String(shortlist.has(id))); button.textContent = t(shortlist.has(id) ? 'shortlisted' : 'shortlist');
+    try { localStorage.setItem('amal-reveal-shortlist', JSON.stringify([...shortlist])); status.textContent = t('shortlistSaved'); }
+    catch { status.textContent = t('shortlistTemporary'); }
   }
 });
 $('#replay').addEventListener('click', () => play());
@@ -110,6 +111,9 @@ window.revealReview = {
 };
 try {
   studies = await loadStudies();
-  batchSelect.innerHTML = Array.from({ length: 6 }, (_, index) => `<option value="${index}">Group ${index + 1} · ${studies[index * 4].letter}–${studies[index * 4 + 3].letter}</option>`).join('');
-  await changeSelection(0, 0);
-} catch (error) { status.textContent = 'The preview could not start. Please reload. ' + error.message; }
+  batchSelect.innerHTML = Array.from({ length: 6 }, (_, index) => `<option value="${index}">${groupLabel(index, studies[index * 4].letter, studies[index * 4 + 3].letter)}</option>`).join('');
+  const initial = initialState(); duration.value = initial.duration; currentDuration = Number(initial.duration);
+  compare.checked = initial.compare; document.body.classList.toggle('comparing', initial.compare);
+  await changeSelection(initial.artwork, initial.batch);
+  if (initial.progress !== null) { stop(); selected = null; render(initial.progress, true); }
+} catch { status.textContent = t('startFailed'); }

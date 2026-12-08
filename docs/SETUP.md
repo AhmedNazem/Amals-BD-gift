@@ -189,3 +189,5 @@ Migration 202612080003_reveal_library adds an optional preset ID and version. Ol
 In Your collection, edit a painting and find A moment to bloom below the upload panel. Use the select or expand Browse 24 reveal studies to see actual-artwork swatches and filter six families. The select also offers the original rose, leaf and melody as classics. Choose a shape and duration, then replay it. Save draft keeps the change private. Publish edits applies it to the visitor menu. Reduced motion or a failed flow asset shows the completed image. Selecting a classic clears the new preset.
 
 The standalone local review uses node scripts/serve-reveal-study.mjs on port 3050, with all 24 effects in groups of four. It has no API or database connection. Artist-controlled origins, contours and other visual parameters are a later studio enhancement.
+
+Open http://127.0.0.1:3050/?lang=ar for the Arabic review, or use the header's Arabic/English link. The review preserves its current selections when switching. The CMS language link also stays available while editing; save or confirm discard before leaving an unsaved draft.

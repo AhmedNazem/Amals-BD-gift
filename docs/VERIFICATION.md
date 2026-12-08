@@ -187,3 +187,9 @@ Run npm run verify:reveal-library. Chrome checks passed in both languages at 136
 Run npm run verify:reveal-failures for missing flow assets, unsupported SMIL and delayed obsolete selections. All recover without a page error. Existing upload and draft recovery checks passed. The real persistence suite now verifies preset/version validation and published settings with the anonymous menu, and cleans up the temporary artwork.
 
 The standalone review checks passed for six groups, all 24 effects and three artwork proportions, with raster coverage for the original four studies, keyboard controls, reduced motion, decode races and failed replacement recovery. A full 72-combination raster sweep also passed at 1440px. Two independent code reviews found no functional issues. Final lint, type checks, 134 unit tests and both production builds passed. Physical Safari/Android checks remain for the owner to perform.
+
+## Arabic review access
+
+Run npm run verify:review-language. Chrome checks passed at 1440, 768, 390 and 320 pixels for the visible header switch, translated effect names and controls, RTL direction, Arabic layout, and English/Arabic round trips preserving group, artwork, duration, comparison, timeline position and shortlist. Arabic screenshots are in .preview-logs/review-language. Existing review playback, map recovery and SVG coverage checks passed after localisation. SVG raster verification now uses a UTF-8 Blob so Arabic accessible labels are supported.
+
+Run npm run verify:editor-language for the CMS switch while an artwork editor is open. Checks cover both directions at desktop and phone sizes, Keep editing retaining the draft, and Discard changing language without a duplicate native unload prompt. The original native reload and other draft navigation protections remain in place. These are browser emulation checks.
