@@ -1,0 +1,79 @@
+@font-face { font-family: StudyDisplay; src: url('/fonts/display.woff2') format('woff2'); font-display: swap; }
+:root { color-scheme: light; --ink:#302824; --muted:#7c7169; --line:#d9d0c7; --paper:#f5f0e8; --rose:#956877; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.6 Arial,sans-serif; }
+button,input,select { font:inherit; }
+button,select,input[type=range],input[type=checkbox] { cursor:pointer; }
+button { color:inherit; border:0; background:none; }
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible { outline:2px solid var(--rose); outline-offset:5px; }
+.masthead { display:flex; align-items:center; gap:25px; border-bottom:1px solid var(--line); margin:0 4%; min-height:88px; }
+.masthead > a { color:inherit; text-decoration:none; font:italic 31px Georgia,serif; letter-spacing:-8px; width:44px; }
+.masthead > a span { position:relative; top:4px; color:var(--rose); }
+.masthead p { font-size:10px; letter-spacing:1.8px; }
+.masthead p span { color:var(--muted); }
+.review-tag { margin-inline-start:auto; font-size:11px; border:1px solid var(--line); border-radius:30px; padding:5px 14px; }
+main { max-width:1450px; margin:auto; padding:0 4% 45px; }
+.introduction { display:grid; grid-template-columns:1.5fr 1fr; gap:0 9%; padding:54px 0 38px; align-items:end; }
+.eyebrow { grid-column:1/-1; font-size:10px; letter-spacing:2px; color:var(--muted); margin:0 0 17px; }
+h1 { font:400 clamp(35px,4.2vw,64px)/1.13 StudyDisplay,Georgia,serif; letter-spacing:-1.6px; margin:0; }
+h1 em { color:#806a61; font-weight:400; }
+.intro-copy { color:var(--muted); max-width:43ch; margin:0; line-height:1.9; font-size:14px; }
+.review-controls { display:flex; flex-wrap:wrap; gap:18px 26px; padding:25px 0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); margin-bottom:34px; }
+fieldset { border:0; padding:0; margin:0; min-inline-size:0; }
+.artwork-switch { display:flex; gap:5px; flex-wrap:wrap; }
+legend { font-size:11px; color:var(--muted); margin-bottom:8px; }
+.artwork-switch button { padding:9px 12px; min-height:44px; border:1px solid transparent; font-size:11px; color:var(--muted); }
+.artwork-switch button span { margin-inline-start:7px; font-size:13px; }
+.artwork-switch button[aria-pressed=true] { border-color:var(--ink); color:var(--ink); background:#fff6; }
+.playback { margin-inline-start:auto; display:flex; gap:14px; align-items:end; flex-wrap:wrap; }
+.playback > label { display:grid; gap:6px; font-size:11px; color:var(--muted); }
+select { min-height:44px; background:transparent; padding:7px 24px 7px 10px; border:1px solid var(--line); color:var(--ink); font-size:13px; }
+.solid-button,.quiet-button { min-height:44px; padding:10px 17px; font-size:13px; }
+.solid-button { background:var(--ink); color:var(--paper); display:flex; gap:20px; align-items:center; }
+.solid-button > span { font-size:20px; line-height:1; }
+.quiet-button { border:1px solid var(--line); min-width:75px; }
+.timeline-row { display:flex; gap:16px; align-items:center; flex:1 1 100%; font-size:11px; color:var(--muted); }
+.timeline-row input { flex:1; min-width:40px; min-height:32px; accent-color:var(--rose); }
+.timeline-row output { min-width:38px; text-align:end; font-variant-numeric:tabular-nums; }
+.compare-toggle { display:flex; gap:10px; align-items:center; font-size:12px; }
+.compare-toggle input { width:17px; height:17px; accent-color:var(--rose); }
+.motion-notice { display:none; font-size:12px; color:var(--muted); margin:0; }
+.studies { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:36px 25px; }
+.study { min-width:0; }
+.study-heading { display:flex; align-items:center; gap:14px; margin-bottom:12px; }
+.study-letter { border:1px solid var(--line); border-radius:50%; display:grid; place-items:center; width:31px; height:31px; font:italic 16px Georgia,serif; }
+.study h2 { margin:0; font:400 25px StudyDisplay,Georgia,serif; }
+.study-heading button { margin-inline-start:auto; min-height:44px; color:var(--muted); font-size:12px; }
+.stage-pair { display:grid; grid-template-columns:minmax(0,1fr); gap:1px; background:#3b3539; }
+.artboard { height:340px; display:grid; place-items:center; container-type:size; position:relative; background:#1b191c; overflow:hidden; }
+.artboard::after { content:attr(data-caption); position:absolute; bottom:10px; left:15px; color:#c4b9b1; font-size:9px; letter-spacing:1.6px; pointer-events:none; }
+.artboard canvas,.artboard svg,.artboard > img { display:block; width:min(90cqw,calc(87cqh * var(--ratio))); height:auto; aspect-ratio:var(--ratio); }
+.reference { display:none; }
+.comparing .stage-pair { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.comparing .reference { display:grid; }
+.study-description { display:flex; gap:14px; justify-content:space-between; padding-top:13px; }
+.study-description p { margin:0; color:var(--muted); font-size:12px; max-width:47ch; line-height:1.8; }
+.study-description button { align-self:start; flex-shrink:0; min-height:44px; padding:7px 12px; border:1px solid var(--line); font-size:12px; }
+.study-description button[aria-pressed=true] { background:#e9dbe0; border-color:var(--rose); color:#754d60; }
+.review-footer { display:grid; grid-template-columns:1fr 1fr; gap:10%; border-top:1px solid var(--line); padding-top:28px; margin-top:42px; color:var(--muted); font-size:12px; }
+.review-footer strong { color:var(--ink); display:block; margin-bottom:8px; font-weight:400; }
+#status { font-size:11px; color:var(--muted); }
+@media(min-width:1500px) { .artboard { height:390px; } }
+@media(max-width:800px) {
+  .introduction { grid-template-columns:1fr; gap:24px; padding:35px 0; }
+  h1 { letter-spacing:-.8px; } .intro-copy { max-width:55ch; }
+  .playback { margin-inline-start:0; } .masthead { gap:16px; }
+  .masthead p span { display:none; } .artboard { height:290px; }
+}
+@media(max-width:540px) {
+  .studies { grid-template-columns:minmax(0,1fr); gap:27px; }
+  .masthead { min-height:72px; } .review-tag { font-size:10px; padding-inline:10px; }
+  .masthead p { letter-spacing:1px; font-size:9px; }
+  .artwork-switch { gap:0; } .artwork-switch button { padding-inline:8px; }
+  .artwork-switch button span { font-size:12px; margin-inline-start:4px; }
+  .artboard { height:320px; } .comparing .artboard { height:250px; }
+  .timeline-row { gap:8px; } .timeline-row label { max-width:65px; }
+  .review-footer { grid-template-columns:1fr; gap:10px; }
+}
+@media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .motion-notice { display:block; } }

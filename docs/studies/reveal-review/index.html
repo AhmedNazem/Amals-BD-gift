@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow"><title>Amal · Reveal studies</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/review.css">
+</head>
+<body>
+  <header class="masthead"><a href="#top" aria-label="Reveal studies home">M<span>L</span></a>
+    <p>AMAL ATELIER <span>/ MOTION STUDIES · 01</span></p><span class="review-tag">For your review</span></header>
+  <main id="top">
+    <section class="introduction"><p class="eyebrow">THE NEXT CHAPTER</p>
+      <h1>Let the painting<br><em>find its way into view.</em></h1>
+      <p class="intro-copy">Four motion studies, one painting. Watch the first touch, the spreading edge, and the quiet moment when the artwork settles. Choose the movements you would like to take further.</p>
+    </section>
+    <section class="review-controls" aria-label="Review controls">
+      <fieldset class="artwork-switch"><legend>Try another composition</legend>
+        <button type="button" data-art="0" aria-pressed="true">01 <span>Square study</span></button>
+        <button type="button" data-art="1" aria-pressed="false">02 <span>Portrait study</span></button>
+        <button type="button" data-art="2" aria-pressed="false">03 <span>Landscape study</span></button>
+      </fieldset>
+      <div class="playback">
+        <button type="button" id="replay" class="solid-button">Replay all <span aria-hidden="true">↻</span></button>
+        <button type="button" id="pause" class="quiet-button">Pause</button>
+        <label>Duration <select id="duration"><option value="3.4">3.4 seconds</option><option value="5.4" selected>5.4 seconds</option><option value="7.4">7.4 seconds</option></select></label>
+      </div>
+      <div class="timeline-row"><label for="timeline">Reveal progress</label><input id="timeline" type="range" min="0" max="100" value="0" step="0.1"><output id="progress" for="timeline">0%</output></div>
+      <label class="compare-toggle"><input type="checkbox" id="compare"> Show the current reveal beside each study</label>
+      <p class="motion-notice" role="status">Reduced motion is enabled. Use the timeline to inspect still moments.</p>
+    </section>
+    <section id="studies" class="studies" aria-label="Four proposed reveal animations"></section>
+    <footer class="review-footer"><p><strong>What to look for</strong> A natural spreading edge, readable artwork, a composed finish. Tell me the letters you like and anything that feels too fast, too soft or too busy.</p>
+      <p>These are isolated design studies. Your gallery, CMS and published paintings stay at the approved checkpoint. The 24-effect library follows your review.</p></footer>
+    <p id="status" role="status" aria-live="polite">Preparing the studies…</p>
+  </main>
+  <script type="module" src="/review.mjs"></script>
+</body>
+</html>
