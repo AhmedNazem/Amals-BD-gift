@@ -29,7 +29,7 @@
   margin: 0; background-size: contain; background-repeat: no-repeat;
 }
 .sakura-sprig {
-  position: absolute; top: 52px; left: 1.5%; width: 41%; max-width: 260px; height: clamp(62px,11vw,132px);
+  position: absolute; top: 66px; left: -3px; width: 41%; max-width: 260px; height: clamp(62px,11vw,132px);
   padding: 0; border: 0; background: transparent; cursor: pointer; z-index: 1;
 }
 .sakura-sprig i,.sakura-sprig b {
@@ -47,7 +47,7 @@
 }
 @keyframes sprig-sway { from {transform:rotate(-1.4deg)} to {transform:rotate(2deg)} }
 @media(max-width:620px) {
-  .sakura-sprig { top:46px; }
+  .sakura-sprig { top:64px; }
   .hall-nav .hall-controls { gap:4px; }
 }
 .hall-nav .folio-music[aria-pressed='true']::before { content: none; }
@@ -75,7 +75,7 @@
 html:has(.gallery-experience), body:has(.gallery-experience) { scrollbar-width: none; }
 .artist-plaque .plaque-pages::-webkit-scrollbar,
 html:has(.gallery-experience)::-webkit-scrollbar, body:has(.gallery-experience)::-webkit-scrollbar { display: none; }
-[dir='ltr'] .sakura-sprig { left: auto; right: 1.5%; transform: scaleX(-1); }
+[dir='ltr'] .sakura-sprig { left: auto; right: 0; transform: scaleX(-1); }
 .sprig-trail { position: absolute; inset: 0; pointer-events: none; }
 .sprig-trail > span {
   position: absolute; aspect-ratio: 1.48; border-radius: 85% 26% 75% 20%;
