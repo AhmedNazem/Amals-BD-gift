@@ -6,6 +6,7 @@ import { useTexture, useProgress, PerformanceMonitor } from '@react-three/drei';
 import type { Artwork, GallerySettings, Language } from '@amal/shared';
 import type { Room } from '@/lib/journey';
 import { CrescentEntrance, crescentMaps } from './crescent-entrance';
+import { watchLoadProgress } from './load-progress';
 import { portraitAtlas } from './avatar';
 import type { RuntimeRef, Snapshot } from './types';
 import { WarmRoom } from './warm-room';
@@ -68,10 +69,8 @@ function useStateDpr() {
   return useState(Math.min(typeof window === 'undefined' ? 1 : window.devicePixelRatio, 1.6));
 }
 
+// Listens to the store directly: subscribing through the hook re-rendered this mid-render of a painting.
 function LoadingProgress({ onProgress }: { onProgress: (value: number) => void }) {
-  const { loaded, total } = useProgress();
-  useEffect(() => {
-    onProgress(total ? Math.min(90, Math.round((loaded / total) * 90)) : 0);
-  }, [loaded, total, onProgress]);
+  useEffect(() => watchLoadProgress(useProgress, onProgress), [onProgress]);
   return null;
 }
