@@ -14,7 +14,7 @@ import { ZoomablePainting } from './painting-zoom';
 import { SharePainting } from './share-painting';
 
 export function ArtworkInspection({
-  art: requested, settings, onClose, onNeighbor, neighbors, preview, closeHref, workHref, extra,
+  art: requested, settings, onClose, onNeighbor, neighbors, preview, closeHref, workHref,
 }: ArtworkDetailProps) {
   const { art, failed, imageFailed, loading } = useInspectionArtwork(requested);
   const { lang } = useLanguage();
@@ -104,7 +104,6 @@ export function ArtworkInspection({
             {art.sample && <small>{t('artwork.sampleNoteShort')}</small>}
             {art.description && <p className="label-story">{pick(lang, art.description, art.descriptionAr)}</p>}
             <CustomerEnquiry key={art.id} art={art} preview={preview}/>{!preview && (settings.email||settings.whatsapp) && <Enquiry art={art} settings={settings}/> }
-            {extra}
           </section>
         </div>
         <nav className="inspection-neighbors" aria-label={t('artwork.neighbors')}>

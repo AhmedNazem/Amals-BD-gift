@@ -1,5 +1,4 @@
 'use client';
-import type { ReactNode } from 'react';
 import type { Artwork, GallerySettings } from '@amal/shared';
 import { ArtworkInspection } from './artwork-inspection';
 
@@ -13,7 +12,6 @@ export type ArtworkDetailProps = {
   /** Set on a painting's own address, where closing and moving between works are real links. */
   closeHref?: string;
   workHref?: (slug: string) => string;
-  extra?: ReactNode;
 };
 
 /** A painting opened over a room or from the editor. */

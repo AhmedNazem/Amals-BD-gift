@@ -1,9 +1,6 @@
 'use client';
 import { useEffect } from 'react';
-import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowUpRight } from 'lucide-react';
-import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { ArtworkInspection } from './artwork-inspection';
 import type { ArtworkDetailProps } from './artwork-detail';
@@ -17,7 +14,6 @@ type Props = Required<Pick<ArtworkDetailProps, 'art' | 'settings' | 'neighbors'>
 export function PaintingPage({ art, settings, neighbors }: Props) {
   const router = useRouter();
   const { href } = useLanguage();
-  const { t } = useTranslation('visitor');
   const collection = href('/catalog');
   useEffect(() => {
     const keys = (event: KeyboardEvent) => {
@@ -38,12 +34,6 @@ export function PaintingPage({ art, settings, neighbors }: Props) {
         closeHref={collection}
         workHref={(slug) => href(`/gallery/${slug}`)}
         onNeighbor={(slug) => router.push(href(`/gallery/${slug}`))}
-        extra={
-          <Link className="text-link explore-link" href={href(`/?work=${art.slug}`)}>
-            {t('artwork.findIn3d')}
-            <ArrowUpRight size={17} />
-          </Link>
-        }
       />
     </main>
   );
