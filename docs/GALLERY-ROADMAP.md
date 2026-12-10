@@ -19,17 +19,17 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 ## Round 1 · A continuous visit
 
 - [ ] Replace the corridor image with a real connecting bay and an actual view into the adjacent gallery. Test sideways movement and parallax, a slow crossing, reversing and tapping the far floor.
-- [ ] Move the Gallery shortcut to the header. Verify it works by keyboard and touch and no doorway label appears through a wall.
+- [x] Move the Gallery shortcut to the header. Keyboard and touch checked in Chrome on 10 December; doorway labels through walls were not re-tested.
 - [ ] Clarify the stage edge and floor junction. Review from entry, side view and phone height.
 - [ ] Preserve menu search, selection, scroll and focus when returning from a painting. Restore the room or catalog when those were the origins.
-- [ ] Wrap detail navigation in both directions, including swipe, buttons, keyboard and deep links. Cover empty, one-work, two-work, filtered and removed-work cases. Proposed menu behavior follows its filtered results while the unfiltered catalog cycles all published works.
+- [x] (Looping checked on the buttons on 10 December; swipe, keyboard and the cases below were not re-tested.) Wrap detail navigation in both directions, including swipe, buttons, keyboard and deep links. Cover empty, one-work, two-work, filtered and removed-work cases. Proposed menu behavior follows its filtered results while the unfiltered catalog cycles all published works.
 - [x] Keep the current inspection visible until the next painting decodes. Chrome checks covered overlapping selections, failed images and Back during a pending decode at desktop and phone viewport sizes, including reduced motion.
 - [x] Verify the combined walk → inspect → menu → search → inspect three works → Back journey restores the original menu state. Run `npm run verify:journey` against the local preview.
 
 ## Round 2 · Readability and composition
 
 - [x] Prototype the ginkgo study's menu reveal. Trace the painted stem and veins, spread into the paper, and settle on the complete image. Chrome checks cover desktop hover, phone-sized touch, reduced motion and opening the work mid-reveal.
-- [ ] Move the title list left, enlarge the preview and contain the painting at its native aspect ratio. Verify default full-frame and optional 80% minimum coverage on portrait, square and landscape works.
+- [x] Move the title list left, enlarge the preview and contain the painting at its native aspect ratio. Seen on screen on 10 December. The optional 80% minimum coverage is not built.
 - [ ] Slow the impact and spread, keep the visible painting steady during quick hover/focus changes and give touch users an immediate Open action.
 - [x] Remove the catalog header glyph, enlarge the exhibition name and body copy, and give the statement its own row beneath the headline.
 - [x] Add one-time scroll entrances to the statement and artwork rows. Verified reduced motion, tablet portrait and landscape, short landscape, 2× CSS zoom, Back and server-rendered artwork links with JavaScript disabled in Chrome.
@@ -45,7 +45,7 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 - [ ] Build the wall preview, size comparison and live reveal player. Support replay, focal point, spread, direction, softness, duration, accent and final coverage.
 - [x] Review four representative reveals and deliver the approved 24-preset library. Preserve the original three as classic options for old works.
 - [ ] Verify size and price consistency after reload, publish, replacement and unpublish. Test email, WhatsApp and Instagram individually with test contacts.
-- [ ] Add the private first-visit birthday letter and daily welcome notes. Verify unopened, opened and revisit behavior, next-day rotation with an existing session, consistent notes across devices, dismissal, opt-out and denial to visitors and customer accounts. Confirm the letter can always be reopened by the verified artist.
+- [ ] Add the private first-visit birthday letter and daily welcome notes. Verify unopened, opened and revisit behavior, next-day rotation with an existing session, consistent notes across devices, dismissal, opt-out and denial to visitors and customer accounts. Confirm the letter can always be reopened by the verified artist. (Daily notes are built; the birthday letter reveal is not. The owner has since decided the letter opens once only: see HANDOFF.md.)
 - [ ] Confirm Gmail-address verification versus Google sign-in before changing owner authentication. Verify real OTP delivery, expiry, retry limits and owner-only birthday-letter access in staging.
 
 ## Round 4 · Movement and atmosphere
@@ -68,8 +68,8 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 
 The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): opening camera move, direct opening from the rooms, artist card, live shadow, Recently added, language switch everywhere, readable Arabic type, sign-in and scrolling. Next, handed to Codex with details in [CODEX-BRIEF.md](CODEX-BRIEF.md):
 
-- [ ] Animated bilingual logo expressing hope ("Amal" / "أمل"). Show concepts to the owner first.
-- [ ] Colourful loading screen sharing the logo's animation, in both languages.
+- [x] Animated logo: the ML monogram (confirmed by the owner, 10 December).
+- [x] Loading screen sharing the logo's animation (accepted by the owner as it is, 10 December).
 - [ ] Curated font pairs the artist chooses in Settings, applied through the font variables.
 
 ## Post-launch study · Themed halls

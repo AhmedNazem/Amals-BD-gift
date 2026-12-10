@@ -48,6 +48,8 @@ Everything below is merged to `main` and runs locally (web on port 3000, API on 
 
 Work in this order, one branch each. Show the owner, and only the owner merges. Images and visual assets are yours to generate.
 
+**Tasks 1 and 2 are done** (confirmed by the owner, 10 December). The logo is the animated ML monogram (`public/identity/`) and the loading screen draws its candle version. Do not redo them. Their original text stays below for reference; task 3 is still open.
+
 **1. Animated bilingual logo.** Amal means hope. The logo reads "Amal" on English pages and "أمل" on Arabic pages, and its animation expresses hope in both, each in its own script, not one translated into the other. The owner has not designed it yet: start by showing two or three concepts and wait for a choice.
 - Where it goes: `Wordmark` in `components/brand.tsx`, used by the site header, the ink menu and the loading cover. Styles: `.wordmark` and `.brand-en` in `app/styles/globals/eyebrow-12.css`, with header and loading-cover overrides in `site-header-23.css`, `entrance-progress-16.css` and `exhibition/root-1.css`.
 - Keep the home link and its `aria-label`.

@@ -72,10 +72,10 @@ The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approv
 2. `verify:touch` stops at its menu-preview step on some runs, on main too (timing); worth making it wait for the preview.
 3. Bilingual launch step: set `SITE_URL` and `SITE_INDEXABLE=true` on the real domain (docs/SETUP.md, "Search engines").
 4. Birthday letter reveal with a private preview.
-5. Reveal preset library.
+5. **Done.** Reveal preset library (24 approved reveals).
 6. Admin dashboard structure and motion.
-7. **Codex · Animated bilingual logo** (details in the brief). Amal means hope. The logo reads "Amal" in English and "أمل" in Arabic, switching with the site language, and its animation expresses hope in both versions. It replaces the plain "Amal." wordmark in the header. The owner has not designed it yet: ask before starting.
-8. **Codex · Loading screen to match.** The cover shown on refresh becomes colourful and reflects the name's meaning (hope), in Arabic and English, sharing the logo's animation language. Keep it light on phones and honour reduced motion.
+7. **Done** (confirmed 10 December). Animated logo: the ML monogram in its candle, door and morning versions.
+8. **Done** (confirmed 10 December). Loading screen: the candle monogram draws itself over the progress line. The owner accepts it as it is.
 9. **Codex · Fonts the artist chooses in the dashboard.** Several curated, licensed pairs (an Arabic text face, an Arabic display face, Latin text and display) she can pick in Settings, applied through the `--display`, `--body` and `--arabic` variables. Today: Bodoni Moda and Arial for English, Aref Ruqaa for Arabic headings, Noto Sans Arabic for all other Arabic text.
 
 ## Artist plaque review branch
