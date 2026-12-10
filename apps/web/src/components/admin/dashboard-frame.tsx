@@ -1,0 +1,70 @@
+'use client';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { usePathname, useRouter } from 'next/navigation';
+import { LockKeyhole } from 'lucide-react';
+import { useLanguage } from '@/lib/i18n';
+import { splitLocale } from '@/lib/locale';
+import { AdminContext, type AdminContextValue } from './admin-context';
+import { useDashboardData } from './use-dashboard-data';
+import { DashboardAuth } from './dashboard-auth';
+import { DashboardSidebar } from './dashboard-sidebar';
+import { NoteEnvelope } from './note-envelope';
+import { useDailyNote } from './use-daily-note';
+import { DashboardToasts } from './dashboard-toasts';
+import { useViewScroll } from './use-view-scroll';
+import { StudioGreeting } from './studio-greeting';
+import { StudioWelcome, useStudioWelcome } from './studio-welcome';
+import { sectionFromPath, sectionPath } from './dashboard-sections';
+
+/**
+ * Everything that stays put while she moves between the studio's pages: the sign-in check, the menu,
+ * the greeting, notices, the first-visit welcome and the day's note. Each page renders inside it.
+ */
+export function DashboardFrame({ children }: { children: ReactNode }) {
+  const { t, href } = useLanguage();
+  const router = useRouter();
+  const pathname = usePathname();
+  const section = sectionFromPath(splitLocale(pathname).rest) ?? 'collection';
+  const [notice, setNotice] = useState('');
+  const [editing, setEditing] = useState(false);
+  const [visit, setVisit] = useState(0);
+  const {owner, checking, works, total, settings, error, setError, load, signOut, loadMore} =
+    useDashboardData(() => router.replace(href(sectionPath('collection'))));
+  useViewScroll(editing ? 'editor' : section);
+  // A notice belongs to the page it was given on.
+  const shown = useRef(pathname);
+  useEffect(() => {
+    if (shown.current === pathname) return;
+    shown.current = pathname;
+    setNotice(''); setError('');
+  }, [pathname, setError]);
+  // The welcome comes first on her first visit; the day's note waits until she has looked around.
+  const welcome = useStudioWelcome();
+  const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editing && !welcome.open,load);
+  const shared = useMemo<AdminContextValue | null>(() => owner && {
+    owner, works, total, settings, checking, load, loadMore, setNotice, setError, setEditing, visit,
+  }, [owner, works, total, settings, checking, load, loadMore, setError, visit]);
+  if (!shared) return <DashboardAuth {...{owner, checking, load, signOut, error}} />;
+  return (
+    <main className="admin-shell">
+      <DashboardSidebar owner={shared.owner} tab={section} editing={editing} signOut={signOut}
+        onNavigate={() => { setVisit((count) => count + 1); setNotice(''); setError(''); }}
+        openNote={daily.note ? () => daily.setOpen(true) : undefined} />
+      <section className="admin-main">
+        <header className="admin-topbar">
+          <StudioGreeting />
+          <span>
+            <LockKeyhole size={11} />
+            {t('Your private studio', 'مرسمكِ الخاص')}
+          </span>
+        </header>
+        <AdminContext.Provider value={shared}>{children}</AdminContext.Provider>
+      </section>
+      <DashboardToasts notice={notice} clearNotice={() => setNotice('')} error={error} clearError={() => setError('')} reload={load} signOut={signOut} />
+      {welcome.open && <StudioWelcome onClose={welcome.close} />}
+      {daily.note && daily.open && (
+        <NoteEnvelope note={daily.note} onOpened={daily.markOpened} onClose={() => daily.setOpen(false)} />
+      )}
+    </main>
+  );
+}

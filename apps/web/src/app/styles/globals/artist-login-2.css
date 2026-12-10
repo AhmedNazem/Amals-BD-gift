@@ -115,7 +115,7 @@
   gap: 7px;
   margin-top: 58px;
 }
-.admin-sidebar nav button {
+.admin-sidebar nav a {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -125,6 +125,6 @@
   color: var(--muted);
   font-size: 10px;
 }
-.admin-sidebar nav button.active {
+.admin-sidebar nav a.active {
   color: var(--ink);
 }

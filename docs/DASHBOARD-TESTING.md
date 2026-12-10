@@ -1,30 +1,53 @@
-# Testing the dashboard: batches 2, 3 and 4
+# Testing the dashboard
 
-Three branches are waiting for your review. Each one builds on the one before it:
+Batches 2, 3 and 4 are merged into main. The branch `dashboard-pages` gives every section its own page; test it with
+"Separate pages" below.
 
-| Order | Branch | What it adds |
+| Branch | What it adds | State |
 |---|---|---|
-| 1 | `dashboard-motion` | Batch 2: motion across the dashboard |
-| 2 | `dashboard-editor-flow` | Batch 3: adding a painting, with the picture first |
-| 3 | `dashboard-delights` | Batch 4: greeting, first-visit welcome, sign-in code |
-
-The last branch, `dashboard-delights`, includes all three batches, so you can test everything at once.
-None of this is merged, pushed or deployed.
+| `dashboard-motion` | Batch 2: motion across the dashboard | Merged |
+| `dashboard-editor-flow` | Batch 3: adding a painting, with the picture first | Merged |
+| `dashboard-delights` | Batch 4: greeting, first-visit welcome, sign-in code | Merged |
+| `dashboard-pages` | Each section is its own page | Awaiting review |
 
 ## Before you start
 
 ```powershell
-git checkout dashboard-delights
+git checkout dashboard-pages
 npm run infra:up
 npm run dev
 ```
 
 - Open the artist space at http://127.0.0.1:3000/en/admin (Arabic: `/ar/admin`).
-- The test sign-in email is in ignored `.data/owner-access.txt`. Codes arrive in the test inbox at http://127.0.0.1:8025.
+- Sign in with `artist@amal.test` (also in ignored `.data/owner-access.txt`). Codes arrive in the test inbox at http://127.0.0.1:8025.
 - This uses your local database only. Nothing reaches the live site. Signing in locally also marks today's note as delivered in that local database.
 - To try the phone sizes: in Chrome press F12, then Ctrl+Shift+M, and set the size to 390 × 664, then 320 × 568.
 - To try the version with motion turned off: in DevTools press Ctrl+Shift+P, type "Rendering", and set "Emulate CSS media feature prefers-reduced-motion" to "reduce".
 - Do each part once in English and once in Arabic.
+
+## Separate pages
+
+Each section now has its own address. The menu, greeting and notices stay put while the page inside changes.
+
+| Section | Address |
+|---|---|
+| Your collection | `/en/admin` |
+| Enquiries | `/en/admin/inbox` |
+| Gallery details | `/en/admin/settings` |
+| Room Studio | `/en/admin/studio` |
+| A note for you | `/en/admin/letter` |
+
+1. Click each menu item. The address changes to the page's own, the highlight slides, and the page fades in.
+   - The menu does not flash or reload, and you stay signed in.
+   - The browser tab shows the page's name, such as "Enquiries".
+2. Press the browser's **Back** and **Forward** buttons. They step between the pages you visited.
+3. Reload any page, such as `/en/admin/settings`. It opens on that same page.
+4. Type an old address, such as `http://127.0.0.1:3000/en/admin?tab=inbox`. It forwards to `/en/admin/inbox`.
+5. On Enquiries, switch language. You land on the same page in the other language.
+6. Open a painting, change its title, then click **Enquiries** in the menu.
+   - You are asked before leaving. **Keep editing** keeps your change; **Discard and leave** opens Enquiries.
+7. With a painting open and nothing changed, click **Your collection** in the menu. You return to the list.
+8. On a phone size, the bottom tab bar works and looks the same as before.
 
 ## Batch 4: the greeting, the welcome and the sign-in code
 
@@ -131,6 +154,7 @@ Test this batch first, because the welcome and the sign-in code only show up on 
 
 All of this was tested in Chrome at 1366 × 607, 390 × 664 and 320 × 568, in English and Arabic, with stand-in data. I never signed in to the real account and never loaded the private notes.
 
+- Separate pages: 120 of 120 checks pass (English and Arabic at 1366 × 607, 390 × 664 and 320 × 568).
 - Batch 2: 22 of 22 checks pass.
 - Batch 3: 42 of 42 checks pass.
 - Batch 4: 46 of 46 checks pass.
@@ -140,6 +164,7 @@ All of this was tested in Chrome at 1366 × 607, 390 × 664 and 320 × 568, in E
 
 ## Still to come
 
+- Next branch: the painting editor gets its own address (`/admin/works/new`, `/admin/works/…`), and the collection's search and filter live in the address.
 - The larger Room Studio rework is still parked until you decide on it.
 - The back end starts only after you say the front end is done.
 - Before Amal uses the site: approve the 30 notes, replace the placeholder for note 30, clear the note-delivery records, and set up her account.

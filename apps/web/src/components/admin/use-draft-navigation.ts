@@ -21,7 +21,7 @@ export function useDraftNavigation(dirty: boolean) {
     const click = (event:MouseEvent) => {
       if (bypass.current || event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const target = event.target instanceof Element ? event.target : null;
-      const control = target?.closest<HTMLElement>('a[href],.admin-sidebar nav button,.sidebar-bottom button:not(.note-button)');
+      const control = target?.closest<HTMLElement>('a[href],.sidebar-bottom button:not(.note-button)');
       if (!control || control.closest('.private-preview') || control.getAttribute('target') === '_blank') return;
       event.preventDefault(); event.stopPropagation();
       setPending(() => () => {

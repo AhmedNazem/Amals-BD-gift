@@ -74,7 +74,7 @@
     background: var(--paper);
     border-top: 1px solid var(--line);
   }
-  .admin-sidebar nav button {
+  .admin-sidebar nav a {
     font-size: 8px;
     flex: 1;
     flex-direction: column;
@@ -85,7 +85,7 @@
     padding: 5px 2px;
     text-align: center;
   }
-  .admin-sidebar nav button > svg:last-child:not(:first-child) {
+  .admin-sidebar nav a > svg:last-child:not(:first-child) {
     display: none;
   }
   .sidebar-bottom {

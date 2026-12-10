@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from 'next/server';
 import { localeCookie, localePath, needsLocale, preferredLocale, splitLocale } from '@/lib/locale';
 import { robotsHeader } from '@/lib/seo';
 import { storefrontPreview } from '@/lib/storefront-mode';
+import { legacyTabAddress } from '@/components/admin/dashboard-sections';
 
 export function proxy(request: NextRequest) {
   const expected = process.env.EDGE_ORIGIN_SECRET;
@@ -17,6 +18,9 @@ export function proxy(request: NextRequest) {
     missing.pathname = localePath(locale, '/unavailable');
     return NextResponse.rewrite(missing, { headers: { 'X-Robots-Tag': 'noindex' } });
   }
+  // The studio's sections used to open as /admin?tab=…; old links and bookmarks land on their own page.
+  const moved = rest === '/admin' ? legacyTabAddress(request.nextUrl.search) : null;
+  if (locale && moved) return NextResponse.redirect(new URL(localePath(locale, moved), request.url), 307);
   if (storefrontPreview && /^\/(?:api|artist-status)(?:\/|$)/.test(pathname))
     return new NextResponse(null, { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
   const remembered = request.cookies.get(localeCookie)?.value;

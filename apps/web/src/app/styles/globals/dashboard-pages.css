@@ -1,0 +1,7 @@
+/* The studio's own pages: what shows while one is opening, and when one could not open. */
+.admin-shell .page-error-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; border-top: 1px solid var(--line); padding-top: 28px; }
+.admin-shell .page-error-actions .button { gap: 9px; }
+.admin-shell .page-loading { color: var(--muted); padding-block: 36px; margin: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .admin-shell .page-loading { animation: view-arrive .48s cubic-bezier(.2,.8,.2,1) .25s backwards; }
+}

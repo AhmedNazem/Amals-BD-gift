@@ -1,7 +1,7 @@
-.admin-sidebar nav button.active > svg:first-child {
+.admin-sidebar nav a.active > svg:first-child {
   color: var(--rose);
 }
-.admin-sidebar nav button > svg:last-child:not(:first-child) {
+.admin-sidebar nav a > svg:last-child:not(:first-child) {
   margin-inline-start: auto;
 }
 .sidebar-bottom {

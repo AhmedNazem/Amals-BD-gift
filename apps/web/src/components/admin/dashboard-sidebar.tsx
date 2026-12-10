@@ -7,12 +7,13 @@ import type { Owner, Tab } from './dashboard-types';
 import { useLanguage } from '@/lib/i18n';
 import { LanguageSwitch } from '../language-switch';
 import { dashboardSections } from './dashboard-navigation';
+import { sectionPath } from './dashboard-sections';
 
-export function DashboardSidebar({owner, tab, editing, selectTab, signOut, openNote}: {
+export function DashboardSidebar({owner, tab, editing, onNavigate, signOut, openNote}: {
   owner: Owner;
   tab: Tab;
   editing: boolean;
-  selectTab: (tab: Tab) => void;
+  onNavigate: () => void;
   signOut: () => void;
   openNote?: () => void;
 }) {
@@ -23,7 +24,7 @@ export function DashboardSidebar({owner, tab, editing, selectTab, signOut, openN
     const list = nav.current, mark = marker.current;
     if (!list || !mark) return;
     const place = () => {
-      const active = list.querySelector<HTMLElement>('button.active');
+      const active = list.querySelector<HTMLElement>('a.active');
       if (!active) { mark.dataset.idle = ''; return; }
       delete mark.dataset.idle;
       mark.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
@@ -46,16 +47,17 @@ export function DashboardSidebar({owner, tab, editing, selectTab, signOut, openN
           {dashboardSections
             .filter(({id}) => id !== 'letter' || owner.role === 'artist')
             .map(({id:value, icon:Icon, en, ar}) => (
-              <button
+              <Link
                 key={value}
+                href={href(sectionPath(value))}
                 className={tab === value && !editing ? 'active' : ''}
                 aria-current={tab === value && !editing ? 'page' : undefined}
-                onClick={() => selectTab(value)}
+                onClick={onNavigate}
               >
                 <Icon size={17} />
                 {t(en, ar)}
                 {value === 'letter' && <LockKeyhole size={11} />}
-              </button>
+              </Link>
             ))}
         </nav>
         <div className="sidebar-bottom">

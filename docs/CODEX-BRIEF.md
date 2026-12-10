@@ -21,7 +21,7 @@ Everything below is merged to `main` and runs locally (web on port 3000, API on 
 - Silky Lenis scrolling and an ink-stroke scrollbar on pages that scroll (`ink-scroll.tsx`). Off in the 3D rooms, on touch and with reduced motion.
 
 **Languages and type**
-- The language switch is on every page and keeps the current page, room and dashboard tab (`language-switch.tsx`, `catalog-address.ts`, `dashboard-tab.ts`).
+- The language switch is on every page and keeps the current page and room (`language-switch.tsx`, `catalog-address.ts`). Each studio section is its own page under `/admin` (`dashboard-sections.ts`).
 - Every Arabic text that is not calligraphy now reads in Noto Sans Arabic. Aref Ruqaa stays for Arabic headings. English is unchanged: Bodoni Moda for display, Arial for body.
 
 **Sign-in:** one screen with no scrolling, the form on a frosted card, and a WebGL "ink bloom" behind it that swirls toward the pointer (`ink-bloom.tsx`, `auth-ink.css`).

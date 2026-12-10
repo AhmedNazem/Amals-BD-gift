@@ -1,5 +1,5 @@
 'use client';
-import { usePathname, useSearchParams } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/lib/i18n';
 import { localePath, splitLocale, type Locale } from '@/lib/locale';
 
@@ -9,11 +9,10 @@ const names: Record<Locale, string> = { en: 'English', ar: 'العربية' };
 export function LanguageSwitch() {
   const { lang } = useLanguage();
   const pathname = usePathname();
-  const query = useSearchParams().toString();
   const other: Locale = lang === 'ar' ? 'en' : 'ar';
-  const target = localePath(other, splitLocale(pathname).rest) + (query ? `?${query}` : '');
-  // The 3D rooms, an opened painting and the dashboard tabs change the address without a navigation,
-  // so the link is aimed at the address as it is at the moment of the click.
+  const target = localePath(other, splitLocale(pathname).rest);
+  // The 3D rooms and an opened painting change the address without a navigation, and pages built ahead of
+  // time cannot read the query, so the link is aimed at the whole address as it is at the moment of the click.
   const aim = (link: HTMLAnchorElement) => {
     link.href = localePath(other, splitLocale(location.pathname).rest) + location.search;
   };

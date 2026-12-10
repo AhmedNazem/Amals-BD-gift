@@ -1,10 +1,10 @@
-.admin-shell .admin-sidebar nav button {
+.admin-shell .admin-sidebar nav a {
   border-radius:4px; padding:12px; gap:10px;
 }
-.admin-shell .admin-sidebar nav button.active { background:#d5c7b526; box-shadow:inset 3px 0 #aa8174; }
-.admin-shell:dir(rtl) .admin-sidebar nav button.active,
-[dir=rtl] .admin-shell .admin-sidebar nav button.active { box-shadow:inset -3px 0 #aa8174; }
-.admin-shell .admin-sidebar nav button:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
+.admin-shell .admin-sidebar nav a.active { background:#d5c7b526; box-shadow:inset 3px 0 #aa8174; }
+.admin-shell:dir(rtl) .admin-sidebar nav a.active,
+[dir=rtl] .admin-shell .admin-sidebar nav a.active { box-shadow:inset -3px 0 #aa8174; }
+.admin-shell .admin-sidebar nav a:focus-visible { outline:2px solid var(--ink); outline-offset:2px; }
 .admin-shell .section-heading { padding-block:36px 24px; align-items:center; }
 .admin-shell .section-heading h1 { margin:5px 0; font-size:clamp(32px,4vw,55px); }
 .admin-shell .section-heading p:not(.eyebrow) { margin:8px 0; }
@@ -55,8 +55,8 @@
   .admin-shell .sidebar-bottom .text-link { font-size:13px; min-height:44px; gap:6px; }
   .admin-shell .sidebar-bottom > a { display:inline-flex; }
   .admin-shell .admin-sidebar nav { padding-block:6px max(8px,env(safe-area-inset-bottom)); gap:0; }
-  .admin-shell .admin-sidebar nav button { border-radius:0; padding:6px 2px; min-height:64px; line-height:1.35; }
-  .admin-shell .admin-sidebar nav button.active { box-shadow:inset 0 2px #aa8174; }
+  .admin-shell .admin-sidebar nav a { border-radius:0; padding:6px 2px; min-height:64px; line-height:1.35; }
+  .admin-shell .admin-sidebar nav a.active { box-shadow:inset 0 2px #aa8174; }
   .admin-shell .admin-topbar { min-height:52px; flex-wrap:wrap; gap:6px; padding-block:10px; }
   .admin-shell .section-heading { align-items:start; flex-direction:column; gap:14px; padding-block:24px; }
   .admin-shell .section-heading .button { width:100%; justify-content:center; font-size:15px; }
@@ -65,7 +65,7 @@
   .admin-shell .admin-list-heading nav button span { font-size:12px; }
 }
 @media(prefers-reduced-motion:no-preference) {
-  .admin-shell .admin-sidebar nav button,.admin-shell .admin-thumbnail { transition:background-color .18s ease; }
+  .admin-shell .admin-sidebar nav a,.admin-shell .admin-thumbnail { transition:background-color .18s ease; }
 }
 .admin-shell fieldset.editor-fields { min-inline-size:0; margin:0; padding:0; border:0; }
 /* Laptop windows: the whole menu fits, with today's note in it. It scrolls only if shorter still. */
@@ -74,7 +74,7 @@
   .admin-shell .admin-sidebar > * { flex-shrink:0; }
   .admin-shell .admin-sidebar > .eyebrow { margin-top:10px; }
   .admin-shell .admin-sidebar nav { margin-top:14px; gap:2px; }
-  .admin-shell .admin-sidebar nav button { min-height:40px; padding-block:8px; }
+  .admin-shell .admin-sidebar nav a { min-height:40px; padding-block:8px; }
   .admin-shell .sidebar-bottom { margin-top:auto; padding-top:10px; gap:2px; }
   .admin-shell .sidebar-bottom .text-link { min-height:34px; }
 }

@@ -49,7 +49,7 @@
 :is(.admin-shell, .admin-auth-page) :is(
     .admin-topbar,
     .admin-loading,
-    .admin-sidebar nav button,
+    .admin-sidebar nav a,
     .text-link,
     .button,
     .admin-list-heading nav > button,
@@ -100,7 +100,7 @@
 
 @media (max-width: 767px) {
   /* Bottom tab bar: five tabs share the width, so labels may wrap to two lines. */
-  .admin-shell .admin-sidebar nav button {
+  .admin-shell .admin-sidebar nav a {
     font-size: var(--admin-micro);
     line-height: 1.2;
     gap: 5px;
@@ -127,7 +127,7 @@
 
 /* Narrowest phones: a tab widens to hold its longest word instead of breaking it. */
 @media (max-width: 359px) {
-  .admin-shell .admin-sidebar nav button {
+  .admin-shell .admin-sidebar nav a {
     flex: 1 1 0;
     min-width: min-content;
     padding-inline: 4px;
