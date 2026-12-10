@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { Enquiry } from './artwork-enquiry';
 import { ArtworkInspection } from './artwork-inspection';
+import { ZoomablePainting } from './painting-zoom';
 export { Enquiry } from './artwork-enquiry';
 
 export type ArtworkDetailProps = {
@@ -45,14 +46,16 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
         </div>
         {/* HTML ensures the painting remains usable independently of WebGL. */}
 
-        <img
-          className="detail-art"
-          src={art.image.detail}
-          alt={lang === 'ar' && art.altAr ? art.altAr : art.alt}
-          width={art.image.width}
-          height={art.image.height}
-          fetchPriority="high"
-        />
+        <ZoomablePainting src={art.image.detail} alt={lang === 'ar' && art.altAr ? art.altAr : art.alt} title={title}>
+          <img
+            className="detail-art"
+            src={art.image.detail}
+            alt={lang === 'ar' && art.altAr ? art.altAr : art.alt}
+            width={art.image.width}
+            height={art.image.height}
+            fetchPriority="high"
+          />
+        </ZoomablePainting>
         <div className="art-caption">
           <span>{t('artwork.caption')}</span>
           <span dir="auto">{art.dimensions}</span>

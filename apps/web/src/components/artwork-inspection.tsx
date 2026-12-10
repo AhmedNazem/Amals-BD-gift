@@ -8,6 +8,7 @@ import { CustomerEnquiry } from './customer-enquiry';
 import { Enquiry } from './artwork-enquiry';
 import type { ArtworkDetailProps } from './artwork-detail';
 import { LanguageSwitch } from './language-switch';
+import { ZoomablePainting } from './painting-zoom';
 
 export function ArtworkInspection({ art: requested, settings, onClose, onNeighbor, neighbors, preview }: ArtworkDetailProps) {
   const { art, failed, imageFailed, loading } = useInspectionArtwork(requested);
@@ -66,14 +67,18 @@ export function ArtworkInspection({ art: requested, settings, onClose, onNeighbo
             </defs>
           </svg>
           <figure className="mount">
-            {failed ? <p role="status">{t('artwork.imageUnavailable', { title })}</p> : <img
-              className="inspection-art"
-              src={art.image.detail}
-              alt={pick(lang, art.alt, art.altAr)}
-              width={art.image.width}
-              height={art.image.height}
-              onError={imageFailed}
-            />}
+            {failed ? <p role="status">{t('artwork.imageUnavailable', { title })}</p> : (
+              <ZoomablePainting src={art.image.detail} alt={pick(lang, art.alt, art.altAr)} title={title}>
+                <img
+                  className="inspection-art"
+                  src={art.image.detail}
+                  alt={pick(lang, art.alt, art.altAr)}
+                  width={art.image.width}
+                  height={art.image.height}
+                  onError={imageFailed}
+                />
+              </ZoomablePainting>
+            )}
           </figure>
           <section className="museum-label">
             <h1 id="artwork-title">{title}</h1>

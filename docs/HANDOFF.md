@@ -67,6 +67,7 @@ These override the older roadmap where they differ.
 | `gallery-nameplates` | Merged | The blank grey bar under each painting in the gallery room is now a nameplate with its title in the page's language (`nameplate.tsx`; long titles take two lines, `nameplate-lines.ts`). The View painting label moved below it. Not checked in the Room Studio atelier layouts, which share the frame. On the dev server `verify:touch` stops at the menu preview with or without this change. |
 | `arabic-wall-plaque` | Merged | The hall's wall plaque and the atelier inscription stayed English on Arabic pages. Both now use the Arabic title, statement, name and birthday greeting; the plaque is set right to left in Aref Ruqaa and Noto Sans Arabic. The English plaque is pixel-identical, with and without the birthday greeting. |
 | `birthday-artist-card` | Merged | On her birthday (or `?preview=birthday`) the artist card now greets her above her name; before, only the wall plaque did. |
+| `closer-look` | Awaiting review | A painting opens full screen from its page and from the gallery view; pinch, scroll, double tap, drag, buttons or keys zoom into the brushwork. |
 
 The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approval before `npm run notes:load` on the real database. Note 30's second paragraph is a placeholder invitation for the owner to replace. Testing on that database records real deliveries: empty the `NoteDelivery` table before Amal uses it.
 

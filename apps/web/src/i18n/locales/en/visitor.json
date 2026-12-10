@@ -38,6 +38,7 @@
     "recent": "Recently added"
   },
   "artwork": {
+    "zoom": {"open": "Look closer", "in": "Zoom in", "out": "Zoom out", "hint": "Pinch, scroll or double-tap to zoom"},
     "close": "Close painting",
     "caption": "AMAL / SELECTED WORK",
     "closerLook": "A CLOSER LOOK",
