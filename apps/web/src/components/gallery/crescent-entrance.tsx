@@ -16,6 +16,7 @@ import { openArtistPlaque } from './artist-plaque';
 import { CrescentPainting } from './crescent-painting';
 import { HallLights } from './hall-lights';
 import { useBirthday } from '@/lib/birthday';
+import { pick } from '@/lib/locale';
 export { crescentMaps };
 
 // The hall's light falls from the ceiling's inner glow: her shadow leans the same way along the curve as before.
@@ -85,7 +86,8 @@ export function CrescentEntrance(props: SceneProps) {
             onClick={(e) => { e.stopPropagation(); if (e.delta <= 8) openArtistPlaque({ x: e.clientX, y: e.clientY }); }}
             onPointerOver={() => { document.body.style.cursor = 'pointer'; }}
             onPointerOut={() => { document.body.style.cursor = ''; }}>
-            <WallPlaque title={props.settings.title} statement={props.settings.statement} birthday={birthday}/>
+            <WallPlaque title={pick(props.lang, props.settings.title, props.settings.titleAr)} lang={props.lang}
+              statement={pick(props.lang, props.settings.statement, props.settings.statementAr)} birthday={birthday}/>
           </group>
           <Footprints runtime={runtime} room="home" />
           <Avatar runtime={runtime} reduced={reduced} shadowToward={shadowToward} />

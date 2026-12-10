@@ -69,7 +69,7 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
               distanceFactor={5.8 * roomWidth}
             >
               <div className="atelier-inscription">
-                <span>Amal.</span>
+                <span>{t('plaque.name')}</span>
                 <h1>{pick(props.lang, props.settings.title, props.settings.titleAr)}</h1>
                 <p>{pick(props.lang, props.settings.statement, props.settings.statementAr)}</p>
               </div>

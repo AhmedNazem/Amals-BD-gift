@@ -16,6 +16,10 @@
     "artistCms": "إدارة المعرض",
     "artistAccess": "مدخل الفنانة"
   },
+  "plaque": {
+    "name": "أمل",
+    "birthday": "عيد ميلاد سعيد،"
+  },
   "catalog": {
     "worksOnDisplay": "الأعمال المعروضة: {{total}}",
     "searchPlaceholder": "البحث عن لوحة…",

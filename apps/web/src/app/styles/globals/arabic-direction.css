@@ -28,6 +28,11 @@
   line-height: 1.5;
 }
 
+/* The atelier inscription tightens her Latin name, which would break the joins in the Arabic one. */
+:root .atelier-inscription > span:lang(ar) {
+  letter-spacing: 0;
+}
+
 /* Back, previous and next point the reading way. Diagonal "open" arrows stay as they are. */
 [dir='rtl'] :is(.lucide-arrow-left, .lucide-arrow-right) {
   transform: scaleX(-1);

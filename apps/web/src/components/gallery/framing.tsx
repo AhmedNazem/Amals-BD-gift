@@ -1,8 +1,10 @@
 'use client';
-import { useEffect, useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
+import { useTranslation } from 'react-i18next';
+import type { Language } from '@amal/shared';
 
 export function usePaintingTexture(url: string) {
   const texture = useTexture(url);
@@ -31,9 +33,32 @@ export function Glazing({width, height, depth}: {width:number; height:number; de
   </mesh>;
 }
 
-// On her birthday the plaque greets her above her name: "Happy birthday, Amal."
-export function WallPlaque({title,statement,birthday=false}: {title:string;statement:string;birthday?:boolean}) {
+// Where each line sits. Arabic is set in its own faces, never slanted, and needs more room above and below.
+const plaqueFaces = {
+  en: { greeting: 'italic 46px Georgia', name: '84px Georgia', heading: '46px Georgia', body: '32px Arial',
+    greetingAt: 74, nameAt: 100, headingAt: 163, headingRow: 55, bodyRow: 42, lift: 58, edge: 36 },
+  ar: { greeting: "54px 'Aref Ruqaa'", name: "700 114px 'Aref Ruqaa'", heading: "700 60px 'Aref Ruqaa'",
+    body: "40px 'Noto Sans Arabic'", greetingAt: 76, nameAt: 142, headingAt: 246, headingRow: 86, bodyRow: 64,
+    lift: 82, edge: 732 },
+};
+
+// On her birthday the plaque greets her above her name, in the page's language.
+export function WallPlaque({title,statement,lang,birthday=false}: {title:string;statement:string;lang:Language;birthday?:boolean}) {
+  const { t } = useTranslation('visitor');
+  const name = t('plaque.name'), greeting = t('plaque.birthday');
+  // Draw again once the faces have arrived, if they were still loading the first time.
+  const [fontReady, setFontReady] = useState(false);
+  useEffect(() => {
+    let live = true;
+    const face = plaqueFaces[lang];
+    Promise.all([
+      document.fonts.load(face.greeting, greeting), document.fonts.load(face.name, name),
+      document.fonts.load(face.heading, title), document.fonts.load(face.body, statement),
+    ]).then(() => live && setFontReady(true), () => {});
+    return () => { live = false; };
+  }, [lang, name, greeting, title, statement]);
   const texture = useMemo(() => {
+    const face = plaqueFaces[lang];
     const canvas=document.createElement('canvas');
     canvas.width=768;
     const ctx=canvas.getContext('2d')!;
@@ -49,20 +74,21 @@ export function WallPlaque({title,statement,birthday=false}: {title:string;state
       if(row)rows.push(row);
       return rows;
     };
-    const heading='46px Georgia', body='32px Arial';
-    const headings=lines(title,heading), copy=lines(statement,body);
-    const lift=birthday?58:0;
-    canvas.height=176+lift+headings.length*55+copy.length*42;
+    const headings=lines(title,face.heading), copy=lines(statement,face.body);
+    const lift=birthday?face.lift:0;
+    canvas.height=face.headingAt+13+lift+headings.length*face.headingRow+copy.length*face.bodyRow;
+    // Resizing clears the context, so direction is set only now. Arabic starts from the right edge.
+    ctx.direction=lang==='ar'?'rtl':'ltr';
     ctx.fillStyle='#dfd4bd';ctx.fillRect(0,0,canvas.width,canvas.height);
-    if(birthday){ctx.fillStyle='#8a5a24';ctx.font='italic 46px Georgia';ctx.fillText('Happy birthday,',38,74);}
-    ctx.fillStyle='#352c24';ctx.font='84px Georgia';ctx.fillText('Amal.',36,100+lift);
-    let y=163+lift;
-    for(const row of headings){ctx.font=heading;ctx.fillText(row,36,y);y+=55;}
-    for(const row of copy){ctx.font=body;ctx.fillText(row,36,y);y+=42;}
+    if(birthday){ctx.fillStyle='#8a5a24';ctx.font=face.greeting;ctx.fillText(greeting,lang==='ar'?face.edge:38,face.greetingAt);}
+    ctx.fillStyle='#352c24';ctx.font=face.name;ctx.fillText(name,face.edge,face.nameAt+lift);
+    let y=face.headingAt+lift;
+    for(const row of headings){ctx.font=face.heading;ctx.fillText(row,face.edge,y);y+=face.headingRow;}
+    for(const row of copy){ctx.font=face.body;ctx.fillText(row,face.edge,y);y+=face.bodyRow;}
     const map=new THREE.CanvasTexture(canvas);
     map.colorSpace=THREE.SRGBColorSpace;
     return map;
-  },[title,statement,birthday]);
+  },[title,statement,birthday,lang,name,greeting,fontReady]);
   useEffect(()=>()=>texture.dispose(),[texture]);
   const width=1.08, height=width*texture.image.height/texture.image.width;
   return <group>

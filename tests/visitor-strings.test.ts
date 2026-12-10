@@ -28,6 +28,12 @@ const files = [
   'components/brand.tsx',
 ];
 
+// The hall plaque and the atelier inscription are drawn in the page's language, so her name is never typed in.
+it.each(['components/gallery/framing.tsx', 'components/gallery/world-display.tsx'])('%s takes the plaque words from the strings', (file) => {
+  const source = readFileSync(new URL(`../apps/web/src/${file}`, import.meta.url), 'utf8');
+  expect(source).not.toMatch(/['"`>](Amal\.|Happy birthday,?)['"`<]/);
+});
+
 // Words shown as-is in both languages.
 const names = new Set(['Amal', 'Instagram']);
 

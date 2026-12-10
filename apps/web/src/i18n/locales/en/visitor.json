@@ -16,6 +16,10 @@
     "artistCms": "Artist CMS",
     "artistAccess": "Artist access"
   },
+  "plaque": {
+    "name": "Amal.",
+    "birthday": "Happy birthday,"
+  },
   "catalog": {
     "worksOnDisplay": "{{total}} works on display",
     "searchPlaceholder": "Find a painting…",
