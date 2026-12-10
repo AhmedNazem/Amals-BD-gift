@@ -17,19 +17,21 @@
   background: radial-gradient(ellipse at 50% 30%, #5b4c3d, #231c17 70%, #15110e);
 }
 .share-stage { display: grid; justify-items: center; gap: 4px; width: min(100%, 400px); margin: auto; padding-top: 70px; }
-.share-card { position: relative; isolation: isolate; width: 100%; padding: 26px 26px 22px; filter: drop-shadow(2px 5px 2px #0005) drop-shadow(0 26px 40px #0008); }
+.share-card { position: relative; isolation: isolate; width: 100%; padding: 64px 26px 22px; filter: drop-shadow(2px 5px 2px #0005) drop-shadow(0 26px 40px #0008); }
 .share-card::before {
   content: ''; position: absolute; inset: 0; z-index: -1;
   background: radial-gradient(ellipse at 22% 12%, #fff9ec, #f6ecd9 62%, #e6d5b4);
   clip-path: polygon(0 1.2%,7% .5%,18% 1%,27% .2%,39% .8%,53% 0,66% .6%,81% .1%,93% .7%,99.4% .3%,99.7% 14%,99.1% 37%,100% 57%,99.3% 80%,99.8% 99%,92% 99.4%,84% 98.9%,71% 99.7%,57% 99%,42% 100%,33% 99.3%,19% 99.8%,8% 99.1%,.5% 99.6%,.9% 83%,.2% 62%,.8% 41%,0 22%);
 }
+/* The branch grows in from the paper's side edge: its cut end, the picture's left side, always sits on that edge. */
 .share-sprig {
-  position: absolute; top: -34px; inset-inline-end: -26px; width: 150px; aspect-ratio: 680 / 348; pointer-events: none;
+  position: absolute; top: 6px; right: 0; width: 132px; aspect-ratio: 680 / 348; pointer-events: none; transform: scaleX(-1);
   background: url('/identity/sakura-sprig.webp') center / contain no-repeat; filter: drop-shadow(1px 3px 3px #0003);
 }
-[dir='rtl'] .share-sprig { transform: scaleX(-1); }
+[dir='rtl'] .share-sprig { right: auto; left: 0; transform: none; }
 .share-mount { width: fit-content; max-width: 100%; margin-inline: auto; padding: 14px; border: 6px solid #52483c; background: #efe6d6; box-shadow: inset 0 1px 3px #50453266, 3px 6px 12px #392c2033; }
-.share-mount img { display: block; max-width: 100%; max-height: min(34dvh, 320px); width: auto; height: auto; }
+/* The painting takes what height the rest of the card and its buttons leave. */
+.share-mount img { display: block; max-width: 100%; max-height: clamp(150px, calc(100dvh - 545px), 320px); width: auto; height: auto; }
 .share-card h2 { margin: 18px 0 0; font: 400 clamp(23px, 6vw, 30px)/1.2 var(--display); overflow-wrap: anywhere; }
 [dir='rtl'] .share-card h2 { font: 400 clamp(27px, 7vw, 34px)/1.5 var(--arabic); }
 .share-card p { margin: 6px 0 0; font: 400 12.5px/1.6 var(--body); color: #6a5c4f; }
@@ -48,14 +50,15 @@
 .share-stamp svg { display: block; width: clamp(112px, 34vw, 136px); aspect-ratio: 1; fill: #3a2928; }
 .share-eye { fill: none; stroke: #3a2928; }
 .share-pupil { fill: #7d3f4c; }
-@media (max-width: 430px) { .share-sprig { inset-inline-end: -14px; width: 128px; } }
 /* Short screens: a smaller card, so that the buttons do not sit over the code. */
 @media (max-height: 700px) {
-  .share-stage { padding-top: 62px; }
-  .share-card { padding: 20px 20px 16px; }
+  .share-stage { padding-top: 58px; }
+  .share-card { padding: 46px 20px 16px; }
+  .share-sprig { top: 4px; width: 100px; }
   .share-mount { padding: 8px; border-width: 4px; }
-  .share-mount img { max-height: 21dvh; }
-  .share-card h2 { margin-top: 10px; }
+  .share-mount img { max-height: clamp(96px, calc(100dvh - 530px), 150px); }
+  .share-card h2 { margin-top: 6px; }
+  .share-card p { margin-top: 2px; }
   .share-foot { margin-top: 8px; padding-top: 8px; }
   .share-sign b { font-size: 36px; }
   .share-stamp svg { width: 108px; }

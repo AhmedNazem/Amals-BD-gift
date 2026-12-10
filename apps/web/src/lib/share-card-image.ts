@@ -7,6 +7,8 @@ export type CardText = {
 };
 
 const width = 1080, height = 1440, edge = 48, inner = 80, ink = '#3a2928';
+/** The strip at the top of the sheet that the blossom grows into. */
+const band = 150;
 
 const load = (src: string) => new Promise<HTMLImageElement>((resolve, reject) => {
   const image = new Image();
@@ -53,9 +55,10 @@ export async function drawShareCard(card: CardText): Promise<Blob> {
 
   // The painting in its mount takes the room above the title.
   const frame = 40;
-  const shown = fitInside({ width: painting.naturalWidth, height: painting.naturalHeight }, room - 2 * frame, titleTop - edge - 80 - 2 * frame);
+  const tallest = titleTop - edge - band - 30 - 2 * frame;
+  const shown = fitInside({ width: painting.naturalWidth, height: painting.naturalHeight }, room - 2 * frame, tallest);
   const x = (width - shown.width) / 2 - frame;
-  const y = edge + 50 + (titleTop - edge - 80 - 2 * frame - shown.height) / 2;
+  const y = edge + band + (tallest - shown.height) / 2;
   ctx.save();
   ctx.shadowColor = '#392c2040';
   ctx.shadowBlur = 30;
@@ -79,11 +82,12 @@ export async function drawShareCard(card: CardText): Promise<Blob> {
   const place = monogramPlace(code.logo);
   drawCode(ctx, code, place, monogram.path, rtl ? edge + inner : width - edge - inner - 260, 1112, 260);
 
-  // The blossom leans over the corner away from where the words begin.
+  // The blossom grows in from the side edge away from where the words begin; its cut end is the picture's left side.
   ctx.save();
-  if (rtl) { ctx.translate(width, 0); ctx.scale(-1, 1); }
-  const sprigWidth = 400;
-  ctx.drawImage(sprig, width - sprigWidth, 0, sprigWidth, (sprigWidth * sprig.naturalHeight) / sprig.naturalWidth);
+  ctx.translate(rtl ? edge : width - edge - 2, edge + 16);
+  if (!rtl) ctx.scale(-1, 1);
+  const sprigWidth = 300;
+  ctx.drawImage(sprig, 0, 0, sprigWidth, (sprigWidth * sprig.naturalHeight) / sprig.naturalWidth);
   ctx.restore();
 
   return new Promise((resolve, reject) =>
