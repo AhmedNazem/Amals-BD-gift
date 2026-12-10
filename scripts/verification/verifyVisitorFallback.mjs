@@ -36,7 +36,7 @@ export async function verifyVisitorFallback({ browser, base, report, check }) {
   });
   const start = Date.now();
   await cold.goto(base + '/gallery/a-rose-in-the-quiet', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  await cold.locator('.detail-art').evaluate((img) => img.decode());
+  await cold.locator('.inspection-art').evaluate((img) => img.decode());
   report.coldDetail = {
     simulatedNetwork: '1.6 Mbps down, 150 ms latency, cold cache',
     timeToArtworkMs: Date.now() - start,

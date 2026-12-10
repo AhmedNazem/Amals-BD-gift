@@ -70,6 +70,7 @@ These override the older roadmap where they differ.
 | `closer-look` | Merged | A painting opens full screen from its page and from the gallery view; pinch, scroll, double tap, drag, buttons or keys zoom into the brushwork. |
 | `share-card` | Merged | Share turns a painting into a gallery card with a code that opens its page; send, copy the link, or save it as a picture to post or print. On Vercel, link previews now use the public address, so their picture loads. |
 | `share-card-fit` | Merged | The card keeps its painting large in real browser windows: beside the words on laptops and sideways phones, sharing a row with the code on short phones. |
+| `painting-page-view` | Awaiting review | A painting's own address (language switch, reload, shared link) shows the same full-screen view as opening it from a room or the collection; it used to load a second layout that cut the painting off. Arabic previous/next moved off the figure. The old page's styles are now unused and still in the stylesheets. |
 
 The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approval before `npm run notes:load` on the real database. Note 30's second paragraph is a placeholder invitation for the owner to replace. Testing on that database records real deliveries: empty the `NoteDelivery` table before Amal uses it.
 

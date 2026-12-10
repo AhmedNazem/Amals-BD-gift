@@ -1,6 +1,6 @@
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
-// Arabic pages read right to left: legible Arabic type, mirrored arrows, isolated values, one digit style.
+// Arabic pages read right to left: legible Arabic type, isolated values, one digit style.
 const base = process.env.GALLERY_VERIFY_URL || 'http://127.0.0.1:3000';
 const gallery = await (await fetch(base + '/api/v1/gallery')).json();
 const art = gallery.artworks.find((a) => a.dimensions) || gallery.artworks[0];
@@ -38,29 +38,15 @@ try {
     pass(`${device}: Arabic text is at least 12px and not letter-spaced`);
 
     await page.goto(`${base}/ar/gallery/${art.slug}`, { waitUntil: 'networkidle' });
-    const arrows = await page.locator('svg.lucide-arrow-left, svg.lucide-arrow-right').evaluateAll((all) =>
-      all.filter((svg) => svg.getClientRects().length).map((svg) => getComputedStyle(svg).transform),
-    );
-    assert(arrows.length > 0, 'artwork page has direction arrows');
-    assert(arrows.every((t) => t.startsWith('matrix(-1')), `${device} arrows mirrored: ${arrows}`);
-    pass(`${device}: back, previous and next arrows point the Arabic way`);
-
-    assert.equal(await page.locator('.art-caption span[dir="auto"]').count(), art.dimensions ? 1 : 0, 'caption dimensions isolated');
+    if (art.dimensions) assert.equal(await page.locator('.museum-label > p:first-of-type bdi').count(), 1, 'dimensions isolated');
     const price = await page.locator('.quote-price').textContent();
     assert.match(price, /[٠-٩]/, 'artwork price in Arabic digits');
-    if (art.currency === 'USD') assert(price.includes('\u2066US$\u2069'), 'US$ kept whole in Arabic');
+    if (art.currency === 'USD') assert(price.includes('⁦US$⁩'), 'US$ kept whole in Arabic');
     pass(`${device}: dimensions are isolated and the price uses Arabic digits`);
 
     await page.goto(`${base}/en/gallery/${art.slug}`, { waitUntil: 'networkidle' });
-    const english = await page.evaluate(() => ({
-      eyebrow: getComputedStyle(document.querySelector('.detail-label .eyebrow')).fontSize,
-      arrow: getComputedStyle(document.querySelector('svg.lucide-arrow-left')).transform,
-      switchSize: getComputedStyle(document.querySelector('.language-switch')).fontSize,
-      price: document.querySelector('.quote-price').textContent,
-    }));
-    const phone = device === 'phone';
-    assert.deepEqual(english, { eyebrow: phone ? '8px' : '9px', arrow: 'none', switchSize: phone ? '18px' : '20px', price: english.price.replace(/[٠-٩]/g, '?') });
-    pass(`${device}: English page is unchanged`);
+    assert.doesNotMatch(await page.locator('.quote-price').textContent(), /[٠-٩]/, 'English price in English digits');
+    pass(`${device}: the English page keeps English digits`);
     await page.close();
   }
 

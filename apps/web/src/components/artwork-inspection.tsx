@@ -1,5 +1,7 @@
 'use client';
 import { useRef } from 'react';
+import Link from 'next/link';
+import type { Artwork } from '@amal/shared';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { pick } from '@/lib/locale';
@@ -11,17 +13,24 @@ import { LanguageSwitch } from './language-switch';
 import { ZoomablePainting } from './painting-zoom';
 import { SharePainting } from './share-painting';
 
-export function ArtworkInspection({ art: requested, settings, onClose, onNeighbor, neighbors, preview }: ArtworkDetailProps) {
+export function ArtworkInspection({
+  art: requested, settings, onClose, onNeighbor, neighbors, preview, closeHref, workHref, extra,
+}: ArtworkDetailProps) {
   const { art, failed, imageFailed, loading } = useInspectionArtwork(requested);
   const { lang } = useLanguage();
   const { t } = useTranslation('visitor');
   const title = pick(lang, art.title, art.titleAr);
   const swipe = useRef<{ x: number; y: number } | null>(null);
+  const way = (label: string, work?: Artwork) => work && (workHref
+    ? <Link href={workHref(work.slug)}>{label}</Link>
+    : <button onClick={() => onNeighbor?.(work.slug)}>{label}</button>);
   return (
       <article className="inspection" aria-labelledby="artwork-title">
-        <button className="inspection-close" onClick={onClose} aria-label={t('artwork.close')}>
-          {t('nav.close')}
-        </button>
+        {closeHref ? (
+          <Link className="inspection-close" href={closeHref} aria-label={t('artwork.close')}>{t('nav.close')}</Link>
+        ) : (
+          <button className="inspection-close" onClick={onClose} aria-label={t('artwork.close')}>{t('nav.close')}</button>
+        )}
         <div className="inspection-language">
           <LanguageSwitch />
           {!preview && <SharePainting art={art} />}
@@ -95,13 +104,12 @@ export function ArtworkInspection({ art: requested, settings, onClose, onNeighbo
             {art.sample && <small>{t('artwork.sampleNoteShort')}</small>}
             {art.description && <p className="label-story">{pick(lang, art.description, art.descriptionAr)}</p>}
             <CustomerEnquiry key={art.id} art={art} preview={preview}/>{!preview && (settings.email||settings.whatsapp) && <Enquiry art={art} settings={settings}/> }
+            {extra}
           </section>
         </div>
         <nav className="inspection-neighbors" aria-label={t('artwork.neighbors')}>
-          {neighbors?.previous && (
-            <button onClick={() => onNeighbor?.(neighbors.previous!.slug)}>{t('artwork.previous')}</button>
-          )}
-          {neighbors?.next && <button onClick={() => onNeighbor?.(neighbors.next!.slug)}>{t('artwork.next')}</button>}
+          {way(t('artwork.previous'), neighbors?.previous)}
+          {way(t('artwork.next'), neighbors?.next)}
         </nav>
       </article>
     );

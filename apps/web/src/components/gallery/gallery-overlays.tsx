@@ -60,7 +60,6 @@ export function GalleryOverlays({
             <ArtworkDetail
               art={selected}
               settings={data.settings}
-              overlay
               preview={preview}
               onClose={closeWork}
               onNeighbor={(slug) => select(slug)}

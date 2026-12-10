@@ -94,7 +94,7 @@ export function ArtworkEditor({
           aria-modal="true"
           aria-label={t('Private artwork preview', 'معاينة خاصة للعمل')}
         >
-          <ArtworkDetail preview art={display} settings={settings} overlay onClose={() => setPreview(false)} />
+          <ArtworkDetail preview art={display} settings={settings} onClose={() => setPreview(false)} />
         </div>
       )}
       {navigation.pending && <LeaveDraftDialog stay={navigation.stay} discard={navigation.discard} saving={saving}/>}

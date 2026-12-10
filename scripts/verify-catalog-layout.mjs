@@ -44,6 +44,6 @@ try {
   assert(await plain.locator('.catalog-statement').isVisible());
   assert.equal(await plain.locator('.catalog-work h2 a').count(),3);
   await plain.locator('.catalog-work h2 a').first().click();
-  await plain.locator('.detail-art').waitFor();
+  await plain.locator('.inspection-art').waitFor();
   console.log('PASS one-time scroll entrance, Back, responsive layout, 2x CSS zoom, reduced motion and no-JavaScript links');
 } finally { await browser.close(); }

@@ -105,12 +105,14 @@
 }
 .inspection-neighbors {
   position: fixed;
-  inset: auto auto 4% 3vw;
+  /* On the side of the painting's label, which changes with the language; the figure takes the other. */
+  inset-block: auto 4%;
+  inset-inline: 3vw auto;
   display: flex;
   gap: 18px;
   font: 12px var(--body);
 }
-.inspection-neighbors button {
+.inspection-neighbors :is(button, a) {
   padding: 9px 0;
   border-bottom: 1px solid #9e9699;
 }
