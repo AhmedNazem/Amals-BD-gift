@@ -68,7 +68,7 @@ These override the older roadmap where they differ.
 | `arabic-wall-plaque` | Merged | The hall's wall plaque and the atelier inscription stayed English on Arabic pages. Both now use the Arabic title, statement, name and birthday greeting; the plaque is set right to left in Aref Ruqaa and Noto Sans Arabic. The English plaque is pixel-identical, with and without the birthday greeting. |
 | `birthday-artist-card` | Merged | On her birthday (or `?preview=birthday`) the artist card now greets her above her name; before, only the wall plaque did. |
 | `closer-look` | Merged | A painting opens full screen from its page and from the gallery view; pinch, scroll, double tap, drag, buttons or keys zoom into the brushwork. |
-| `share-card` | Awaiting review | Share turns a painting into a gallery card with a code that opens its page; send, copy the link, or save it as a picture to post or print. On Vercel, link previews now use the public address, so their picture loads. |
+| `share-card` | Merged | Share turns a painting into a gallery card with a code that opens its page; send, copy the link, or save it as a picture to post or print. On Vercel, link previews now use the public address, so their picture loads. |
 
 The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approval before `npm run notes:load` on the real database. Note 30's second paragraph is a placeholder invitation for the owner to replace. Testing on that database records real deliveries: empty the `NoteDelivery` table before Amal uses it.
 
