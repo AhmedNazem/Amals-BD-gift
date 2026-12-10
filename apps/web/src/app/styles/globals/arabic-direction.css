@@ -23,6 +23,11 @@
   letter-spacing: 0;
 }
 
+/* Arabic letters reach higher and lower than Latin, so the tight English line heights make wrapped headings collide. */
+:root :is(.catalog-heading h1, .detail-label h1, .museum-label h1):lang(ar) {
+  line-height: 1.5;
+}
+
 /* Back, previous and next point the reading way. Diagonal "open" arrows stay as they are. */
 [dir='rtl'] :is(.lucide-arrow-left, .lucide-arrow-right) {
   transform: scaleX(-1);
