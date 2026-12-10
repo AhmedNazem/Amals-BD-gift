@@ -73,7 +73,7 @@ These override the older roadmap where they differ.
 | `painting-page-view` | Merged | A painting's own address (language switch, reload, shared link) shows the same full-screen view as opening it from a room or the collection; it used to load a second layout that cut the painting off. Arabic previous/next moved off the figure. The old page's styles are now unused and still in the stylesheets. |
 | `plaque-sprig` | Merged | The blossom on the About the artist card starts at the paper's edge in both languages, and sits just below Close. |
 | `no-gallery-loop` | Merged | Removed "Find this work in the 3D gallery" from a painting's own address: it loaded the hall and reopened the same view. The 3D rooms stay reachable through Close, then The atelier. |
-| `dashboard-arabic-fit` | Awaiting review | Artist dashboard: Room Studio is in Arabic too; narrow-phone tab labels no longer break mid-word; enquiries keep the visitor's punctuation and show the date in the page language; on laptop windows the whole side menu fits, Sign out included. Checked with stand-in data, not the real backend. |
+| `dashboard-arabic-fit` | Merged | Artist dashboard: Room Studio is in Arabic too; narrow-phone tab labels no longer break mid-word; enquiries keep the visitor's punctuation and show the date in the page language; on laptop windows the whole side menu fits, Sign out included. Checked with stand-in data, not the real backend. |
 
 The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approval before `npm run notes:load` on the real database. Note 30's second paragraph is a placeholder invitation for the owner to replace. Testing on that database records real deliveries: empty the `NoteDelivery` table before Amal uses it.
 
