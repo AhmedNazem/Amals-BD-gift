@@ -11,6 +11,10 @@ export type CollectionRowActions = {
   unpublish: (artwork: AdminArtwork) => void;
   /** What the busy row is doing, so its button can say so. */
   working?: string;
+  /** The painting fading out after it was removed. */
+  leaving?: string;
+  /** The painting travelling to and from the editor. */
+  morphing?: string;
 };
 
 export function CollectionRow({a, i, count, busy, actions}: {
@@ -25,7 +29,8 @@ export function CollectionRow({a, i, count, busy, actions}: {
   const mine = busy === a.id;
   const publishing = mine && (working === 'publish' || working === 'unpublish');
   return (
-    <article className="admin-artwork-row" key={a.id} aria-busy={mine} inert={!!busy && !mine}>
+    <article className={'admin-artwork-row' + (actions.leaving === a.id ? ' leaving' : '')} data-row={a.id}
+      data-morph={actions.morphing === a.id || undefined} aria-busy={mine} inert={!!busy && !mine}>
       <span className="row-number">{(i + 1).toString().padStart(2, '0')}</span>
       <button
         className="admin-thumbnail"

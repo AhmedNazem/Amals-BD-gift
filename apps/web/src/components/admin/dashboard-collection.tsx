@@ -1,6 +1,7 @@
 'use client';
 import { Plus, LockKeyhole, Search } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useRowMotion } from './use-row-motion';
 import { CollectionRow, type CollectionRowActions } from './collection-row';
 import type { AdminArtwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
@@ -24,6 +25,8 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
     (filter === 'all' || a.status === filter) &&
     [a.title, a.titleAr, a.medium, a.mediumAr].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
   const reset = () => { setQuery(''); setFilter('all'); };
+  const list = useRef<HTMLDivElement>(null);
+  useRowMotion(list, results.map(({a}) => a.id).join());
   return (
     <section className="collection-admin" aria-busy={loading}>
       <header className="section-heading">
@@ -69,7 +72,7 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
         </nav>
         <span>{t('Order sets the gallery wall', 'الترتيب يحدد مواضع اللوحات')}</span>
       </div>
-      <div className="artwork-list">
+      <div className="artwork-list" ref={list}>
         {results.map(({a, i}) => (
             <CollectionRow key={a.id} a={a} i={i} count={works.length} busy={busy} actions={actions} />
           ))}

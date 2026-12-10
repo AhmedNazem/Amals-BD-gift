@@ -20,6 +20,8 @@ import { useDailyNote } from './use-daily-note';
 import { rememberTab, tabFromAddress } from './dashboard-tab';
 import { DashboardToasts } from './dashboard-toasts';
 import { useViewScroll } from './use-view-scroll';
+import { flushSync } from 'react-dom';
+import { morph } from '@/lib/view-transition';
 
 const RoomStudio = dynamic(() => import('./room-studio'));
 
@@ -30,12 +32,19 @@ export function ArtistDashboard() {
   const [filter, setFilter] = useState('all');
   const [query, setQuery] = useState('');
   const [notice, setNotice] = useState('');
+  const [morphing, setMorphing] = useState('');
+  // The painting she opens grows from its row into the editor, and shrinks back when she leaves.
+  const openEditor = (value: AdminArtwork | 'new') => {
+    flushSync(() => setMorphing(value === 'new' ? '' : value.id));
+    morph(() => setEditor(value));
+  };
+  const closeEditor = () => morph(() => setEditor(null));
   const {owner, checking, works, total, settings, error, setError, load, signOut, loadMore} =
     useDashboardData(() => {
       setTab('collection');
       rememberTab('collection');
     });
-  const {busy, working, deleting, setDeleting, publication, unpublish, reorder, remove} =
+  const {busy, working, leaving, deleting, setDeleting, publication, unpublish, reorder, remove} =
     useCollectionActions(works, load, setError, setNotice);
   useViewScroll(editor ? 'editor' : tab);
   const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editor,load);
@@ -57,14 +66,15 @@ export function ArtistDashboard() {
             {t('Your private studio', 'مرسمكِ الخاص')}
           </span>
         </header>
+        <div className="dashboard-view" key={editor ? 'editor' : tab} data-morph={(editor && editor !== 'new') || undefined}>
         {editor && settings ? (
           <ArtworkEditor
             key={editor === 'new' ? 'new' : editor.id}
             art={editor === 'new' ? undefined : editor}
             settings={settings}
-            onClose={() => setEditor(null)}
+            onClose={closeEditor}
             onSaved={async () => {
-              setEditor(null);
+              closeEditor();
               setNotice(
                 t(
                   'Draft saved. Preview it, then publish when you’re ready.',
@@ -77,7 +87,7 @@ export function ArtistDashboard() {
         ) : tab === 'collection' ? (
           <DashboardCollection {...{works, total, busy, filter, setFilter, loadMore, query, setQuery}}
             loading={checking}
-            actions={{setEditor, setDeleting, publication, unpublish, reorder, working}} />
+            actions={{setEditor: openEditor, setDeleting, publication, unpublish, reorder, working, leaving, morphing}} />
         ) : tab === 'studio' && settings ? <RoomStudio settings={settings} works={works} loadMore={works.length < total ? loadMore : undefined}/> : tab === 'inbox' ? <Inbox/> : tab === 'settings' && settings ? (
           <GallerySettingsForm
             key={settings.revision}
@@ -90,6 +100,7 @@ export function ArtistDashboard() {
         ) : tab === 'letter' ? (
           <PrivateLetter onSaved={load} />
         ) : null}
+        </div>
       </section>
       <DashboardToasts notice={notice} clearNotice={() => setNotice('')} error={error} clearError={() => setError('')} reload={load} signOut={signOut} />
       {deleting && <DeleteArtworkDialog {...{deleting, busy, remove}} cancel={() => setDeleting(null)} />}

@@ -4,6 +4,7 @@ import type { AdminArtwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
 import { useModalFocus } from '@/lib/use-modal-focus';
 import { request } from './api';
+import { motionAllowed } from '@/lib/view-transition';
 
 export function useCollectionActions(
   works: AdminArtwork[], load: () => Promise<void>,
@@ -17,6 +18,7 @@ export function useCollectionActions(
   const name = (a: AdminArtwork) => (lang === 'ar' && a.titleAr ? a.titleAr : a.title);
   const madePrivate = (a: AdminArtwork) => t(`“${a.title}” is private again.`, `«${name(a)}» أصبحت خاصة من جديد.`);
   const [deleting, setDeleting] = useState<AdminArtwork | null>(null);
+  const [leaving, setLeaving] = useState('');
   useModalFocus(!!deleting, '.confirmation', () => setDeleting(null));
   const publication = async (a: AdminArtwork) => {
     const publish = a.status !== 'PUBLISHED' || a.hasUnpublishedChanges;
@@ -69,11 +71,15 @@ export function useCollectionActions(
       await request(`artworks/${gone.id}`, 'DELETE', { revision: gone.revision });
       setDeleting(null);
       setNotice(t(`“${gone.title}” was removed.`, `حُذفت «${name(gone)}».`));
+      // The row fades away before the list closes over it.
+      setLeaving(gone.id);
+      await new Promise((done) => setTimeout(done, motionAllowed() ? 380 : 0));
       await load();
+      setLeaving('');
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Please try again.');
     }
     finish();
   };
-  return {busy, working, deleting, setDeleting, publication, unpublish, reorder, remove};
+  return {busy, working, leaving, deleting, setDeleting, publication, unpublish, reorder, remove};
 }

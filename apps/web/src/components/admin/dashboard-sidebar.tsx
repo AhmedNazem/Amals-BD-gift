@@ -1,5 +1,6 @@
 'use client';
 import Link from 'next/link';
+import { useLayoutEffect, useRef } from 'react';
 import { ArrowUpRight, MailOpen, LockKeyhole, LogOut } from 'lucide-react';
 import { Wordmark } from '../brand';
 import type { Owner, Tab } from './dashboard-types';
@@ -16,11 +17,32 @@ export function DashboardSidebar({owner, tab, editing, selectTab, signOut, openN
   openNote?: () => void;
 }) {
   const { t, href } = useLanguage();
+  const nav = useRef<HTMLElement>(null), marker = useRef<HTMLSpanElement>(null);
+  // One marker slides to the current section instead of each button lighting up on its own.
+  useLayoutEffect(() => {
+    const list = nav.current, mark = marker.current;
+    if (!list || !mark) return;
+    const place = () => {
+      const active = list.querySelector<HTMLElement>('button.active');
+      if (!active) { mark.dataset.idle = ''; return; }
+      delete mark.dataset.idle;
+      mark.style.transform = `translate(${active.offsetLeft}px, ${active.offsetTop}px)`;
+      mark.style.width = active.offsetWidth + 'px';
+      mark.style.height = active.offsetHeight + 'px';
+    };
+    place();
+    const frame = requestAnimationFrame(() => { mark.dataset.ready = ''; });
+    const watch = new ResizeObserver(place);
+    watch.observe(list);
+    document.fonts?.ready.then(place);
+    return () => { cancelAnimationFrame(frame); watch.disconnect(); };
+  }, [tab, editing]);
   return (
       <aside className="admin-sidebar">
         <Wordmark />
         <span className="eyebrow">{t('THE ARTIST’S SPACE', 'مساحة الفنانة')}</span>
-        <nav aria-label={t('Studio navigation', 'أقسام المرسم')}>
+        <nav ref={nav} aria-label={t('Studio navigation', 'أقسام المرسم')}>
+          <span ref={marker} className="nav-marker" aria-hidden="true" />
           {dashboardSections
             .filter(({id}) => id !== 'letter' || owner.role === 'artist')
             .map(({id:value, icon:Icon, en, ar}) => (

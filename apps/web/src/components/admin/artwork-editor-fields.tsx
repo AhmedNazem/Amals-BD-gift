@@ -1,4 +1,5 @@
 'use client';
+import { SaveLabel } from './save-label';
 import type { Dispatch, SetStateAction } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import type { Draft } from './artwork-draft';
@@ -6,7 +7,7 @@ import { ArtworkSizeOptions } from './artwork-size-options';
 import { useLanguage } from '@/lib/i18n';
 import { ArabicField } from './arabic-field';
 
-export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasImage, onClose, saving}: {
+export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasImage, onClose, saving, saved}: {
   draft: Draft;
   change: (key: keyof Draft, value: string) => void;
   setDraft: Dispatch<SetStateAction<Draft>>;
@@ -15,6 +16,7 @@ export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasIm
   hasImage: boolean;
   onClose: () => void;
   saving: boolean;
+  saved?: boolean;
 }) {
   const {t} = useLanguage();
   return (
@@ -106,9 +108,9 @@ export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasIm
         </p>
       )}
       <div className="editor-actions">
-        <button type="submit" className="button dark" disabled={busy || !hasImage}>
-          {busy ? t('Saving…', 'جارٍ الحفظ…') : t('Save draft', 'احفظي المسودة')}
-          <ArrowUpRight size={17} />
+        <button type="submit" className="button dark" disabled={busy || !hasImage} data-state={saved ? 'saved' : busy ? 'saving' : undefined}>
+          <SaveLabel state={saved ? 'saved' : busy ? 'saving' : 'idle'} idle={t('Save draft', 'احفظي المسودة')}
+            saving={t('Saving…', 'جارٍ الحفظ…')} saved={t('Saved', 'تم الحفظ')} icon={<ArrowUpRight size={17} />} />
         </button>
         <button type="button" className="text-link" onClick={onClose}>
           {t('Cancel', 'إلغاء')}

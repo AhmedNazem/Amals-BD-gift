@@ -4,6 +4,7 @@ import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
 import { ArabicField } from './arabic-field';
+import { SaveLabel } from './save-label';
 import type { GallerySettings } from '@amal/shared';
 
 export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySettings; onSaved: () => void }) {
@@ -16,12 +17,15 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
   });
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const [saved, setSaved] = useState(false);
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true);
     setError('');
     try {
       await request('settings', 'PATCH', form);
+      setSaved(true);
+      setTimeout(() => setSaved(false), 2400);
       onSaved();
     } catch (err) {
       setError(err instanceof Error ? err.message : t('Please try again.', 'حاولي مرة أخرى.'));
@@ -108,9 +112,9 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
             {error}
           </p>
         )}
-        <button className="button dark" disabled={busy} type="submit">
-          {busy ? t('Saving…', 'جارٍ الحفظ…') : t('Save gallery details', 'احفظي التفاصيل')}
-          <ArrowUpRight size={16} />
+        <button className="button dark" disabled={busy} type="submit" data-state={saved ? 'saved' : busy ? 'saving' : undefined}>
+          <SaveLabel state={saved ? 'saved' : busy ? 'saving' : 'idle'} idle={t('Save gallery details', 'احفظي التفاصيل')}
+            saving={t('Saving…', 'جارٍ الحفظ…')} saved={t('Saved', 'تم الحفظ')} icon={<ArrowUpRight size={16} />} />
         </button>
       </form>
     </section>

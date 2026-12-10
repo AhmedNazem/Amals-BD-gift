@@ -4,6 +4,7 @@ import { X } from 'lucide-react';
 import type { AdminArtwork, GallerySettings, Artwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
+import { motionAllowed } from '@/lib/view-transition';
 import { ArtworkDetail } from '../artwork-detail';
 import { useModalFocus } from '@/lib/use-modal-focus';
 import { initialArtworkDraft, type Draft } from './artwork-draft';
@@ -30,6 +31,7 @@ export function ArtworkEditor({
   const [image, setImage] = useState(art?.image || null);
   const [error, setError] = useState('');
   const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
   const [preview, setPreview] = useState(false);
   const [pendingFocus,setPendingFocus]=useState(false);
   const [initial] = useState(() => JSON.stringify(initialArtworkDraft(art)));
@@ -52,6 +54,8 @@ export function ArtworkEditor({
         ...draft,
         ...(art ? { revision: art.revision } : {}),
       });
+      setSaved(true);
+      await new Promise((done) => setTimeout(done, motionAllowed() ? 750 : 300));
       onSaved();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Save failed.');
@@ -85,7 +89,7 @@ export function ArtworkEditor({
             upload={file => { setError(''); upload.upload(file); }} retry={upload.retry} retryable={upload.retryable} uploadError={upload.error}
             title={draft.title} alt={draft.alt} onPreview={() => setPreview(true)} />
         </div>
-        <ArtworkEditorFields {...{draft, change, setDraft, error, busy, saving}} onClose={close} hasImage={!!image} />
+        <ArtworkEditorFields {...{draft, change, setDraft, error, busy, saving, saved}} onClose={close} hasImage={!!image} />
       </form>
       {preview && image && (
         <div

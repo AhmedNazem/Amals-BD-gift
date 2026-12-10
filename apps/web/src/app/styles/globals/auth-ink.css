@@ -61,7 +61,6 @@
   border: 1px solid oklch(100% 0 0 / 0.55);
   box-shadow: 0 1px 0 oklch(100% 0 0 / 0.6) inset, 0 40px 90px -52px oklch(28% 0.04 340 / 0.5);
   backdrop-filter: blur(18px) saturate(1.08);
-  -webkit-backdrop-filter: blur(18px) saturate(1.08);
   animation: auth-card 1.25s 0.22s var(--ease) both;
 }
 .admin-auth-page .login-icon { margin-bottom: clamp(6px, 1.6dvh, 18px); }
