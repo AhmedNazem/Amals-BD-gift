@@ -74,6 +74,7 @@ These override the older roadmap where they differ.
 | `plaque-sprig` | Merged | The blossom on the About the artist card starts at the paper's edge in both languages, and sits just below Close. |
 | `no-gallery-loop` | Merged | Removed "Find this work in the 3D gallery" from a painting's own address: it loaded the hall and reopened the same view. The 3D rooms stay reachable through Close, then The atelier. |
 | `dashboard-arabic-fit` | Merged | Artist dashboard: Room Studio is in Arabic too; narrow-phone tab labels no longer break mid-word; enquiries keep the visitor's punctuation and show the date in the page language; on laptop windows the whole side menu fits, Sign out included. Checked with stand-in data, not the real backend. |
+| `dashboard-polish` | Awaiting review | Room Studio and Enquiries now look like the rest of the artist space: the same heading, numbered groups and rose sliders in Room Studio with Publish as the main button, enquiries as paper cards (unread marked in rose) with Reply by email, a proper empty state, and Back to editing at the walkthrough's bottom right. Appearance only; saving, publishing and replying are unchanged. |
 
 The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approval before `npm run notes:load` on the real database. Note 30's second paragraph is a placeholder invitation for the owner to replace. Testing on that database records real deliveries: empty the `NoteDelivery` table before Amal uses it.
 

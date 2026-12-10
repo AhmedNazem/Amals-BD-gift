@@ -11,9 +11,10 @@ export function RoomLayoutFields({layout, works, change}: {
   const { t } = useTranslation('adminRoom');
   return (
         <div className="studio-fields">
-          <label>
-            {t('floorPlan')}
+          <fieldset className="studio-group">
+            <legend><span>01</span>{t('floorPlan')}</legend>
             <select
+              aria-label={t('floorPlan')}
               value={layout.shape}
               onChange={(e) => change({ shape: e.target.value as RoomLayout['shape'] })}
             >
@@ -21,10 +22,11 @@ export function RoomLayoutFields({layout, works, change}: {
               <option value="wide">{t('wide')}</option>
               <option value="intimate">{t('intimate')}</option>
             </select>
-          </label>
+          </fieldset>
           <EntranceFields layout={layout} works={works} change={change}/>
           {layout.shape !== "crescent" && (
-            <>
+            <fieldset className="studio-group">
+              <legend><span>03</span>{t('cabinetGroup')}</legend>
               <label>
                 {t('cabinetAcross')}
                 {/* Left stays left, matching the floor plan, in Arabic too. */}
@@ -49,12 +51,12 @@ export function RoomLayoutFields({layout, works, change}: {
                   onChange={(e) => change({ cabinetZ: +e.target.value })}
                 />
               </label>
-              <label>
+              <label className="studio-check">
                 <input
                   type="checkbox"
                   checked={layout.turned}
                   onChange={(e) => change({ turned: e.target.checked })}
-                />{' '}
+                />
                 {t('turnCabinet')}
               </label>
               <label>
@@ -68,7 +70,7 @@ export function RoomLayoutFields({layout, works, change}: {
                   onChange={(e) => change({ roseScale: +e.target.value })}
                 />
               </label>
-            </>
+            </fieldset>
           )}
         </div>
   );

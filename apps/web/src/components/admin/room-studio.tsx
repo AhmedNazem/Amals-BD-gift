@@ -1,9 +1,8 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AdminArtwork, Artwork, GallerySettings, RoomLayout } from '@amal/shared';
 import { cabinetSize, initialLayout } from '@/lib/room-layout';
-import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
 type Stored = {
   roomLayout: RoomLayout | null;
@@ -13,6 +12,7 @@ type Stored = {
 };
 import { RoomFloorPlan } from './room-floor-plan';
 import { RoomLayoutFields } from './room-layout-fields';
+import { RoomWalkthrough } from './room-walkthrough';
 
 export default function RoomStudio({
   settings,
@@ -24,13 +24,11 @@ export default function RoomStudio({
   loadMore?: () => Promise<void>;
 }) {
   const { t } = useTranslation('adminRoom');
-  const { href } = useLanguage();
   const [saved, setSaved] = useState<Stored | null>(null),
     [layout, setLayout] = useState(initialLayout),
     [message, setMessage] = useState(''),
     [busy, setBusy] = useState(false),
     [preview, setPreview] = useState(false);
-  const frame = useRef<HTMLIFrameElement>(null);
   const collection = useMemo(
     () =>
       works.filter(
@@ -53,30 +51,6 @@ export default function RoomStudio({
       active = false;
     };
   }, []);
-  useEffect(() => {
-    if (!preview) return;
-    const ready = (e: MessageEvent) => {
-      if (
-        e.origin === location.origin &&
-        e.source === frame.current?.contentWindow &&
-        e.data === 'amal-preview-ready'
-      ) {
-        frame.current.contentWindow?.postMessage(
-          {
-            type: 'amal-room-preview',
-            data: {
-              settings: { ...settings, roomLayout: layout },
-              artworks: collection,
-              total: collection.length,
-            },
-          },
-          location.origin,
-        );
-      }
-    };
-    window.addEventListener('message', ready);
-    return () => window.removeEventListener('message', ready);
-  }, [preview, layout, collection, settings]);
   const change = (patch: Partial<RoomLayout>) => {
     setMessage('');
     setLayout((old) => ({ ...old, ...patch }));
@@ -102,29 +76,34 @@ export default function RoomStudio({
   };
   return (
     <section className="room-studio">
-      <h1>{t('title')}</h1>
-      <p>{t('intro')}</p>
+      <header className="section-heading">
+        <div>
+          <p className="eyebrow">{t('eyebrow')}</p>
+          <h1>{t('heading')}</h1>
+          <p>{t('intro')}</p>
+        </div>
+      </header>
       <div className="studio-grid" inert={!saved || busy}>
         <RoomFloorPlan layout={layout} blocked={blocked} change={change} />
         <RoomLayoutFields layout={layout} works={works} change={change} />
       </div>
-      {loadMore && <button className="text-link" disabled={busy} onClick={async () => {
+      {loadMore && <button className="button outline studio-more" disabled={busy} onClick={async () => {
         setBusy(true);
         try { await loadMore(); } catch { setMessage(t('loadFailed')); }
         finally { setBusy(false); }
       }}>{t('loadMore')}</button>}
-      {blocked && <p role="alert">{t('blocked')}</p>}
+      {blocked && <p role="alert" className="admin-message error">{t('blocked')}</p>}
       {collection.some(a => a.status === 'DRAFT') && (
-        <p>{t('draftSelected')}</p>
+        <p className="studio-note">{t('draftSelected')}</p>
       )}
       <div className="studio-actions">
-        <button className="button" disabled={busy || blocked || !saved} onClick={() => commit('save')}>
+        <button className="button outline" disabled={busy || blocked || !saved} onClick={() => commit('save')}>
           {t('saveDraft')}
         </button>
-        <button className="button" disabled={blocked || !saved} onClick={() => setPreview(true)}>
+        <button className="button outline" disabled={blocked || !saved} onClick={() => setPreview(true)}>
           {t('walk')}
         </button>
-        <button className="button" disabled={busy || blocked || !saved} onClick={() => commit('publish')}>
+        <button className="button dark" disabled={busy || blocked || !saved} onClick={() => commit('publish')}>
           {t('publish')}
         </button>
         {saved?.roomPrevious && (
@@ -133,15 +112,8 @@ export default function RoomStudio({
           </button>
         )}
       </div>
-      <p role="status">{message}</p>
-      {preview && (
-        <div className="studio-preview">
-          <iframe ref={frame} title={t('previewTitle')} src={href('/admin/room-preview')} />
-          <button className="button" onClick={() => setPreview(false)}>
-            {t('back')}
-          </button>
-        </div>
-      )}
+      <p role="status" className="studio-status">{message}</p>
+      {preview && <RoomWalkthrough settings={settings} layout={layout} artworks={collection} onClose={() => setPreview(false)} />}
     </section>
   );
 }

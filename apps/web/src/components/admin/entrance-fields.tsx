@@ -23,8 +23,8 @@ export function EntranceFields({layout, works, change}: {
     next[position] = id;
     change({ entranceSlots: next, featured: null });
   }
-  return <fieldset className="studio-fields">
-    <legend>{t('entrancePaintings')}</legend>
+  return <fieldset className="studio-group">
+    <legend><span>02</span>{t('entrancePaintings')}</legend>
     {slots.map((id, position) => <label key={position}>
       {wall(position)}
       <select aria-label={wall(position)} value={id ?? ''} onChange={event => choose(position, event.target.value || null)}>
