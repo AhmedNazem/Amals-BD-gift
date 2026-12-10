@@ -1,0 +1,87 @@
+/* Adding a painting: the picture first, a save bar within reach, and room to drop a file. */
+
+/* A new painting: picture and details first, then the reveal settings, then the save bar. */
+.editor-grid[data-new] > .artwork-reveal { order: 2; }
+.editor-grid > .editor-save-bar { order: 3; grid-column: 1 / -1; }
+
+.editor-save-bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px 28px;
+  margin-top: -10px;
+  padding: 16px 0 18px;
+  background: #f0eff1f2;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -22px 26px -24px #1d17132e;
+}
+@supports (backdrop-filter: blur(1px)) { .editor-save-bar { background: #f0eff1d9; backdrop-filter: blur(10px); } }
+.editor-save-bar .editor-actions { position: static; margin: 0; padding: 0; border: 0; background: none; flex: none; gap: 22px; }
+.save-hint { margin: 0; max-width: 60ch; font-size: 10px; line-height: 1.7; color: var(--muted); }
+.editor-save-bar[data-state='error'] .save-hint { color: #964456; }
+.editor-save-bar[data-state='missing'] .save-hint::before,
+.editor-save-bar[data-state='waiting'] .save-hint::before {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 9px;
+  vertical-align: 1px;
+  border-radius: 50%;
+  background: #aa8174;
+}
+/* Phones: one compact row. "Close editor" at the top already does what Cancel does. */
+@media (max-width: 767px) {
+  .editor-save-bar { bottom: 86px; gap: 14px; padding: 10px 0; }
+  .editor-save-bar .save-hint { font-size: 9px; line-height: 1.6; }
+  .editor-save-bar .editor-actions .text-link { display: none; }
+  .editor-save-bar .editor-actions .button { min-width: 0; min-height: 46px; gap: 12px; padding-inline: 16px; }
+}
+/* A new painting's empty frame fits above the save bar on a short laptop screen. */
+@media (min-width: 768px) {
+  .editor-grid[data-new] .upload-surface:not(.has-image) { height: clamp(300px, 100dvh - 320px, 440px); }
+}
+/* Notices rise above the save bar while the editor is open. */
+.admin-shell:has(.editor-save-bar) .dashboard-toasts { bottom: 96px; }
+@media (max-width: 767px) { .admin-shell:has(.editor-save-bar) .dashboard-toasts { bottom: calc(166px + env(safe-area-inset-bottom)); } }
+
+/* Dropping a file. Touch screens cannot drag files, so they keep the plain wording. */
+.upload-hint-tap { display: none; }
+@media (pointer: coarse) { .upload-hint-drop { display: none; } .upload-hint-tap { display: block; } }
+.upload-surface { transition: background-color .25s ease, border-color .25s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
+.upload-surface[data-drop] { background: #ebe1e3; border: 1px dashed #aa8174; transform: scale(1.01); }
+.upload-surface img.pending { opacity: .55; filter: saturate(.7); }
+.upload-surface img { transition: opacity .4s ease, filter .4s ease; }
+
+.drop-veil {
+  position: fixed;
+  inset: 0;
+  inset-inline-start: 240px;
+  z-index: 90;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  pointer-events: none;
+  background: #f0eff1c4;
+  backdrop-filter: blur(3px);
+}
+.drop-veil > div {
+  display: grid;
+  place-items: center;
+  gap: 16px;
+  width: 100%;
+  height: 100%;
+  border: 1.5px dashed #aa8174;
+  border-radius: 6px;
+  color: var(--ink, #211b28);
+}
+.drop-veil svg { color: #aa8174; }
+.drop-veil p { margin: 0; font-family: var(--display); font-size: 30px; }
+@media (max-width: 767px) { .drop-veil { inset-inline-start: 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .drop-veil { animation: veil-in .22s ease backwards; }
+  .drop-veil > div { animation: dialog-rise .4s cubic-bezier(.2,.8,.2,1) backwards; }
+}

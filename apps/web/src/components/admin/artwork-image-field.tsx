@@ -4,8 +4,11 @@ import { UploadCloud, ArrowUpRight, Eye, Check } from 'lucide-react';
 import type { Artwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
 
-export function ArtworkImageField({image, alt, title, busy, progress, status, upload, onPreview, retry, retryable, uploadError}: {
+export function ArtworkImageField({image, preview, dropping, alt, title, busy, progress, status, upload, onPreview, retry, retryable, uploadError}: {
   image: Artwork['image'] | null;
+  /** The chosen file, shown at once while it uploads. */
+  preview: string;
+  dropping: boolean;
   alt: string;
   title: string;
   busy: boolean;
@@ -22,14 +25,16 @@ export function ArtworkImageField({image, alt, title, busy, progress, status, up
   return (
     <div className="editor-media">
       <button
-        className={`upload-surface ${image ? 'has-image' : ''}`}
+        className={`upload-surface ${image || preview ? 'has-image' : ''}`}
+        data-drop={dropping || undefined}
         type="button"
         onClick={() => fileRef.current?.click()}
         disabled={busy}
       >
-        {image ? (
+        {image || preview ? (
           <>
-            <img src={image.detail} alt={alt || t('Artwork preview', 'معاينة العمل')} />
+            <img src={preview || image!.detail} className={preview && busy ? 'pending' : undefined}
+              alt={alt || t('Artwork preview', 'معاينة العمل')} />
             <span>
               <UploadCloud size={16} />
               {t('Replace image', 'استبدلي الصورة')}
@@ -39,11 +44,11 @@ export function ArtworkImageField({image, alt, title, busy, progress, status, up
           <>
             <UploadCloud size={30} />
             <h2>{t('Let’s put it on the wall.', 'لنضعها على الجدار.')}</h2>
-            <p>
-              {t(
-                'Choose a JPEG, PNG or WebP. Up to 12 MB.',
-                'اختاري JPEG أو PNG أو WebP. حتى ١٢ ميغابايت.',
-              )}
+            <p className="upload-hint-drop">
+              {t('Drop a JPEG, PNG or WebP here, or choose one. Up to 12 MB.', 'أفلتي هنا صورة JPEG أو PNG أو WebP، أو اختاري واحدة. حتى ١٢ ميغابايت.')}
+            </p>
+            <p className="upload-hint-tap">
+              {t('Choose a JPEG, PNG or WebP. Up to 12 MB.', 'اختاري JPEG أو PNG أو WebP. حتى ١٢ ميغابايت.')}
             </p>
             <span>
               {t('Choose an image', 'اختاري صورة')}

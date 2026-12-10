@@ -1,6 +1,6 @@
 'use client';
 import { useState, type FormEvent } from 'react';
-import { X } from 'lucide-react';
+import { X, UploadCloud } from 'lucide-react';
 import type { AdminArtwork, GallerySettings, Artwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
@@ -14,6 +14,8 @@ import { useArtworkUpload } from './use-artwork-upload';
 import { useDraftNavigation } from './use-draft-navigation';
 import { LeaveDraftDialog } from './leave-draft-dialog';
 import { ArtworkRevealPreview } from './artwork-reveal-preview';
+import { EditorSaveBar } from './editor-save-bar';
+import { useFileDrop } from './use-file-drop';
 
 export function ArtworkEditor({
   art,
@@ -40,6 +42,8 @@ export function ArtworkEditor({
     setDraft(current => ({ ...current, imageId: processed.id }));
   });
   const busy = saving || upload.busy;
+  const choose = (file: File) => { setError(''); upload.upload(file); };
+  const dropping = useFileDrop(choose, !busy);
   const navigation = useDraftNavigation(JSON.stringify(draft) !== initial || busy || upload.retryable || pendingFocus);
   const close = () => navigation.leave(onClose);
   useModalFocus(preview, '.private-preview', () => setPreview(false));
@@ -82,15 +86,22 @@ export function ArtworkEditor({
           {t('Close editor', 'إغلاق المحرر')}
         </button>
       </header>
-      <form onSubmit={save} className="editor-grid">
+      {/* A new painting starts with its picture; the reveal settings follow once there is something to reveal. */}
+      <form onSubmit={save} className="editor-grid" data-new={!art || undefined}>
 <ArtworkRevealPreview art={image ? display : null} {...{ draft, setDraft, saving }} onPendingChange={setPendingFocus}/>
         <div className="editor-media-column">
-          <ArtworkImageField {...{image, busy}} progress={upload.progress} status={upload.status}
-            upload={file => { setError(''); upload.upload(file); }} retry={upload.retry} retryable={upload.retryable} uploadError={upload.error}
+          <ArtworkImageField {...{image, busy, dropping}} preview={upload.preview} progress={upload.progress} status={upload.status}
+            upload={choose} retry={upload.retry} retryable={upload.retryable} uploadError={upload.error}
             title={draft.title} alt={draft.alt} onPreview={() => setPreview(true)} />
         </div>
-        <ArtworkEditorFields {...{draft, change, setDraft, error, busy, saving, saved}} onClose={close} hasImage={!!image} />
+        <ArtworkEditorFields {...{draft, change, setDraft, saving}} />
+        <EditorSaveBar {...{draft, saving, saved, error}} hasImage={!!image} uploading={upload.busy} uploadFailed={upload.retryable} onCancel={close} />
       </form>
+      {dropping && (
+        <div className="drop-veil" aria-hidden="true">
+          <div><UploadCloud size={30} /><p>{image ? t('Drop to replace the image', 'أفلتيها لتستبدلي الصورة') : t('Drop your painting to upload it', 'أفلتي لوحتكِ لرفعها')}</p></div>
+        </div>
+      )}
       {preview && image && (
         <div
           className="private-preview"

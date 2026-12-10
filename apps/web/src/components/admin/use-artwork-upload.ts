@@ -14,6 +14,10 @@ export function useArtworkUpload(onReady: (image: Artwork['image']) => void) {
   const [status,setStatus] = useState('');
   const [error,setError] = useState('');
   const [retryable,setRetryable] = useState(false);
+  // The chosen file is shown straight away; it gives way once the finished image has loaded.
+  const [preview,setPreview] = useState('');
+  const shown = useRef('');
+  const show = (url:string) => { if (shown.current) URL.revokeObjectURL(shown.current); shown.current = url; setPreview(url); };
   const pending = useRef<Pending|null>(null);
   const controller = useRef<AbortController|null>(null);
   const live = useRef(true), locked = useRef(false);
@@ -21,7 +25,7 @@ export function useArtworkUpload(onReady: (image: Artwork['image']) => void) {
   ready.current = onReady;
   useEffect(() => {
     live.current = true;
-    return () => { live.current = false; controller.current?.abort(); };
+    return () => { live.current = false; controller.current?.abort(); if (shown.current) URL.revokeObjectURL(shown.current); };
   }, []);
   async function run() {
     const task = pending.current;
@@ -60,6 +64,9 @@ export function useArtworkUpload(onReady: (image: Artwork['image']) => void) {
       if (!live.current || abort.signal.aborted) return;
       ready.current(image);
       pending.current = null;
+      const finished = new Image();
+      finished.onload = finished.onerror = () => { if (live.current) show(''); };
+      finished.src = image.detail;
       setProgress(100);
       setStatus(t('Image ready. Save your work to keep this change.','الصورة جاهزة. احفظي العمل للاحتفاظ بالتغيير.'));
     } catch {
@@ -81,7 +88,8 @@ export function useArtworkUpload(onReady: (image: Artwork['image']) => void) {
       return;
     }
     pending.current = {file,ticket:null,uploaded:false};
+    show(URL.createObjectURL(file));
     void run();
   };
-  return {busy,progress,status,error,retryable,upload,retry:run};
+  return {busy,progress,status,error,retryable,preview,upload,retry:run};
 }

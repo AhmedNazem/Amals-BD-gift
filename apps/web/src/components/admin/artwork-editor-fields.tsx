@@ -1,22 +1,15 @@
 'use client';
-import { SaveLabel } from './save-label';
 import type { Dispatch, SetStateAction } from 'react';
-import { ArrowUpRight } from 'lucide-react';
 import type { Draft } from './artwork-draft';
 import { ArtworkSizeOptions } from './artwork-size-options';
 import { useLanguage } from '@/lib/i18n';
 import { ArabicField } from './arabic-field';
 
-export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasImage, onClose, saving, saved}: {
+export function ArtworkEditorFields({draft, change, setDraft, saving}: {
   draft: Draft;
   change: (key: keyof Draft, value: string) => void;
   setDraft: Dispatch<SetStateAction<Draft>>;
-  error: string;
-  busy: boolean;
-  hasImage: boolean;
-  onClose: () => void;
   saving: boolean;
-  saved?: boolean;
 }) {
   const {t} = useLanguage();
   return (
@@ -102,20 +95,6 @@ export function ArtworkEditorFields({draft, change, setDraft, error, busy, hasIm
       <p className="fine-print">
         {t('Arabic fields are optional. Arabic pages show the English text when one is empty.', 'الحقول العربية اختيارية، وتظهر النسخة الإنجليزية في الصفحات العربية عند تركها فارغة.')}
       </p>
-      {error && (
-        <p role="alert" className="form-error">
-          {error}
-        </p>
-      )}
-      <div className="editor-actions">
-        <button type="submit" className="button dark" disabled={busy || !hasImage} data-state={saved ? 'saved' : busy ? 'saving' : undefined}>
-          <SaveLabel state={saved ? 'saved' : busy ? 'saving' : 'idle'} idle={t('Save draft', 'احفظي المسودة')}
-            saving={t('Saving…', 'جارٍ الحفظ…')} saved={t('Saved', 'تم الحفظ')} icon={<ArrowUpRight size={17} />} />
-        </button>
-        <button type="button" className="text-link" onClick={onClose}>
-          {t('Cancel', 'إلغاء')}
-        </button>
-      </div>
     </fieldset>
   );
 }
