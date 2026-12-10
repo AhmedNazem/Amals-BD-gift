@@ -27,6 +27,20 @@ describe('siteUrl', () => {
     process.env.SITE_URL = 'https://amal.art/';
     expect(siteUrl()).toBe('https://amal.art');
   });
+  it('uses the public address on the live Vercel site, not the one-off address of a deployment', () => {
+    delete process.env.SITE_URL;
+    process.env.VERCEL_ENV = 'production';
+    process.env.VERCEL_URL = 'amal-abc123-team.vercel.app';
+    process.env.VERCEL_PROJECT_PRODUCTION_URL = 'amal-atelier-gallery.vercel.app';
+    expect(siteUrl()).toBe('https://amal-atelier-gallery.vercel.app');
+  });
+  it('keeps a preview deployment on its own address', () => {
+    delete process.env.SITE_URL;
+    process.env.VERCEL_ENV = 'preview';
+    process.env.VERCEL_URL = 'amal-abc123-team.vercel.app';
+    process.env.VERCEL_PROJECT_PRODUCTION_URL = 'amal-atelier-gallery.vercel.app';
+    expect(siteUrl()).toBe('https://amal-abc123-team.vercel.app');
+  });
 });
 
 describe('indexing switch', () => {

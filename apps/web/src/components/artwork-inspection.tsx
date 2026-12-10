@@ -9,6 +9,7 @@ import { Enquiry } from './artwork-enquiry';
 import type { ArtworkDetailProps } from './artwork-detail';
 import { LanguageSwitch } from './language-switch';
 import { ZoomablePainting } from './painting-zoom';
+import { SharePainting } from './share-painting';
 
 export function ArtworkInspection({ art: requested, settings, onClose, onNeighbor, neighbors, preview }: ArtworkDetailProps) {
   const { art, failed, imageFailed, loading } = useInspectionArtwork(requested);
@@ -21,7 +22,10 @@ export function ArtworkInspection({ art: requested, settings, onClose, onNeighbo
         <button className="inspection-close" onClick={onClose} aria-label={t('artwork.close')}>
           {t('nav.close')}
         </button>
-        <div className="inspection-language"><LanguageSwitch /></div>
+        <div className="inspection-language">
+          <LanguageSwitch />
+          {!preview && <SharePainting art={art} />}
+        </div>
         <div
           key={art.id}
           className="inspection-wall"

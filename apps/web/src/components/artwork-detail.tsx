@@ -8,6 +8,7 @@ import { useLanguage } from '@/lib/i18n';
 import { Enquiry } from './artwork-enquiry';
 import { ArtworkInspection } from './artwork-inspection';
 import { ZoomablePainting } from './painting-zoom';
+import { SharePainting } from './share-painting';
 export { Enquiry } from './artwork-enquiry';
 
 export type ArtworkDetailProps = {
@@ -85,12 +86,15 @@ export function ArtworkDetail(props: ArtworkDetailProps) {
           </p>
         )}
         <CustomerEnquiry key={art.id} art={art} preview={preview}/>{!preview && (settings.email||settings.whatsapp) && <Enquiry art={art} settings={settings}/> }
-        {!overlay && (
-          <Link className="text-link explore-link" href={href(`/?work=${art.slug}`)}>
-            {t('artwork.findIn3d')}
-            <ArrowUpRight size={17} />
-          </Link>
-        )}
+        <div className="detail-links">
+          {!overlay && (
+            <Link className="text-link explore-link" href={href(`/?work=${art.slug}`)}>
+              {t('artwork.findIn3d')}
+              <ArrowUpRight size={17} />
+            </Link>
+          )}
+          {!preview && <SharePainting art={art} />}
+        </div>
         {neighbors && (
           <nav className="work-neighbors" aria-label={t('artwork.neighbors')}>
             {neighbors.previous ? (

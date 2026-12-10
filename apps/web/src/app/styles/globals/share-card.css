@@ -1,0 +1,71 @@
+/* The share button sits quietly with the painting's label. */
+.detail-links { display: flex; flex-wrap: wrap; align-items: center; column-gap: 26px; }
+.detail-links .explore-link { margin-top: 0; }
+.detail-links .share-open { margin-top: 0; }
+.share-open {
+  display: inline-flex; align-self: flex-start; width: fit-content; align-items: center; gap: 7px; min-height: 44px; margin-top: 8px; padding: 0;
+  border: 0; border-bottom: 1px solid #89776088; background: none; color: inherit; font: italic 400 16px var(--display); cursor: pointer;
+}
+[dir='rtl'] .share-open { font: 400 18px var(--arabic); }
+/* In the gallery view it sits by the language switch: in sight on every screen, and moving nothing. */
+.inspection-language { display: flex; align-items: center; gap: 18px; }
+.inspection-language .share-open { min-height: 34px; margin-top: 0; border: 0; font: 400 13px var(--body); }
+
+.share-dialog[open] {
+  position: fixed; inset: 0; display: flex; flex-direction: column; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0 16px; border: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; color: #302722;
+  background: radial-gradient(ellipse at 50% 30%, #5b4c3d, #231c17 70%, #15110e);
+}
+.share-stage { display: grid; justify-items: center; gap: 4px; width: min(100%, 400px); margin: auto; padding-top: 70px; }
+.share-card { position: relative; isolation: isolate; width: 100%; padding: 26px 26px 22px; filter: drop-shadow(2px 5px 2px #0005) drop-shadow(0 26px 40px #0008); }
+.share-card::before {
+  content: ''; position: absolute; inset: 0; z-index: -1;
+  background: radial-gradient(ellipse at 22% 12%, #fff9ec, #f6ecd9 62%, #e6d5b4);
+  clip-path: polygon(0 1.2%,7% .5%,18% 1%,27% .2%,39% .8%,53% 0,66% .6%,81% .1%,93% .7%,99.4% .3%,99.7% 14%,99.1% 37%,100% 57%,99.3% 80%,99.8% 99%,92% 99.4%,84% 98.9%,71% 99.7%,57% 99%,42% 100%,33% 99.3%,19% 99.8%,8% 99.1%,.5% 99.6%,.9% 83%,.2% 62%,.8% 41%,0 22%);
+}
+.share-sprig {
+  position: absolute; top: -34px; inset-inline-end: -26px; width: 150px; aspect-ratio: 680 / 348; pointer-events: none;
+  background: url('/identity/sakura-sprig.webp') center / contain no-repeat; filter: drop-shadow(1px 3px 3px #0003);
+}
+[dir='rtl'] .share-sprig { transform: scaleX(-1); }
+.share-mount { width: fit-content; max-width: 100%; margin-inline: auto; padding: 14px; border: 6px solid #52483c; background: #efe6d6; box-shadow: inset 0 1px 3px #50453266, 3px 6px 12px #392c2033; }
+.share-mount img { display: block; max-width: 100%; max-height: min(34dvh, 320px); width: auto; height: auto; }
+.share-card h2 { margin: 18px 0 0; font: 400 clamp(23px, 6vw, 30px)/1.2 var(--display); overflow-wrap: anywhere; }
+[dir='rtl'] .share-card h2 { font: 400 clamp(27px, 7vw, 34px)/1.5 var(--arabic); }
+.share-card p { margin: 6px 0 0; font: 400 12.5px/1.6 var(--body); color: #6a5c4f; }
+.share-foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; margin-top: 14px; padding-top: 14px; border-top: 1px solid #89776055; }
+.share-sign { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.share-sign b { font: italic 400 clamp(40px, 11vw, 52px)/1 var(--display); color: #3a2928; }
+[dir='rtl'] .share-sign b { font: 400 clamp(40px, 11vw, 52px)/1.3 var(--arabic); }
+.share-sign small { font: 400 11px var(--body); letter-spacing: .12em; text-transform: uppercase; color: #8a5a24; }
+[dir='rtl'] .share-sign small { font-size: 12px; letter-spacing: 0; }
+/* The code is a postage stamp, perforated at the edges only. */
+.share-stamp {
+  flex: none; padding: 7px; background: #fffaf0; rotate: 2deg; direction: ltr;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 4px, #0000 97%, #000) -6px -6px / 12px 12px round;
+  mask: linear-gradient(#000 0 0) content-box, radial-gradient(circle 4px, #0000 97%, #000) -6px -6px / 12px 12px round;
+}
+.share-stamp svg { display: block; width: clamp(112px, 34vw, 136px); aspect-ratio: 1; fill: #3a2928; }
+.share-eye { fill: none; stroke: #3a2928; }
+.share-pupil { fill: #7d3f4c; }
+@media (max-width: 430px) { .share-sprig { inset-inline-end: -14px; width: 128px; } }
+/* Short screens: a smaller card, so that the buttons do not sit over the code. */
+@media (max-height: 700px) {
+  .share-stage { padding-top: 62px; }
+  .share-card { padding: 20px 20px 16px; }
+  .share-mount { padding: 8px; border-width: 4px; }
+  .share-mount img { max-height: 21dvh; }
+  .share-card h2 { margin-top: 10px; }
+  .share-foot { margin-top: 8px; padding-top: 8px; }
+  .share-sign b { font-size: 36px; }
+  .share-stamp svg { width: 108px; }
+}
+/* Sideways phones: the painting beside its words. */
+@media (max-height: 520px) and (min-width: 640px) {
+  .share-stage { width: min(100%, 660px); padding-top: 30px; }
+  .share-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 22px; align-content: center; }
+  .share-mount { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
+  .share-mount img { max-height: 50dvh; max-width: 36vw; }
+  .share-card h2, .share-card p, .share-foot { grid-column: 2; }
+  .share-card h2 { margin-top: 0; }
+}

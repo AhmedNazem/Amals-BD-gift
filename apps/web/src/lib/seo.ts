@@ -9,9 +9,14 @@ const noindex = 'noindex, nofollow, noarchive';
 const privatePath = /^\/(?:(?:en|ar)\/admin(?:\/|$)|api\/auth(?:\/|$)|api\/v1\/admin(?:\/|$)|artist-status$)/;
 const ogLocales: Record<Locale, string> = { en: 'en_US', ar: 'ar_AR' };
 
-/** Public origin of the site, from SITE_URL on the Next.js runtime. */
+/**
+ * Public origin of the site: SITE_URL, else on Vercel the project's own address for the live site.
+ * A single deployment's address asks outsiders to sign in, so link previews could not load from it.
+ */
 export function siteUrl(): string {
-  return (process.env.SITE_URL || (process.env.VERCEL_URL && `https://${process.env.VERCEL_URL}`) || localSite).replace(/\/+$/, '');
+  const { SITE_URL, VERCEL_ENV, VERCEL_PROJECT_PRODUCTION_URL, VERCEL_URL } = process.env;
+  const vercel = (VERCEL_ENV === 'production' && VERCEL_PROJECT_PRODUCTION_URL) || VERCEL_URL;
+  return (SITE_URL || (vercel && `https://${vercel}`) || localSite).replace(/\/+$/, '');
 }
 
 /** Search engines may index public pages only when SITE_INDEXABLE is exactly "true". */

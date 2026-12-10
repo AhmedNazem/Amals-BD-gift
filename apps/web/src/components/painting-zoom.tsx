@@ -1,8 +1,8 @@
 'use client';
-import { useEffect, useRef, useState, type ReactNode } from 'react';
-import { createPortal } from 'react-dom';
+import { useState, type ReactNode } from 'react';
 import { Minus, Plus, ZoomIn } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import { FullScreenDialog } from './full-screen-dialog';
 import { usePaintingGestures } from './use-painting-gestures';
 
 type Painting = { src: string; alt: string; title: string };
@@ -17,36 +17,16 @@ export function ZoomablePainting({ children, ...painting }: Painting & { childre
         {children}
         <ZoomIn aria-hidden="true" size={18} />
       </button>
-      {open && createPortal(<ZoomView {...painting} onClose={() => setOpen(false)} />, document.body)}
+      {open && <ZoomView {...painting} onClose={() => setOpen(false)} />}
     </>
   );
 }
 
 function ZoomView({ src, alt, title, onClose }: Painting & { onClose: () => void }) {
   const { t } = useTranslation('visitor');
-  const dialog = useRef<HTMLDialogElement>(null);
   const { stage, picture, view, dragging, zoomBy, key, handlers } = usePaintingGestures();
-  useEffect(() => {
-    const element = dialog.current!;
-    const previous = document.activeElement as HTMLElement | null;
-    element.showModal();
-    return () => {
-      element.close();
-      if (previous?.isConnected) previous.focus({ preventScroll: true });
-    };
-  }, []);
   return (
-    // The page underneath listens for Escape, arrows and swipes; none of them may reach it from here.
-    <dialog
-      ref={dialog}
-      className="painting-zoom"
-      aria-label={title}
-      data-lenis-prevent
-      onCancel={(event) => { event.preventDefault(); onClose(); }}
-      onKeyDown={(event) => { event.stopPropagation(); key(event); }}
-      onTouchStart={(event) => event.stopPropagation()}
-      onTouchEnd={(event) => event.stopPropagation()}
-    >
+    <FullScreenDialog className="painting-zoom" label={title} onClose={onClose} onKeyDown={key}>
       <div ref={stage} className="painting-zoom-stage" data-zoomed={view.scale > 1 || undefined} {...handlers}>
         <img
           ref={picture}
@@ -67,6 +47,6 @@ function ZoomView({ src, alt, title, onClose }: Painting & { onClose: () => void
           <Plus size={20} aria-hidden="true" />
         </button>
       </div>
-    </dialog>
+    </FullScreenDialog>
   );
 }
