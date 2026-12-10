@@ -50,25 +50,3 @@
 .share-stamp svg { display: block; width: clamp(112px, 34vw, 136px); aspect-ratio: 1; fill: #3a2928; }
 .share-eye { fill: none; stroke: #3a2928; }
 .share-pupil { fill: #7d3f4c; }
-/* Short screens: a smaller card, so that the buttons do not sit over the code. */
-@media (max-height: 700px) {
-  .share-stage { padding-top: 58px; }
-  .share-card { padding: 46px 20px 16px; }
-  .share-sprig { top: 4px; width: 100px; }
-  .share-mount { padding: 8px; border-width: 4px; }
-  .share-mount img { max-height: clamp(96px, calc(100dvh - 530px), 150px); }
-  .share-card h2 { margin-top: 6px; }
-  .share-card p { margin-top: 2px; }
-  .share-foot { margin-top: 8px; padding-top: 8px; }
-  .share-sign b { font-size: 36px; }
-  .share-stamp svg { width: 108px; }
-}
-/* Sideways phones: the painting beside its words. */
-@media (max-height: 520px) and (min-width: 640px) {
-  .share-stage { width: min(100%, 660px); padding-top: 30px; }
-  .share-card { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 22px; align-content: center; }
-  .share-mount { grid-column: 1; grid-row: 1 / span 3; align-self: center; }
-  .share-mount img { max-height: 50dvh; max-width: 36vw; }
-  .share-card h2, .share-card p, .share-foot { grid-column: 2; }
-  .share-card h2 { margin-top: 0; }
-}

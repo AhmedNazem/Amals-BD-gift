@@ -1,0 +1,67 @@
+/* A tall window shows the card as it is saved. A shorter one rearranges it, so that the painting stays large. */
+
+/* Short and wide, like a laptop with its browser bars: an open folio, the painting beside its words. */
+@media (min-width: 640px) and (max-height: 859px) {
+  .share-stage { width: fit-content; max-width: 100%; padding-top: 24px; }
+  .share-card {
+    display: grid; grid-template-columns: auto 300px; grid-template-rows: minmax(54px, 1fr) auto auto auto minmax(0, 1fr);
+    column-gap: 28px; width: fit-content; padding: 26px 28px;
+  }
+  .share-mount { grid-column: 1; grid-row: 1 / -1; align-self: center; max-width: none; }
+  .share-mount img { max-width: min(520px, calc(100vw - 480px)); max-height: min(520px, calc(100dvh - 190px)); }
+  .share-card h2, .share-card p, .share-foot { grid-column: 2; }
+  .share-card h2 { grid-row: 2; margin-top: 0; }
+  .share-card p { grid-row: 3; }
+  .share-foot { grid-row: 4; }
+}
+/* Narrower laptop and tablet windows: the folio sits below Close, not under it. */
+@media (min-width: 640px) and (max-width: 1199px) and (min-height: 521px) and (max-height: 859px) {
+  .share-stage { padding-top: 62px; }
+  .share-mount img { max-height: min(520px, calc(100dvh - 230px)); }
+}
+/* Sideways phones: the same folio drawn smaller, with its buttons in a column beside it. */
+@media (min-width: 640px) and (max-height: 520px) {
+  .share-stage { grid-template-columns: auto auto; align-items: center; gap: 12px; padding-top: 0; }
+  .share-card { grid-template-columns: auto 220px; grid-template-rows: minmax(30px, 1fr) auto auto auto minmax(0, 1fr); column-gap: 18px; padding: 12px 16px; }
+  .share-sprig { top: 2px; width: 90px; }
+  .share-mount { padding: 8px; border-width: 4px; }
+  .share-mount img { max-width: 28vw; max-height: calc(100dvh - 90px); }
+  .share-card p { margin-top: 2px; }
+  .share-foot { margin-top: 8px; padding-top: 8px; }
+  [dir] .share-sign b { font-size: 34px; }
+  .share-stamp svg { width: 108px; }
+  .share-actions { position: static; flex-direction: column; width: auto; max-width: 150px; padding: 0; }
+  .share-actions button, .share-actions a { justify-content: center; }
+  /* The column stays under Close, whichever way the words read. */
+  .share-stage { direction: ltr; }
+  [dir='rtl'] .share-stage > * { direction: rtl; }
+  .share-card h2 { font-size: 22px; }
+  [dir='rtl'] .share-card h2 { font-size: 24px; line-height: 1.4; }
+}
+/* Short phones: the words and the signature share their row with the code. */
+@media (max-width: 639px) and (max-height: 779px) {
+  .share-stage { gap: 0; padding-top: 58px; }
+  .share-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; padding: 32px 20px 10px; }
+  .share-sprig { top: 2px; width: 70px; }
+  .share-mount { grid-column: 1 / -1; padding: 8px; border-width: 4px; }
+  .share-mount img { max-height: clamp(180px, calc(100dvh - 338px), 320px); }
+  .share-card h2, .share-card p, .share-sign { grid-column: 1; }
+  [dir] .share-card h2 { margin-top: 10px; font-size: 21px; line-height: 1.3; }
+  [dir='rtl'] .share-card h2 { font-size: 24px; line-height: 1.45; }
+  .share-card p { margin-top: 2px; font-size: 11.5px; line-height: 1.5; }
+  .share-foot { display: contents; }
+  .share-sign { align-self: end; gap: 3px; margin-top: 4px; }
+  [dir] .share-sign b { font-size: 30px; }
+  .share-stamp { grid-column: 2; grid-row: 2 / span 3; align-self: end; margin-top: 10px; }
+  .share-stamp svg { width: 108px; }
+  .share-actions { padding-block: 8px; }
+}
+/* The narrowest phones wrap the words over more lines, so the painting gives them a little more room. */
+@media (max-width: 359px) and (max-height: 779px) {
+  .share-mount img { max-height: clamp(150px, calc(100dvh - 385px), 280px); }
+  [dir='rtl'] .share-card h2 { font-size: 21px; line-height: 1.35; }
+  [dir] .share-sign b { font-size: 26px; }
+  .share-actions { gap: 6px; flex-wrap: nowrap; }
+  .share-actions button, .share-actions a { padding: 0 11px; font-size: 13px; white-space: nowrap; }
+  .share-actions .share-manual { white-space: normal; }
+}
