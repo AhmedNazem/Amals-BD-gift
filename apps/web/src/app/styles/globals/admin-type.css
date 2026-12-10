@@ -124,3 +124,13 @@
     font-size: var(--admin-ui);
   }
 }
+
+/* Narrowest phones: a tab widens to hold its longest word instead of breaking it. */
+@media (max-width: 359px) {
+  .admin-shell .admin-sidebar nav button {
+    flex: 1 1 0;
+    min-width: min-content;
+    padding-inline: 4px;
+    overflow-wrap: normal;
+  }
+}

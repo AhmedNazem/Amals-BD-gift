@@ -1,4 +1,5 @@
 'use client';
+import { useTranslation } from 'react-i18next';
 import type { RoomLayout } from '@amal/shared';
 import { cabinetSize } from '@/lib/room-layout';
 
@@ -7,15 +8,16 @@ export function RoomFloorPlan({layout, blocked, change}: {
   blocked: boolean;
   change: (patch: Partial<RoomLayout>) => void;
 }) {
+  const { t } = useTranslation('adminRoom');
   const size = cabinetSize(layout);
   return (
     <>
         {layout.shape === "crescent" ? (
           <div
             className="studio-plan crescent-plan"
-            aria-label="Curved entrance with three painting stations"
+            aria-label={t('crescentStations')}
           >
-            <svg viewBox="0 0 280 180" role="img" aria-label="Crescent Gallery floor plan">
+            <svg viewBox="0 0 280 180" role="img" aria-label={t('crescentPlan')}>
               <path
                 d="M18 145 A126 126 0 0 1 262 145 L211 145 A76 76 0 0 0 69 145Z"
                 fill="#d8cdbb"
@@ -29,18 +31,19 @@ export function RoomFloorPlan({layout, blocked, change}: {
                 strokeWidth="2"
                 strokeDasharray="3 5"
               />
-              <text x="20" y="169">
-                Entrance
+              {/* Centred on each foot, so right-to-left words stay inside the drawing. */}
+              <text x="44" y="169" textAnchor="middle">
+                {t('entrance')}
               </text>
-              <text x="203" y="169">
-                Gallery ↗
+              <text x="236" y="169" textAnchor="middle">
+                {t('gallery')}
               </text>
             </svg>
           </div>
         ) : (
           <div
             className="studio-plan"
-            aria-label="Atelier floor plan. Tap to place the cabinet."
+            aria-label={t('atelierPlan')}
             onPointerDown={(e) => {
               const rect = e.currentTarget.getBoundingClientRect();
               change({
@@ -55,7 +58,7 @@ export function RoomFloorPlan({layout, blocked, change}: {
               });
             }}
           >
-            <span className="studio-exit">Gallery ↗</span>
+            <span className="studio-exit">{t('gallery')}</span>
             <span
               className={'studio-cabinet' + (blocked ? ' blocked' : '')}
               style={{
@@ -65,9 +68,9 @@ export function RoomFloorPlan({layout, blocked, change}: {
                 height: (size.z / 14) * 100 + '%',
               }}
             >
-              Cabinet
+              {t('cabinet')}
             </span>
-            <span className="studio-start">Entrance</span>
+            <span className="studio-start">{t('entrance')}</span>
           </div>
         )}
     </>

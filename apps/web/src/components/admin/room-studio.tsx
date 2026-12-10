@@ -1,7 +1,9 @@
 'use client';
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { AdminArtwork, Artwork, GallerySettings, RoomLayout } from '@amal/shared';
 import { cabinetSize, initialLayout } from '@/lib/room-layout';
+import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
 type Stored = {
   roomLayout: RoomLayout | null;
@@ -21,6 +23,8 @@ export default function RoomStudio({
   works: AdminArtwork[];
   loadMore?: () => Promise<void>;
 }) {
+  const { t } = useTranslation('adminRoom');
+  const { href } = useLanguage();
   const [saved, setSaved] = useState<Stored | null>(null),
     [layout, setLayout] = useState(initialLayout),
     [message, setMessage] = useState(''),
@@ -88,57 +92,53 @@ export default function RoomStudio({
       setSaved(s);
       setLayout(s.roomDraft ?? initialLayout);
       setMessage(
-        action === 'save'
-          ? 'Private draft saved.'
-          : action === 'publish'
-            ? 'Room published.'
-            : 'Previous room restored.',
+        t(action === 'save' ? 'saved' : action === 'publish' ? 'published' : 'restored'),
       );
     } catch (e) {
-      setMessage(e instanceof Error ? e.message : 'Could not save the room.');
+      setMessage(e instanceof Error ? e.message : t('saveFailed'));
     } finally {
       setBusy(false);
     }
   };
   return (
     <section className="room-studio">
-      <h1>Room Studio</h1>
-      <p>Arrange the atelier, then walk through your private draft.</p>
+      <h1>{t('title')}</h1>
+      <p>{t('intro')}</p>
       <div className="studio-grid" inert={!saved || busy}>
         <RoomFloorPlan layout={layout} blocked={blocked} change={change} />
         <RoomLayoutFields layout={layout} works={works} change={change} />
       </div>
       {loadMore && <button className="text-link" disabled={busy} onClick={async () => {
         setBusy(true);
-        try { await loadMore(); } catch { setMessage('Could not load more paintings. Try again.'); }
+        try { await loadMore(); } catch { setMessage(t('loadFailed')); }
         finally { setBusy(false); }
-      }}>Load more paintings</button>}
-      {blocked && <p role="alert">The cabinet blocks the gallery entrance. Move it toward the center.</p>}
+      }}>{t('loadMore')}</button>}
+      {blocked && <p role="alert">{t('blocked')}</p>}
       {collection.some(a => a.status === 'DRAFT') && (
-        <p>Publish the selected draft artwork before publishing the room.</p>
+        <p>{t('draftSelected')}</p>
       )}
       <div className="studio-actions">
         <button className="button" disabled={busy || blocked || !saved} onClick={() => commit('save')}>
-          Save draft
+          {t('saveDraft')}
         </button>
         <button className="button" disabled={blocked || !saved} onClick={() => setPreview(true)}>
-          Walk through draft
+          {t('walk')}
         </button>
         <button className="button" disabled={busy || blocked || !saved} onClick={() => commit('publish')}>
-          Publish room
+          {t('publish')}
         </button>
         {saved?.roomPrevious && (
           <button className="text-link" disabled={busy} onClick={() => commit('restore')}>
-            Restore previous room
+            {t('restore')}
           </button>
         )}
       </div>
       <p role="status">{message}</p>
       {preview && (
         <div className="studio-preview">
-          <iframe ref={frame} title="Private room walkthrough" src="/admin/room-preview" />
+          <iframe ref={frame} title={t('previewTitle')} src={href('/admin/room-preview')} />
           <button className="button" onClick={() => setPreview(false)}>
-            Back to editing
+            {t('back')}
           </button>
         </div>
       )}

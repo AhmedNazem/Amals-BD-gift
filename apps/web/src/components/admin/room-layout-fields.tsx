@@ -1,4 +1,5 @@
 'use client';
+import { useTranslation } from 'react-i18next';
 import { EntranceFields } from './entrance-fields';
 import type { AdminArtwork, RoomLayout } from '@amal/shared';
 
@@ -7,25 +8,28 @@ export function RoomLayoutFields({layout, works, change}: {
   works: AdminArtwork[];
   change: (patch: Partial<RoomLayout>) => void;
 }) {
+  const { t } = useTranslation('adminRoom');
   return (
         <div className="studio-fields">
           <label>
-            Floor plan
+            {t('floorPlan')}
             <select
               value={layout.shape}
               onChange={(e) => change({ shape: e.target.value as RoomLayout['shape'] })}
             >
-              <option value="crescent">Crescent Gallery</option>
-              <option value="wide">Wide atelier</option>
-              <option value="intimate">Intimate atelier</option>
+              <option value="crescent">{t('crescent')}</option>
+              <option value="wide">{t('wide')}</option>
+              <option value="intimate">{t('intimate')}</option>
             </select>
           </label>
           <EntranceFields layout={layout} works={works} change={change}/>
           {layout.shape !== "crescent" && (
             <>
               <label>
-                Cabinet across
+                {t('cabinetAcross')}
+                {/* Left stays left, matching the floor plan, in Arabic too. */}
                 <input
+                  dir="ltr"
                   type="range"
                   min="-3.45"
                   max="3.45"
@@ -35,7 +39,7 @@ export function RoomLayoutFields({layout, works, change}: {
                 />
               </label>
               <label>
-                Cabinet depth
+                {t('cabinetDepth')}
                 <input
                   type="range"
                   min="-4"
@@ -51,10 +55,10 @@ export function RoomLayoutFields({layout, works, change}: {
                   checked={layout.turned}
                   onChange={(e) => change({ turned: e.target.checked })}
                 />{' '}
-                Turn cabinet sideways
+                {t('turnCabinet')}
               </label>
               <label>
-                Rose height
+                {t('roseHeight')}
                 <input
                   type="range"
                   min=".14"
