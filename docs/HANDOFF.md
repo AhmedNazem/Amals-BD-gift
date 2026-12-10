@@ -71,8 +71,8 @@ These override the older roadmap where they differ.
 | `share-card` | Merged | Share turns a painting into a gallery card with a code that opens its page; send, copy the link, or save it as a picture to post or print. On Vercel, link previews now use the public address, so their picture loads. |
 | `share-card-fit` | Merged | The card keeps its painting large in real browser windows: beside the words on laptops and sideways phones, sharing a row with the code on short phones. |
 | `painting-page-view` | Merged | A painting's own address (language switch, reload, shared link) shows the same full-screen view as opening it from a room or the collection; it used to load a second layout that cut the painting off. Arabic previous/next moved off the figure. The old page's styles are now unused and still in the stylesheets. |
-| `plaque-sprig` | Awaiting review | The blossom on the About the artist card starts at the paper's edge in both languages, and sits just below Close. |
-| `no-gallery-loop` | Awaiting review | Removed "Find this work in the 3D gallery" from a painting's own address: it loaded the hall and reopened the same view. The 3D rooms stay reachable through Close, then The atelier. |
+| `plaque-sprig` | Merged | The blossom on the About the artist card starts at the paper's edge in both languages, and sits just below Close. |
+| `no-gallery-loop` | Merged | Removed "Find this work in the 3D gallery" from a painting's own address: it loaded the hall and reopened the same view. The 3D rooms stay reachable through Close, then The atelier. |
 
 The 30 drafts in `.data/daily-notes.json` (git-ignored) await the owner's approval before `npm run notes:load` on the real database. Note 30's second paragraph is a placeholder invitation for the owner to replace. Testing on that database records real deliveries: empty the `NoteDelivery` table before Amal uses it.
 
