@@ -2,10 +2,12 @@
 import { useMemo } from 'react';
 import { useFrame, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
-import type { Artwork } from '@amal/shared';
+import type { Artwork, Language } from '@amal/shared';
 import type { Room } from '@/lib/journey';
 import { galleryFrameSpacing, walkingSpeed } from '@/lib/scene-motion';
 import { Glazing, usePaintingTexture } from './framing';
+import { Nameplate, nameplate } from './nameplate';
+import { pick } from '@/lib/locale';
 import type { SceneProps } from './scene';
 import type { RuntimeRef } from './types';
 
@@ -34,6 +36,7 @@ export function Frame({
   roomWidth,
   runtime,
   reduced,
+  lang,
 }: {
   art: Artwork;
   index: number;
@@ -43,6 +46,7 @@ export function Frame({
   roomWidth: number;
   runtime: RuntimeRef;
   reduced: boolean;
+  lang: Language;
 }) {
   const wave = useMemo(() => ({ strength: { value: 0 }, phase: { value: 0 } }), []);
   useFrame((_, dt) => {
@@ -106,10 +110,7 @@ export function Frame({
         <meshBasicMaterial map={texture} toneMapped={false} onBeforeCompile={refraction} />
       </mesh>
       <Glazing width={p.width+.33} height={p.height+.33} depth={.086}/>
-      <mesh position={[0, -p.height / 2 - 0.48, 0.015]}>
-        <planeGeometry args={[0.46, 0.08]} />
-        <meshBasicMaterial color="#b1adb5" />
-      </mesh>
+      <Nameplate title={pick(lang, art.title, art.titleAr)} lang={lang} y={-p.height / 2 - nameplate.drop} />
     </group>
   );
 }

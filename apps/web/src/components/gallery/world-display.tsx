@@ -108,6 +108,7 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
                   onSelect={onSelect}
                   runtime={runtime}
                   reduced={reduced}
+                  lang={props.lang}
                 />
                 {props.nearby === art.slug && (
                   <PaintingPrompt slug={art.slug} onSelect={onSelect}
@@ -115,7 +116,7 @@ export function WorldDisplay({scene: props, plan, roomWidth, visible, first, las
                       room === 'gallery'
                         ? [
                             i * galleryFrameSpacing,
-                            placement(art, i, room).position[1] - placement(art, i, room).height / 2 - 0.48,
+                            placement(art, i, room).position[1] - placement(art, i, room).height / 2 - 0.98,
                             -0.95,
                           ]
                         : i===0 ? [-.35*roomWidth,1.57,-7.85-extra] : [(i % 2 ? 1 : -1) * 3.45 * roomWidth, 1.42, placement(art, i, room).position[2]]
