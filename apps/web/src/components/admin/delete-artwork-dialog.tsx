@@ -29,8 +29,9 @@ export function DeleteArtworkDialog({deleting, busy, cancel, remove}: {
               <button className="button outline" onClick={cancel}>
                 {t('Keep it', 'احتفظي به')}
               </button>
-              <button className="button dark" disabled={!!busy} onClick={remove}>
-                {t('Delete work', 'احذفي العمل')}
+              <button className="button dark" disabled={!!busy} aria-busy={!!busy} onClick={remove}>
+                {busy && <i className="working-ring" aria-hidden="true" />}
+                {busy ? t('Deleting…', 'جارٍ الحذف…') : t('Delete work', 'احذفي العمل')}
               </button>
             </div>
           </section>

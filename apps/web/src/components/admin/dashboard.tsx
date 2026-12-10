@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { LockKeyhole, Check, X } from 'lucide-react';
+import { LockKeyhole } from 'lucide-react';
 import dynamic from 'next/dynamic';
 import type { AdminArtwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
@@ -18,6 +18,8 @@ import { DeleteArtworkDialog } from './delete-artwork-dialog';
 import { NoteEnvelope } from './note-envelope';
 import { useDailyNote } from './use-daily-note';
 import { rememberTab, tabFromAddress } from './dashboard-tab';
+import { DashboardToasts } from './dashboard-toasts';
+import { useViewScroll } from './use-view-scroll';
 
 const RoomStudio = dynamic(() => import('./room-studio'));
 
@@ -33,8 +35,9 @@ export function ArtistDashboard() {
       setTab('collection');
       rememberTab('collection');
     });
-  const {busy, deleting, setDeleting, publication, unpublish, reorder, remove} =
+  const {busy, working, deleting, setDeleting, publication, unpublish, reorder, remove} =
     useCollectionActions(works, load, setError, setNotice);
+  useViewScroll(editor ? 'editor' : tab);
   const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editor,load);
   if (!owner) return <DashboardAuth {...{owner, checking, load, signOut, error}} />;
   return (
@@ -54,22 +57,6 @@ export function ArtistDashboard() {
             {t('Your private studio', 'مرسمكِ الخاص')}
           </span>
         </header>
-        {error && (
-          <div className="admin-message error" role="alert">
-            <span>{error}</span>
-            <button onClick={load}>{t('Reload', 'إعادة تحميل')}</button>
-            <button onClick={signOut}>{t('Sign in again', 'الدخول مجدداً')}</button>
-          </div>
-        )}
-        {notice && (
-          <div className="admin-message" role="status">
-            <Check size={15} />
-            {notice}
-            <button onClick={() => setNotice('')} aria-label={t('Dismiss', 'إخفاء')}>
-              <X size={15} />
-            </button>
-          </div>
-        )}
         {editor && settings ? (
           <ArtworkEditor
             key={editor === 'new' ? 'new' : editor.id}
@@ -90,7 +77,7 @@ export function ArtistDashboard() {
         ) : tab === 'collection' ? (
           <DashboardCollection {...{works, total, busy, filter, setFilter, loadMore, query, setQuery}}
             loading={checking}
-            actions={{setEditor, setDeleting, publication, unpublish, reorder}} />
+            actions={{setEditor, setDeleting, publication, unpublish, reorder, working}} />
         ) : tab === 'studio' && settings ? <RoomStudio settings={settings} works={works} loadMore={works.length < total ? loadMore : undefined}/> : tab === 'inbox' ? <Inbox/> : tab === 'settings' && settings ? (
           <GallerySettingsForm
             key={settings.revision}
@@ -104,6 +91,7 @@ export function ArtistDashboard() {
           <PrivateLetter onSaved={load} />
         ) : null}
       </section>
+      <DashboardToasts notice={notice} clearNotice={() => setNotice('')} error={error} clearError={() => setError('')} reload={load} signOut={signOut} />
       {deleting && <DeleteArtworkDialog {...{deleting, busy, remove}} cancel={() => setDeleting(null)} />}
       {daily.note && daily.open && (
         <NoteEnvelope note={daily.note} onOpened={daily.markOpened} onClose={() => daily.setOpen(false)} />

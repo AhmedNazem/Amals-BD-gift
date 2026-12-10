@@ -33,7 +33,8 @@ export function DashboardAuth({owner, checking, load, error}: {
       <main className="admin-auth-page">
         {heading}
         <div className="admin-loading" role="status">
-          {t('Opening the artist’s space…', 'جارٍ فتح مساحة الفنانة…')}
+          <Wordmark link={false} mark="candle" />
+          <span>{t('Opening the artist’s space…', 'جارٍ فتح مساحة الفنانة…')}</span>
         </div>
       </main>
     );

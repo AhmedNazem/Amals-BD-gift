@@ -32,7 +32,7 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
           <h1>{t('Your collection.', 'أعمالكِ.')}</h1>
           <p>{t('A living wall for everything you make.', 'جدار حي لكل ما تبدعينه.')}</p>
         </div>
-        <button className="button dark" disabled={!!busy || loading} onClick={() => setEditor('new')}>
+        <button className="button dark" disabled={loading} onClick={() => setEditor('new')}>
           <Plus size={17} />
           {t('Add a work', 'أضيفي عملاً')}
         </button>

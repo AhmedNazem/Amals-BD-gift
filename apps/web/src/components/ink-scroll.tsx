@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useRef, type PointerEvent } from 'react';
 import Lenis from 'lenis';
+import { registerPageScroller } from '@/lib/page-scroll';
 
 const gutter = 6;
 const fine = () => matchMedia('(pointer: fine)').matches;
@@ -55,6 +56,7 @@ export function InkScroll() {
           ? new Lenis({ autoRaf: true, lerp: 0.09, allowNestedScroll: true, anchors: true, stopInertiaOnNavigate: true })
           : null;
         lenis.current?.on('scroll', wake);
+        registerPageScroller(lenis.current);
       }
       if (on) wake();
     };
@@ -71,6 +73,7 @@ export function InkScroll() {
       cancelAnimationFrame(frame);
       lenis.current?.destroy();
       lenis.current = null;
+      registerPageScroller(null);
       root.classList.remove('ink-scroll');
     };
   }, []);

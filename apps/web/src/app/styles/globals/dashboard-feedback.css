@@ -1,0 +1,42 @@
+/* Loading: the candle monogram visitors see, after a short pause so a quick check never flashes it. */
+.admin-auth-page .admin-loading { flex-direction: column; gap: 18px; color: var(--muted); animation: feedback-arrive .5s .25s both; }
+.admin-loading .wordmark { display: flex; justify-content: center; }
+.admin-loading .ml-candle { width: min(260px, 52vw); height: auto; }
+
+/* Only the painting being changed shows it is working. */
+.admin-shell .admin-artwork-row[aria-busy='true'] :is(.admin-thumbnail, .admin-artwork-info) { opacity: .7; transition: opacity .3s; }
+.admin-shell :is(.publication-button, .confirmation .button)[aria-busy='true']:disabled { opacity: 1; cursor: progress; }
+.admin-shell .publication-button[aria-busy='true'] { gap: 9px; }
+.working-ring { width: 13px; height: 13px; flex: none; border: 1.5px solid currentColor; border-inline-end-color: transparent; border-radius: 50%; animation: working-turn .8s linear infinite; }
+
+/* Messages float at the bottom of the work area, above the phone's tab bar. */
+.dashboard-toasts { position: fixed; z-index: 60; inset-inline: 240px 0; bottom: max(24px, env(safe-area-inset-bottom)); display: flex; flex-direction: column; align-items: center; gap: 10px; padding-inline: 24px; pointer-events: none; }
+.dashboard-toasts > div { display: contents; }
+.dashboard-toast {
+  pointer-events: auto; display: flex; align-items: center; gap: 12px; max-width: min(560px, 100%);
+  padding-block: 10px; padding-inline: 18px 8px; border-radius: 6px;
+  background: var(--ink); color: var(--paper); font-size: var(--admin-ui); line-height: 1.5;
+  box-shadow: 0 2px 4px #1d17131f, 0 18px 40px -16px #1d171366;
+  animation: toast-in .42s cubic-bezier(.2,.8,.2,1) both;
+  transition: opacity .26s ease, transform .26s ease;
+}
+.dashboard-toast[data-leaving] { opacity: 0; transform: translateY(10px) scale(.98); }
+.dashboard-toast > svg { flex: none; color: #e6c3c9; }
+.dashboard-toast > span { overflow-wrap: anywhere; }
+.dashboard-toast > button:not(.toast-close) { flex: none; min-height: 36px; padding-inline: 8px; text-decoration: underline; text-underline-offset: 3px; }
+.dashboard-toast .toast-close { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; opacity: .75; }
+.dashboard-toast .toast-close:hover { opacity: 1; background: #ffffff14; }
+.dashboard-toast.error { background: #fbf1f2; color: #7a2f3f; border: 1px solid #dfb9bf; }
+.dashboard-toast.error .toast-close:hover { background: #7a2f3f12; }
+@media (max-width: 767px) {
+  .dashboard-toasts { inset-inline: 0; bottom: calc(96px + env(safe-area-inset-bottom)); padding-inline: 12px; }
+  .dashboard-toast { width: 100%; }
+}
+@keyframes toast-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+@keyframes feedback-arrive { from { opacity: 0; } }
+@keyframes working-turn { to { transform: rotate(1turn); } }
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-toast { animation-name: feedback-arrive; }
+  .dashboard-toast[data-leaving] { transform: none; }
+  .working-ring { animation-duration: 2.4s; }
+}

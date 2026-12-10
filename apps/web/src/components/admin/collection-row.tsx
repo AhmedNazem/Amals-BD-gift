@@ -9,6 +9,8 @@ export type CollectionRowActions = {
   reorder: (artwork: AdminArtwork, direction: number) => void;
   publication: (artwork: AdminArtwork) => void;
   unpublish: (artwork: AdminArtwork) => void;
+  /** What the busy row is doing, so its button can say so. */
+  working?: string;
 };
 
 export function CollectionRow({a, i, count, busy, actions}: {
@@ -19,13 +21,15 @@ export function CollectionRow({a, i, count, busy, actions}: {
   actions: CollectionRowActions;
 }) {
   const { lang, t } = useLanguage();
-  const {setEditor, setDeleting, reorder, publication, unpublish} = actions;
+  const {setEditor, setDeleting, reorder, publication, unpublish, working} = actions;
+  const mine = busy === a.id;
+  const publishing = mine && (working === 'publish' || working === 'unpublish');
   return (
-    <article className="admin-artwork-row" key={a.id} aria-busy={busy === a.id}>
+    <article className="admin-artwork-row" key={a.id} aria-busy={mine} inert={!!busy && !mine}>
       <span className="row-number">{(i + 1).toString().padStart(2, '0')}</span>
       <button
         className="admin-thumbnail"
-        disabled={!!busy}
+        disabled={mine}
         onClick={() => setEditor(a)}
         aria-label={t(`Edit ${a.title}`, `تعديل ${a.titleAr || a.title}`)}
       >
@@ -39,7 +43,7 @@ export function CollectionRow({a, i, count, busy, actions}: {
       </button>
       <div className="admin-artwork-info">
         <h2>
-          <button disabled={!!busy} onClick={() => setEditor(a)}>
+          <button disabled={mine} onClick={() => setEditor(a)}>
             {lang === 'ar' && a.titleAr ? a.titleAr : a.title}
           </button>
         </h2>
@@ -60,14 +64,14 @@ export function CollectionRow({a, i, count, busy, actions}: {
       <div className="row-order">
         <span>{t('Position', 'الترتيب')} {i + 1}</span>
         <button
-          disabled={i === 0 || !!busy}
+          disabled={i === 0 || mine}
           onClick={() => reorder(a, -1)}
           aria-label={t(`Move ${a.title} earlier`, `تقديم ${a.titleAr || a.title}`)}
         >
           <ArrowUp size={13} />
         </button>
         <button
-          disabled={i === count - 1 || !!busy}
+          disabled={i === count - 1 || mine}
           onClick={() => reorder(a, 1)}
           aria-label={t(`Move ${a.title} later`, `تأخير ${a.titleAr || a.title}`)}
         >
@@ -78,26 +82,27 @@ export function CollectionRow({a, i, count, busy, actions}: {
         <button
           className="icon-action edit-action"
           onClick={() => setEditor(a)}
-          disabled={!!busy}
+          disabled={mine}
           aria-label={t('Edit work', 'تعديل العمل')}
         >
           <Pencil size={15} />
           {t('Edit', 'تعديل')}
         </button>
-        <button className="publication-button" disabled={!!busy} onClick={() => publication(a)}>
-          {busy === a.id
-            ? t('A moment…', 'لحظة…')
+        <button className="publication-button" disabled={mine} aria-busy={publishing} onClick={() => publication(a)}>
+          {publishing && <i className="working-ring" aria-hidden="true" />}
+          {publishing
+            ? working === 'publish' ? t('Publishing…', 'جارٍ النشر…') : t('Making it private…', 'جارٍ إخفاؤها…')
             : a.status === 'PUBLISHED' && !a.hasUnpublishedChanges
               ? t('Unpublish', 'إلغاء النشر')
               : a.status === 'PUBLISHED'
                 ? t('Publish edits', 'نشر التعديلات')
                 : t('Publish', 'نشر')}
-          <ArrowUpRight size={12} />
+          {!publishing && <ArrowUpRight size={12} />}
         </button>
         {a.status === 'PUBLISHED' && a.hasUnpublishedChanges && (
           <button
             className="icon-action"
-            disabled={!!busy}
+            disabled={mine}
             onClick={() => unpublish(a)}
             aria-label={t('Unpublish work', 'إلغاء نشر العمل')}
           >
@@ -106,7 +111,7 @@ export function CollectionRow({a, i, count, busy, actions}: {
         )}
         <button
           className="icon-action delete-action"
-          disabled={!!busy}
+          disabled={mine}
           onClick={() => setDeleting(a)}
           aria-label={t('Delete work', 'حذف العمل')}
         >

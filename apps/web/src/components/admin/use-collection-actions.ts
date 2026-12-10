@@ -9,40 +9,46 @@ export function useCollectionActions(
   works: AdminArtwork[], load: () => Promise<void>,
   setError: (message: string) => void, setNotice: (message: string) => void,
 ) {
-  const {t} = useLanguage();
+  const {t, lang} = useLanguage();
   const [busy, setBusy] = useState('');
+  const [working, setWorking] = useState<'publish' | 'unpublish' | 'reorder' | 'delete' | ''>('');
+  const start = (a: AdminArtwork, action: typeof working) => { setBusy(a.id); setWorking(action); };
+  const finish = () => { setBusy(''); setWorking(''); };
+  const name = (a: AdminArtwork) => (lang === 'ar' && a.titleAr ? a.titleAr : a.title);
+  const madePrivate = (a: AdminArtwork) => t(`“${a.title}” is private again.`, `«${name(a)}» أصبحت خاصة من جديد.`);
   const [deleting, setDeleting] = useState<AdminArtwork | null>(null);
   useModalFocus(!!deleting, '.confirmation', () => setDeleting(null));
   const publication = async (a: AdminArtwork) => {
-    setBusy(a.id);
+    const publish = a.status !== 'PUBLISHED' || a.hasUnpublishedChanges;
+    start(a, publish ? 'publish' : 'unpublish');
     setError('');
     try {
-      await request(`artworks/${a.id}/publication`, 'POST', {
-        revision: a.revision,
-        publish: a.status !== 'PUBLISHED' || a.hasUnpublishedChanges,
-      });
-      setNotice(t('Your collection is up to date.', 'أعمالكِ محدّثة الآن.'));
+      await request(`artworks/${a.id}/publication`, 'POST', { revision: a.revision, publish });
+      setNotice(!publish ? madePrivate(a)
+        : a.status === 'PUBLISHED' ? t(`Your edits to “${a.title}” are on display.`, `تعديلاتكِ على «${name(a)}» معروضة الآن.`)
+          : t(`“${a.title}” is on display now.`, `«${name(a)}» معروضة الآن.`));
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Please try again.');
     }
-    setBusy('');
+    finish();
   };
   const unpublish = async (a: AdminArtwork) => {
-    setBusy(a.id);
+    start(a, 'unpublish');
     try {
       await request(`artworks/${a.id}/publication`, 'POST', { revision: a.revision, publish: false });
+      setNotice(madePrivate(a));
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Please try again.');
     }
-    setBusy('');
+    finish();
   };
   const reorder = async (a: AdminArtwork, direction: number) => {
     const index = works.findIndex((w) => w.id === a.id);
     const neighbor = works[index + direction];
     if (!neighbor) return;
-    setBusy(a.id);
+    start(a, 'reorder');
     setError('');
     try {
       await request('reorder', 'POST', [
@@ -53,19 +59,21 @@ export function useCollectionActions(
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Please reload.');
     }
-    setBusy('');
+    finish();
   };
   const remove = async () => {
     if (!deleting) return;
-    setBusy(deleting.id);
+    const gone = deleting;
+    start(gone, 'delete');
     try {
-      await request(`artworks/${deleting.id}`, 'DELETE', { revision: deleting.revision });
+      await request(`artworks/${gone.id}`, 'DELETE', { revision: gone.revision });
       setDeleting(null);
+      setNotice(t(`“${gone.title}” was removed.`, `حُذفت «${name(gone)}».`));
       await load();
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Please try again.');
     }
-    setBusy('');
+    finish();
   };
-  return {busy, deleting, setDeleting, publication, unpublish, reorder, remove};
+  return {busy, working, deleting, setDeleting, publication, unpublish, reorder, remove};
 }
