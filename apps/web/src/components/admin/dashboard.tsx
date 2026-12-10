@@ -22,6 +22,8 @@ import { DashboardToasts } from './dashboard-toasts';
 import { useViewScroll } from './use-view-scroll';
 import { flushSync } from 'react-dom';
 import { morph } from '@/lib/view-transition';
+import { StudioGreeting } from './studio-greeting';
+import { StudioWelcome, useStudioWelcome } from './studio-welcome';
 
 const RoomStudio = dynamic(() => import('./room-studio'));
 
@@ -47,7 +49,9 @@ export function ArtistDashboard() {
   const {busy, working, leaving, deleting, setDeleting, publication, unpublish, reorder, remove} =
     useCollectionActions(works, load, setError, setNotice);
   useViewScroll(editor ? 'editor' : tab);
-  const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editor,load);
+  // The welcome comes first on her first visit; the day's note waits until she has looked around.
+  const welcome = useStudioWelcome();
+  const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editor && !welcome.open,load);
   if (!owner) return <DashboardAuth {...{owner, checking, load, signOut, error}} />;
   return (
     <main className="admin-shell">
@@ -60,7 +64,7 @@ export function ArtistDashboard() {
       }} signOut={signOut} openNote={daily.note ? () => daily.setOpen(true) : undefined} />
       <section className="admin-main">
         <header className="admin-topbar">
-          <span>{t('Hello, Amal. Make something lovely.', 'مرحباً أمل. أبدعي شيئاً جميلاً.')}</span>
+          <StudioGreeting />
           <span>
             <ShieldIcon />
             {t('Your private studio', 'مرسمكِ الخاص')}
@@ -104,6 +108,7 @@ export function ArtistDashboard() {
       </section>
       <DashboardToasts notice={notice} clearNotice={() => setNotice('')} error={error} clearError={() => setError('')} reload={load} signOut={signOut} />
       {deleting && <DeleteArtworkDialog {...{deleting, busy, remove}} cancel={() => setDeleting(null)} />}
+      {welcome.open && <StudioWelcome onClose={welcome.close} />}
       {daily.note && daily.open && (
         <NoteEnvelope note={daily.note} onOpened={daily.markOpened} onClose={() => daily.setOpen(false)} />
       )}

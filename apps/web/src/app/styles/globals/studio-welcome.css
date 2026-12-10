@@ -1,0 +1,23 @@
+/* The first-visit welcome: three short pages over the softly blurred studio. */
+.studio-welcome { position: relative; width: min(100%, 460px); padding: 44px 44px 30px; }
+.studio-welcome > .welcome-page { display: block; margin: 0; }
+.welcome-icon { display: grid; place-items: center; width: 56px; height: 56px; margin-bottom: 22px; border-radius: 50%; color: #6b4756; background: #ebe1e3; }
+.studio-welcome .eyebrow { margin: 0; }
+.studio-welcome h2 { margin: 12px 0 14px; }
+.studio-welcome .welcome-page > p:not(.eyebrow) { margin: 0; min-height: 5.4em; font-size: 12px; line-height: 1.8; color: var(--muted); }
+.studio-welcome > .welcome-dots { display: flex; justify-content: flex-start; gap: 6px; margin: 26px 0 22px; }
+.welcome-dots span { width: 8px; height: 3px; border-radius: 2px; background: var(--line); transition: width .4s cubic-bezier(.2,.8,.2,1), background-color .4s ease; }
+.welcome-dots span[data-active] { width: 26px; background: #aa8174; }
+.studio-welcome > .welcome-actions { margin-top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.welcome-actions > span { display: flex; align-items: center; gap: 20px; }
+.welcome-actions .button { min-width: 120px; justify-content: center; }
+@media (max-width: 767px) {
+  .studio-welcome { padding: 34px 26px 24px; }
+  .studio-welcome h2 { font-size: 34px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* She sees the studio settle for a moment before the welcome arrives. */
+  .studio-welcome-backdrop { animation-delay: .5s; }
+  .studio-welcome-backdrop > .studio-welcome { animation-delay: .55s; }
+  .welcome-page { animation: view-arrive .45s cubic-bezier(.2,.8,.2,1) backwards; }
+}
