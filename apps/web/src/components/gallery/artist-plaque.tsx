@@ -7,6 +7,7 @@ import { ArrowUpRight } from 'lucide-react';
 import type { GallerySettings, Language } from '@amal/shared';
 import { useTranslation } from 'react-i18next';
 import { pick } from '@/lib/locale';
+import { useBirthday } from '@/lib/birthday';
 
 // The plaque is a mesh in the hall's 3D scene, which renders apart from the page's React tree: it asks with a page event.
 const opening = 'amal:artist-plaque';
@@ -25,6 +26,7 @@ export function ArtistPlaque({
   onOpenChange: (open: boolean) => void;
 }) {
   const { t } = useTranslation('visitor');
+  const birthday = useBirthday();
   const title = lang === 'ar'
     ? settings.titleAr === 'مساحة لأمل' ? 'حيث يُزهر الأمل' : settings.titleAr
     : settings.title === 'A room for Amal' ? 'Where hope blooms' : settings.title;
@@ -80,6 +82,7 @@ export function ArtistPlaque({
         <div className="plaque-pages">
           <div className="plaque-copy">
             <SakuraSprig />
+            {birthday && <span className="artist-plaque-greeting">{t('plaque.birthday')}</span>}
             <span className="artist-plaque-mark" aria-hidden="true">{t('nav.artistName')}</span>
             <h2 id="artist-plaque-title">{title}</h2>
             <p ref={statement}>{pick(lang, settings.statement, settings.statementAr)}</p>
