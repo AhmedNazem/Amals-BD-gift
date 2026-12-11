@@ -6,6 +6,7 @@ import { Wordmark } from '../brand';
 import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { InkPreview } from './ink-preview';
+import { useSteadyChoice } from './steady-choice';
 import { LanguageSwitch } from '../language-switch';
 import { EmailLink } from '../email-link';
 export function InkMenu({
@@ -30,7 +31,8 @@ export function InkMenu({
   const { lang } = useLanguage();
   const { t } = useTranslation('visitor');
   const [query, setQuery] = useState('');
-  const [active, setActive] = useState(artworks[0]);
+  // Passing over titles leaves the painting in place; resting on one, or tapping it, brings it up.
+  const [active, choice] = useSteadyChoice(artworks[0]);
   const [preview, setPreview] = useState(artworks[0]);
   const [imageFailed, setImageFailed] = useState(false);
   const touchSelection = useRef(false);
@@ -39,20 +41,10 @@ export function InkMenu({
     if (!active) return;
     const img = new Image();
     img.src = active?.image.detail || '';
-    img
-      .decode()
-      .then(() => {
-        if (!stale) {
-          setPreview(active);
-          setImageFailed(false);
-        }
-      })
-      .catch(() => {
-        if (!stale) setImageFailed(true);
-      });
-    return () => {
-      stale = true;
-    };
+    img.decode().then(() => {
+      if (!stale) { setPreview(active); setImageFailed(false); }
+    }).catch(() => { if (!stale) setImageFailed(true); });
+    return () => { stale = true; };
   }, [active]);
   const filtered = artworks.filter((a) =>
     `${a.title} ${a.titleAr}`.toLowerCase().includes(query.toLowerCase()),
@@ -97,14 +89,15 @@ export function InkMenu({
                 <button
                   id={`menu-work-${a.slug}`}
                   className={active?.id === a.id ? 'active' : ''}
-                  onMouseEnter={() => setActive(a)}
-                  onFocus={() => setActive(a)}
+                  onMouseEnter={() => choice.lean(a)}
+                  onMouseLeave={choice.cancel}
+                  onFocus={() => choice.lean(a)}
                   onPointerDown={(e) => {
                     touchSelection.current = e.pointerType === 'touch';
                   }}
                   onClick={() => {
                     if (touchSelection.current) {
-                      setActive(a);
+                      choice.choose(a);
                       touchSelection.current = false;
                     } else onSelect(a.slug);
                   }}

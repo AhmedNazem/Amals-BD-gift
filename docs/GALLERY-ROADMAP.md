@@ -30,7 +30,7 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 
 - [x] Prototype the ginkgo study's menu reveal. Trace the painted stem and veins, spread into the paper, and settle on the complete image. Chrome checks cover desktop hover, phone-sized touch, reduced motion and opening the work mid-reveal.
 - [x] Move the title list left, enlarge the preview and contain the painting at its native aspect ratio. Seen on screen on 10 December. The optional 80% minimum coverage is not built.
-- [ ] Slow the impact and spread, keep the visible painting steady during quick hover/focus changes and give touch users an immediate Open action.
+- [x] Slow the impact and spread, keep the visible painting steady during quick hover/focus changes and give touch users an immediate Open action. 11 December: the menu now waits for a title to be rested on (180 ms) before its painting comes up, so sweeping or tabbing past titles leaves the painting in place; a tap is at once and the Open button was already there. Speed is now the artist's per painting (2–8 s in the editor; the impact scales with it), so no global slowing.
 - [x] Remove the catalog header glyph, enlarge the exhibition name and body copy, and give the statement its own row beneath the headline.
 - [x] Add one-time scroll entrances to the statement and artwork rows. Verified reduced motion, tablet portrait and landscape, short landscape, 2× CSS zoom, Back and server-rendered artwork links with JavaScript disabled in Chrome.
 - [ ] Review one real painting across entrance, menu, details, mobile zoom and enquiry when the artist supplies it.
