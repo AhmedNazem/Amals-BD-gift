@@ -16,8 +16,5 @@
   .studio-welcome h2 { font-size: 34px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  /* She sees the studio settle for a moment before the welcome arrives. */
-  .studio-welcome-backdrop { animation-delay: .5s; }
-  .studio-welcome-backdrop > .studio-welcome { animation-delay: .55s; }
   .welcome-page { animation: view-arrive .45s cubic-bezier(.2,.8,.2,1) backwards; }
 }

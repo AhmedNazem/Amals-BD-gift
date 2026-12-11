@@ -1,6 +1,9 @@
 'use client';
 import { useTranslation } from 'react-i18next';
 import { Check } from 'lucide-react';
+import { AnimatePresence, useIsPresent } from 'motion/react';
+import * as m from 'motion/react-m';
+import { rise, veil } from '@/lib/motion';
 import type { AdminArtwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
 import { pick } from '@/lib/locale';
@@ -17,7 +20,8 @@ export function PublishDialog({ changes, works, publish, cancel }: {
 }) {
   const { t } = useTranslation('adminRoom');
   const { lang } = useLanguage();
-  useModalFocus(true, '.publish-room', cancel);
+  const present = useIsPresent();
+  useModalFocus(present, '.publish-room', cancel);
   const number = (position: number) => (position + 1).toLocaleString(lang === 'ar' ? 'ar-IQ' : 'en-GB');
   const title = (id: string | null) => {
     if (!id) return t('emptyWall');
@@ -31,7 +35,7 @@ export function PublishDialog({ changes, works, publish, cancel }: {
     });
     return t(change.kind === 'cabinet' ? 'changeCabinet' : 'changeRose');
   };
-  return <div className="confirmation-backdrop"><section className="confirmation publish-room"
+  return <m.div className="confirmation-backdrop" {...veil}><m.section className="confirmation publish-room" {...rise} inert={!present}
     role="alertdialog" aria-modal="true" aria-labelledby="publish-room-title" aria-describedby="publish-room-changes">
     <h2 id="publish-room-title">{t('publishTitle')}</h2>
     <div id="publish-room-changes" className="publish-summary">
@@ -42,19 +46,22 @@ export function PublishDialog({ changes, works, publish, cancel }: {
     </div>
     <div><button className="button outline" onClick={cancel}>{t('keepEditing')}</button>
       <button className="button dark" onClick={publish}>{t('publish')}</button></div>
-  </section></div>;
+  </m.section></m.div>;
 }
 
 /** After publishing, a notice offers to put the previous room back, for a short while. */
-export function PublishedNotice({ undo, close, busy }: { undo: () => void; close: () => void; busy: boolean }) {
+export function PublishedNotice({ open, undo, close, busy }: { open: boolean; undo: () => void; close: () => void; busy: boolean }) {
   const { t } = useTranslation('adminRoom');
   return <div className="dashboard-toasts room-published">
+    {/* The region stays, so the notice can leave gracefully and screen readers keep listening. */}
     <div role="status">
-      <Toast tone="notice" seconds={12} onDone={close} label={t('dismiss')}>
-        <Check size={16} aria-hidden="true" />
-        <span>{t('published')}</span>
-        <button disabled={busy} onClick={undo}>{t('undo')}</button>
-      </Toast>
+      <AnimatePresence>
+        {open && <Toast key="published" tone="notice" seconds={12} onDone={close} label={t('dismiss')}>
+          <Check size={16} aria-hidden="true" />
+          <span>{t('published')}</span>
+          <button disabled={busy} onClick={undo}>{t('undo')}</button>
+        </Toast>}
+      </AnimatePresence>
     </div>
   </div>;
 }

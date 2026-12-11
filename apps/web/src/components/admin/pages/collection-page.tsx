@@ -6,6 +6,7 @@ import { useCollectionActions } from '../use-collection-actions';
 import { useCollectionAddress } from '../use-collection-address';
 import { DashboardCollection } from '../dashboard-collection';
 import { DeleteArtworkDialog } from '../delete-artwork-dialog';
+import { AnimatePresence } from 'motion/react';
 import { EditorPage } from './editor-page';
 import { PageLoading } from './page-states';
 
@@ -43,7 +44,7 @@ export function CollectionPage() {
               setDeleting, publication, unpublish, reorder, working, leaving, morphing}} />
         )}
       </div>
-      {deleting && <DeleteArtworkDialog {...{deleting, busy, remove}} cancel={() => setDeleting(null)} />}
+      <AnimatePresence>{deleting && <DeleteArtworkDialog key="delete" {...{deleting, busy, remove}} cancel={() => setDeleting(null)} />}</AnimatePresence>
     </>
   );
 }

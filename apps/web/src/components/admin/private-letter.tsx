@@ -6,6 +6,7 @@ import { request } from './api';
 import { ArabicField } from './arabic-field';
 import { SaveLabel } from './save-label';
 import { LeaveDraftDialog } from './leave-draft-dialog';
+import { AnimatePresence } from 'motion/react';
 import { useDraftNavigation } from './use-draft-navigation';
 import {NoteCollectionPreview} from './note-collection-preview';
 
@@ -114,7 +115,7 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
       ) : (
         !error && <p role="status">{t('Opening your note…', 'جارٍ فتح رسالتكِ…')}</p>
       )}
-      {navigation.pending && <LeaveDraftDialog plain stay={navigation.stay} discard={navigation.discard} saving={busy} />}
+      <AnimatePresence>{navigation.pending && <LeaveDraftDialog key="leave" plain stay={navigation.stay} discard={navigation.discard} saving={busy} />}</AnimatePresence>
     </section>
   );
 }

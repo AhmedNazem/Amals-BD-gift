@@ -3,6 +3,9 @@ import { useState } from 'react';
 import { DoorOpen, ImagePlus, Palette } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { useModalFocus } from '@/lib/use-modal-focus';
+import { useIsPresent } from 'motion/react';
+import * as m from 'motion/react-m';
+import { rise, veil } from '@/lib/motion';
 
 const seen = 'studio-welcome-seen';
 
@@ -23,7 +26,8 @@ export function useStudioWelcome() {
 export function StudioWelcome({ onClose }: { onClose: () => void }) {
   const { t } = useLanguage();
   const [step, setStep] = useState(0);
-  useModalFocus(true, '.studio-welcome', onClose);
+  const present = useIsPresent();
+  useModalFocus(present, '.studio-welcome', onClose);
   const pages = [
     { icon: <Palette size={26} />, title: t('This is your studio.', 'هذا مرسمكِ.'),
       text: t('Everything here is private to you. The paintings you add stay drafts until you choose to publish them.', 'كل ما هنا خاص بكِ. اللوحات التي تضيفينها تبقى مسودات حتى تختاري نشرها.') },
@@ -34,8 +38,11 @@ export function StudioWelcome({ onClose }: { onClose: () => void }) {
   ];
   const page = pages[step], last = step === pages.length - 1;
   return (
-    <div className="confirmation-backdrop studio-welcome-backdrop">
-      <section className="confirmation studio-welcome" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    // The welcome waits a moment, so she sees her studio first.
+    <m.div className="confirmation-backdrop studio-welcome-backdrop" {...veil}
+      animate={{ ...veil.animate, transition: { ...veil.animate.transition, delay: 0.5 } }}>
+      <m.section className="confirmation studio-welcome" {...rise} inert={!present}
+        animate={{ ...rise.animate, transition: { ...rise.animate.transition, delay: 0.55 } }} role="dialog" aria-modal="true" aria-labelledby="welcome-title">
         <div className="welcome-page" key={step}>
           <span className="welcome-icon" aria-hidden="true">{page.icon}</span>
           <p className="eyebrow">{t(`WELCOME · ${step + 1} OF 3`, `أهلاً بكِ · ${'١٢٣'[step]} من ٣`)}</p>
@@ -54,7 +61,7 @@ export function StudioWelcome({ onClose }: { onClose: () => void }) {
             </button>
           </span>
         </div>
-      </section>
-    </div>
+      </m.section>
+    </m.div>
   );
 }

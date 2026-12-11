@@ -14,6 +14,7 @@ import { DashboardToasts } from './dashboard-toasts';
 import { useViewScroll } from './use-view-scroll';
 import { StudioGreeting } from './studio-greeting';
 import { StudioWelcome, useStudioWelcome } from './studio-welcome';
+import { AnimatePresence } from 'motion/react';
 import { sectionFromPath, sectionPath } from './dashboard-sections';
 import { StudioMotion } from './studio-motion';
 
@@ -64,7 +65,7 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
         <AdminContext.Provider value={shared}>{children}</AdminContext.Provider>
       </section>
       <DashboardToasts notice={notice} clearNotice={() => setNotice('')} error={error} clearError={() => setError('')} reload={load} signOut={signOut} />
-      {welcome.open && <StudioWelcome onClose={welcome.close} />}
+      <AnimatePresence>{welcome.open && <StudioWelcome key="welcome" onClose={welcome.close} />}</AnimatePresence>
       {daily.note && daily.open && (
         <NoteEnvelope note={daily.note} onOpened={daily.markOpened} onClose={() => daily.setOpen(false)} />
       )}

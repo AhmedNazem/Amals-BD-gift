@@ -1,6 +1,9 @@
 'use client';
 import type { AdminArtwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
+import { useIsPresent } from 'motion/react';
+import * as m from 'motion/react-m';
+import { rise, veil } from '@/lib/motion';
 
 export function DeleteArtworkDialog({deleting, busy, cancel, remove}: {
   deleting: AdminArtwork;
@@ -9,9 +12,12 @@ export function DeleteArtworkDialog({deleting, busy, cancel, remove}: {
   remove: () => void;
 }) {
   const {t} = useLanguage();
+  const present = useIsPresent();
   return (
-        <div className="confirmation-backdrop">
-          <section
+        <m.div className="confirmation-backdrop" {...veil}>
+          <m.section
+            {...rise}
+            inert={!present}
             className="confirmation"
             role="alertdialog"
             aria-modal="true"
@@ -34,8 +40,8 @@ export function DeleteArtworkDialog({deleting, busy, cancel, remove}: {
                 {busy ? t('Deleting…', 'جارٍ الحذف…') : t('Delete work', 'احذفي العمل')}
               </button>
             </div>
-          </section>
-        </div>
+          </m.section>
+        </m.div>
 
   );
 }

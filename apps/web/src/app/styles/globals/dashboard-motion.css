@@ -3,10 +3,6 @@
   /* A section arrives softly. */
   .dashboard-view { animation: view-arrive .48s cubic-bezier(.2,.8,.2,1) backwards; }
 
-  /* Dialogs rise over a softly blurred page. */
-  .confirmation-backdrop { animation: veil-in .3s ease backwards; }
-  .confirmation { animation: dialog-rise .48s cubic-bezier(.2,.8,.2,1) backwards; }
-
   /* A removed painting fades away before the list closes over it. */
   .admin-shell .admin-artwork-row.leaving { animation: row-leave .38s ease forwards; pointer-events: none; }
 

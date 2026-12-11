@@ -9,6 +9,7 @@ import { RoomLayoutFields } from './room-layout-fields';
 import { RoomWalkthrough } from './room-walkthrough';
 import { SaveLabel } from './save-label';
 import { LeaveDraftDialog } from './leave-draft-dialog';
+import { AnimatePresence } from 'motion/react';
 import { useDraftNavigation } from './use-draft-navigation';
 import { useRoomDraft, type RoomAction } from './use-room-draft';
 import { roomChanges } from './room-changes';
@@ -104,10 +105,10 @@ export default function RoomStudio({
         )}
       </div></div>
       <p role="status" className="studio-status">{message}</p>
-      {navigation.pending && <LeaveDraftDialog plain stay={navigation.stay} discard={navigation.discard} saving={!!working} />}
-      {confirming && <PublishDialog changes={roomChanges(saved?.roomLayout ?? null, layout, works)} works={works}
-        publish={publish} cancel={() => setConfirming(false)} />}
-      {undoable && <PublishedNotice undo={undo} close={() => setUndoable(false)} busy={busy} />}
+      <AnimatePresence>{navigation.pending && <LeaveDraftDialog key="leave" plain stay={navigation.stay} discard={navigation.discard} saving={!!working} />}</AnimatePresence>
+      <AnimatePresence>{confirming && <PublishDialog key="publish" changes={roomChanges(saved?.roomLayout ?? null, layout, works)}
+        works={works} publish={publish} cancel={() => setConfirming(false)} />}</AnimatePresence>
+      <PublishedNotice open={undoable} undo={undo} close={() => setUndoable(false)} busy={busy} />
       {preview && <RoomWalkthrough settings={settings} layout={layout} artworks={collection} onClose={() => setPreview(false)} />}
     </section>
   );

@@ -13,6 +13,7 @@ import { ArtworkEditorFields } from './artwork-editor-fields';
 import { useArtworkUpload } from './use-artwork-upload';
 import { useDraftNavigation } from './use-draft-navigation';
 import { LeaveDraftDialog } from './leave-draft-dialog';
+import { AnimatePresence } from 'motion/react';
 import { ArtworkRevealPreview } from './artwork-reveal-preview';
 import { EditorSaveBar } from './editor-save-bar';
 import { useFileDrop } from './use-file-drop';
@@ -112,7 +113,7 @@ export function ArtworkEditor({
           <ArtworkDetail preview art={display} settings={settings} onClose={() => setPreview(false)} />
         </div>
       )}
-      {navigation.pending && <LeaveDraftDialog stay={navigation.stay} discard={navigation.discard} saving={saving}/>}
+      <AnimatePresence>{navigation.pending && <LeaveDraftDialog key="leave" stay={navigation.stay} discard={navigation.discard} saving={saving}/>}</AnimatePresence>
     </section>
   );
 }

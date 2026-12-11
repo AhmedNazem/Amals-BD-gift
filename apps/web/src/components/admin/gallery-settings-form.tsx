@@ -6,6 +6,7 @@ import { request } from './api';
 import { ArabicField } from './arabic-field';
 import { SaveLabel } from './save-label';
 import { LeaveDraftDialog } from './leave-draft-dialog';
+import { AnimatePresence } from 'motion/react';
 import { useDraftNavigation } from './use-draft-navigation';
 import type { GallerySettings } from '@amal/shared';
 
@@ -122,7 +123,7 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
             saving={t('Saving…', 'جارٍ الحفظ…')} saved={t('Saved', 'تم الحفظ')} icon={<ArrowUpRight size={16} />} />
         </button>
       </form>
-      {navigation.pending && <LeaveDraftDialog plain stay={navigation.stay} discard={navigation.discard} saving={busy} />}
+      <AnimatePresence>{navigation.pending && <LeaveDraftDialog key="leave" plain stay={navigation.stay} discard={navigation.discard} saving={busy} />}</AnimatePresence>
     </section>
   );
 }

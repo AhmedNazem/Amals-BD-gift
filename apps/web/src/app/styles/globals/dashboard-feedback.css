@@ -17,10 +17,8 @@
   padding-block: 10px; padding-inline: 18px 8px; border-radius: 6px;
   background: var(--ink); color: var(--paper); font-size: var(--admin-ui); line-height: 1.5;
   box-shadow: 0 2px 4px #1d17131f, 0 18px 40px -16px #1d171366;
-  animation: toast-in .42s cubic-bezier(.2,.8,.2,1) both;
-  transition: opacity .26s ease, transform .26s ease;
+  /* Motion brings notices in and out (lib/motion.ts). */
 }
-.dashboard-toast[data-leaving] { opacity: 0; transform: translateY(10px) scale(.98); }
 .dashboard-toast > svg { flex: none; color: #e6c3c9; }
 .dashboard-toast > span { overflow-wrap: anywhere; }
 .dashboard-toast > button:not(.toast-close) { flex: none; min-height: 36px; padding-inline: 8px; text-decoration: underline; text-underline-offset: 3px; }
@@ -32,11 +30,8 @@
   .dashboard-toasts { inset-inline: 0; bottom: calc(96px + env(safe-area-inset-bottom)); padding-inline: 12px; }
   .dashboard-toast { width: 100%; }
 }
-@keyframes toast-in { from { opacity: 0; transform: translateY(14px) scale(.98); } }
 @keyframes feedback-arrive { from { opacity: 0; } }
 @keyframes working-turn { to { transform: rotate(1turn); } }
 @media (prefers-reduced-motion: reduce) {
-  .dashboard-toast { animation-name: feedback-arrive; }
-  .dashboard-toast[data-leaving] { transform: none; }
   .working-ring { animation-duration: 2.4s; }
 }
