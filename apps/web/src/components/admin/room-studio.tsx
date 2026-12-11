@@ -46,6 +46,8 @@ export default function RoomStudio({
   const size = cabinetSize(layout);
   const crescent = layout.shape === 'crescent';
   const blocked = !crescent && layout.cabinetZ - size.z / 2 < -4.3 && layout.cabinetX + size.x / 2 > 1.55;
+  // The studio refuses to publish a room that shows a draft painting, so say so before she tries.
+  const draftPlaced = collection.some((a) => a.status === 'DRAFT');
   return (
     <section className="room-studio">
       <header className="section-heading">
@@ -67,9 +69,7 @@ export default function RoomStudio({
         finally { setLoading(false); }
       }}>{t('loadMore')}</button>}
       {blocked && <p role="alert" className="admin-message error">{t('blocked')}</p>}
-      {collection.some(a => a.status === 'DRAFT') && (
-        <p className="studio-note">{t('draftSelected')}</p>
-      )}
+      {draftPlaced && <p className="studio-note" id="room-draft-note">{t('draftSelected')}</p>}
       <div className="studio-actions">
         <button className="button outline" disabled={busy || blocked || !saved} onClick={() => commit('save')}
           data-state={label('save') === 'idle' ? undefined : label('save')}>
@@ -78,7 +78,8 @@ export default function RoomStudio({
         <button className="button outline" disabled={blocked || !saved} onClick={() => setPreview(true)}>
           {t('walk')}
         </button>
-        <button className="button dark" disabled={busy || blocked || !saved} onClick={() => commit('publish')}
+        <button className="button dark" disabled={busy || blocked || draftPlaced || !saved} onClick={() => commit('publish')}
+          aria-describedby={draftPlaced ? 'room-draft-note' : undefined}
           data-state={label('publish') === 'idle' ? undefined : label('publish')}>
           <SaveLabel state={label('publish')} idle={t('publish')} saving={t('publishing')} saved={t('donePublished')} />
         </button>
