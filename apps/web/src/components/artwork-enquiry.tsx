@@ -3,16 +3,22 @@ import { useState } from 'react';
 import { ArrowUpRight, Copy, Check, Mail, MessageCircle } from 'lucide-react';
 import type { Artwork, GallerySettings } from '@amal/shared';
 import { useTranslation } from 'react-i18next';
-import { useLanguage } from '@/lib/i18n';
+import { money, useLanguage } from '@/lib/i18n';
 import { pick } from '@/lib/locale';
 
-export function Enquiry({ art, settings }: { art: Artwork; settings: GallerySettings }) {
+type Choice = { dimensions: string; price: string };
+export function Enquiry({ art, settings, choice }: { art: Artwork; settings: GallerySettings; choice?: Choice }) {
   const { lang, href } = useLanguage();
   const { t } = useTranslation('visitor');
   const [copied, setCopied] = useState(false);
   const url = `${settings.siteUrl || 'http://127.0.0.1:3000'}${href(`/gallery/${art.slug}`)}`;
   const title = pick(lang, art.title, art.titleAr);
-  const message = t('enquiry.message', { title, url });
+  // The chosen size and price travel with the message, so Amal knows what was asked about.
+  const message = choice
+    ? t('enquiry.messageSize', {
+      title, url, size: choice.dimensions || t('collector.originalSize'), price: money(choice.price, art.currency, lang),
+    })
+    : t('enquiry.message', { title, url });
   const copy = async () => {
     try {
       await navigator.clipboard.writeText(settings.email || settings.whatsapp || url);

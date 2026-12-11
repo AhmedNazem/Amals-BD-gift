@@ -6,8 +6,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { pick } from '@/lib/locale';
 import { useInspectionArtwork } from './use-inspection-artwork';
-import { CustomerEnquiry } from './customer-enquiry';
-import { Enquiry } from './artwork-enquiry';
+import { ArtworkQuote } from './artwork-quote';
 import type { ArtworkDetailProps } from './artwork-detail';
 import { LanguageSwitch } from './language-switch';
 import { ZoomablePainting } from './painting-zoom';
@@ -103,7 +102,7 @@ export function ArtworkInspection({
 
             {art.sample && <small>{t('artwork.sampleNoteShort')}</small>}
             {art.description && <p className="label-story">{pick(lang, art.description, art.descriptionAr)}</p>}
-            <CustomerEnquiry key={art.id} art={art} preview={preview}/>{!preview && (settings.email||settings.whatsapp) && <Enquiry art={art} settings={settings}/> }
+            <ArtworkQuote key={art.id} art={art} settings={settings} preview={preview} />
           </section>
         </div>
         <nav className="inspection-neighbors" aria-label={t('artwork.neighbors')}>

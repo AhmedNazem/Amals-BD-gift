@@ -7,6 +7,11 @@ export function canManage(
   return user.id === ownerId && session.userId === ownerId && user.emailVerified &&
     !!session.emailOtpVerifiedAt && Number.isFinite(new Date(session.emailOtpVerifiedAt).getTime());
 }
+// The artist address set on the server: a second key next to the enabled owner record.
+export function isOwnerAddress(email: unknown, owner: string | undefined) {
+  const tidy = (value: unknown) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
+  return !!tidy(owner) && tidy(email) === tidy(owner);
+}
 export function validPrice(value: string, currency: string) {
   if (!/^(0|[1-9]\d{0,10})(\.\d{1,4})?$/.test(value)) return false;
   if (!Intl.supportedValuesOf('currency').includes(currency)) return false;

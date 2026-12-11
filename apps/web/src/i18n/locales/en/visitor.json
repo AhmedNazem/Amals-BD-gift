@@ -59,26 +59,12 @@
     "copied": "Copied",
     "copyLink": "Copy artwork link",
     "subject": "Artwork enquiry: {{title}}",
-    "message": "Hello Amal, I would like to enquire about “{{title}}”.\n{{url}}"
+    "message": "Hello Amal, I would like to enquire about “{{title}}”.\n{{url}}",
+    "messageSize": "Hello Amal, I would like to enquire about “{{title}}” ({{size}}, {{price}}).\n{{url}}"
   },
   "collector": {
     "size": "Available size",
-    "originalSize": "Original size",
-    "received": "Your enquiry is in Amal’s inbox. She can reply to {{email}}.",
-    "ask": "Ask about this work",
-    "signedInAs": "Signed in as {{email}}",
-    "message": "Your message",
-    "codeSent": "Enter the code sent to {{email}}.",
-    "code": "Verification code",
-    "email": "Your email",
-    "wait": "Please wait…",
-    "send": "Send enquiry",
-    "verify": "Verify email",
-    "requestCode": "Email me a code",
-    "restart": "Change email or request another code",
-    "signOut": "Sign out",
-    "signOutFailed": "Could not sign out. Please retry.",
-    "failed": "Please try again."
+    "originalSize": "Original size"
   },
   "gallery": {
     "sakura": "Unfold the cherry blossom sprig",

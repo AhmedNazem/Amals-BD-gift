@@ -4,7 +4,8 @@ import { emailOTP } from 'better-auth/plugins';
 import { createAuthMiddleware, APIError } from 'better-auth/api';
 import nodemailer from 'nodemailer';
 import { db } from './db.js';
-import { local, siteUrl } from './config.js';
+import { local, siteUrl, ownerEmail } from './config.js';
+import { isOwnerAddress } from './policy.js';
 
 const transport = nodemailer.createTransport({
   host: process.env.SMTP_HOST,
@@ -37,7 +38,8 @@ export function createAuth(provision = false) {
       storeOTP: 'hashed',
       rateLimit: { window: 60, max: 3 },
       async sendVerificationOTP({ email, otp, type }) {
-        if (type !== 'sign-in') return;
+        // Any other address gets the same "sent" answer and no email.
+        if (type !== 'sign-in' || !isOwnerAddress(email, ownerEmail)) return;
         const user = await db.user.findUnique({ where: { email: email.toLowerCase() } });
         const owner = user && await db.owner.findUnique({ where: { userId: user.id } });
         if (!owner?.enabled) return;
@@ -58,6 +60,9 @@ It expires in 5 minutes and works once. If you did not request it, ignore this e
           throw new APIError('NOT_FOUND', { message: 'Use an email code to sign in.' });
         if (ctx.path === '/email-otp/send-verification-otp' && ctx.body?.type !== 'sign-in')
           throw new APIError('BAD_REQUEST', { message: 'Request a sign-in code.' });
+        // Same refusal as a wrong code, so the reply never confirms which address is the artist's.
+        if (!provision && ctx.path === '/sign-in/email-otp' && !isOwnerAddress(ctx.body?.email, ownerEmail))
+          throw new APIError('BAD_REQUEST', { message: 'Invalid OTP', code: 'INVALID_OTP' });
       }),
       after: createAuthMiddleware(async ctx => {
         if (ctx.path !== '/sign-in/email-otp' || !ctx.context.newSession) return;

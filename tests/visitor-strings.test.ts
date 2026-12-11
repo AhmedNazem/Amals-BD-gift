@@ -13,7 +13,7 @@ const files = [
   'components/artwork-enquiry.tsx',
   'components/artwork-inspection.tsx',
   'components/painting-page.tsx',
-  'components/customer-enquiry.tsx',
+  'components/artwork-quote.tsx',
   'components/catalog.tsx',
   'components/catalog-heading.tsx',
   'components/catalog-footer.tsx',
