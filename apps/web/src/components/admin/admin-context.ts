@@ -16,8 +16,6 @@ export type AdminContextValue = {
   setError: (message: string) => void;
   /** A page says when a painting editor fills it, so the menu and the day's note step aside. */
   setEditing: (editing: boolean) => void;
-  /** Enquiries reports how many letters are unread, for the count beside its menu item. */
-  setUnread: (count: number) => void;
 };
 
 export const AdminContext = createContext<AdminContextValue | null>(null);

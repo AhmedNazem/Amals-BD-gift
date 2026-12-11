@@ -79,8 +79,8 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
             <h2>{t('An open conversation', 'باب للتواصل')}</h2>
             <p>
               {t(
-                'Leave a channel empty to keep it hidden. Visitors send their own enquiries.',
-                'اتركي أي وسيلة فارغة لإخفائها. يرسل الزوار استفساراتهم بأنفسهم.',
+                'Visitors write to you through these, outside the site. Leave one empty to keep it hidden.',
+                'يراسلكِ الزوار عبر هذه الوسائل، خارج الموقع. اتركي أي وسيلة فارغة لإخفائها.',
               )}
             </p>
             <label>

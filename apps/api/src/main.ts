@@ -9,10 +9,9 @@ import { siteUrl, local, proxySecret } from './config.js';
 import { fromGallery, clientAddress } from './proxy-guard.js';
 import { GalleryService } from './gallery.service.js';
 import { GalleryController } from './gallery.controller.js';
-import { CustomerController } from './customer.controller.js';
 import { NotesController } from './notes.controller.js';
 import { prepareStorage } from './media.js';
-@Module({ controllers: [GalleryController, CustomerController, NotesController], providers: [GalleryService] })
+@Module({ controllers: [GalleryController, NotesController], providers: [GalleryService] })
 class AppModule {}
 async function bootstrap() {
   await prepareStorage();

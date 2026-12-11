@@ -50,7 +50,7 @@ More, once the steps above are done:
 
 - A "sign out everywhere" button, for a lost phone.
 - Security headers on the web pages, setting rules for which scripts a page may run.
-- Remove the visitor tables from the database in a later migration, after the inbox page is retired.
+- Remove the visitor tables from the database in a later migration. The inbox page that read them was retired on 11 December 2026.
 
 ## Before the API goes live
 

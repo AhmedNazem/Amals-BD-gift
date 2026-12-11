@@ -30,7 +30,7 @@ export function StudioWelcome({ onClose }: { onClose: () => void }) {
     { icon: <ImagePlus size={26} />, title: t('Add a painting.', 'أضيفي لوحة.'),
       text: t('Add its picture, give it a title and a price, and choose how it blooms into view for visitors.', 'أضيفي صورتها، وأعطيها عنواناً وسعراً، واختاري كيف تتفتّح أمام الزوار.') },
     { icon: <DoorOpen size={26} />, title: t('Make the room yours.', 'اجعلي القاعة لكِ.'),
-      text: t('Gallery details hold your words and how visitors reach you. Room Studio arranges the walls, and enquiries arrive in their own quiet inbox.', 'تفاصيل المعرض تحمل كلماتكِ وطريقة التواصل معكِ. تصميم المرسم يرتّب الجدران، وتصل الاستفسارات إلى صندوقها الهادئ.') },
+      text: t('Gallery details hold your words and the ways visitors can write to you. Room Studio arranges the walls.', 'تفاصيل المعرض تحمل كلماتكِ والطرق التي يراسلكِ بها الزوار. تصميم المرسم يرتّب الجدران.') },
   ];
   const page = pages[step], last = step === pages.length - 1;
   return (

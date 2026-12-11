@@ -8,19 +8,16 @@ import { useLanguage } from '@/lib/i18n';
 import { LanguageSwitch } from '../language-switch';
 import { dashboardSections } from './dashboard-navigation';
 import { sectionPath } from './dashboard-sections';
-import { unreadBadge } from './unread';
 
-export function DashboardSidebar({owner, tab, editing, unread, onNavigate, signOut, openNote}: {
+export function DashboardSidebar({owner, tab, editing, onNavigate, signOut, openNote}: {
   owner: Owner;
   tab: Tab;
   editing: boolean;
-  unread: number;
   onNavigate: () => void;
   signOut: () => void;
   openNote?: () => void;
 }) {
-  const { t, href, lang } = useLanguage();
-  const badge = unreadBadge(unread, lang);
+  const { t, href } = useLanguage();
   const nav = useRef<HTMLElement>(null), marker = useRef<HTMLSpanElement>(null);
   // One marker slides to the current section instead of each button lighting up on its own.
   useLayoutEffect(() => {
@@ -60,7 +57,6 @@ export function DashboardSidebar({owner, tab, editing, unread, onNavigate, signO
                 <Icon size={17} />
                 {t(en, ar)}
                 {value === 'letter' && <LockKeyhole size={11} />}
-                {value === 'inbox' && badge && <span className="nav-badge">{badge}<span className="quiet-label">{t(' unread', ' غير مقروءة')}</span></span>}
               </Link>
             ))}
         </nav>

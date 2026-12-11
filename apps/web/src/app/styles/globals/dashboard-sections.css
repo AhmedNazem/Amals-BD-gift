@@ -1,29 +1,4 @@
-/* Enquiries, Gallery details and A note for you: the small things that make them feel finished. */
-
-/* The unread count beside Enquiries: at the end of the row on the side menu, on the icon in the phone tab bar. */
-.admin-shell .admin-sidebar nav a > .nav-badge {
-  margin-inline-start: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
-  display: inline-grid; place-items: center; background: var(--rose-text); color: #fff;
-  font: 500 12px/1 var(--body); font-variant-numeric: tabular-nums;
-}
-@media (max-width: 767px) {
-  .admin-shell .admin-sidebar nav a > .nav-badge {
-    position: absolute; top: 4px; inset-inline-start: calc(50% + 4px); margin: 0;
-    min-width: 18px; height: 18px; padding: 0 5px; font-size: 11px;
-  }
-}
-
-/* Refresh turns while it works. */
-@keyframes inbox-turn { to { transform: rotate(1turn); } }
-@media (prefers-reduced-motion: no-preference) {
-  .admin-shell .inbox-refresh[aria-busy] svg { animation: inbox-turn .9s linear infinite; }
-}
-.admin-shell .inbox-refresh:disabled { opacity: 1; cursor: progress; }
-
-/* Heard, not seen: the word after the count. */
-.admin-shell .nav-badge .quiet-label {
-  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
-}
+/* Gallery details and A note for you: the small things that make them feel finished. */
 
 /* Rose words on paper were 2.7:1; this deeper rose reads at 4.5:1 or better. */
 :root { --rose-text: oklch(50% 0.06 352); }

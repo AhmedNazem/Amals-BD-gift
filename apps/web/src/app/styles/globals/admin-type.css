@@ -39,8 +39,7 @@
     .fine-print,
     .upload-progress > p,
     .settings-section > span,
-    .letter-admin > footer > span,
-    .artist-inbox small
+    .letter-admin > footer > span
   ) {
   font-size: var(--admin-small);
 }
@@ -59,7 +58,6 @@
     .admin-message > button,
     .upload-surface > span,
     .letter-admin > footer > button,
-    .artist-inbox button,
     .mfa-enrollment details,
     .form-error,
     .artist-login label,
@@ -79,8 +77,6 @@
     .upload-surface p,
     .confirmation > p:not(.eyebrow),
     .room-studio p,
-    .artist-inbox p,
-    .artist-inbox blockquote,
     .artist-login input,
     .editor-fields :is(input, select, textarea),
     .settings-form :is(input, select, textarea),

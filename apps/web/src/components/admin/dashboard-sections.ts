@@ -1,7 +1,7 @@
 import type { Tab } from './dashboard-types';
 
 // Kept free of the menu's icons, so the site's proxy can use these rules too.
-const sections = ['collection', 'inbox', 'settings', 'studio', 'letter'] as const satisfies readonly Tab[];
+const sections = ['collection', 'settings', 'studio', 'letter'] as const satisfies readonly Tab[];
 const known = (value: string | null): value is Tab => sections.some((section) => section === value);
 
 /** Each section is its own page; the collection is the plain address. Paths come without the language. */

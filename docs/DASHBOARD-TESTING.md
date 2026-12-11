@@ -32,20 +32,20 @@ Each section now has its own address. The menu, greeting and notices stay put wh
 | Section | Address |
 |---|---|
 | Your collection | `/en/admin` |
-| Enquiries | `/en/admin/inbox` |
 | Gallery details | `/en/admin/settings` |
 | Room Studio | `/en/admin/studio` |
 | A note for you | `/en/admin/letter` |
 
 1. Click each menu item. The address changes to the page's own, the highlight slides, and the page fades in.
    - The menu does not flash or reload, and you stay signed in.
-   - The browser tab shows the page's name, such as "Enquiries".
+   - The browser tab shows the page's name, such as "Gallery details".
 2. Press the browser's **Back** and **Forward** buttons. They step between the pages you visited.
 3. Reload any page, such as `/en/admin/settings`. It opens on that same page.
-4. Type an old address, such as `http://127.0.0.1:3000/en/admin?tab=inbox`. It forwards to `/en/admin/inbox`.
-5. On Enquiries, switch language. You land on the same page in the other language.
-6. Open a painting, change its title, then click **Enquiries** in the menu.
-   - You are asked before leaving. **Keep editing** keeps your change; **Discard and leave** opens Enquiries.
+4. Type an old address, such as `http://127.0.0.1:3000/en/admin?tab=settings`. It forwards to `/en/admin/settings`.
+   The retired `?tab=inbox` lands on the collection, and `/en/admin/inbox` is not found.
+5. On Gallery details, switch language. You land on the same page in the other language.
+6. Open a painting, change its title, then click **Gallery details** in the menu.
+   - You are asked before leaving. **Keep editing** keeps your change; **Discard and leave** opens Gallery details.
 7. With a painting open and nothing changed, click **Your collection** in the menu. You return to the list.
 8. On a phone size, the bottom tab bar works and looks the same as before.
 
