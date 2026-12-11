@@ -11,6 +11,8 @@ import { SaveLabel } from './save-label';
 import { LeaveDraftDialog } from './leave-draft-dialog';
 import { useDraftNavigation } from './use-draft-navigation';
 import { useRoomDraft, type RoomAction } from './use-room-draft';
+import { roomChanges } from './room-changes';
+import { PublishDialog, PublishedNotice } from './room-publish';
 
 export default function RoomStudio({
   settings,
@@ -26,7 +28,9 @@ export default function RoomStudio({
   const [loading, setLoading] = useState(false),
     [preview, setPreview] = useState(false),
     [active, setActive] = useState<number | null>(null),
-    [picking, setPicking] = useState<number | null>(null);
+    [picking, setPicking] = useState<number | null>(null),
+    [confirming, setConfirming] = useState(false),
+    [undoable, setUndoable] = useState(false);
   const busy = loading || !!working;
   const navigation = useDraftNavigation(state === 'unsaved' || !!working);
   const label = (action: RoomAction) => working === action ? 'saving' : done === action ? 'saved' : 'idle';
@@ -49,6 +53,12 @@ export default function RoomStudio({
   const blocked = !crescent && layout.cabinetZ - size.z / 2 < -4.3 && layout.cabinetX + size.x / 2 > 1.55;
   // The studio refuses to publish a room that shows a draft painting, so say so before she tries.
   const draftPlaced = collection.some((a) => a.status === 'DRAFT');
+  const publish = async () => {
+    setConfirming(false);
+    // The notice below says it and offers Undo, so the line under the buttons stays quiet.
+    if (await commit('publish')) { setMessage(''); setUndoable(true); }
+  };
+  const undo = async () => { setUndoable(false); await commit('restore'); };
   return (
     <section className="room-studio">
       <header className="section-heading">
@@ -71,27 +81,33 @@ export default function RoomStudio({
       }}>{t('loadMore')}</button>}
       {blocked && <p role="alert" className="admin-message error">{t('blocked')}</p>}
       {draftPlaced && <p className="studio-note" id="room-draft-note">{t('draftSelected')}</p>}
-      <div className="studio-actions">
+      {/* Save and Publish form the bar that stays within reach on phones; the walkthrough and restore follow. */}
+      <div className="studio-footer"><div className="studio-actions">
         <button className="button outline" disabled={busy || blocked || !saved} onClick={() => commit('save')}
           data-state={label('save') === 'idle' ? undefined : label('save')}>
           <SaveLabel state={label('save')} idle={t('saveDraft')} saving={t('saving')} saved={t('doneSaved')} />
         </button>
-        <button className="button outline" disabled={blocked || !saved} onClick={() => setPreview(true)}>
-          {t('walk')}
-        </button>
-        <button className="button dark" disabled={busy || blocked || draftPlaced || !saved} onClick={() => commit('publish')}
+        <button className="button dark" disabled={busy || blocked || draftPlaced || !saved || state === 'live'}
+          onClick={() => { setUndoable(false); setConfirming(true); }}
           aria-describedby={draftPlaced ? 'room-draft-note' : undefined}
           data-state={label('publish') === 'idle' ? undefined : label('publish')}>
           <SaveLabel state={label('publish')} idle={t('publish')} saving={t('publishing')} saved={t('donePublished')} />
+        </button>
+      </div><div className="studio-secondary">
+        <button className="button outline" disabled={blocked || !saved} onClick={() => setPreview(true)}>
+          {t('walk')}
         </button>
         {saved?.roomPrevious && (
           <button className="text-link" disabled={busy} onClick={() => commit('restore')}>
             {t('restore')}
           </button>
         )}
-      </div>
+      </div></div>
       <p role="status" className="studio-status">{message}</p>
       {navigation.pending && <LeaveDraftDialog plain stay={navigation.stay} discard={navigation.discard} saving={!!working} />}
+      {confirming && <PublishDialog changes={roomChanges(saved?.roomLayout ?? null, layout, works)} works={works}
+        publish={publish} cancel={() => setConfirming(false)} />}
+      {undoable && <PublishedNotice undo={undo} close={() => setUndoable(false)} busy={busy} />}
       {preview && <RoomWalkthrough settings={settings} layout={layout} artworks={collection} onClose={() => setPreview(false)} />}
     </section>
   );

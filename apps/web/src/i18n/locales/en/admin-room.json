@@ -47,5 +47,16 @@
   "pickerHint": "Choosing a painting hung elsewhere trades their places.",
   "closePicker": "Close",
   "draftTag": "draft",
-  "hungAt": "Hangs at position {{number}}"
+  "hungAt": "Hangs at position {{number}}",
+  "publishTitle": "Publish this room?",
+  "publishIntro": "Visitors will see these changes straight away:",
+  "publishNoList": "Visitors will see this room straight away.",
+  "changeShape": "Floor plan: {{from}} → {{to}}",
+  "changeWall": "{{position}}: {{from}} → {{to}}",
+  "changeCabinet": "The cabinet moves",
+  "changeRose": "The rose changes height",
+  "emptyWall": "empty",
+  "keepEditing": "Keep editing",
+  "undo": "Undo",
+  "dismiss": "Dismiss"
 }

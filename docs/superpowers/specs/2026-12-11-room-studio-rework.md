@@ -1,6 +1,7 @@
 # Room Studio rework: review and plan
 
-Status: steps 1, 2 and 3 are built (`room-studio-stations`, `room-picture-picker`, `room-studio-states`); step 4 is next.
+Status: all four steps are built (`room-studio-stations`, `room-picture-picker`, `room-studio-states`, `room-publish-summary`).
+The two questions at the end are still open.
 
 Reviewed on 11 December 2026 at 1366 × 607 and 390 × 664, in English and Arabic, with stand-in data.
 

@@ -47,5 +47,16 @@
   "pickerHint": "اختيار لوحة معلّقة في موضع آخر يبدّل مكانيهما.",
   "closePicker": "إغلاق",
   "draftTag": "مسودة",
-  "hungAt": "معلّقة في الموضع {{number}}"
+  "hungAt": "معلّقة في الموضع {{number}}",
+  "publishTitle": "نشر هذه القاعة؟",
+  "publishIntro": "سيرى الزوار هذه التغييرات فوراً:",
+  "publishNoList": "سيرى الزوار هذه القاعة فوراً.",
+  "changeShape": "المخطط: {{from}} ← {{to}}",
+  "changeWall": "{{position}}: {{from}} ← {{to}}",
+  "changeCabinet": "يتغيّر موضع الخزانة",
+  "changeRose": "يتغيّر ارتفاع الوردة",
+  "emptyWall": "فارغ",
+  "keepEditing": "متابعة التعديل",
+  "undo": "تراجع",
+  "dismiss": "إخفاء"
 }

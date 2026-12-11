@@ -28,8 +28,8 @@ export function useRoomDraft() {
     setMessage('');
     setLayout((old) => ({ ...old, ...patch }));
   };
-  const commit = async (action: RoomAction) => {
-    if (!saved || working) return;
+  const commit = async (action: RoomAction): Promise<boolean> => {
+    if (!saved || working) return false;
     setWorking(action); setDone(null); clearTimeout(settle.current);
     try {
       const s = await request<StoredRoom>('room', 'PATCH', { action, revision: saved.roomRevision, layout });
@@ -39,8 +39,10 @@ export function useRoomDraft() {
       // The button shows its drawn check for a moment, as the other save buttons do.
       setDone(action);
       settle.current = setTimeout(() => setDone(null), 2400);
+      return true;
     } catch (e) {
       setMessage(e instanceof Error ? e.message : t('saveFailed'));
+      return false;
     } finally {
       setWorking(null);
     }

@@ -36,7 +36,7 @@ export function DashboardToasts({ notice, clearNotice, error, clearError, reload
   );
 }
 
-function Toast({ tone, onDone, label, seconds, children }: {
+export function Toast({ tone, onDone, label, seconds, children }: {
   tone: 'notice' | 'error';
   onDone: () => void;
   label: string;

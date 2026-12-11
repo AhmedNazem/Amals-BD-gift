@@ -1,0 +1,32 @@
+/* Room Studio: publishing asks once with a list of changes, then offers Undo for a while. */
+
+.admin-shell .publish-room > .publish-summary { display: block; }
+.publish-room .publish-summary > p { margin: 0; }
+.publish-room .publish-changes {
+  display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none;
+  max-height: min(240px, 40vh); overflow-y: auto;
+}
+.publish-room .publish-changes > li {
+  padding: 9px 12px; border-inline-start: 2px solid var(--rose-text); background: #f6f2ec;
+  font: var(--admin-ui)/1.45 var(--body); overflow-wrap: anywhere;
+}
+.dashboard-toast > button:disabled { opacity: .6; cursor: progress; }
+
+.admin-shell .studio-footer, .admin-shell .studio-secondary { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+/* On phones, Save and Publish stay within reach above the tab bar, as in the painting editor. The footer steps
+   aside (display: contents) so the bar can stick for the whole page, not just its own row. */
+@media (max-width: 767px) {
+  .admin-shell .room-studio .studio-footer { display: contents; }
+  .admin-shell .room-studio .studio-secondary { margin-top: 14px; }
+  .admin-shell .room-studio .studio-actions {
+    position: sticky; bottom: 86px; z-index: 6; flex-wrap: nowrap; align-items: center; gap: 10px;
+    margin-inline: -4px; padding: 10px 4px; background: #f0eff1f2; border-top: 1px solid var(--line);
+    box-shadow: 0 -22px 26px -24px #1d17132e;
+  }
+  @supports (backdrop-filter: blur(1px)) {
+    .admin-shell .room-studio .studio-actions { background: #f0eff1d9; backdrop-filter: blur(10px); }
+  }
+  .admin-shell .room-studio .studio-actions > .button { flex: 1 1 auto; min-height: 46px; padding-inline: 14px; }
+  .admin-shell:has(.room-studio) .dashboard-toasts { bottom: calc(160px + env(safe-area-inset-bottom)); }
+}
