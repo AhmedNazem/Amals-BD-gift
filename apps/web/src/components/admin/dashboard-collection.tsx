@@ -1,6 +1,7 @@
 'use client';
 import { Plus, LockKeyhole, Search } from 'lucide-react';
 import { useRef, useState } from 'react';
+import { AnimatePresence } from 'motion/react';
 import { useRowMotion } from './use-row-motion';
 import { CollectionRow, type CollectionRowActions } from './collection-row';
 import type { AdminArtwork } from '@amal/shared';
@@ -72,10 +73,13 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
         </nav>
         <span>{t('Order sets the gallery wall', 'الترتيب يحدد مواضع اللوحات')}</span>
       </div>
+      {/* Rows that a filter or search hides fade out instead of vanishing; the rest still glide (useRowMotion). */}
       <div className="artwork-list" ref={list}>
-        {results.map(({a, i}) => (
+        <AnimatePresence initial={false} mode="popLayout">
+          {results.map(({a, i}) => (
             <CollectionRow key={a.id} a={a} i={i} count={works.length} busy={busy} actions={actions} />
           ))}
+        </AnimatePresence>
       </div>
       {!loading && !!works.length && !results.length && <div className="empty-state">
         <h2>{t('No matching works.', 'لا توجد أعمال مطابقة.')}</h2>

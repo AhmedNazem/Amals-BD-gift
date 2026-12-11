@@ -38,3 +38,6 @@ export const notice = {
   animate: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.42, ease } },
   exit: { opacity: 0, y: 10, scale: 0.98, transition: { duration: 0.26, ease } },
 };
+
+/** A collection row a filter or search hides: it softens away while the rows below close up. */
+export const rowLeave = { opacity: 0, scale: 0.985, filter: 'blur(2px)', transition: { duration: 0.24, ease } };

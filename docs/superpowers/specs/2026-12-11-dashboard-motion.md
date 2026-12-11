@@ -1,6 +1,7 @@
 # Dashboard motion with Motion
 
-Status: approved 11 December 2026; branch 1 (`motion-foundation`) merged; branch 2 (`motion-leaving`) merged; branch 3 (`motion-flight`) merged, built with view transitions.
+Status: approved 11 December 2026; branch 1 (`motion-foundation`) merged; branch 2 (`motion-leaving`) merged; branch 3 (`motion-flight`) merged, built with view transitions;
+branch 4 (`motion-collection`) built, awaiting review.
 
 ## Why Motion, and where
 
@@ -24,6 +25,9 @@ travelling to another place.
 2. **Leaving.** Confirmation dialogs (publish, leave, delete) and notices animate out instead of vanishing.
 3. **The signature moment.** A chosen thumbnail flies from the sheet into its wall row and onto the drawing.
 4. **The collection.** Reorder, filter and delete with Motion's layout animations, only if clearly better than the
-   existing hand-built glide.
+   existing hand-built glide. Decided: not better. The hand-built glide (`use-row-motion.ts`) already moves rows on
+   reorder, filter and search, blooms new ones in and fades a deleted one; Motion's layout animations would replace
+   it, add about 10 KB and risk the painting-into-editor transition. Only the real gap was filled: rows a filter or
+   search hides now fade out (Motion exit, lifted out of the list) instead of vanishing.
 
 Afterwards, a look at the visitor pages at 1366 × 607; changes there only where something visibly jumps.

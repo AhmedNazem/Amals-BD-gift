@@ -1,6 +1,9 @@
 'use client';
 import { ArrowUpRight, ArrowUp, ArrowDown, Pencil, Eye, Trash2, ImagePlus } from 'lucide-react';
+import type { Ref } from 'react';
+import * as m from 'motion/react-m';
 import type { AdminArtwork } from '@amal/shared';
+import { rowLeave } from '@/lib/motion';
 import { useLanguage, money } from '@/lib/i18n';
 
 export type CollectionRowActions = {
@@ -17,19 +20,21 @@ export type CollectionRowActions = {
   morphing?: string;
 };
 
-export function CollectionRow({a, i, count, busy, actions}: {
+export function CollectionRow({a, i, count, busy, actions, ref}: {
   a: AdminArtwork;
   i: number;
   count: number;
   busy: string;
   actions: CollectionRowActions;
+  /** The list lifts a row out of the flow as it leaves, so the rows below can close up while it fades. */
+  ref?: Ref<HTMLElement>;
 }) {
   const { lang, t } = useLanguage();
   const {setEditor, setDeleting, reorder, publication, unpublish, working} = actions;
   const mine = busy === a.id;
   const publishing = mine && (working === 'publish' || working === 'unpublish');
   return (
-    <article className={'admin-artwork-row' + (actions.leaving === a.id ? ' leaving' : '')} data-row={a.id}
+    <m.article ref={ref} exit={rowLeave} className={'admin-artwork-row' + (actions.leaving === a.id ? ' leaving' : '')} data-row={a.id}
       data-morph={actions.morphing === a.id || undefined} aria-busy={mine} inert={!!busy && !mine}>
       <span className="row-number">{(i + 1).toString().padStart(2, '0')}</span>
       <button
@@ -123,6 +128,6 @@ export function CollectionRow({a, i, count, busy, actions}: {
           <Trash2 size={14} />
         </button>
       </div>
-    </article>
+    </m.article>
   );
 }
