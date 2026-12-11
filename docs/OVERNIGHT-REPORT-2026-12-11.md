@@ -1,6 +1,6 @@
 # Overnight report: 11 December 2026
 
-Nothing was merged, pushed or deployed. Three branches wait for your review, each stacked on the one before:
+All three branches below are merged into main and pushed (not deployed). Each was stacked on the one before:
 
 | # | Branch | What it is | Code? |
 |---|---|---|---|
@@ -69,7 +69,7 @@ When you are happy, merge them in order (1, then 2, then 3).
 ### Before you start
 
 ```powershell
-git checkout dashboard-quality-pass
+git checkout main
 npm run infra:up
 npm run dev
 ```
