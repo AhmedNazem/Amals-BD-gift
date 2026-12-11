@@ -1,7 +1,7 @@
 # Fine controls for painting reveals: plan
 
-Status: proposal. The roadmap lists "contour, softness, spread and accent" as later studio work
-(CODEX-BRIEF.md, SETUP.md). Nothing is built.
+Status: softness, spread and direction built 11 December (branch `reveal-fine-controls`), saved per painting as
+`revealStyle` (`packages/shared/src/reveal-style.js`). Contour and accent are not built yet.
 
 ## How a reveal works today
 
