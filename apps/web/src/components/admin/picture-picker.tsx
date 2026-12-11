@@ -2,6 +2,9 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 import { X } from 'lucide-react';
+import { useIsPresent } from 'motion/react';
+import * as m from 'motion/react-m';
+import { quick, stagger } from '@/lib/motion';
 import { useLanguage } from '@/lib/i18n';
 import { pick } from '@/lib/locale';
 import type { PickerChoice } from './picker-choices';
@@ -22,6 +25,8 @@ export function PicturePicker({ id, label, current, choices, number, onPick, onC
   const { t } = useTranslation('adminRoom');
   const { lang } = useLanguage();
   const sheet = useRef<HTMLDivElement>(null);
+  // While the sheet folds away it can no longer be chosen from.
+  const present = useIsPresent();
   // Opening moves the keyboard onto the current choice, so arrows start from where she is.
   useEffect(() => {
     sheet.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus({ preventScroll: true });
@@ -39,14 +44,17 @@ export function PicturePicker({ id, label, current, choices, number, onPick, onC
     event.preventDefault();
     tiles[next]?.focus();
   };
+  let order = 0;
+  // Each picture arrives a moment after the one before it.
   const tile = (value: string | null, body: React.ReactNode, extra = '') => {
     const checked = value === current;
-    return <button type="button" role="radio" aria-checked={checked} tabIndex={checked ? 0 : -1}
-      className={'picker-tile' + extra} onClick={() => onPick(value)} key={value ?? 'empty'}>{body}</button>;
+    return <m.button type="button" role="radio" aria-checked={checked} tabIndex={checked ? 0 : -1}
+      initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ ...quick, delay: 0.06 + stagger(order++) }}
+      className={'picker-tile' + extra} onClick={() => onPick(value)} key={value ?? 'empty'}>{body}</m.button>;
   };
   const hasCurrent = current === null || choices.some((choice) => choice.work.id === current);
   return (
-    <div className="picture-picker" id={id}>
+    <div className="picture-picker" id={id} inert={!present}>
       <div className="picker-head">
         <p>{t('pickerHint')}</p>
         <button type="button" className="picker-close" onClick={onClose} aria-label={t('closePicker')}><X size={16} /></button>

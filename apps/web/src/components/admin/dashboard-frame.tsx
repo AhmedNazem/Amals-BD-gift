@@ -15,6 +15,7 @@ import { useViewScroll } from './use-view-scroll';
 import { StudioGreeting } from './studio-greeting';
 import { StudioWelcome, useStudioWelcome } from './studio-welcome';
 import { sectionFromPath, sectionPath } from './dashboard-sections';
+import { StudioMotion } from './studio-motion';
 
 /**
  * Everything that stays put while she moves between the studio's pages: the sign-in check, the menu,
@@ -46,6 +47,7 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
   }, [owner, works, total, settings, checking, load, loadMore, setError]);
   if (!shared) return <DashboardAuth {...{owner, checking, load, signOut, error}} />;
   return (
+    <StudioMotion>
     <main className="admin-shell">
       <a className="studio-skip" href="#studio-work">{t('Skip to your work', 'انتقلي إلى عملكِ')}</a>
       <DashboardSidebar owner={shared.owner} tab={section} editing={editing} signOut={signOut}
@@ -67,5 +69,6 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
         <NoteEnvelope note={daily.note} onOpened={daily.markOpened} onClose={() => daily.setOpen(false)} />
       )}
     </main>
+    </StudioMotion>
   );
 }

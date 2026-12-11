@@ -1,13 +1,17 @@
 'use client';
 import { useTranslation } from 'react-i18next';
 import { ChevronDown } from 'lucide-react';
+import { AnimatePresence, useReducedMotion } from 'motion/react';
+import * as m from 'motion/react-m';
 import type { AdminArtwork, RoomLayout } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
 import { pick } from '@/lib/locale';
 import { morph } from '@/lib/view-transition';
+import { unfold } from '@/lib/motion';
 import { slotsFor } from './entrance-slots';
 import { pickerChoices, placeInSlot } from './picker-choices';
 import { PicturePicker } from './picture-picker';
+import { RowPicture } from './row-picture';
 
 /** The three wall positions, each showing its painting; tapping one opens a sheet of her paintings to choose from. */
 export function EntranceFields({layout, works, change, onActive, picking, setPicking}: {
@@ -24,6 +28,8 @@ export function EntranceFields({layout, works, change, onActive, picking, setPic
   const wall = (position: number) => t('wallPosition', { number: number(position) });
   const slots = slotsFor(layout, works);
   const choices = pickerChoices(works, slots);
+  // With reduced motion the sheet only fades: an unfolding height is movement too.
+  const fold = useReducedMotion() ? { opacity: 0 } : { height: 0, opacity: 0 };
   const close = (position: number) => {
     setPicking(null);
     document.getElementById(`wall-position-${position}`)?.focus({ preventScroll: true });
@@ -45,7 +51,9 @@ export function EntranceFields({layout, works, change, onActive, picking, setPic
           onFocus={() => onActive(position)} onBlur={() => onActive(null)}
           onClick={() => setPicking(open ? null : position)}>
           <span className={'wall-thumb' + (work?.image ? '' : ' empty')} aria-hidden="true">
-            {work?.image && <img src={work.image.thumbnail} alt="" style={{ viewTransitionName: `row-${work.id}`, viewTransitionClass: 'room-swap' }} />}
+            <AnimatePresence initial={false}>
+              {work?.image && <RowPicture key={work.id} id={work.id} src={work.image.thumbnail} />}
+            </AnimatePresence>
           </span>
           <span className="wall-text">
             <small>{wall(position)}</small>
@@ -53,8 +61,14 @@ export function EntranceFields({layout, works, change, onActive, picking, setPic
           </span>
           <ChevronDown size={16} aria-hidden="true" />
         </button>
-        {open && <PicturePicker id={`wall-picker-${position}`} label={wall(position)} current={id} choices={choices}
-          number={number} onPick={(next) => choose(position, next)} onClose={() => close(position)} />}
+        {/* The sheet unfolds under its row and folds away again, rather than appearing and vanishing. */}
+        <AnimatePresence initial={false}>
+          {open && <m.div key="sheet" className="picker-fold"
+            initial={fold} animate={{ height: 'auto', opacity: 1 }} exit={fold} transition={unfold}>
+            <PicturePicker id={`wall-picker-${position}`} label={wall(position)} current={id} choices={choices}
+              number={number} onPick={(next) => choose(position, next)} onClose={() => close(position)} />
+          </m.div>}
+        </AnimatePresence>
       </div>;
     })}
   </fieldset>;
