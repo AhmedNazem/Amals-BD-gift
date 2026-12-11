@@ -14,8 +14,9 @@ export async function save(body: unknown, actor: string, id?: string) {
     );
   const labels=new Set([data.dimensions.trim().toLowerCase()]);
   for(const option of data.sizeOptions??[]){const label=option.dimensions.toLowerCase(); if(labels.has(label)||!validPrice(option.price,data.currency))throw new BadRequestException('Each size needs a distinct label and a valid price.'); labels.add(label);}
-  const { revision, revealFocus, ...rest } = data;
-  const values = { ...rest, ...(revealFocus !== undefined ? { revealFocus:revealFocus === null ? Prisma.DbNull : revealFocus } : {}) };
+  const { revision, revealFocus, revealStyle, ...rest } = data;
+  const json = <T,>(value: T | null | undefined) => value === null ? Prisma.DbNull : value;
+  const values = { ...rest, ...(revealFocus !== undefined ? { revealFocus:json(revealFocus) } : {}), ...(revealStyle !== undefined ? { revealStyle:json(revealStyle) } : {}) };
   if (values.imageId) {
     const image = await db.imageAsset.findUnique({ where: { id: values.imageId } });
     if (!image || image.status !== 'READY')

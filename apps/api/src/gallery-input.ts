@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { revealTiming } from '@amal/shared/reveal';
 import { revealPresetIds, revealVersion } from '@amal/shared/reveal-presets';
 import { revealFocusBounds as focus } from '@amal/shared/reveal-focus';
+import { revealStyleDirections } from '@amal/shared/reveal-style';
 import { fontPairIds } from '@amal/shared/font-pairs';
 export const fields = z.object({
   title: z.string().trim().min(1).max(160),
@@ -22,6 +23,7 @@ export const fields = z.object({
   revealPreset: z.enum(revealPresetIds).nullable().optional(),
   revealVersion: z.literal(revealVersion).optional(),
   revealFocus: z.object({ x:z.number().min(focus.min).max(focus.max), y:z.number().min(focus.min).max(focus.max) }).strict().nullable().optional(),
+  revealStyle: z.object({ softness:z.number().min(0).max(1).optional(), spread:z.number().min(0).max(1).optional(), direction:z.enum(revealStyleDirections).optional() }).strict().nullable().optional(),
   imageId: z.string().uuid().nullable().optional(),
   revision: z.number().int().positive().optional(),
 });

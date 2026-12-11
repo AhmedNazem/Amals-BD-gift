@@ -42,9 +42,9 @@ export function PaperPreview({ art, alt, still = false }: { art: Artwork; alt: s
       </defs>
       {!settled && <defs>
         <filter id={id + '-wash'} filterUnits="userSpaceOnUse" x="0" y="0" width="100" height="100" colorInterpolationFilters="sRGB">
-          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  1 0 0 0 0"/>
+          <feColorMatrix values={presentation.matrix}/>
           <feComponentTransfer>
-            <feFuncA type="linear" slope="14" intercept="-14">
+            <feFuncA type="linear" slope={presentation.slope} intercept={-presentation.slope}>
               <animate ref={sweep} attributeName="intercept" begin="indefinite" dur={`${duration}s`}
                 values={presentation.values} keyTimes={presentation.keyTimes} fill="freeze"/>
             </feFuncA>

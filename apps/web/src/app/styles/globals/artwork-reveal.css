@@ -31,9 +31,9 @@
   width: 100%; min-width: 0; min-height: 44px; padding: 10px;
   color: inherit; background: transparent; border: 1px solid var(--line);
 }
-.reveal-duration > span { display: flex; justify-content: space-between; gap: 12px; }
-.reveal-duration output { color: var(--muted); font-variant-numeric: tabular-nums; }
-.reveal-duration input { width: 100%; min-height: 44px; accent-color: var(--rose); cursor: pointer; }
+.reveal-duration > span, .reveal-style-slider > span { display: flex; justify-content: space-between; gap: 12px; }
+.reveal-duration output, .reveal-style-slider output { color: var(--muted); font-variant-numeric: tabular-nums; }
+.reveal-duration input, .reveal-style-slider input { width: 100%; min-height: 44px; accent-color: var(--rose); cursor: pointer; }
 .artwork-reveal > .fine-print { margin: 0; padding: 0 20px 20px; color: var(--muted); line-height: 1.8; }
 .reveal-motion-note { display: none; }
 @media (prefers-reduced-motion: reduce) { .reveal-motion-note { display: block; } }

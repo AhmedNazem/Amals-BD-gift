@@ -11,5 +11,19 @@
   "duration": "Reveal duration",
   "seconds": "{{value}} seconds",
   "privacy": "Save with your draft. Visitors see these settings after you publish.",
-  "reducedMotion": "Reduced motion is enabled. The finished painting is shown without the reveal."
+  "reducedMotion": "Reduced motion is enabled. The finished painting is shown without the reveal.",
+  "style": {
+    "heading": "Edge and flow",
+    "reset": "Use the effect's own look",
+    "softness": "Edge softness",
+    "softnessLow": "Crisp",
+    "softnessHigh": "Feathered",
+    "spread": "Spread",
+    "spreadLow": "Grows slowly",
+    "spreadHigh": "Opens wide at once",
+    "direction": "Direction",
+    "out": "From the centre outward",
+    "in": "From the edges inward",
+    "hint": "These work on every effect. An inward reveal leaves out the effect's drop or petals at the centre."
+  }
 }

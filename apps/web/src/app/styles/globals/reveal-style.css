@@ -1,0 +1,13 @@
+/* Edge and flow: softness, spread and direction under the focal point. */
+.reveal-style-controls { display: grid; gap: 16px; padding-top: 18px; border-top: 1px solid var(--line); }
+.reveal-style-slider { gap: 6px; }
+.reveal-style-slider .fine-print { margin: -4px 0 0; color: var(--muted); font-size: 12px; }
+.reveal-style-direction { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.reveal-style-direction button {
+  min-height: 44px; padding: 8px 10px; border: 1px solid var(--line); background: transparent;
+  color: inherit; font: inherit; font-size: var(--admin-ui); cursor: pointer;
+  transition: background .25s ease, color .25s ease, border-color .25s ease;
+}
+.reveal-style-direction button[aria-checked='true'] { background: var(--ink, #2c2629); border-color: var(--ink, #2c2629); color: #f7f4ee; }
+.reveal-style-controls > .fine-print { margin: 0; color: var(--muted); line-height: 1.7; }
+@media (prefers-reduced-motion: reduce) { .reveal-style-direction button { transition: none; } }

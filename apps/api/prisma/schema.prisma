@@ -27,6 +27,7 @@ model Artwork {
   revealPreset String?
   revealVersion Int @default(1)
   revealFocus Json?
+  revealStyle Json?
   sample Boolean @default(false)
   status String @default("DRAFT")
   imageId String?
