@@ -31,3 +31,13 @@ travelling to another place.
    search hides now fade out (Motion exit, lifted out of the list) instead of vanishing.
 
 Afterwards, a look at the visitor pages at 1366 × 607; changes there only where something visibly jumps.
+Done 11 December: nothing visibly jumps, so nothing was changed. Layout shift was recorded during load and a slow
+scroll on the hall, catalog and a painting page, in English and Arabic, with an empty and a warm cache. Every page
+scored at most 0.03 (Google calls under 0.1 good); painting pages scored 0. What the score did pick up:
+
+- The catalog headline's rise-in entrance (a transform, not a layout move; the real layout moves 2 px).
+- The hall's loading signature settling 24 px as it draws, which is the approved loader.
+- On an empty cache over the slow local API (3.7 s per picture), a "Recently added" picture growing to its size when
+  its first bytes arrive, while it is still faded out. Not seen with a warm cache; a CDN makes it rarer still.
+
+Blocking the Bodoni Moda font file left the catalog's movement unchanged, so the web fonts are not a cause.
