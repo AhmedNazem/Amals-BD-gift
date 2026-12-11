@@ -36,5 +36,13 @@
   "saveFailed": "تعذّر حفظ القاعة.",
   "previewTitle": "جولة خاصة في القاعة",
   "back": "ارجعي إلى التعديل",
-  "openFromStudio": "افتحي الجولة من تصميم المرسم."
+  "openFromStudio": "افتحي الجولة من تصميم المرسم.",
+  "stateUnsaved": "تعديلات غير محفوظة",
+  "stateDraft": "المسودة محفوظة · لا يراها الزوار بعد",
+  "stateLive": "هذه القاعة يراها الزوار",
+  "saving": "جارٍ الحفظ…",
+  "publishing": "جارٍ النشر…",
+  "doneSaved": "تم الحفظ",
+  "donePublished": "تم النشر",
+  "stationLabel": "{{position}}: {{painting}}"
 }

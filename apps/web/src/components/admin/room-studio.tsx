@@ -1,19 +1,16 @@
 'use client';
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import type { AdminArtwork, Artwork, GallerySettings, RoomLayout } from '@amal/shared';
-import { cabinetSize, initialLayout } from '@/lib/room-layout';
-import { request } from './api';
-type Stored = {
-  roomLayout: RoomLayout | null;
-  roomDraft: RoomLayout | null;
-  roomPrevious: RoomLayout | null;
-  roomRevision: number;
-};
+import type { AdminArtwork, Artwork, GallerySettings } from '@amal/shared';
+import { cabinetSize } from '@/lib/room-layout';
+import { motionAllowed } from '@/lib/view-transition';
 import { RoomFloorPlan } from './room-floor-plan';
 import { RoomLayoutFields } from './room-layout-fields';
 import { RoomWalkthrough } from './room-walkthrough';
-import { motionAllowed } from '@/lib/view-transition';
+import { SaveLabel } from './save-label';
+import { LeaveDraftDialog } from './leave-draft-dialog';
+import { useDraftNavigation } from './use-draft-navigation';
+import { useRoomDraft, type RoomAction } from './use-room-draft';
 
 export default function RoomStudio({
   settings,
@@ -25,12 +22,13 @@ export default function RoomStudio({
   loadMore?: () => Promise<void>;
 }) {
   const { t } = useTranslation('adminRoom');
-  const [saved, setSaved] = useState<Stored | null>(null),
-    [layout, setLayout] = useState(initialLayout),
-    [message, setMessage] = useState(''),
-    [busy, setBusy] = useState(false),
+  const { saved, layout, change, commit, message, setMessage, working, done, state } = useRoomDraft();
+  const [loading, setLoading] = useState(false),
     [preview, setPreview] = useState(false),
     [active, setActive] = useState<number | null>(null);
+  const busy = loading || !!working;
+  const navigation = useDraftNavigation(state === 'unsaved' || !!working);
+  const label = (action: RoomAction) => working === action ? 'saving' : done === action ? 'saved' : 'idle';
   const collection = useMemo(
     () =>
       works.filter(
@@ -39,24 +37,6 @@ export default function RoomStudio({
       ),
     [works, layout.featured, layout.entranceSlots],
   );
-  useEffect(() => {
-    let active = true;
-    request<Stored>('room')
-      .then((s) => {
-        if (active) {
-          setSaved(s);
-          setLayout(s.roomDraft ?? s.roomLayout ?? initialLayout);
-        }
-      })
-      .catch((e) => setMessage(e.message));
-    return () => {
-      active = false;
-    };
-  }, []);
-  const change = (patch: Partial<RoomLayout>) => {
-    setMessage('');
-    setLayout((old) => ({ ...old, ...patch }));
-  };
   // Tapping a wall position on the drawing brings its choice into view and opens it for the keyboard.
   const choose = (position: number) => {
     const field = document.getElementById(`wall-position-${position}`);
@@ -66,22 +46,6 @@ export default function RoomStudio({
   const size = cabinetSize(layout);
   const crescent = layout.shape === 'crescent';
   const blocked = !crescent && layout.cabinetZ - size.z / 2 < -4.3 && layout.cabinetX + size.x / 2 > 1.55;
-  const commit = async (action: 'save' | 'publish' | 'restore') => {
-    if (!saved || busy) return;
-    setBusy(true);
-    try {
-      const s = await request<Stored>('room', 'PATCH', { action, revision: saved.roomRevision, layout });
-      setSaved(s);
-      setLayout(s.roomDraft ?? initialLayout);
-      setMessage(
-        t(action === 'save' ? 'saved' : action === 'publish' ? 'published' : 'restored'),
-      );
-    } catch (e) {
-      setMessage(e instanceof Error ? e.message : t('saveFailed'));
-    } finally {
-      setBusy(false);
-    }
-  };
   return (
     <section className="room-studio">
       <header className="section-heading">
@@ -89,6 +53,8 @@ export default function RoomStudio({
           <p className="eyebrow">{t('eyebrow')}</p>
           <h1>{t('heading')}</h1>
           <p>{t('intro')}</p>
+          {state !== 'loading' && <p className={`room-state ${state}`}><i aria-hidden="true" />
+            {t(state === 'unsaved' ? 'stateUnsaved' : state === 'draft' ? 'stateDraft' : 'stateLive')}</p>}
         </div>
       </header>
       <div className="studio-grid" inert={!saved || busy}>
@@ -96,23 +62,25 @@ export default function RoomStudio({
         <RoomLayoutFields layout={layout} works={works} change={change} onActive={setActive} />
       </div>
       {loadMore && <button className="button outline studio-more" disabled={busy} onClick={async () => {
-        setBusy(true);
+        setLoading(true);
         try { await loadMore(); } catch { setMessage(t('loadFailed')); }
-        finally { setBusy(false); }
+        finally { setLoading(false); }
       }}>{t('loadMore')}</button>}
       {blocked && <p role="alert" className="admin-message error">{t('blocked')}</p>}
       {collection.some(a => a.status === 'DRAFT') && (
         <p className="studio-note">{t('draftSelected')}</p>
       )}
       <div className="studio-actions">
-        <button className="button outline" disabled={busy || blocked || !saved} onClick={() => commit('save')}>
-          {t('saveDraft')}
+        <button className="button outline" disabled={busy || blocked || !saved} onClick={() => commit('save')}
+          data-state={label('save') === 'idle' ? undefined : label('save')}>
+          <SaveLabel state={label('save')} idle={t('saveDraft')} saving={t('saving')} saved={t('doneSaved')} />
         </button>
         <button className="button outline" disabled={blocked || !saved} onClick={() => setPreview(true)}>
           {t('walk')}
         </button>
-        <button className="button dark" disabled={busy || blocked || !saved} onClick={() => commit('publish')}>
-          {t('publish')}
+        <button className="button dark" disabled={busy || blocked || !saved} onClick={() => commit('publish')}
+          data-state={label('publish') === 'idle' ? undefined : label('publish')}>
+          <SaveLabel state={label('publish')} idle={t('publish')} saving={t('publishing')} saved={t('donePublished')} />
         </button>
         {saved?.roomPrevious && (
           <button className="text-link" disabled={busy} onClick={() => commit('restore')}>
@@ -121,6 +89,7 @@ export default function RoomStudio({
         )}
       </div>
       <p role="status" className="studio-status">{message}</p>
+      {navigation.pending && <LeaveDraftDialog plain stay={navigation.stay} discard={navigation.discard} saving={!!working} />}
       {preview && <RoomWalkthrough settings={settings} layout={layout} artworks={collection} onClose={() => setPreview(false)} />}
     </section>
   );

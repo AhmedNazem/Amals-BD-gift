@@ -7,6 +7,8 @@ const files = [
   'components/admin/room-layout-fields.tsx',
   'components/admin/room-floor-plan.tsx',
   'components/admin/entrance-fields.tsx',
+  'components/admin/crescent-stations.tsx',
+  'components/admin/use-room-draft.ts',
   'components/admin/room-walkthrough.tsx',
   'app/[lang]/admin/room-preview/page.tsx',
 ];

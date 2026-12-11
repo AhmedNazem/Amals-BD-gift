@@ -36,5 +36,13 @@
   "saveFailed": "Could not save the room.",
   "previewTitle": "Private room walkthrough",
   "back": "Back to editing",
-  "openFromStudio": "Open the walkthrough from Room Studio."
+  "openFromStudio": "Open the walkthrough from Room Studio.",
+  "stateUnsaved": "Unsaved changes",
+  "stateDraft": "Draft saved · visitors don’t see it yet",
+  "stateLive": "Visitors see this room",
+  "saving": "Saving…",
+  "publishing": "Publishing…",
+  "doneSaved": "Saved",
+  "donePublished": "Published",
+  "stationLabel": "{{position}}: {{painting}}"
 }

@@ -30,3 +30,18 @@
 @media (prefers-reduced-motion: reduce) {
   .admin-shell .plan-station { transition: none; }
 }
+
+/* Under the heading: whether the room is changed, saved privately, or what visitors see. */
+.admin-shell .room-studio .room-state {
+  display: inline-flex; align-items: center; gap: 9px; margin-top: 14px;
+  font: var(--admin-micro, 12px/1.4) var(--body); letter-spacing: .02em; color: var(--muted);
+}
+.admin-shell .room-state > i { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.admin-shell .room-state.unsaved { color: var(--ink); }
+.admin-shell .room-state.unsaved > i { background: var(--rose-text); }
+.admin-shell .room-state.draft > i { border: 1.5px solid var(--muted); }
+.admin-shell .room-state.live > i { background: #797d73; }
+@media (prefers-reduced-motion: no-preference) {
+  .admin-shell .room-state.unsaved > i { animation: room-state-pulse 1.8s var(--ease) infinite; }
+}
+@keyframes room-state-pulse { 50% { opacity: .45; } }
