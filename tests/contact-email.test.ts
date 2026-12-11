@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { hideEmail, revealEmail } from '../apps/web/src/lib/contact-email';
+import { hideEmail, revealEmail } from '../packages/shared/src/contact-email.js';
 
 const harvester = /[\w.+-]+@[\w-]+\.[\w.]+/;
 
@@ -19,4 +19,9 @@ describe("Amal's public contact email in the page", () => {
     expect(revealEmail(null)).toBeNull();
     expect(revealEmail('plain@example.com')).toBe('plain@example.com');
   });
+});
+
+it('is not scrambled twice when the API has already done it', () => {
+  const once = hideEmail('amal.studio@example.com');
+  expect(hideEmail(once)).toBe(once);
 });

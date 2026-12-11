@@ -4,6 +4,7 @@ import { imageInfo } from './media.js';
 import { Prisma } from './generated/prisma/client.js';
 import { publicArtwork } from './policy.js';
 import { siteUrl } from './config.js';
+import { hideEmail } from '@amal/shared/contact-email';
 
 export const publicSettings = (s: {
   roomLayout?: Prisma.JsonValue;
@@ -37,7 +38,8 @@ export async function gallery() {
     }),
     db.artwork.count({ where: { status: 'PUBLISHED' } }),
   ]);
-  const visibleSettings = publicSettings(settings);
+  // The public gallery carries her email scrambled; her own settings page (also publicSettings) gets it plain.
+  const visibleSettings = { ...publicSettings(settings), email: hideEmail(settings.email) };
   const layout = settings.roomLayout;
   if (layout && typeof layout === 'object' && !Array.isArray(layout)) {
     const assigned = Array.isArray(layout.entranceSlots) ? layout.entranceSlots : [];

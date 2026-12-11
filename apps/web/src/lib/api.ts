@@ -27,7 +27,7 @@ export async function getGallery(): Promise<GalleryData | null> {
       gallery.artworks.push(...page.items);
       offset += page.items.length;
     }
-    // Her contact email reaches the page scrambled; links put it back together when a visitor taps them.
+    // The API already scrambles her email; this only guards against an older API that does not.
     return { ...gallery, settings: { ...gallery.settings, email: hideEmail(gallery.settings.email) } };
   } catch {
     return null;
