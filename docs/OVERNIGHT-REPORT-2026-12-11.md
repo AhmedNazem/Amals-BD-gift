@@ -131,3 +131,48 @@ Note: this edits your local database only. Put the real letter back afterwards i
 1. Room Studio: should the walkthrough stay full screen, or would a small live preview beside the plan be better?
 2. Room Studio: keep the Wide and Intimate ateliers, or will Amal only use the Crescent Gallery?
 3. Font pairs: still with Codex, or should I take them when the back end starts?
+
+## Second round, after your go-ahead to merge
+
+The three branches above are merged into main and pushed. Not deployed.
+
+Then I started the Room Studio rework with the two steps that don't depend on your questions. Two new branches,
+stacked, **awaiting your review, not merged**:
+
+| # | Branch | What it adds |
+|---|---|---|
+| 4 | `room-studio-stations` | The crescent drawing shows the three wall positions, numbered, each with its painting's thumbnail or an empty dashed frame. Tapping one brings its choice into view and opens it; choosing in the list rings its station. |
+| 5 | `room-studio-states` | A line under the heading: "Unsaved changes", "Draft saved · visitors don’t see it yet" or "Visitors see this room". Leaving with unsaved changes asks first. Save draft and Publish room show the turning ring and the drawn check. |
+
+**Important: I couldn't see these two in the running app.** The computer ran low on memory overnight and the cleanup
+broke the local dev server: it stays up but answers every page with an error. Restarting it needed your OK, so I
+didn't. Both branches pass all 236 unit tests, lint, typecheck and the file-length rule, and I drew the station
+positions against the real drawing in a headless browser. Still, please look before merging.
+
+Steps 2 (a picture picker in place of the drop-down menus) and 4 (publish with a summary of changes) are not started.
+I stopped there rather than pile more unchecked screens on top.
+
+### How to test the Room Studio branches
+
+```powershell
+# Stop the broken dev server first: close its terminal, or end the Node processes for Birthday-Gallery.
+git checkout room-studio-states
+npm run dev
+```
+
+Open http://127.0.0.1:3000/en/admin/studio, with Floor plan set to **Crescent Gallery**:
+
+1. The drawing shows three small framed squares on the curved band, numbered 1 to 3 from the entrance side. Positions
+   with a painting show its thumbnail; an empty one shows a dashed frame.
+2. Tap square 3. The page brings "Wall position 3" into view, the menu is focused, and square 3 gets a dark ring.
+3. Choose a different painting for Wall position 1. Its thumbnail settles onto square 1. If that painting was already
+   on another wall, the two trade places on the drawing too.
+4. Under the heading, the line reads **Unsaved changes** with a rose dot.
+5. Click **Your collection** in the menu. "Leave without saving?" appears. Press **Keep editing**.
+6. Press **Save draft**. The ring turns, a check draws itself, and the line reads **Draft saved · visitors don’t see
+   it yet**.
+7. Press **Publish room**. The line reads **Visitors see this room**.
+8. Repeat in Arabic at `/ar/admin/studio` and at phone size (390 × 664). The numbers are Arabic digits, and the
+   squares stay on the band.
+
+Note: Save and Publish here change your local database only.
