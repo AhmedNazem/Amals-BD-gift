@@ -1,0 +1,32 @@
+/* Room Studio: the three wall positions on the crescent drawing. */
+
+/* The drawing and its stations share one box of the drawing's own shape, so percentages land on the drawing. */
+.admin-shell .crescent-plan .crescent-map {
+  position: relative; width: 92%; max-width: 467px; aspect-ratio: 280 / 180; margin: 12px 0;
+}
+.admin-shell .crescent-plan .crescent-map > svg { display: block; width: 100%; height: 100%; max-height: none; }
+
+.admin-shell .plan-station {
+  position: absolute; translate: -50% -50%; width: clamp(38px, 10%, 48px); aspect-ratio: 1; padding: 0;
+  border: 2px solid #f6f1ea; border-radius: 3px; background: #efe8dc; cursor: pointer;
+  box-shadow: 0 1px 2px #2a232022, 0 6px 14px -6px #3b302a66;
+  transition: scale .25s var(--ease), box-shadow .25s var(--ease);
+}
+.admin-shell .plan-station.empty { border: 1.5px dashed #8b7d6c; background: #ece5d9cc; box-shadow: none; }
+.admin-shell .plan-station > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 1px; }
+.admin-shell .plan-station > span {
+  position: absolute; top: -9px; inset-inline-end: -9px; min-width: 20px; height: 20px; border-radius: 10px;
+  display: grid; place-items: center; background: var(--ink); color: var(--paper); font: 500 12px/1 var(--body);
+}
+.admin-shell .plan-station:hover, .admin-shell .plan-station.active { scale: 1.08; }
+.admin-shell .plan-station.active { outline: 2px solid var(--ink); outline-offset: 3px; }
+.admin-shell .plan-station:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* A newly hung painting settles onto the wall. */
+@keyframes station-hang { from { opacity: 0; translate: 0 -4px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .admin-shell .plan-station > img { animation: station-hang .45s var(--ease); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell .plan-station { transition: none; }
+}

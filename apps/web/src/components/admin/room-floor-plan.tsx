@@ -1,12 +1,17 @@
 'use client';
 import { useTranslation } from 'react-i18next';
-import type { RoomLayout } from '@amal/shared';
+import type { AdminArtwork, RoomLayout } from '@amal/shared';
 import { cabinetSize } from '@/lib/room-layout';
+import { CrescentStations } from './crescent-stations';
+import { slotsFor } from './entrance-slots';
 
-export function RoomFloorPlan({layout, blocked, change}: {
+export function RoomFloorPlan({layout, works, blocked, change, active, choose}: {
   layout: RoomLayout;
+  works: AdminArtwork[];
   blocked: boolean;
   change: (patch: Partial<RoomLayout>) => void;
+  active: number | null;
+  choose: (position: number) => void;
 }) {
   const { t } = useTranslation('adminRoom');
   const size = cabinetSize(layout);
@@ -17,6 +22,7 @@ export function RoomFloorPlan({layout, blocked, change}: {
             className="studio-plan crescent-plan"
             aria-label={t('crescentStations')}
           >
+            <div className="crescent-map">
             <svg viewBox="0 0 280 180" role="img" aria-label={t('crescentPlan')}>
               <path
                 d="M18 145 A126 126 0 0 1 262 145 L211 145 A76 76 0 0 0 69 145Z"
@@ -39,6 +45,8 @@ export function RoomFloorPlan({layout, blocked, change}: {
                 {t('gallery')}
               </text>
             </svg>
+            <CrescentStations slots={slotsFor(layout, works)} works={works} active={active} choose={choose} />
+            </div>
           </div>
         ) : (
           <div

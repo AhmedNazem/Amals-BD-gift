@@ -13,6 +13,7 @@ type Stored = {
 import { RoomFloorPlan } from './room-floor-plan';
 import { RoomLayoutFields } from './room-layout-fields';
 import { RoomWalkthrough } from './room-walkthrough';
+import { motionAllowed } from '@/lib/view-transition';
 
 export default function RoomStudio({
   settings,
@@ -28,7 +29,8 @@ export default function RoomStudio({
     [layout, setLayout] = useState(initialLayout),
     [message, setMessage] = useState(''),
     [busy, setBusy] = useState(false),
-    [preview, setPreview] = useState(false);
+    [preview, setPreview] = useState(false),
+    [active, setActive] = useState<number | null>(null);
   const collection = useMemo(
     () =>
       works.filter(
@@ -54,6 +56,12 @@ export default function RoomStudio({
   const change = (patch: Partial<RoomLayout>) => {
     setMessage('');
     setLayout((old) => ({ ...old, ...patch }));
+  };
+  // Tapping a wall position on the drawing brings its choice into view and opens it for the keyboard.
+  const choose = (position: number) => {
+    const field = document.getElementById(`wall-position-${position}`);
+    field?.scrollIntoView({ block: 'center', behavior: motionAllowed() ? 'smooth' : 'auto' });
+    field?.focus({ preventScroll: true });
   };
   const size = cabinetSize(layout);
   const crescent = layout.shape === 'crescent';
@@ -84,8 +92,8 @@ export default function RoomStudio({
         </div>
       </header>
       <div className="studio-grid" inert={!saved || busy}>
-        <RoomFloorPlan layout={layout} blocked={blocked} change={change} />
-        <RoomLayoutFields layout={layout} works={works} change={change} />
+        <RoomFloorPlan layout={layout} works={works} blocked={blocked} change={change} active={active} choose={choose} />
+        <RoomLayoutFields layout={layout} works={works} change={change} onActive={setActive} />
       </div>
       {loadMore && <button className="button outline studio-more" disabled={busy} onClick={async () => {
         setBusy(true);
