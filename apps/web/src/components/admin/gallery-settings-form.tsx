@@ -5,19 +5,24 @@ import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
 import { ArabicField } from './arabic-field';
 import { SaveLabel } from './save-label';
+import { LeaveDraftDialog } from './leave-draft-dialog';
+import { useDraftNavigation } from './use-draft-navigation';
 import type { GallerySettings } from '@amal/shared';
 
 export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySettings; onSaved: () => void }) {
   const { t } = useLanguage();
-  const [form, setForm] = useState({
+  const [initial] = useState(() => ({
     ...settings,
     email: settings.email || '',
     whatsapp: settings.whatsapp || '',
     instagram: settings.instagram || '',
-  });
+  }));
+  const [form, setForm] = useState(initial);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState(false);
+  // Saving remounts the form with the new details, so only edits since the last save count.
+  const navigation = useDraftNavigation(busy || (!saved && JSON.stringify(form) !== JSON.stringify(initial)));
   const submit = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true);
@@ -117,6 +122,7 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
             saving={t('Saving…', 'جارٍ الحفظ…')} saved={t('Saved', 'تم الحفظ')} icon={<ArrowUpRight size={16} />} />
         </button>
       </form>
+      {navigation.pending && <LeaveDraftDialog plain stay={navigation.stay} discard={navigation.discard} saving={busy} />}
     </section>
   );
 }

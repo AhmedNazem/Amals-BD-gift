@@ -15,6 +15,7 @@ import { useViewScroll } from './use-view-scroll';
 import { StudioGreeting } from './studio-greeting';
 import { StudioWelcome, useStudioWelcome } from './studio-welcome';
 import { sectionFromPath, sectionPath } from './dashboard-sections';
+import { useUnreadLetters } from './use-unread-letters';
 
 /**
  * Everything that stays put while she moves between the studio's pages: the sign-in check, the menu,
@@ -30,6 +31,7 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
   const {owner, checking, works, total, settings, error, setError, load, signOut, loadMore} =
     useDashboardData(() => router.replace(href(sectionPath('collection'))));
   useViewScroll(editing ? 'editor' : section);
+  const [unread, setUnread] = useUnreadLetters(owner?.email);
   // A notice belongs to the section it was given in. Opening or closing a painting stays in the collection,
   // so "Draft saved" outlives the editor closing.
   const shown = useRef(section);
@@ -42,12 +44,12 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
   const welcome = useStudioWelcome();
   const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editing && !welcome.open,load);
   const shared = useMemo<AdminContextValue | null>(() => owner && {
-    owner, works, total, settings, checking, load, loadMore, setNotice, setError, setEditing,
-  }, [owner, works, total, settings, checking, load, loadMore, setError]);
+    owner, works, total, settings, checking, load, loadMore, setNotice, setError, setEditing, setUnread,
+  }, [owner, works, total, settings, checking, load, loadMore, setError, setUnread]);
   if (!shared) return <DashboardAuth {...{owner, checking, load, signOut, error}} />;
   return (
     <main className="admin-shell">
-      <DashboardSidebar owner={shared.owner} tab={section} editing={editing} signOut={signOut}
+      <DashboardSidebar owner={shared.owner} tab={section} editing={editing} unread={unread} signOut={signOut}
         onNavigate={() => { setNotice(''); setError(''); }}
         openNote={daily.note ? () => daily.setOpen(true) : undefined} />
       <section className="admin-main">

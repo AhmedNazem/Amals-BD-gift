@@ -52,6 +52,7 @@
 @import './styles/globals/editor-flow.css';
 @import './styles/globals/studio-welcome.css';
 @import './styles/globals/dashboard-pages.css';
+@import './styles/globals/dashboard-sections.css';
 @import './styles/globals/artwork-reveal.css';
 @import './styles/globals/reveal-library.css';
 @import './styles/globals/reveal-focus.css';

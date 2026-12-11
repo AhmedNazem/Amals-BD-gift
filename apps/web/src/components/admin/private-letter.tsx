@@ -3,36 +3,46 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { Check, LockKeyhole, Pencil } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { request } from './api';
+import { ArabicField } from './arabic-field';
+import { SaveLabel } from './save-label';
+import { LeaveDraftDialog } from './leave-draft-dialog';
+import { useDraftNavigation } from './use-draft-navigation';
 import {NoteCollectionPreview} from './note-collection-preview';
+
+type Letter = { letter: string; letterAr: string; signature: string; revision: number };
 
 export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
   const { t, lang } = useLanguage();
-  const [letter, setLetter] = useState<{
-    letter: string;
-    letterAr: string;
-    signature: string;
-    revision: number;
-  } | null>(null);
+  // `saved` is what the studio holds; `letter` is what she is typing. Cancel goes back to `saved`.
+  const [saved, setSaved] = useState<Letter | null>(null);
+  const [letter, setLetter] = useState<Letter | null>(null);
   const [edit, setEdit] = useState(false);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
+  const navigation = useDraftNavigation(busy || (edit && JSON.stringify(letter) !== JSON.stringify(saved)));
   useEffect(() => {
-    request<{ letter: string; letterAr: string; signature: string; revision: number }>('letter')
-      .then(setLetter)
+    request<Letter>('letter')
+      .then((value) => { setSaved(value); setLetter(value); })
       .catch((err) => setError(err.message));
   }, []);
   const save = async (e: FormEvent) => {
     e.preventDefault();
     setBusy(true);
+    setError('');
     try {
-      const updated = await request<NonNullable<typeof letter>>('letter', 'PATCH', letter);
+      const updated = await request<Letter>('letter', 'PATCH', letter);
+      setSaved(updated);
       setLetter(updated);
       onSaved();
       setEdit(false);
     } catch (err) {
-      setError(err instanceof Error ? err.message : 'Please reload.');
+      setError(err instanceof Error ? err.message : t('Please reload the page.', 'أعيدي تحميل الصفحة.'));
     }
     setBusy(false);
+  };
+  const toggle = () => {
+    if (edit) { setLetter(saved); setError(''); }
+    setEdit(!edit);
   };
   return (
     <section className="letter-admin">
@@ -66,7 +76,9 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
                     onChange={(e) => setLetter({ ...letter, letter: e.target.value })}
                   />
                 </label>
-
+                {/* The Arabic page shows this one; empty, it falls back to the English. */}
+                <ArabicField multiline label={t('Letter · Arabic', 'الرسالة · عربي')} value={letter.letterAr}
+                  onChange={(v) => setLetter({ ...letter, letterAr: v })} maxLength={12000} />
                 <label>
                   {t('Signature', 'التوقيع')}
                   <input
@@ -74,14 +86,14 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
                     onChange={(e) => setLetter({ ...letter, signature: e.target.value })}
                   />
                 </label>
-                <button className="button dark" type="submit" disabled={busy}>
-                  {t('Save private note', 'احفظي الرسالة الخاصة')}
-                  <Check size={15} />
+                <button className="button dark" type="submit" disabled={busy} data-state={busy ? 'saving' : undefined}>
+                  <SaveLabel state={busy ? 'saving' : 'idle'} idle={t('Save private note', 'احفظي الرسالة الخاصة')}
+                    saving={t('Saving…', 'جارٍ الحفظ…')} saved={t('Saved', 'تم الحفظ')} icon={<Check size={15} />} />
                 </button>
               </form>
             ) : (
               <>
-                <p className="letter-body">{lang === 'ar' ? letter.letterAr : letter.letter}</p>
+                <p className="letter-body">{lang === 'ar' ? letter.letterAr || letter.letter : letter.letter}</p>
                 <span className="letter-signature">{letter.signature}</span>
               </>
             )}
@@ -93,7 +105,7 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
                 'هذه الرسالة لا تظهر أبداً في صفحات المعرض العامة أو المعاينات.',
               )}
             </span>
-            <button className="text-link" onClick={() => setEdit(!edit)}>
+            <button className="text-link" onClick={toggle} disabled={busy}>
               <Pencil size={13} />
               {edit ? t('Cancel editing', 'إلغاء التعديل') : t('Edit private note', 'تعديل الرسالة الخاصة')}
             </button>
@@ -102,7 +114,7 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
       ) : (
         !error && <p role="status">{t('Opening your note…', 'جارٍ فتح رسالتكِ…')}</p>
       )}
+      {navigation.pending && <LeaveDraftDialog plain stay={navigation.stay} discard={navigation.discard} saving={busy} />}
     </section>
   );
 }
-
