@@ -1,0 +1,58 @@
+# Security plan, phase 1
+
+Written 11 December 2026.
+
+## The decision this rests on
+
+Only Amal signs in. The email code is her key to the dashboard: whoever wants in must hold her inbox. Visitors
+never sign in or create accounts. The storefront is for looking, and people contact her outside the site through
+WhatsApp, Instagram or email links. Every change to the gallery comes from the dashboard.
+
+Having no visitor accounts makes the site safer: there are no visitor passwords to leak, no visitor data to protect and
+nothing for a visitor to take over.
+
+## What a visitor can do without signing in
+
+| Action | Status |
+|---|---|
+| See published paintings, their images and the gallery details | Public by design |
+| Ask the server to email a sign-in code to any address (the old visitor form) | Closed in step 1 |
+| Add, edit, delete, publish, upload, edit Room Studio, read the letter or notes, see drafts | Blocked: every dashboard route checks Amal's session |
+
+## How the artist sign-in is protected
+
+- **Two checks on the email.** A code is sent only when the address matches `OWNER_EMAIL` on the server *and* the
+  database account is enabled. Signing in with any other address fails, even if the database somehow held another
+  account.
+- **The same answer either way.** Every address gets "If this address is registered, a code is on its way". Nobody can
+  guess addresses to learn which one is hers.
+- **Codes are short-lived.** Six digits, five minutes, three tries, used once, stored scrambled rather than in plain
+  text.
+- **No new accounts, no passwords.** Sign-up and password sign-in are switched off.
+- **Sessions are capped.** A session lasts twelve hours, and dashboard actions need a session proved by an email code.
+- **Changes must come from the gallery's own site.** Another website cannot send a request using her signed-in
+  browser.
+- **Keep the sign-in email private.** Use a different public contact email from the one in `OWNER_EMAIL`, so nobody
+  knows which inbox to target.
+
+## Risks and fixes
+
+| # | Risk | Fix | Step |
+|---|---|---|---|
+| 1 | The visitor code form let anyone make the server email a code to any address, which could get the sending address marked as spam and stop Amal's own codes arriving | Remove the form and the visitor routes. Add the `OWNER_EMAIL` check to the artist sign-in. | 1 |
+| 2 | The limit on changes counts by network address, which may lump every visitor together behind the host's proxy, and it resets on restart. Someone who knows her email can ask for codes from many addresses. | Make the server see each visitor's real address behind the proxy. Limit codes per email, whoever asks: at most one a minute and five an hour. Add a rate rule in the host's firewall. | 2 |
+| 3 | Images can be downloaded | Originals stay private and uploads are already stripped of camera and location data. Reduce the largest public size from 2400 px to about 1600–1800 px. Add a faint signature watermark on that size only if Amal wants one. | 3 |
+| 4 | Spam to her public contacts | Use a WhatsApp Business number. Show the email only after a tap, so bots reading the page don't collect it. | 4 |
+| 5 | Fake copies of her gallery | One official website, linked from her Instagram bio, with the site linking back. Link previews that show her real name and picture. | Outside the app |
+| 6 | Bots overloading the site | Serve public pages from the host's cache and images through its delivery network. Switch on bot protection. With the form gone, there is nothing for bots to submit. | 4 |
+
+More, once the steps above are done:
+
+- A "sign out everywhere" button, for a lost phone.
+- Security headers on the web pages, setting rules for which scripts a page may run.
+- Remove the visitor tables from the database in a later migration, after the inbox page is retired.
+
+## Before the API goes live
+
+- Set `OWNER_EMAIL` to Amal's private sign-in address. The API refuses to start without it.
+- Find out how the API is hosted, so step 2 can set the proxy setting correctly.
