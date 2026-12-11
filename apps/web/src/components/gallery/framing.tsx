@@ -15,6 +15,9 @@ export function usePaintingTexture(url: string) {
     texture.anisotropy = anisotropy;
     texture.needsUpdate = true;
   }
+  // Only the wall sections near her are drawn. When a painting leaves them its GPU copy is released, so memory
+  // follows what she can see rather than everything she has walked past; three.js uploads it again on return.
+  useEffect(() => () => texture.dispose(), [texture]);
   return texture;
 }
 

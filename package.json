@@ -28,7 +28,7 @@
     "verify:cms": "npm run owner:reset-test -w @amal/api && node scripts/verify-local.mjs",
     "verify:visitor": "node scripts/verify-visitor.mjs",
     "verify:journey": "node scripts/verify-journey.mjs",
-    "verify:catalog-return": "node scripts/verify-catalog-return.mjs",
+    "verify:catalog-return": "node scripts/verify-catalog-return.mjs", "verify:scale": "node scripts/verify-scale.mjs",
     "verify:locale": "node scripts/verify-locale.mjs",
     "verify:seo": "node scripts/verify-seo.mjs",
     "verify:arabic": "node scripts/verify-arabic.mjs",

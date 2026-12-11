@@ -13,7 +13,8 @@
     "seed": "tsx src/seed.ts",
     "owner:provision": "tsx src/provision.ts",
     "owner:reset-test": "tsx src/reset-test-owner.ts",
-    "notes:load": "tsx src/notes-load.ts"
+    "notes:load": "tsx src/notes-load.ts",
+    "scale:seed": "tsx src/scale-seed.ts"
   },
   "dependencies": {
     "@amal/shared": "*",
