@@ -1,15 +1,19 @@
 'use client';
 import { Plus, LockKeyhole, Search } from 'lucide-react';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence } from 'motion/react';
 import { useRowMotion } from './use-row-motion';
 import { CollectionRow, type CollectionRowActions } from './collection-row';
 import type { AdminArtwork } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
+import { filterCount, matchesCollection, needsWholeCollection, type StatusCounts } from './collection-filter';
 
-export function DashboardCollection({works, total, busy, actions, loadMore, filter, setFilter, query, setQuery, loading}: {
+export function DashboardCollection({works, total, counts, pagingAll, busy, actions, loadMore, loadRest, filter, setFilter, query, setQuery, loading}: {
   works: AdminArtwork[];
   total: number;
+  counts: StatusCounts | null;
+  pagingAll: boolean;
+  loadRest: () => Promise<void>;
   busy: string;
   actions: CollectionRowActions;
   loadMore: () => Promise<void>;
@@ -22,9 +26,11 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
   const {t} = useLanguage();
   const {setEditor} = actions;
   const [loadingMore, setLoadingMore] = useState(false);
-  const results = works.map((a, i) => ({a, i})).filter(({a}) =>
-    (filter === 'all' || a.status === filter) &&
-    [a.title, a.titleAr, a.medium, a.mediumAr].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()));
+  const results = works.map((a, i) => ({a, i})).filter(({a}) => matchesCollection(a, filter, query));
+  // Searching or filtering a partly loaded collection loads the rest first, so nothing she has is missed.
+  const whole = needsWholeCollection(filter, query, works.length, total);
+  // Again after a reload trims the list to its first page; a failed load waits for her next change.
+  useEffect(() => { if (whole && !loading) void loadRest(); }, [whole, loading, loadRest, works.length]);
   const reset = () => { setQuery(''); setFilter('all'); };
   const list = useRef<HTMLDivElement>(null);
   useRowMotion(list, results.map(({a}) => a.id).join());
@@ -48,7 +54,7 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
           placeholder={t('Search by title or medium', 'ابحثي بالعنوان أو الخامة')}/>
       </label>
       <p className="collection-results" role="status">
-        {loading ? t('Loading your collection…', 'جارٍ تحميل أعمالكِ…') : t(`${results.length} matching · ${works.length} of ${total} works loaded`,
+        {loading ? t('Loading your collection…', 'جارٍ تحميل أعمالكِ…') : pagingAll ? t(`Searching all ${total} works…`, `جارٍ البحث في كل الأعمال (${total})…`) : t(`${results.length} matching · ${works.length} of ${total} works loaded`,
           `${results.length} نتيجة · تم تحميل ${works.length} من ${total} عملاً`)}
       </p>
       <div className="admin-list-heading">
@@ -66,7 +72,7 @@ export function DashboardCollection({works, total, busy, actions, loadMore, filt
             >
               {t(en, ar)}
               <span>
-                {value === 'all' ? works.length : works.filter((w) => w.status === value).length}
+                {filterCount(value, works, total, counts)}
               </span>
             </button>
           ))}

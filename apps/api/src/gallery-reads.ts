@@ -77,8 +77,9 @@ export async function published(slug: string) {
   return data;
 }
 
+/** One page of her collection, with how many works it holds in each status so filters count the whole of it. */
 export async function adminList(offset = 0) {
-  const [items, total] = await Promise.all([
+  const [items, total, statuses] = await Promise.all([
     db.artwork.findMany({
       include: { image: true },
       orderBy: [{ order: 'asc' }, { id: 'asc' }],
@@ -86,8 +87,10 @@ export async function adminList(offset = 0) {
       take: 100,
     }),
     db.artwork.count(),
+    db.artwork.groupBy({ by: ['status'], _count: { _all: true } }),
   ]);
   return {
+    counts: Object.fromEntries(statuses.map((group) => [group.status, group._count._all])),
     items: items.map((a) => ({
       ...a,
       price: a.price.toString(),

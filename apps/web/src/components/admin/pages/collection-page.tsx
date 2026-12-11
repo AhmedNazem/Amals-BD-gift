@@ -13,7 +13,7 @@ import { PageLoading } from './page-states';
 /** Her collection at /admin, and each painting's editor at /admin/works/… opening over it. */
 export function CollectionPage() {
   const { t } = useLanguage();
-  const {works, total, settings, checking, load, loadMore, setNotice, setError, setEditing} = useAdmin();
+  const {works, total, counts, pagingAll, settings, checking, load, loadMore, loadRest, setNotice, setError, setEditing} = useAdmin();
   const {open, filter, setFilter, query, setQuery, morphing, openPainting, closePainting} = useCollectionAddress();
   const {busy, working, leaving, deleting, setDeleting, publication, unpublish, reorder, remove} =
     useCollectionActions(works, load, setError, setNotice);
@@ -38,7 +38,7 @@ export function CollectionPage() {
             }}
           />
         ) : <PageLoading />) : (
-          <DashboardCollection {...{works, total, busy, filter, setFilter, loadMore, query, setQuery}}
+          <DashboardCollection {...{works, total, counts, pagingAll, busy, filter, setFilter, loadMore, loadRest, query, setQuery}}
             loading={checking}
             actions={{setEditor: (art) => openPainting(art === 'new' ? 'new' : art.id),
               setDeleting, publication, unpublish, reorder, working, leaving, morphing}} />

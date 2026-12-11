@@ -103,7 +103,7 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] Use actual collection positions for ordering filtered rows, including correct first/last button states.
 - [x] Show collection loading and pagination progress, and block conflicting row actions during publication or reordering.
 - [x] Verify controlled-response browsing in both languages at desktop, 390px and 320px widths.
-- [ ] Extend search and status counts across the complete server-side collection when adding large-collection filtering.
+- [x] Extend search and status counts across the complete server-side collection when adding large-collection filtering. 11 December: the API returns counts per status for the whole collection, and a search or filter over a partly loaded collection loads the remaining pages first ("Searching all N works…").
 - [x] Next editor checkpoint · Warn before abandoning unsaved changes and harden image replacement and upload recovery.
 
 ## Dashboard phase 3 · Draft and upload recovery

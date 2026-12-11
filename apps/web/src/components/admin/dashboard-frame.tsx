@@ -29,7 +29,7 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
   const section = sectionFromPath(splitLocale(pathname).rest) ?? 'collection';
   const [notice, setNotice] = useState('');
   const [editing, setEditing] = useState(false);
-  const {owner, checking, works, total, settings, error, setError, load, signOut, loadMore} =
+  const {owner, checking, works, total, counts, pagingAll, settings, error, setError, load, signOut, loadMore, loadRest} =
     useDashboardData(() => router.replace(href(sectionPath('collection'))));
   useViewScroll(editing ? 'editor' : section);
   // A notice belongs to the section it was given in. Opening or closing a painting stays in the collection,
@@ -44,8 +44,8 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
   const welcome = useStudioWelcome();
   const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editing && !welcome.open,load);
   const shared = useMemo<AdminContextValue | null>(() => owner && {
-    owner, works, total, settings, checking, load, loadMore, setNotice, setError, setEditing,
-  }, [owner, works, total, settings, checking, load, loadMore, setError]);
+    owner, works, total, counts, pagingAll, settings, checking, load, loadMore, loadRest, setNotice, setError, setEditing,
+  }, [owner, works, total, counts, pagingAll, settings, checking, load, loadMore, loadRest, setError]);
   if (!shared) return <DashboardAuth {...{owner, checking, load, signOut, error}} />;
   return (
     <StudioMotion>
