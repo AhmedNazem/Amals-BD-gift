@@ -1,0 +1,43 @@
+/* "See it on a wall": the painting at true scale beside the figure, in a dialog over the painting page. */
+.wall-preview-open { margin-top: 4px; }
+.wall-preview {
+  /* The base styles zero every margin; a modal dialog centres itself with auto margins. */
+  margin: auto;
+  width: min(920px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  padding: clamp(16px, 3vw, 30px);
+  border: 0;
+  background: #f7f4ee;
+  color: #2c2629;
+  box-shadow: 0 30px 80px #1e18211f;
+  overflow: auto;
+}
+.wall-preview::backdrop { background: #231e2459; backdrop-filter: blur(3px); }
+.wall-preview[open] { animation: wall-preview-in 0.5s var(--ease) both; }
+.wall-preview > header { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 14px; }
+.wall-preview h2 { margin: 0; font: italic 400 clamp(22px, 2.6vw, 30px)/1.15 var(--display); }
+:lang(ar) .wall-preview h2 { font-family: var(--arabic); font-style: normal; }
+.wall-preview svg { display: block; width: 100%; height: auto; max-height: calc(100dvh - 260px); }
+.wall-preview-painting {
+  transition: transform 0.7s var(--ease);
+  filter: drop-shadow(0 4px 6px #2a20251f);
+}
+.wall-preview-scale text { font: 13px var(--body); fill: #5d5357; }
+.wall-preview p { margin: 12px 0 0; font: 13px/1.5 var(--body); color: #6c6266; }
+.wall-preview-sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.wall-preview-sizes button {
+  padding: 8px 14px;
+  border: 1px solid #b9b0a8;
+  background: transparent;
+  font: 13px var(--body);
+  color: inherit;
+  cursor: pointer;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease);
+}
+.wall-preview-sizes button[aria-checked='true'] { background: #2c2629; border-color: #2c2629; color: #f7f4ee; }
+.wall-preview-sizes button:disabled { opacity: 0.4; cursor: default; }
+@keyframes wall-preview-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+@media (prefers-reduced-motion: reduce) {
+  .wall-preview[open] { animation: none; }
+  .wall-preview-painting { transition: none; }
+}

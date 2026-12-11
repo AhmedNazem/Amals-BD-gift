@@ -4,6 +4,8 @@ import type { Artwork, GallerySettings } from '@amal/shared';
 import { useTranslation } from 'react-i18next';
 import { money, useLanguage } from '@/lib/i18n';
 import { Enquiry } from './artwork-enquiry';
+import { WallPreview } from './wall-preview';
+import { pick } from '@/lib/locale';
 
 // Size and price, then the artist's own contact links. Visitors never sign in here.
 export function ArtworkQuote({ art, settings, preview = false }: {
@@ -27,6 +29,7 @@ export function ArtworkQuote({ art, settings, preview = false }: {
         </label>
       )}
       <strong className="quote-price"><bdi>{money(selected.price, art.currency, lang)}</bdi></strong>
+      <WallPreview art={art} title={pick(lang, art.title, art.titleAr)} options={options} size={size} onSize={setSize} />
       {!preview && (settings.email || settings.whatsapp) && <Enquiry art={art} settings={settings} choice={selected} />}
     </section>
   );

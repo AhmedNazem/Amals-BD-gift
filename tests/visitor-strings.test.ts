@@ -14,6 +14,7 @@ const files = [
   'components/artwork-inspection.tsx',
   'components/painting-page.tsx',
   'components/artwork-quote.tsx',
+  'components/wall-preview.tsx',
   'components/catalog.tsx',
   'components/catalog-heading.tsx',
   'components/catalog-footer.tsx',

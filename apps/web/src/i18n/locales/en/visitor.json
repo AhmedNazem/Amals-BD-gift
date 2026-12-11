@@ -113,5 +113,13 @@
     "atelierNotReady": "The atelier is getting ready.",
     "startApi": "Start the local gallery API, then refresh this page.",
     "collectionNotReady": "The collection is getting ready."
+  },
+  "wall": {
+    "open": "See it on a wall",
+    "title": "{{title}} on a wall",
+    "caption": "Drawn to scale beside a figure 165 cm tall, the painting centred at gallery height.",
+    "close": "Close",
+    "sizes": "Size",
+    "scale": "1 m"
   }
 }
