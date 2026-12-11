@@ -1,4 +1,5 @@
 'use client';
+import type { Dispatch, SetStateAction } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EntranceFields } from './entrance-fields';
 import type { AdminArtwork, RoomLayout } from '@amal/shared';
@@ -9,7 +10,7 @@ export function RoomLayoutFields({layout, works, change, onActive, picking, setP
   change: (patch: Partial<RoomLayout>) => void;
   onActive: (position: number | null) => void;
   picking: number | null;
-  setPicking: (position: number | null) => void;
+  setPicking: Dispatch<SetStateAction<number | null>>;
 }) {
   const { t } = useTranslation('adminRoom');
   return (

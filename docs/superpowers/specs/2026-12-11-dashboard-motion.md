@@ -1,6 +1,6 @@
 # Dashboard motion with Motion
 
-Status: approved 11 December 2026; branch 1 (`motion-foundation`) merged; branch 2 (`motion-leaving`) merged.
+Status: approved 11 December 2026; branch 1 (`motion-foundation`) merged; branch 2 (`motion-leaving`) merged; branch 3 (`motion-flight`) built with view transitions, awaiting review.
 
 ## Why Motion, and where
 

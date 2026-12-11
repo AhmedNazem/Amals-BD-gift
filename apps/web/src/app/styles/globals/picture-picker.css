@@ -57,6 +57,10 @@
 .admin-shell .picker-tag { color: var(--rose-text); }
 
 /* Swapped paintings glide (a view transition) between their places; Motion unfolds the sheet itself. */
+/* In Room Studio only the pictures travel; the page itself changes at once, so the folding sheet is never seen
+   twice over (the default cross-fade would blend the open sheet with the closing one). */
+html:active-view-transition-type(room-swap)::view-transition-old(root) { animation: none; opacity: 0; }
+html:active-view-transition-type(room-swap)::view-transition-new(root) { animation: none; }
 ::view-transition-group(*.room-swap) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
 @media (prefers-reduced-motion: reduce) {
   .admin-shell .wall-choice, .admin-shell .wall-choice > svg, .admin-shell .picker-tile > img { transition: none; }

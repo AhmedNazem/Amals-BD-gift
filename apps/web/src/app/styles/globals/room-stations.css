@@ -27,6 +27,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .admin-shell .plan-station > img { animation: station-hang .45s var(--ease); }
 }
+/* A painting that flew onto the drawing has already arrived: it does not settle in again under its own flight. */
+:root:active-view-transition .admin-shell .plan-station > img { animation: none; }
 @media (prefers-reduced-motion: reduce) {
   .admin-shell .plan-station { transition: none; }
 }

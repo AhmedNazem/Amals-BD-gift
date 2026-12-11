@@ -19,7 +19,7 @@ export function PicturePicker({ id, label, current, choices, number, onPick, onC
   current: string | null;
   choices: PickerChoice[];
   number: (position: number) => string;
-  onPick: (id: string | null) => void;
+  onPick: (id: string | null, picture: HTMLImageElement | null) => void;
   onClose: () => void;
 }) {
   const { t } = useTranslation('adminRoom');
@@ -50,7 +50,7 @@ export function PicturePicker({ id, label, current, choices, number, onPick, onC
     const checked = value === current;
     return <m.button type="button" role="radio" aria-checked={checked} tabIndex={checked ? 0 : -1}
       initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} transition={{ ...quick, delay: 0.06 + stagger(order++) }}
-      className={'picker-tile' + extra} onClick={() => onPick(value)} key={value ?? 'empty'}>{body}</m.button>;
+      className={'picker-tile' + extra} onClick={(event) => onPick(value, event.currentTarget.querySelector('img'))} key={value ?? 'empty'}>{body}</m.button>;
   };
   const hasCurrent = current === null || choices.some((choice) => choice.work.id === current);
   return (
