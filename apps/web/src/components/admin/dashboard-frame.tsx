@@ -49,10 +49,11 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
   if (!shared) return <DashboardAuth {...{owner, checking, load, signOut, error}} />;
   return (
     <main className="admin-shell">
+      <a className="studio-skip" href="#studio-work">{t('Skip to your work', 'انتقلي إلى عملكِ')}</a>
       <DashboardSidebar owner={shared.owner} tab={section} editing={editing} unread={unread} signOut={signOut}
         onNavigate={() => { setNotice(''); setError(''); }}
         openNote={daily.note ? () => daily.setOpen(true) : undefined} />
-      <section className="admin-main">
+      <section className="admin-main" id="studio-work" tabIndex={-1}>
         <header className="admin-topbar">
           <StudioGreeting />
           <span>

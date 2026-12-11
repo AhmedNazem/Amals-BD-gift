@@ -56,12 +56,11 @@ export function DashboardSidebar({owner, tab, editing, unread, onNavigate, signO
                 className={tab === value && !editing ? 'active' : ''}
                 aria-current={tab === value && !editing ? 'page' : undefined}
                 onClick={onNavigate}
-                aria-label={value === 'inbox' && badge ? t(`${en}, ${unread} unread`, `${ar}، ${badge} غير مقروءة`) : undefined}
               >
                 <Icon size={17} />
                 {t(en, ar)}
                 {value === 'letter' && <LockKeyhole size={11} />}
-                {value === 'inbox' && badge && <span className="nav-badge" aria-hidden="true">{badge}</span>}
+                {value === 'inbox' && badge && <span className="nav-badge">{badge}<span className="quiet-label">{t(' unread', ' غير مقروءة')}</span></span>}
               </Link>
             ))}
         </nav>

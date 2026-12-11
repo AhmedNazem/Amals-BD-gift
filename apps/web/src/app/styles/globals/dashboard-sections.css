@@ -3,7 +3,7 @@
 /* The unread count beside Enquiries: at the end of the row on the side menu, on the icon in the phone tab bar. */
 .admin-shell .admin-sidebar nav a > .nav-badge {
   margin-inline-start: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px;
-  display: inline-grid; place-items: center; background: #8a5a50; color: #fff;
+  display: inline-grid; place-items: center; background: var(--rose-text); color: #fff;
   font: 500 12px/1 var(--body); font-variant-numeric: tabular-nums;
 }
 @media (max-width: 767px) {
@@ -19,3 +19,21 @@
   .admin-shell .inbox-refresh[aria-busy] svg { animation: inbox-turn .9s linear infinite; }
 }
 .admin-shell .inbox-refresh:disabled { opacity: 1; cursor: progress; }
+
+/* Heard, not seen: the word after the count. */
+.admin-shell .nav-badge .quiet-label {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+}
+
+/* Rose words on paper were 2.7:1; this deeper rose reads at 4.5:1 or better. */
+:root { --rose-text: oklch(50% 0.06 352); }
+.admin-shell .publication-status em, .admin-shell .reveal-picker-title strong { color: var(--rose-text); }
+.upload-surface .upload-hint-drop, .upload-surface .upload-hint-tap { color: oklch(46% 0.014 300); }
+
+/* Skip the menu: hidden until the keyboard reaches it, on the reading side in both languages. */
+.admin-shell .studio-skip {
+  position: fixed; top: -100px; inset-inline-start: 20px; z-index: 150;
+  background: var(--ink); color: var(--paper); padding: 14px 20px; font: 14px/1 var(--body); text-decoration: none;
+}
+.admin-shell .studio-skip:focus { top: 20px; outline: 2px solid var(--paper); outline-offset: -5px; }
+.admin-shell .admin-main:focus { outline: none; }
