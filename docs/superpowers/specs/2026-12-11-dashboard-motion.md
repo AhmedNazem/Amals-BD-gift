@@ -1,6 +1,6 @@
 # Dashboard motion with Motion
 
-Status: approved 11 December 2026; branch 1 (`motion-foundation`) built, awaiting review.
+Status: approved 11 December 2026; branch 1 (`motion-foundation`) merged.
 
 ## Why Motion, and where
 
