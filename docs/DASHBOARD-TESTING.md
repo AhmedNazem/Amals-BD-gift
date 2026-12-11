@@ -8,7 +8,7 @@ Batches 2, 3 and 4 are merged into main. The branch `dashboard-pages` gives ever
 | `dashboard-motion` | Batch 2: motion across the dashboard | Merged |
 | `dashboard-editor-flow` | Batch 3: adding a painting, with the picture first | Merged |
 | `dashboard-delights` | Batch 4: greeting, first-visit welcome, sign-in code | Merged |
-| `dashboard-pages` | Each section is its own page | Awaiting review |
+| `dashboard-pages` | Each section is its own page | Merged |
 
 ## Before you start
 
