@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { apiHeaders } from '@/lib/api-proxy';
 
 export const dynamic = 'force-dynamic';
 
@@ -9,7 +10,7 @@ export async function GET(request: NextRequest) {
     try {
       const api = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
       const response = await fetch(api + '/v1/admin/settings', {
-        headers: { cookie }, cache: 'no-store', signal: AbortSignal.timeout(3000),
+        headers: apiHeaders({ cookie }), cache: 'no-store', signal: AbortSignal.timeout(3000),
       });
       canManage = response.ok;
       await response.body?.cancel();

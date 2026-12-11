@@ -21,6 +21,9 @@ services:
         sync: false
       - key: BETTER_AUTH_SECRET
         generateValue: true
+      # Copy this generated value to the website on Vercel too: the API answers only requests carrying it.
+      - key: API_PROXY_SECRET
+        generateValue: true
       - key: SITE_URL
         sync: false
       - key: OWNER_EMAIL

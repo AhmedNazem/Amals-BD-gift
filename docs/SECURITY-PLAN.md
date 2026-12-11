@@ -39,8 +39,8 @@ nothing for a visitor to take over.
 
 | # | Risk | Fix | Step |
 |---|---|---|---|
-| 1 | The visitor code form let anyone make the server email a code to any address, which could get the sending address marked as spam and stop Amal's own codes arriving | Remove the form and the visitor routes. Add the `OWNER_EMAIL` check to the artist sign-in. | 1 |
-| 2 | The limit on changes counts by network address, which may lump every visitor together behind the host's proxy, and it resets on restart. Someone who knows her email can ask for codes from many addresses. | Make the server see each visitor's real address behind the proxy. Limit codes per email, whoever asks: at most one a minute and five an hour. Add a rate rule in the host's firewall. | 2 |
+| 1 | The visitor code form let anyone make the server email a code to any address, which could get the sending address marked as spam and stop Amal's own codes arriving | Remove the form and the visitor routes. Add the `OWNER_EMAIL` check to the artist sign-in. | 1, done |
+| 2 | The limit on changes counts by network address, which may lump every visitor together behind the host's proxy, and it resets on restart. Someone who knows her email can ask for codes from many addresses. | The website adds a shared secret (`API_PROXY_SECRET`) and the visitor's address to every request it passes on; the API refuses anything without the secret, so it cannot be reached around the site, and counts limits by the visitor's real address. Codes to her address, whoever asks: one a minute, five an hour, answered before a new code replaces her current one, and emailed in the background so the reply takes as long as for any other address. | 2, done |
 | 3 | Images can be downloaded | Originals stay private and uploads are already stripped of camera and location data. Reduce the largest public size from 2400 px to about 1600–1800 px. Add a faint signature watermark on that size only if Amal wants one. | 3 |
 | 4 | Spam to her public contacts | Use a WhatsApp Business number. Show the email only after a tap, so bots reading the page don't collect it. | 4 |
 | 5 | Fake copies of her gallery | One official website, linked from her Instagram bio, with the site linking back. Link previews that show her real name and picture. | Outside the app |
@@ -54,5 +54,10 @@ More, once the steps above are done:
 
 ## Before the API goes live
 
+The API runs on Render ([DEPLOY-RENDER.md](DEPLOY-RENDER.md)).
+
 - Set `OWNER_EMAIL` to Amal's private sign-in address. The API refuses to start without it.
-- Find out how the API is hosted, so step 2 can set the proxy setting correctly.
+- Set the same `API_PROXY_SECRET` on Render and Vercel. The deployed API refuses to start without it, and the site
+  loads nothing if the two differ.
+- The reply for her address still takes slightly longer than for others (the code is stored first). Keeping the
+  sign-in address private makes this minor.

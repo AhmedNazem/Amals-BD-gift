@@ -1,12 +1,14 @@
 import type { GalleryData, Artwork } from '@amal/shared';
 import { previewCollection } from './preview-collection';
 import { storefrontPreview } from './storefront-mode';
+import { apiHeaders } from './api-proxy';
 const internal = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
 export async function getGallery(): Promise<GalleryData | null> {
   if (storefrontPreview) return previewCollection;
   try {
     const res = await fetch(`${internal}/v1/gallery`, {
       cache: 'no-store',
+      headers: apiHeaders(),
       signal: AbortSignal.timeout(5000),
     });
     if (!res.ok) return null;
@@ -15,6 +17,7 @@ export async function getGallery(): Promise<GalleryData | null> {
     while (offset < gallery.total) {
       const response = await fetch(`${internal}/v1/artworks?offset=${offset}&limit=100`, {
         cache: 'no-store',
+        headers: apiHeaders(),
         signal: AbortSignal.timeout(5000),
       });
       if (!response.ok) throw new Error('Could not load the exhibition');
@@ -33,6 +36,7 @@ export async function getArtwork(slug: string): Promise<Artwork | null> {
   try {
     const res = await fetch(`${internal}/v1/artworks/${encodeURIComponent(slug)}`, {
       cache: 'no-store',
+      headers: apiHeaders(),
       signal: AbortSignal.timeout(5000),
     });
     return res.ok ? res.json() : null;

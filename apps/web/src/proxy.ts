@@ -3,6 +3,7 @@ import { localeCookie, localePath, needsLocale, preferredLocale, splitLocale } f
 import { robotsHeader } from '@/lib/seo';
 import { storefrontPreview } from '@/lib/storefront-mode';
 import { legacyTabAddress } from '@/components/admin/dashboard-sections';
+import { forwardedHeaders } from '@/lib/api-proxy';
 
 export function proxy(request: NextRequest) {
   const expected = process.env.EDGE_ORIGIN_SECRET;
@@ -24,7 +25,9 @@ export function proxy(request: NextRequest) {
   if (storefrontPreview && /^\/(?:api|artist-status)(?:\/|$)/.test(pathname))
     return new NextResponse(null, { status: 404, headers: { 'X-Robots-Tag': 'noindex' } });
   const remembered = request.cookies.get(localeCookie)?.value;
-  let response = NextResponse.next();
+  let response = /^\/api(?:\/|$)/.test(pathname)
+    ? NextResponse.next({ request: { headers: forwardedHeaders(request.headers) } })
+    : NextResponse.next();
   if (needsLocale(pathname)) {
     const url = request.nextUrl.clone();
     url.pathname = localePath(preferredLocale(remembered, request.headers.get('accept-language')), pathname);
