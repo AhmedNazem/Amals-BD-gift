@@ -23,6 +23,24 @@ export function PageError({ retry }: { retry: () => void }) {
   </div>;
 }
 
+/** An address can name a painting that has since been removed. */
+export function PaintingMissing({ onClose }: { onClose: () => void }) {
+  const { t } = useLanguage();
+  return <div className="page-error" role="alert">
+    <header className="section-heading">
+      <div>
+        <p className="eyebrow">{t('NOT IN YOUR COLLECTION', 'ليست في أعمالكِ')}</p>
+        <h1>{t('This painting could not be found.', 'تعذّر العثور على هذه اللوحة.')}</h1>
+        <p>{t('It may have been removed. Your other paintings are all in your collection.',
+          'ربما حُذفت. بقية لوحاتكِ كلها في أعمالكِ.')}</p>
+      </div>
+    </header>
+    <div className="page-error-actions">
+      <button className="button dark" onClick={onClose}>{t('Back to your collection', 'العودة إلى أعمالكِ')}</button>
+    </div>
+  </div>;
+}
+
 /** While a page's code is still on its way, a quiet line holds its place under the menu. */
 export function PageLoading() {
   const { t } = useLanguage();

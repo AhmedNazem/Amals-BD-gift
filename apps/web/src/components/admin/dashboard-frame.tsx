@@ -27,28 +27,28 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
   const section = sectionFromPath(splitLocale(pathname).rest) ?? 'collection';
   const [notice, setNotice] = useState('');
   const [editing, setEditing] = useState(false);
-  const [visit, setVisit] = useState(0);
   const {owner, checking, works, total, settings, error, setError, load, signOut, loadMore} =
     useDashboardData(() => router.replace(href(sectionPath('collection'))));
   useViewScroll(editing ? 'editor' : section);
-  // A notice belongs to the page it was given on.
-  const shown = useRef(pathname);
+  // A notice belongs to the section it was given in. Opening or closing a painting stays in the collection,
+  // so "Draft saved" outlives the editor closing.
+  const shown = useRef(section);
   useEffect(() => {
-    if (shown.current === pathname) return;
-    shown.current = pathname;
+    if (shown.current === section) return;
+    shown.current = section;
     setNotice(''); setError('');
-  }, [pathname, setError]);
+  }, [section, setError]);
   // The welcome comes first on her first visit; the day's note waits until she has looked around.
   const welcome = useStudioWelcome();
   const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editing && !welcome.open,load);
   const shared = useMemo<AdminContextValue | null>(() => owner && {
-    owner, works, total, settings, checking, load, loadMore, setNotice, setError, setEditing, visit,
-  }, [owner, works, total, settings, checking, load, loadMore, setError, visit]);
+    owner, works, total, settings, checking, load, loadMore, setNotice, setError, setEditing,
+  }, [owner, works, total, settings, checking, load, loadMore, setError]);
   if (!shared) return <DashboardAuth {...{owner, checking, load, signOut, error}} />;
   return (
     <main className="admin-shell">
       <DashboardSidebar owner={shared.owner} tab={section} editing={editing} signOut={signOut}
-        onNavigate={() => { setVisit((count) => count + 1); setNotice(''); setError(''); }}
+        onNavigate={() => { setNotice(''); setError(''); }}
         openNote={daily.note ? () => daily.setOpen(true) : undefined} />
       <section className="admin-main">
         <header className="admin-topbar">

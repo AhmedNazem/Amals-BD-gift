@@ -1,6 +1,7 @@
 # Testing the dashboard
 
-Batches 2, 3 and 4 and the separate pages are all merged into main.
+Batches 2, 3 and 4 and the separate pages are merged into main. The branch `dashboard-editor-pages` gives the
+painting editor its own address; test it with "Painting addresses" below.
 
 | Branch | What it adds | State |
 |---|---|---|
@@ -8,11 +9,12 @@ Batches 2, 3 and 4 and the separate pages are all merged into main.
 | `dashboard-editor-flow` | Batch 3: adding a painting, with the picture first | Merged |
 | `dashboard-delights` | Batch 4: greeting, first-visit welcome, sign-in code | Merged |
 | `dashboard-pages` | Each section is its own page | Merged |
+| `dashboard-editor-pages` | Each painting, and a new one, has its own address | Awaiting review |
 
 ## Before you start
 
 ```powershell
-git checkout main
+git checkout dashboard-editor-pages
 npm run infra:up
 npm run dev
 ```
@@ -47,6 +49,27 @@ Each section now has its own address. The menu, greeting and notices stay put wh
    - You are asked before leaving. **Keep editing** keeps your change; **Discard and leave** opens Enquiries.
 7. With a painting open and nothing changed, click **Your collection** in the menu. You return to the list.
 8. On a phone size, the bottom tab bar works and looks the same as before.
+
+## Painting addresses
+
+| What is open | Address |
+|---|---|
+| A painting | `/en/admin/works/<its id>` |
+| A new painting | `/en/admin/works/new` |
+| The list, narrowed | `/en/admin?filter=DRAFT&q=rose` |
+
+1. Open a painting. The address changes to its own, the picture still grows from its row, and the browser tab shows its title.
+2. Press **Close editor**. You are back at the list, in the same place you left it.
+   - Press the browser's **Forward**: the painting opens again. **Back** closes it.
+3. Choose **Drafts** and type in the search box. The address shows both.
+   - Open a painting and close it: the list is still narrowed.
+   - Reload: still narrowed.
+4. Copy a painting's address, open it in a new tab. That painting's editor opens directly.
+5. Press **Add a work**. The address is `/admin/works/new`; reloading keeps you on a new painting.
+6. Change a painting's title, then press the browser's **Back**. You are asked before losing the change.
+   - **Keep editing** stays. **Close editor** and **Discard and leave** closes it, asking only once.
+7. Save a painting. You return to the list and "Draft saved" stays on screen.
+8. Visit `/en/admin/works/not-a-painting`. A calm "This painting could not be found" offers the way back.
 
 ## Batch 4: the greeting, the welcome and the sign-in code
 
@@ -153,6 +176,7 @@ Test this batch first, because the welcome and the sign-in code only show up on 
 
 All of this was tested in Chrome at 1366 × 607, 390 × 664 and 320 × 568, in English and Arabic, with stand-in data. I never signed in to the real account and never loaded the private notes.
 
+- Painting addresses: 168 of 168 checks pass, on the development server and on the production build.
 - Separate pages: 120 of 120 checks pass (English and Arabic at 1366 × 607, 390 × 664 and 320 × 568).
 - Batch 2: 22 of 22 checks pass.
 - Batch 3: 42 of 42 checks pass.
@@ -163,7 +187,6 @@ All of this was tested in Chrome at 1366 × 607, 390 × 664 and 320 × 568, in E
 
 ## Still to come
 
-- Next branch: the painting editor gets its own address (`/admin/works/new`, `/admin/works/…`), and the collection's search and filter live in the address.
 - The larger Room Studio rework is still parked until you decide on it.
 - The back end starts only after you say the front end is done.
 - Before Amal uses the site: approve the 30 notes, replace the placeholder for note 30, clear the note-delivery records, and set up her account.

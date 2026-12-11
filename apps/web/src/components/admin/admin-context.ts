@@ -16,8 +16,6 @@ export type AdminContextValue = {
   setError: (message: string) => void;
   /** A page says when a painting editor fills it, so the menu and the day's note step aside. */
   setEditing: (editing: boolean) => void;
-  /** Counts presses on the menu, so pressing the current page's link returns it to its start. */
-  visit: number;
 };
 
 export const AdminContext = createContext<AdminContextValue | null>(null);
