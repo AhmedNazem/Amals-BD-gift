@@ -3,7 +3,7 @@ import { chromium } from '@playwright/test';
 
 const base = process.env.GALLERY_VERIFY_URL || 'http://127.0.0.1:3000';
 const browser = await chromium.launch({ channel: 'chrome' });
-const rose = 'A rose in the quiet', leaves = 'The way leaves listen', nocturne = 'A little nocturne';
+const nocturne = 'A little nocturne';
 
 async function enterCourt(page, touch) {
   const gallery = page.locator('.room-gallery');
@@ -53,12 +53,15 @@ async function verify(touch) {
   const button = name => page.getByRole('button', {name,exact:true});
   try {
     await page.goto(base);
-    const canvas = await page.locator('canvas').elementHandle();
     await page.locator('.entrance-cover').waitFor({state:'detached'});
     await enterCourt(page, touch);
-    const marker = page.locator('#approach-a-rose-in-the-quiet');
+    // The 3D room's own canvas (the falling petals draw on another): it must survive the whole journey, not be rebuilt.
+    const scene = 'canvas:not(.rose-fall)';
+    const canvas = await page.locator(scene).elementHandle();
+    // Whichever painting Room Studio hangs first in the court; the arrangement is the artist's to change.
+    const marker = page.locator('[id^="approach-"]').first();
     await activate(marker);
-    await heading(rose).waitFor();
+    await button('Close painting').waitFor();
     await activate(button('Close painting'));
     await marker.waitFor();
     await reachMenu(page, touch);
@@ -74,7 +77,10 @@ async function verify(touch) {
     const position = await offsets();
     await activate(touch ? button('Open this work') : title);
     await heading(nocturne).waitFor();
-    for (const name of [rose, leaves]) {
+    // Next follows the collection's own order, which the artist can change, wrapping round after the last.
+    const order = (await (await page.request.get(new URL('/api/v1/gallery', base).href)).json()).artworks.map(art => art.title);
+    const after = order.indexOf(nocturne);
+    for (const name of [1, 2].map(step => order[(after + step) % order.length])) {
       await activate(button('Next work'));
       await heading(name).waitFor();
     }
@@ -84,7 +90,7 @@ async function verify(touch) {
     assert.equal(await search.inputValue(), 'e');
     assert.equal(await page.locator('.preview-label h2').innerText(), nocturne);
     assert.deepEqual(await offsets(), position);
-    assert(await canvas.evaluate(el => el === document.querySelector('canvas')));
+    assert(await canvas.evaluate((el, scene) => el === document.querySelector(scene), scene));
     assert.deepEqual(errors, []);
     console.log('PASS uninterrupted visit with ' + (touch ? 'emulated phone touch' : 'desktop keyboard'));
   } finally { await page.close(); }
