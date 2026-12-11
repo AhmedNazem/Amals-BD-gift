@@ -1,7 +1,6 @@
 # Testing the dashboard
 
-Batches 2, 3 and 4 and the separate pages are merged into main. The branch `dashboard-editor-pages` gives the
-painting editor its own address; test it with "Painting addresses" below.
+Batches 2, 3 and 4, the separate pages and the painting addresses are all merged into main.
 
 | Branch | What it adds | State |
 |---|---|---|
@@ -9,12 +8,12 @@ painting editor its own address; test it with "Painting addresses" below.
 | `dashboard-editor-flow` | Batch 3: adding a painting, with the picture first | Merged |
 | `dashboard-delights` | Batch 4: greeting, first-visit welcome, sign-in code | Merged |
 | `dashboard-pages` | Each section is its own page | Merged |
-| `dashboard-editor-pages` | Each painting, and a new one, has its own address | Awaiting review |
+| `dashboard-editor-pages` | Each painting, and a new one, has its own address | Merged |
 
 ## Before you start
 
 ```powershell
-git checkout dashboard-editor-pages
+git checkout main
 npm run infra:up
 npm run dev
 ```
