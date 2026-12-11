@@ -1,5 +1,8 @@
 @import 'tailwindcss';
 @import './styles/globals/arabic-fonts.css';
+@import './styles/globals/fonts-manuscript.css';
+@import './styles/globals/fonts-garden.css';
+@import './styles/globals/fonts-studio.css';
 @import './styles/globals/gallery-experience-1.css';
 @import './styles/globals/artist-login-2.css';
 @import './styles/globals/admin-sidebar-3.css';
@@ -55,6 +58,7 @@
 @import './styles/globals/room-stations.css';
 @import './styles/globals/picture-picker.css';
 @import './styles/globals/room-publish.css';
+@import './styles/globals/font-pair-field.css';
 @import './styles/globals/artwork-reveal.css';
 @import './styles/globals/reveal-library.css';
 @import './styles/globals/reveal-focus.css';

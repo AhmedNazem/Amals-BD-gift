@@ -6,6 +6,7 @@ import { getTranslation } from '@/i18n/server';
 import { localePath, preferredLocale } from '@/lib/locale';
 import { languageAlternates, pick, siteUrl, socialFor } from '@/lib/seo';
 import { collectionStructuredData } from '@/lib/structured-data';
+import { FontPairStyle } from '@/components/font-pair-style';
 export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ lang: string }> };
@@ -40,6 +41,7 @@ export default async function CatalogPage({ params }: Props) {
   const t = await getTranslation(lang);
   return (
     <>
+      <FontPairStyle id={data.settings.fontPair} />
       <CatalogBrowser data={data} />
       <JsonLd data={collectionStructuredData(data.artworks, lang, siteUrl(), t('catalog.title'))} />
     </>

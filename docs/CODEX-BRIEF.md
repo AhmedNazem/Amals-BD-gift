@@ -61,7 +61,7 @@ Work in this order, one branch each. Show the owner, and only the owner merges. 
 - Keep phones smooth and honour reduced motion.
 - When it fades out, the hall's opening camera move begins (see "The loading cover matters to the camera" above).
 
-**3. Fonts the artist chooses in her dashboard.** Offer a short, curated list of licensed pairs, each with an Arabic text face, an Arabic display face, a Latin display face and a Latin body face. She picks one in Settings.
+**3. Fonts the artist chooses in her dashboard.** Done 11 December by Claude: see the `artist-font-pairs` entry in HANDOFF.md. Offer a short, curated list of licensed pairs, each with an Arabic text face, an Arabic display face, a Latin display face and a Latin body face. She picks one in Settings.
 - Store the choice on `GallerySettings`: add a Prisma migration, and keep the API's public settings in step.
 - Apply it as the `--display`, `--body` and `--arabic` variables in `app/[lang]/layout.tsx`.
 - Self-host with `@fontsource`, Arabic faces limited to Arabic letters as now.

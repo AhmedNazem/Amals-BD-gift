@@ -70,7 +70,7 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 
 - [x] Animated logo: the ML monogram (confirmed by the owner, 10 December).
 - [x] Loading screen sharing the logo's animation (accepted by the owner as it is, 10 December).
-- [ ] Curated font pairs the artist chooses in Settings, applied through the font variables.
+- [x] Curated font pairs the artist chooses in Settings, applied through the font variables. 11 December: four open-licence pairs (Atelier, the original and default; Manuscript; Garden; Studio), a live two-language preview, saved on `GallerySettings.fontPair` (migration 202612110001_font_pair).
 
 ## Post-launch study · Themed halls
 

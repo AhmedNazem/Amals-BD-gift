@@ -8,6 +8,7 @@ import { getTranslation } from '@/i18n/server';
 import { preferredLocale } from '@/lib/locale';
 import { languageAlternates, pick, robotsMeta, siteUrl, socialFor, summarize } from '@/lib/seo';
 import { artworkStructuredData } from '@/lib/structured-data';
+import { FontPairStyle } from '@/components/font-pair-style';
 export const dynamic = 'force-dynamic';
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
@@ -38,6 +39,7 @@ export default async function ArtworkPage({ params }: Props) {
   const index = data.artworks.findIndex((a) => a.id === art.id);
   return (
     <>
+      <FontPairStyle id={data.settings.fontPair} />
       <PaintingPage art={art} settings={data.settings} neighbors={artworkNeighbors(data.artworks, index)} />
       <JsonLd data={artworkStructuredData(art, lang, siteUrl(), t('artist.name'))} />
     </>

@@ -3,6 +3,7 @@ import { z } from 'zod';
 import { revealTiming } from '@amal/shared/reveal';
 import { revealPresetIds, revealVersion } from '@amal/shared/reveal-presets';
 import { revealFocusBounds as focus } from '@amal/shared/reveal-focus';
+import { fontPairIds } from '@amal/shared/font-pairs';
 export const fields = z.object({
   title: z.string().trim().min(1).max(160),
   titleAr: z.string().max(160).default(''),
@@ -37,6 +38,8 @@ export const settingsSchema = z.object({
   instagram: z
     .union([z.url().refine((v) => /^https:\/\/(www\.)?instagram\.com\//.test(v)), z.literal('')])
     .transform((v) => v || null),
+  // Optional, so a save from an older dashboard keeps her lettering rather than resetting it.
+  fontPair: z.enum(fontPairIds as [string, ...string[]]).optional(),
   revision: z.number().int().positive(),
 });
 export function parseGalleryInput<T>(schema: z.ZodType<T>, body: unknown): T {

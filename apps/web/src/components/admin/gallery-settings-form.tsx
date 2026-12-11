@@ -9,6 +9,8 @@ import { LeaveDraftDialog } from './leave-draft-dialog';
 import { AnimatePresence } from 'motion/react';
 import { useDraftNavigation } from './use-draft-navigation';
 import type { GallerySettings } from '@amal/shared';
+import { defaultFontPair } from '@amal/shared/font-pairs';
+import { FontPairField } from './font-pair-field';
 
 export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySettings; onSaved: () => void }) {
   const { t } = useLanguage();
@@ -17,6 +19,7 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
     email: settings.email || '',
     whatsapp: settings.whatsapp || '',
     instagram: settings.instagram || '',
+    fontPair: settings.fontPair || defaultFontPair,
   }));
   const [form, setForm] = useState(initial);
   const [error, setError] = useState('');
@@ -113,6 +116,7 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
             </label>
           </div>
         </div>
+        <FontPairField value={form.fontPair} onChange={(fontPair) => setForm({ ...form, fontPair })} words={form} />
         {error && (
           <p role="alert" className="form-error">
             {error}

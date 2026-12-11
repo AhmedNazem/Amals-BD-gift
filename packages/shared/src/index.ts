@@ -48,6 +48,8 @@ export type GallerySettings = {
   email: string | null;
   whatsapp: string | null;
   instagram: string | null;
+  /** The lettering she chose (packages/shared/src/font-pairs.js); missing means the original. */
+  fontPair?: string;
   revision: number;
   siteUrl?: string;
 };

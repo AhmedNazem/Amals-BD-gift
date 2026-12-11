@@ -15,6 +15,7 @@ export const publicSettings = (s: {
   email: string | null;
   whatsapp: string | null;
   instagram: string | null;
+  fontPair: string;
   revision: number;
 }) => ({
   roomLayout: s.roomLayout,
@@ -25,6 +26,7 @@ export const publicSettings = (s: {
   email: s.email,
   whatsapp: s.whatsapp,
   instagram: s.instagram,
+  fontPair: s.fontPair,
   revision: s.revision,
   siteUrl,
 });

@@ -69,5 +69,6 @@ model GallerySettings {
   letter String @default("")
   letterAr String @default("")
   signature String @default("")
+  fontPair String @default("atelier")
   revision Int @default(1)
 }

@@ -6,6 +6,7 @@ import { getTranslation } from '@/i18n/server';
 import { localePath, preferredLocale } from '@/lib/locale';
 import { languageAlternates, siteUrl } from '@/lib/seo';
 import { siteStructuredData } from '@/lib/structured-data';
+import { FontPairStyle } from '@/components/font-pair-style';
 export const dynamic = 'force-dynamic';
 
 type Props = {
@@ -24,6 +25,7 @@ export default async function Page({ params, searchParams }: Props) {
   const [t, tv] = await Promise.all([getTranslation(lang), getTranslation(lang, 'visitor')]);
   return (
     <>
+      <FontPairStyle id={data?.settings.fontPair} />
       {data ? (
         <GalleryExperience
           data={data}
