@@ -3,11 +3,13 @@ import { useTranslation } from 'react-i18next';
 import { EntranceFields } from './entrance-fields';
 import type { AdminArtwork, RoomLayout } from '@amal/shared';
 
-export function RoomLayoutFields({layout, works, change, onActive}: {
+export function RoomLayoutFields({layout, works, change, onActive, picking, setPicking}: {
   layout: RoomLayout;
   works: AdminArtwork[];
   change: (patch: Partial<RoomLayout>) => void;
   onActive: (position: number | null) => void;
+  picking: number | null;
+  setPicking: (position: number | null) => void;
 }) {
   const { t } = useTranslation('adminRoom');
   return (
@@ -24,7 +26,7 @@ export function RoomLayoutFields({layout, works, change, onActive}: {
               <option value="intimate">{t('intimate')}</option>
             </select>
           </fieldset>
-          <EntranceFields layout={layout} works={works} change={change} onActive={onActive}/>
+          <EntranceFields {...{ layout, works, change, onActive, picking, setPicking }} />
           {layout.shape !== "crescent" && (
             <fieldset className="studio-group">
               <legend><span>03</span>{t('cabinetGroup')}</legend>

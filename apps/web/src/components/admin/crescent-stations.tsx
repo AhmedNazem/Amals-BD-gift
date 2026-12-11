@@ -23,7 +23,8 @@ export function CrescentStations({ slots, works, active, choose }: {
         className={'plan-station' + (active === position ? ' active' : '') + (work?.image ? '' : ' empty')}
         style={{ left: (point.x / 280) * 100 + '%', top: (point.y / 180) * 100 + '%' }}
         aria-label={t('stationLabel', { position: t('wallPosition', { number }), painting: what })}>
-        {work?.image && <img key={work.id} src={work.image.thumbnail} alt="" loading="lazy" decoding="async" />}
+        {work?.image && <img key={work.id} src={work.image.thumbnail} alt="" loading="lazy" decoding="async"
+          style={{ viewTransitionName: `station-${work.id}`, viewTransitionClass: 'room-swap' }} />}
         <span aria-hidden="true">{number}</span>
       </button>;
     })}

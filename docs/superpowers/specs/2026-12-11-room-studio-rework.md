@@ -1,6 +1,6 @@
 # Room Studio rework: review and plan
 
-Status: proposal, awaiting the owner's decision. Nothing in Room Studio has changed.
+Status: steps 1, 2 and 3 are built (`room-studio-stations`, `room-picture-picker`, `room-studio-states`); step 4 is next.
 
 Reviewed on 11 December 2026 at 1366 × 607 and 390 × 664, in English and Arabic, with stand-in data.
 

@@ -1,0 +1,64 @@
+/* Room Studio: each wall position shows its painting, and opens a sheet of her paintings to choose from. */
+
+.admin-shell .wall-row { display: grid; gap: 8px; }
+.admin-shell .wall-choice {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 12px 8px 8px;
+  border: 1px solid var(--line); border-radius: 4px; background: #fbf8f3; color: var(--ink);
+  text-align: start; cursor: pointer; transition: border-color .2s var(--ease), background .2s var(--ease);
+}
+.admin-shell .wall-choice:hover, .admin-shell .wall-row.open .wall-choice { border-color: var(--ink); background: #fff; }
+.admin-shell .wall-choice:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.admin-shell .wall-choice > svg { margin-inline-start: auto; flex: none; transition: rotate .25s var(--ease); }
+.admin-shell .wall-row.open .wall-choice > svg { rotate: 180deg; }
+.admin-shell .wall-thumb {
+  width: 44px; height: 44px; flex: none; border-radius: 2px; overflow: hidden; background: #efe8dc;
+}
+.admin-shell .wall-thumb.empty { border: 1.5px dashed #8b7d6c; }
+.admin-shell .wall-thumb > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.admin-shell .wall-text { display: grid; gap: 2px; min-width: 0; }
+.admin-shell .wall-text > small { font: var(--admin-small)/1.3 var(--body); color: var(--muted); }
+.admin-shell .wall-text > span { font: var(--admin-ui)/1.35 var(--body); overflow-wrap: anywhere; }
+.admin-shell .wall-text em { font-style: normal; color: var(--rose-text); }
+
+.admin-shell .picture-picker {
+  display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 4px; background: #fff;
+}
+.admin-shell .picker-head { display: flex; align-items: start; gap: 10px; }
+.admin-shell .picker-head > p { margin: 0; font: var(--admin-small)/1.45 var(--body); color: var(--muted); }
+.admin-shell .picker-close {
+  margin-inline-start: auto; width: 32px; height: 32px; flex: none; display: grid; place-items: center;
+  border-radius: 50%; color: var(--ink); cursor: pointer;
+}
+.admin-shell .picker-close:hover { background: #f1ece4; }
+.admin-shell .picker-sheet {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px;
+  max-height: min(360px, 55vh); overflow-y: auto; padding: 4px; overscroll-behavior: contain;
+}
+.admin-shell .picker-tile {
+  position: relative; display: grid; align-content: start; gap: 6px; padding: 0 0 4px; border-radius: 3px;
+  color: var(--ink); text-align: start; cursor: pointer; background: none;
+}
+.admin-shell .picker-tile > img, .admin-shell .picker-frame {
+  display: block; width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 2px; background: #efe8dc;
+  transition: scale .25s var(--ease), box-shadow .25s var(--ease);
+}
+.admin-shell .picker-frame { border: 1.5px dashed #8b7d6c; background: #f6f1ea; }
+.admin-shell .picker-tile:hover > img, .admin-shell .picker-tile:hover > .picker-frame { scale: 1.03; }
+.admin-shell .picker-tile[aria-checked="true"] > img, .admin-shell .picker-tile[aria-checked="true"] > .picker-frame {
+  box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink);
+}
+.admin-shell .picker-tile:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.admin-shell .picker-tile.draft > img { opacity: .78; }
+.admin-shell .picker-title { font: var(--admin-small)/1.3 var(--body); overflow-wrap: anywhere; }
+.admin-shell .picker-tag, .admin-shell .picker-where { font: 12px/1.3 var(--body); color: var(--muted); }
+.admin-shell .picker-tag { color: var(--rose-text); }
+
+/* The sheet unfolds under its row; swapped paintings glide (a view transition) between their places. */
+@keyframes picker-open { from { opacity: 0; translate: 0 -6px; } }
+@media (prefers-reduced-motion: no-preference) {
+  .admin-shell .picture-picker { animation: picker-open .3s var(--ease); }
+}
+::view-transition-group(*.room-swap) { animation-duration: .45s; animation-timing-function: cubic-bezier(.2, .7, .2, 1); }
+@media (prefers-reduced-motion: reduce) {
+  .admin-shell .wall-choice, .admin-shell .wall-choice > svg, .admin-shell .picker-tile > img { transition: none; }
+}

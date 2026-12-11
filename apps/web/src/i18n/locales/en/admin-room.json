@@ -11,7 +11,6 @@
   "wallPosition": "Wall position {{number}}",
   "leaveEmpty": "Leave empty",
   "unavailable": "Unavailable painting",
-  "draftWork": "{{title}} · draft",
   "cabinetAcross": "Cabinet across",
   "cabinetDepth": "Cabinet depth",
   "turnCabinet": "Turn cabinet sideways",
@@ -44,5 +43,9 @@
   "publishing": "Publishing…",
   "doneSaved": "Saved",
   "donePublished": "Published",
-  "stationLabel": "{{position}}: {{painting}}"
+  "stationLabel": "{{position}}: {{painting}}",
+  "pickerHint": "Choosing a painting hung elsewhere trades their places.",
+  "closePicker": "Close",
+  "draftTag": "draft",
+  "hungAt": "Hangs at position {{number}}"
 }

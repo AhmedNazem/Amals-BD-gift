@@ -1,40 +1,61 @@
 'use client';
 import { useTranslation } from 'react-i18next';
+import { ChevronDown } from 'lucide-react';
 import type { AdminArtwork, RoomLayout } from '@amal/shared';
 import { useLanguage } from '@/lib/i18n';
 import { pick } from '@/lib/locale';
+import { morph } from '@/lib/view-transition';
 import { slotsFor } from './entrance-slots';
+import { pickerChoices, placeInSlot } from './picker-choices';
+import { PicturePicker } from './picture-picker';
 
-export function EntranceFields({layout, works, change, onActive}: {
+/** The three wall positions, each showing its painting; tapping one opens a sheet of her paintings to choose from. */
+export function EntranceFields({layout, works, change, onActive, picking, setPicking}: {
   layout: RoomLayout;
   works: AdminArtwork[];
   change: (patch: Partial<RoomLayout>) => void;
   onActive: (position: number | null) => void;
+  picking: number | null;
+  setPicking: (position: number | null) => void;
 }) {
   const { t } = useTranslation('adminRoom');
   const { lang } = useLanguage();
-  const wall = (position: number) => t('wallPosition', { number: (position + 1).toLocaleString(lang === 'ar' ? 'ar-IQ' : 'en-GB') });
-  const eligible = works.filter(work => work.image);
+  const number = (position: number) => (position + 1).toLocaleString(lang === 'ar' ? 'ar-IQ' : 'en-GB');
+  const wall = (position: number) => t('wallPosition', { number: number(position) });
   const slots = slotsFor(layout, works);
-  function choose(position: number, id: string | null) {
-    const next = [...slots];
-    const previous = id ? slots.indexOf(id) : -1;
-    if (previous >= 0) next[previous] = slots[position];
-    next[position] = id;
-    change({ entranceSlots: next, featured: null });
-  }
+  const choices = pickerChoices(works, slots);
+  const close = (position: number) => {
+    setPicking(null);
+    document.getElementById(`wall-position-${position}`)?.focus({ preventScroll: true });
+  };
+  // A swap glides: the two paintings travel to their new places on the drawing and in this list.
+  const choose = (position: number, id: string | null) => {
+    morph(() => change({ entranceSlots: placeInSlot(slots, position, id), featured: null }));
+    close(position);
+  };
   return <fieldset className="studio-group">
     <legend><span>02</span>{t('entrancePaintings')}</legend>
-    {slots.map((id, position) => <label key={position}>
-      {wall(position)}
-      <select id={`wall-position-${position}`} aria-label={wall(position)} value={id ?? ''}
-        onFocus={() => onActive(position)} onBlur={() => onActive(null)} onChange={event => choose(position, event.target.value || null)}>
-        <option value="">{t('leaveEmpty')}</option>
-        {id && !eligible.some(work => work.id === id) && <option value={id}>{t('unavailable')}</option>}
-        {eligible.map(work => <option value={work.id} key={work.id}>
-          {work.status === 'DRAFT' ? t('draftWork', { title: pick(lang, work.title, work.titleAr) }) : pick(lang, work.title, work.titleAr)}
-        </option>)}
-      </select>
-    </label>)}
+    {slots.map((id, position) => {
+      const work = id ? works.find((w) => w.id === id) : undefined;
+      const open = picking === position;
+      const title = work ? pick(lang, work.title, work.titleAr) : id ? t('unavailable') : t('leaveEmpty');
+      return <div className={'wall-row' + (open ? ' open' : '')} key={position}>
+        <button type="button" id={`wall-position-${position}`} className="wall-choice"
+          aria-expanded={open} aria-controls={`wall-picker-${position}`}
+          onFocus={() => onActive(position)} onBlur={() => onActive(null)}
+          onClick={() => setPicking(open ? null : position)}>
+          <span className={'wall-thumb' + (work?.image ? '' : ' empty')} aria-hidden="true">
+            {work?.image && <img src={work.image.thumbnail} alt="" style={{ viewTransitionName: `row-${work.id}`, viewTransitionClass: 'room-swap' }} />}
+          </span>
+          <span className="wall-text">
+            <small>{wall(position)}</small>
+            <span>{title}{work?.status === 'DRAFT' && <em> · {t('draftTag')}</em>}</span>
+          </span>
+          <ChevronDown size={16} aria-hidden="true" />
+        </button>
+        {open && <PicturePicker id={`wall-picker-${position}`} label={wall(position)} current={id} choices={choices}
+          number={number} onPick={(next) => choose(position, next)} onClose={() => close(position)} />}
+      </div>;
+    })}
   </fieldset>;
 }

@@ -25,7 +25,8 @@ export default function RoomStudio({
   const { saved, layout, change, commit, message, setMessage, working, done, state } = useRoomDraft();
   const [loading, setLoading] = useState(false),
     [preview, setPreview] = useState(false),
-    [active, setActive] = useState<number | null>(null);
+    [active, setActive] = useState<number | null>(null),
+    [picking, setPicking] = useState<number | null>(null);
   const busy = loading || !!working;
   const navigation = useDraftNavigation(state === 'unsaved' || !!working);
   const label = (action: RoomAction) => working === action ? 'saving' : done === action ? 'saved' : 'idle';
@@ -37,11 +38,11 @@ export default function RoomStudio({
       ),
     [works, layout.featured, layout.entranceSlots],
   );
-  // Tapping a wall position on the drawing brings its choice into view and opens it for the keyboard.
+  // Tapping a wall position on the drawing opens its picture sheet and brings it into view.
   const choose = (position: number) => {
-    const field = document.getElementById(`wall-position-${position}`);
-    field?.scrollIntoView({ block: 'center', behavior: motionAllowed() ? 'smooth' : 'auto' });
-    field?.focus({ preventScroll: true });
+    setPicking(position);
+    requestAnimationFrame(() => document.getElementById(`wall-position-${position}`)?.parentElement
+      ?.scrollIntoView({ block: 'nearest', behavior: motionAllowed() ? 'smooth' : 'auto' }));
   };
   const size = cabinetSize(layout);
   const crescent = layout.shape === 'crescent';
@@ -60,8 +61,8 @@ export default function RoomStudio({
         </div>
       </header>
       <div className="studio-grid" inert={!saved || busy}>
-        <RoomFloorPlan layout={layout} works={works} blocked={blocked} change={change} active={active} choose={choose} />
-        <RoomLayoutFields layout={layout} works={works} change={change} onActive={setActive} />
+        <RoomFloorPlan layout={layout} works={works} blocked={blocked} change={change} active={picking ?? active} choose={choose} />
+        <RoomLayoutFields {...{ layout, works, change, picking, setPicking }} onActive={setActive} />
       </div>
       {loadMore && <button className="button outline studio-more" disabled={busy} onClick={async () => {
         setLoading(true);
