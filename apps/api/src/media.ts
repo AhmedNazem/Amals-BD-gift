@@ -9,6 +9,7 @@ import { BadRequestException, NotFoundException } from '@nestjs/common';
 import { db } from './db.js';
 import { bucket } from './config.js';
 import { s3, MAX_BYTES } from './media-storage.js';
+import { imageVariants } from './image-variants.js';
 export { s3, MAX_BYTES, prepareStorage } from './media-storage.js';
 
 export async function beginUpload(contentType: string) {
@@ -63,15 +64,11 @@ export async function processImage(id: string, provided?: Buffer) {
       }),
     );
     const keys: Record<string, string> = {};
-    for (const [variant, size] of [
-      ['thumbnail', 400],
-      ['texture', 1024],
-      ['detail', 2400],
-    ] as const) {
+    for (const { name: variant, size, quality } of imageVariants) {
       const key = `derivatives/${id}/${variant}.webp`;
       const data = await sharp(normalized.data)
         .resize(size, size, { fit: 'inside', withoutEnlargement: true })
-        .webp({ quality: variant === 'detail' ? 92 : 85 })
+        .webp({ quality })
         .toBuffer();
       await s3.send(
         new PutObjectCommand({
