@@ -137,7 +137,7 @@ Note: this edits your local database only. Put the real letter back afterwards i
 The three branches above are merged into main and pushed. Not deployed.
 
 Then I started the Room Studio rework with the two steps that don't depend on your questions. Two new branches,
-stacked, **awaiting your review, not merged**:
+stacked. **Both are now merged into main and pushed (not deployed)**, after 54 + 22 browser checks once the dev server was back:
 
 | # | Branch | What it adds |
 |---|---|---|
