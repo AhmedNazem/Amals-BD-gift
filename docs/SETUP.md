@@ -225,3 +225,9 @@ Edit a painting, select a point-based effect such as Ink Drop, and choose **Set 
 The stored point reshapes only the existing arrival map and moves its impact accents. It does not crop/stretch the artwork or change released version-1 assets. Run npm run verify:reveal-focus for controlled browser checks, and verify:reveal-persistence for real local email-code, database and publication checks.
 
 Migration 202612110001_font_pair adds `GallerySettings.fontPair` (the lettering the artist chooses in Settings, `atelier` by default). Run npm run db:generate and npm run db:migrate before starting the API, and against the production database before deploying it: Render's build does not apply migrations.
+
+## Before Amal starts: clear test data
+
+`npm run launch:reset -w @amal/api` lists what it would remove from the database in `DATABASE_URL`: paintings marked as samples (the generated studies and any scale-test works) with their images, uploads abandoned for over a day, test enquiries, visitor sign-in codes, accounts on test addresses (`*.test`, `example.com`), a test contact address, and the daily-note history, so her notes begin at the first. Her own paintings, settings, letter and notes are kept.
+
+Nothing changes until you add `-- --apply`. Against any database other than this machine it also needs the host typed out: `-- --apply --confirm=<host>` (the dry run prints the exact line). On 12 December the Neon database had nothing to clear.

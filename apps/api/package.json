@@ -14,7 +14,8 @@
     "owner:provision": "tsx src/provision.ts",
     "owner:reset-test": "tsx src/reset-test-owner.ts",
     "notes:load": "tsx src/notes-load.ts",
-    "scale:seed": "tsx src/scale-seed.ts"
+    "scale:seed": "tsx src/scale-seed.ts",
+    "launch:reset": "tsx src/launch-reset.ts"
   },
   "dependencies": {
     "@amal/shared": "*",
