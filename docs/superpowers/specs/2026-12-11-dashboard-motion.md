@@ -1,7 +1,7 @@
 # Dashboard motion with Motion
 
 Status: approved 11 December 2026; branch 1 (`motion-foundation`) merged; branch 2 (`motion-leaving`) merged; branch 3 (`motion-flight`) merged, built with view transitions;
-branch 4 (`motion-collection`) built, awaiting review.
+branch 4 (`motion-collection`) merged. The dashboard motion plan is complete.
 
 ## Why Motion, and where
 
