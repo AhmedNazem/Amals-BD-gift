@@ -1,6 +1,6 @@
 'use client';
 import { useTranslation } from 'react-i18next';
-import { isDefaultRevealStyle, ownRevealStyle, revealStyle, type RevealStyle } from '@amal/shared/reveal-style';
+import { isDefaultRevealStyle, ownRevealStyle, revealAccentIds, revealAccents, revealStyle, type RevealStyle } from '@amal/shared/reveal-style';
 import { useLanguage } from '@/lib/i18n';
 
 /**
@@ -40,6 +40,14 @@ export function RevealStyleControls({ value, onChange, inherited, scope = 'paint
         {(['out', 'in'] as const).map(direction => (
           <button key={direction} type="button" role="radio" aria-checked={style.direction === direction}
             onClick={() => change({ direction })}>{t(`style.${direction}`)}</button>
+        ))}
+      </div>
+      <div className="reveal-style-accent" role="radiogroup" aria-label={t('style.accent')}>
+        <span aria-hidden="true">{t('style.accent')}</span>
+        {revealAccentIds.map(accent => (
+          <button key={accent} type="button" role="radio" aria-checked={style.accent === accent} aria-label={t(`style.accents.${accent}`)}
+            title={t(`style.accents.${accent}`)} data-accent={accent}
+            style={accent === 'own' ? undefined : { background: revealAccents[accent] }} onClick={() => change({ accent })} />
         ))}
       </div>
       <p className="fine-print">{t(scope === 'painting' ? 'style.hint' : 'style.exhibitionHint')}</p>

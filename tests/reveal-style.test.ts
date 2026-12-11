@@ -83,7 +83,7 @@ describe('the exhibition default', () => {
     const { ownRevealStyle } = await import('@amal/shared/reveal-style');
     expect(ownRevealStyle({ softness: 0.4, spread: 0, direction: 'out' }, { softness: 0.4 })).toBeNull();
     expect(ownRevealStyle({ softness: 0, spread: 0, direction: 'out' }, null)).toBeNull();
-    expect(ownRevealStyle({ softness: 0, spread: 0, direction: 'out' }, { softness: 0.4 })).toEqual({ softness: 0, spread: 0, direction: 'out' });
+    expect(ownRevealStyle({ softness: 0, spread: 0, direction: 'out' }, { softness: 0.4 })).toEqual({ softness: 0, spread: 0, direction: 'out', accent: 'own' });
     expect(ownRevealStyle({ softness: 0.2, spread: 0, direction: 'in' }, null)).toEqual({ softness: 0.2, direction: 'in' });
   });
 
@@ -104,5 +104,27 @@ describe('gallery data', () => {
     expect(out.artworks.map((art) => art.revealStyle)).toEqual([{ softness: 0.5 }, { direction: 'in' }]);
     const plain = { settings: {}, artworks: [{ id: 'a' }], total: 1 } as never;
     expect(withExhibitionDefaults(plain)).toBe(plain);
+  });
+});
+
+describe('the accent', () => {
+  it('keeps each effect\'s own colour by default and offers a short palette', async () => {
+    const { revealAccents, revealAccentColor, isRevealStyle, ownRevealStyle } = await import('@amal/shared/reveal-style');
+    expect(Object.keys(revealAccents)).toEqual(['rose', 'ink', 'gold', 'sage', 'sky']);
+    expect(revealAccentColor(null)).toBeNull();
+    expect(revealAccentColor({ accent: 'gold' })).toBe(revealAccents.gold);
+    expect(isRevealStyle({ accent: 'sky' })).toBe(true);
+    expect(isRevealStyle({ accent: 'neon' })).toBe(false);
+    expect(ownRevealStyle({ accent: 'rose' }, null)).toEqual({ accent: 'rose' });
+    expect(ownRevealStyle({ accent: 'own' }, { accent: 'rose' })).toEqual({ softness: 0, spread: 0, direction: 'out', accent: 'own' });
+  });
+
+  it('colours the impact in the visitor reveal and is validated by the API', async () => {
+    const { revealPresentation } = await import('../apps/web/src/components/gallery/reveal-presentation');
+    const art = { motif: 'rose', revealPreset: 'ink-drop', revealVersion: 1, image: { width: 800, height: 1000, detail: '/a.webp' } };
+    expect(revealPresentation({ ...art, revealStyle: { accent: 'ink' } } as never).accent).toBe('#3f3742');
+    expect(revealPresentation(art as never).accent).toBeNull();
+    expect(fields.safeParse({ ...draft, revealStyle: { accent: 'neon' } }).success).toBe(false);
+    expect(fields.parse({ ...draft, revealStyle: { accent: 'sage' } }).revealStyle).toEqual({ accent: 'sage' });
   });
 });

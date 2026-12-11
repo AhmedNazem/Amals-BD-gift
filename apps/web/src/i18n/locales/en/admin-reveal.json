@@ -27,6 +27,15 @@
     "hint": "These work on every effect. An inward reveal leaves out the effect's drop or petals at the centre.",
     "resetExhibition": "Follow the exhibition's default",
     "following": "Following the exhibition's default. Change anything here to give this painting its own.",
-    "exhibitionHint": "Every painting follows this unless it has its own edge and flow."
+    "exhibitionHint": "Every painting follows this unless it has its own edge and flow.",
+    "accent": "Accent",
+    "accents": {
+      "own": "The effect's own colour",
+      "rose": "Rose",
+      "ink": "Ink",
+      "gold": "Gold",
+      "sage": "Sage",
+      "sky": "Sky"
+    }
   }
 }

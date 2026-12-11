@@ -1,4 +1,8 @@
-export type RevealStyle = { softness?: number; spread?: number; direction?: 'out' | 'in' };
+export type RevealAccent = 'own' | 'rose' | 'ink' | 'gold' | 'sage' | 'sky';
+export type RevealStyle = { softness?: number; spread?: number; direction?: 'out' | 'in'; accent?: RevealAccent };
+export const revealAccents: Readonly<Record<Exclude<RevealAccent, 'own'>, string>>;
+export const revealAccentIds: readonly RevealAccent[];
+export function revealAccentColor(value: unknown): string | null;
 export const revealStyleDefaults: Readonly<Required<RevealStyle>>;
 export const revealStyleDirections: readonly ['out', 'in'];
 export function isRevealStyle(value: unknown): value is RevealStyle;

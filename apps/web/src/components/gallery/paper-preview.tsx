@@ -59,7 +59,7 @@ export function PaperPreview({ art, alt, still = false }: { art: Artwork; alt: s
       <image className="paper-art" href={art.image.detail} width="100" height="100"
         preserveAspectRatio="none" mask={settled ? undefined : `url(#${id}-ink)`}/>
       </g>
-      {ready && !settled && <PaperImpact mode={presentation.impact} x={presentation.x} y={presentation.y} duration={duration} warp={presentation.warp} />}
+      {ready && !settled && <PaperImpact mode={presentation.impact} x={presentation.x} y={presentation.y} duration={duration} warp={presentation.warp} accent={presentation.accent} />}
     </svg>
   );
 }

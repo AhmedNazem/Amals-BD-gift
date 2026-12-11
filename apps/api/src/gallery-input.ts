@@ -3,9 +3,9 @@ import { z } from 'zod';
 import { revealTiming } from '@amal/shared/reveal';
 import { revealPresetIds, revealVersion } from '@amal/shared/reveal-presets';
 import { revealFocusBounds as focus } from '@amal/shared/reveal-focus';
-import { revealStyleDirections } from '@amal/shared/reveal-style';
+import { revealAccentIds, revealStyleDirections } from '@amal/shared/reveal-style';
 
-const revealStyleInput = z.object({ softness:z.number().min(0).max(1).optional(), spread:z.number().min(0).max(1).optional(), direction:z.enum(revealStyleDirections).optional() }).strict();
+const revealStyleInput = z.object({ softness:z.number().min(0).max(1).optional(), spread:z.number().min(0).max(1).optional(), direction:z.enum(revealStyleDirections).optional(), accent:z.enum(revealAccentIds).optional() }).strict();
 import { fontPairIds } from '@amal/shared/font-pairs';
 export const fields = z.object({
   title: z.string().trim().min(1).max(160),
