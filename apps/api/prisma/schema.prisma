@@ -71,5 +71,6 @@ model GallerySettings {
   letterAr String @default("")
   signature String @default("")
   fontPair String @default("atelier")
+  revealStyle Json?
   revision Int @default(1)
 }

@@ -6,3 +6,5 @@ export function revealStyle(value: unknown): Required<RevealStyle>;
 export function isDefaultRevealStyle(value: unknown): boolean;
 export function revealSweep(curve: { values: string; keyTimes: string }, value: unknown):
   { values: string; keyTimes: string; slope: number; matrix: string; inward: boolean };
+export function inheritRevealStyle(own: RevealStyle | null | undefined, exhibition: RevealStyle | null | undefined): RevealStyle | null;
+export function ownRevealStyle(chosen: RevealStyle | null | undefined, exhibition: RevealStyle | null | undefined): RevealStyle | null;

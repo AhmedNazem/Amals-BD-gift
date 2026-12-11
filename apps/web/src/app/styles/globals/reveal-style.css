@@ -11,3 +11,11 @@
 .reveal-style-direction button[aria-checked='true'] { background: var(--ink, #2c2629); border-color: var(--ink, #2c2629); color: #f7f4ee; }
 .reveal-style-controls > .fine-print { margin: 0; color: var(--muted); line-height: 1.7; }
 @media (prefers-reduced-motion: reduce) { .reveal-style-direction button { transition: none; } }
+/* Settings, section 04: the exhibition's default beside a live reveal. */
+.exhibition-reveal-body { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 28px; align-items: start; margin-top: 18px; }
+.exhibition-reveal-stage { display: grid; gap: 10px; justify-items: start; padding: 14px; background: #18151a; }
+.exhibition-reveal-stage .paper-preview { width: 100%; height: auto; max-height: 260px; }
+.exhibition-reveal-stage .text-link { color: #e8e0d7; }
+.exhibition-reveal .reveal-style-controls { padding-top: 0; border-top: 0; }
+.reveal-style-following { margin: -6px 0 0; color: var(--muted); }
+@media (max-width: 700px) { .exhibition-reveal-body { grid-template-columns: 1fr; } }

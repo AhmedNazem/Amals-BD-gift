@@ -130,7 +130,7 @@ The December feedback rounds are done and recorded in [HANDOFF.md](HANDOFF.md): 
 - [x] Add a visible Arabic/English switch to the standalone review and retain the CMS switch during editing, with draft protection.
 - [x] Replace the covering native dropdown with small families of themed radio swatches. Keep preview and controls alongside on desktop and stacked on phones.
 - [x] Let the artist choose the reveal's focal point by tapping the painting, with arrow-key and percentage alternatives, reset, draft saving and private preview before publication. Fourteen origin-based effects and two classics support positioning; fixed paths retain their composition.
-- [ ] Add hand-placed contour paths, then spread, direction, edge softness and accent controls. Add exhibition defaults with per-artwork overrides. Spread, direction and edge softness done 11 December (per painting, over every effect); contour paths, accent and exhibition defaults remain.
+- [ ] Add hand-placed contour paths, then spread, direction, edge softness and accent controls. Add exhibition defaults with per-artwork overrides. Spread, direction and edge softness done 11 December (per painting, over every effect); an exhibition-wide default with per-painting overrides added 12 December (Gallery details, section 04); contour paths and accent remain.
 
 ## Illustrated daily notes
 

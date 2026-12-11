@@ -12,8 +12,10 @@ import { RevealFocusStage } from './reveal-focus-stage';
 import { RevealFocusControls } from './reveal-focus-controls';
 import { RevealStyleControls } from './reveal-style-controls';
 
-export function ArtworkRevealPreview({ art, draft, setDraft, saving, onPendingChange }: {
+export function ArtworkRevealPreview({ art, draft, setDraft, saving, onPendingChange, inherited }: {
   art: Artwork | null;
+  /** The exhibition's reveal style, which this painting follows until it has its own. */
+  inherited?: Artwork['revealStyle'];
   draft: Draft;
   setDraft: Dispatch<SetStateAction<Draft>>;
   saving: boolean;
@@ -44,7 +46,8 @@ export function ArtworkRevealPreview({ art, draft, setDraft, saving, onPendingCh
         <RevealPresetPicker {...{ art, draft, setDraft }} onSelect={()=>{setPositioning(false);setResetKey(current=>current+1);}}/>
         <RevealFocusControls {...{draft,setDraft,editing,resetKey,onPendingChange}} hasImage={!!art} onReset={resetFocus}
           onToggle={()=>{setPositioning(current=>!current);setResetKey(current=>current+1);}}/>
-        <RevealStyleControls {...{ draft, setDraft }} />
+        <RevealStyleControls value={draft.revealStyle} inherited={inherited}
+          onChange={revealStyle => setDraft(current => ({ ...current, revealStyle }))} />
         <label className="reveal-duration">
           <span>{t('duration')}<output>{t('seconds', { count: draft.revealDuration, value: seconds })}</output></span>
           <input type="range" min={revealTiming.min} max={revealTiming.max} step={revealTiming.step}

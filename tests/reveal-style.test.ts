@@ -70,3 +70,39 @@ describe('the visitor reveal', () => {
     expect(revealPreviewKey(art({ revealStyle: { spread: 0.5 } }))).not.toBe(revealPreviewKey(art({})));
   });
 });
+
+describe('the exhibition default', () => {
+  it('fills in for a painting without its own style', async () => {
+    const { inheritRevealStyle } = await import('@amal/shared/reveal-style');
+    expect(inheritRevealStyle(null, { softness: 0.4 })).toEqual({ softness: 0.4 });
+    expect(inheritRevealStyle(undefined, null)).toBeNull();
+    expect(inheritRevealStyle({ direction: 'in' }, { softness: 0.4 })).toEqual({ direction: 'in' });
+  });
+
+  it('saves nothing for a painting that matches the default, and keeps a plain look that differs from it', async () => {
+    const { ownRevealStyle } = await import('@amal/shared/reveal-style');
+    expect(ownRevealStyle({ softness: 0.4, spread: 0, direction: 'out' }, { softness: 0.4 })).toBeNull();
+    expect(ownRevealStyle({ softness: 0, spread: 0, direction: 'out' }, null)).toBeNull();
+    expect(ownRevealStyle({ softness: 0, spread: 0, direction: 'out' }, { softness: 0.4 })).toEqual({ softness: 0, spread: 0, direction: 'out' });
+    expect(ownRevealStyle({ softness: 0.2, spread: 0, direction: 'in' }, null)).toEqual({ softness: 0.2, direction: 'in' });
+  });
+
+  it('is accepted in the gallery settings', async () => {
+    const { settingsSchema } = await import('../apps/api/src/gallery-input');
+    const base = { title: 'A room', titleAr: '', statement: '', statementAr: '', email: '', whatsapp: '', instagram: '', revision: 1 };
+    expect(settingsSchema.parse(base).revealStyle).toBeUndefined();
+    expect(settingsSchema.parse({ ...base, revealStyle: { spread: 0.3 } }).revealStyle).toEqual({ spread: 0.3 });
+    expect(settingsSchema.safeParse({ ...base, revealStyle: { spread: 3 } }).success).toBe(false);
+  });
+});
+
+describe('gallery data', () => {
+  it('gives each painting without a style the exhibition\'s', async () => {
+    const { withExhibitionDefaults } = await import('../apps/web/src/lib/exhibition-defaults');
+    const data = { settings: { revealStyle: { softness: 0.5 } }, artworks: [{ id: 'a' }, { id: 'b', revealStyle: { direction: 'in' } }], total: 2 } as never;
+    const out = withExhibitionDefaults(data) as unknown as { artworks: { revealStyle: unknown }[] };
+    expect(out.artworks.map((art) => art.revealStyle)).toEqual([{ softness: 0.5 }, { direction: 'in' }]);
+    const plain = { settings: {}, artworks: [{ id: 'a' }], total: 1 } as never;
+    expect(withExhibitionDefaults(plain)).toBe(plain);
+  });
+});

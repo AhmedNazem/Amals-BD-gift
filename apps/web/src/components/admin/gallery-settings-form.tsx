@@ -11,6 +11,7 @@ import { useDraftNavigation } from './use-draft-navigation';
 import type { GallerySettings } from '@amal/shared';
 import { defaultFontPair } from '@amal/shared/font-pairs';
 import { FontPairField } from './font-pair-field';
+import { ExhibitionRevealField } from './exhibition-reveal-field';
 
 export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySettings; onSaved: () => void }) {
   const { t } = useLanguage();
@@ -20,6 +21,7 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
     whatsapp: settings.whatsapp || '',
     instagram: settings.instagram || '',
     fontPair: settings.fontPair || defaultFontPair,
+    revealStyle: settings.revealStyle ?? null,
   }));
   const [form, setForm] = useState(initial);
   const [error, setError] = useState('');
@@ -117,6 +119,7 @@ export function GallerySettingsForm({ settings, onSaved }: { settings: GallerySe
           </div>
         </div>
         <FontPairField value={form.fontPair} onChange={(fontPair) => setForm({ ...form, fontPair })} words={form} />
+        <ExhibitionRevealField value={form.revealStyle} onChange={(revealStyle) => setForm({ ...form, revealStyle })} />
         {error && (
           <p role="alert" className="form-error">
             {error}

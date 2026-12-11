@@ -53,6 +53,8 @@ export type GallerySettings = {
   instagram: string | null;
   /** The lettering she chose (packages/shared/src/font-pairs.js); missing means the original. */
   fontPair?: string;
+  /** The exhibition's reveal edge and flow, for paintings without their own. */
+  revealStyle?: RevealStyle | null;
   revision: number;
   siteUrl?: string;
 };

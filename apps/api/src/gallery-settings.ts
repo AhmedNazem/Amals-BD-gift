@@ -45,10 +45,11 @@ export async function editStudio(body:unknown, actor:string) {
 }
 
 export async function settings(body: unknown, actor: string) {
-  const { revision, ...values } = parse(settingsSchema, body);
+  const { revision, revealStyle, ...values } = parse(settingsSchema, body);
+  const style = revealStyle === undefined ? {} : { revealStyle: revealStyle === null ? Prisma.DbNull : revealStyle };
   const changed = await db.gallerySettings.updateMany({
     where: { id: 'main', revision },
-    data: { ...values, revision: { increment: 1 } },
+    data: { ...values, ...style, revision: { increment: 1 } },
   });
   if (!changed.count) throw new ConflictException('Settings changed. Reload.');
   await db.auditEvent.create({ data: { actor, action: 'settings.edit', target: 'main' } });

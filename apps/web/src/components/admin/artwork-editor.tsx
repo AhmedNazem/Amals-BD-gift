@@ -1,4 +1,5 @@
 'use client';
+import { inheritRevealStyle } from '@amal/shared/reveal-style';
 import { useState, type FormEvent } from 'react';
 import { X, UploadCloud } from 'lucide-react';
 import type { AdminArtwork, GallerySettings, Artwork } from '@amal/shared';
@@ -69,6 +70,7 @@ export function ArtworkEditor({
   };
   const display: Artwork = {
     ...draft,
+    revealStyle: inheritRevealStyle(draft.revealStyle, settings.revealStyle),
     id: art?.id || 'preview',
     slug: art?.slug || 'preview',
     order: art?.order || 0,
@@ -89,7 +91,8 @@ export function ArtworkEditor({
       </header>
       {/* A new painting starts with its picture; the reveal settings follow once there is something to reveal. */}
       <form onSubmit={save} className="editor-grid" data-new={!art || undefined}>
-<ArtworkRevealPreview art={image ? display : null} {...{ draft, setDraft, saving }} onPendingChange={setPendingFocus}/>
+<ArtworkRevealPreview art={image ? display : null} {...{ draft, setDraft, saving }} onPendingChange={setPendingFocus}
+  inherited={settings.revealStyle}/>
         <div className="editor-media-column">
           <ArtworkImageField {...{image, busy, dropping}} preview={upload.preview} progress={upload.progress} status={upload.status}
             upload={choose} retry={upload.retry} retryable={upload.retryable} uploadError={upload.error}

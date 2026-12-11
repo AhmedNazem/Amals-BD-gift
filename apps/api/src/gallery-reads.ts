@@ -16,6 +16,7 @@ export const publicSettings = (s: {
   whatsapp: string | null;
   instagram: string | null;
   fontPair: string;
+  revealStyle?: Prisma.JsonValue;
   revision: number;
 }) => ({
   roomLayout: s.roomLayout,
@@ -27,6 +28,7 @@ export const publicSettings = (s: {
   whatsapp: s.whatsapp,
   instagram: s.instagram,
   fontPair: s.fontPair,
+  revealStyle: s.revealStyle ?? null,
   revision: s.revision,
   siteUrl,
 });

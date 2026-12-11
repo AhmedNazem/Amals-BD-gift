@@ -33,3 +33,18 @@ export function revealSweep(curve, value) {
   }).join(';');
   return { values, keyTimes: curve.keyTimes, slope: Number(slope.toFixed(3)), matrix: matrices[style.direction], inward };
 }
+/** A painting's own style when it has one, otherwise the exhibition's default. */
+export function inheritRevealStyle(own, exhibition) {
+  return own ?? exhibition ?? null;
+}
+/**
+ * What a painting should store for the style she chose: nothing when it matches the exhibition's default, the
+ * plain look written out when that differs from the default, otherwise only the keys that differ from plain.
+ */
+export function ownRevealStyle(chosen, exhibition) {
+  const style = revealStyle(chosen), inherited = revealStyle(exhibition);
+  const same = Object.keys(revealStyleDefaults).every(key => style[key] === inherited[key]);
+  if (same) return null;
+  if (isDefaultRevealStyle(style)) return { ...revealStyleDefaults };
+  return Object.fromEntries(Object.entries(style).filter(([key, value]) => value !== revealStyleDefaults[key]));
+}
