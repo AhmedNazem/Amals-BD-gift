@@ -1,7 +1,6 @@
 # Testing the dashboard
 
-Batches 2, 3 and 4 are merged into main. The branch `dashboard-pages` gives every section its own page; test it with
-"Separate pages" below.
+Batches 2, 3 and 4 and the separate pages are all merged into main.
 
 | Branch | What it adds | State |
 |---|---|---|
@@ -13,7 +12,7 @@ Batches 2, 3 and 4 are merged into main. The branch `dashboard-pages` gives ever
 ## Before you start
 
 ```powershell
-git checkout dashboard-pages
+git checkout main
 npm run infra:up
 npm run dev
 ```
