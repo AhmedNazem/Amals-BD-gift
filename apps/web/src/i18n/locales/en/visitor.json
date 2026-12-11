@@ -58,6 +58,7 @@
     "whatsappAlternative": "Or send a WhatsApp message",
     "copied": "Copied",
     "copyLink": "Copy artwork link",
+    "copyEmail": "Copy Amal’s email address",
     "subject": "Artwork enquiry: {{title}}",
     "message": "Hello Amal, I would like to enquire about “{{title}}”.\n{{url}}",
     "messageSize": "Hello Amal, I would like to enquire about “{{title}}” ({{size}}, {{price}}).\n{{url}}"

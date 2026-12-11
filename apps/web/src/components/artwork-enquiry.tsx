@@ -5,6 +5,8 @@ import type { Artwork, GallerySettings } from '@amal/shared';
 import { useTranslation } from 'react-i18next';
 import { money, useLanguage } from '@/lib/i18n';
 import { pick } from '@/lib/locale';
+import { revealEmail } from '@/lib/contact-email';
+import { useEmailLink } from './use-email-link';
 
 type Choice = { dimensions: string; price: string };
 export function Enquiry({ art, settings, choice }: { art: Artwork; settings: GallerySettings; choice?: Choice }) {
@@ -19,9 +21,11 @@ export function Enquiry({ art, settings, choice }: { art: Artwork; settings: Gal
       title, url, size: choice.dimensions || t('collector.originalSize'), price: money(choice.price, art.currency, lang),
     })
     : t('enquiry.message', { title, url });
+  const emailLink = useEmailLink(settings.email,
+    `?subject=${encodeURIComponent(t('enquiry.subject', { title }))}&body=${encodeURIComponent(message)}`);
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(settings.email || settings.whatsapp || url);
+      await navigator.clipboard.writeText(revealEmail(settings.email) || settings.whatsapp || url);
       setCopied(true);
       setTimeout(() => setCopied(false), 2200);
     } catch {
@@ -31,10 +35,7 @@ export function Enquiry({ art, settings, choice }: { art: Artwork; settings: Gal
   return (
     <div className="enquiry-block">
       {settings.email ? (
-        <a
-          className="button dark"
-          href={`mailto:${settings.email}?subject=${encodeURIComponent(t('enquiry.subject', { title }))}&body=${encodeURIComponent(message)}`}
-        >
+        <a className="button dark" {...emailLink}>
           <Mail size={16} />
           {t('enquiry.email')}
           <ArrowUpRight size={17} />
@@ -76,7 +77,7 @@ export function Enquiry({ art, settings, choice }: { art: Artwork; settings: Gal
         {copied ? <Check size={13} /> : <Copy size={13} />}{' '}
         {copied
           ? t('enquiry.copied')
-          : settings.email || settings.whatsapp || t('enquiry.copyLink')}
+          : settings.email ? t('enquiry.copyEmail') : settings.whatsapp || t('enquiry.copyLink')}
       </button>
     </div>
   );

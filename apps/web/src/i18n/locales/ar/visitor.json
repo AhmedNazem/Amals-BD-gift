@@ -58,6 +58,7 @@
     "whatsappAlternative": "أو عبر رسالة واتساب",
     "copied": "تم النسخ",
     "copyLink": "نسخ رابط العمل",
+    "copyEmail": "نسخ البريد الإلكتروني لأمل",
     "subject": "استفسار عن عمل فني: {{title}}",
     "message": "مرحباً أمل، أودّ الاستفسار عن «{{title}}».\n{{url}}",
     "messageSize": "مرحباً أمل، أودّ الاستفسار عن «{{title}}» ({{size}}، {{price}}).\n{{url}}"

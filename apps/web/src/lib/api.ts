@@ -2,6 +2,7 @@ import type { GalleryData, Artwork } from '@amal/shared';
 import { previewCollection } from './preview-collection';
 import { storefrontPreview } from './storefront-mode';
 import { apiHeaders } from './api-proxy';
+import { hideEmail } from './contact-email';
 const internal = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
 export async function getGallery(): Promise<GalleryData | null> {
   if (storefrontPreview) return previewCollection;
@@ -26,7 +27,8 @@ export async function getGallery(): Promise<GalleryData | null> {
       gallery.artworks.push(...page.items);
       offset += page.items.length;
     }
-    return gallery;
+    // Her contact email reaches the page scrambled; links put it back together when a visitor taps them.
+    return { ...gallery, settings: { ...gallery.settings, email: hideEmail(gallery.settings.email) } };
   } catch {
     return null;
   }

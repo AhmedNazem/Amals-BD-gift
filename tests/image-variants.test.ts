@@ -1,5 +1,18 @@
 import { describe, it, expect } from 'vitest';
-import { imageVariants } from '../apps/api/src/image-variants';
+import { imageVariants, mediaCache } from '../apps/api/src/image-variants';
+
+describe('how long copies of a painting may be kept', () => {
+  it('lets the host keep published images for a day and browsers for an hour', () => {
+    const headers = mediaCache(false);
+    expect(headers['Cache-Control']).toBe('public, max-age=3600');
+    expect(headers['CDN-Cache-Control']).toBe('public, max-age=86400');
+  });
+  it('never lets anything keep the studio’s private images', () => {
+    const headers = mediaCache(true);
+    expect(headers['Cache-Control']).toBe('private, no-store');
+    expect(headers).not.toHaveProperty('CDN-Cache-Control');
+  });
+});
 
 describe('the copies made of each uploaded painting', () => {
   const size = Object.fromEntries(imageVariants.map(({ name, size }) => [name, size]));

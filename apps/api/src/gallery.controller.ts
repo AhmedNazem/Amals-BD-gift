@@ -18,6 +18,7 @@ import { GalleryService } from './gallery.service.js';
 import { ownerSession } from './owner.js';
 import { db } from './db.js';
 import { beginUpload, processImage, mediaObject } from './media.js';
+import { mediaCache } from './image-variants.js';
 @Controller('v1')
 export class GalleryController {
   constructor(@Inject(GalleryService) private readonly gallery: GalleryService) {}
@@ -133,7 +134,7 @@ export class GalleryController {
   private async sendMedia(id: string, variant: string, res: Response, admin = false) {
     const object = await mediaObject(id, variant, admin);
     res.setHeader('Content-Type', 'image/webp');
-    res.setHeader('Cache-Control', 'private, no-store');
+    for (const [name, value] of Object.entries(mediaCache(admin))) res.setHeader(name, value);
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.send(Buffer.from(await object.Body!.transformToByteArray()));
   }

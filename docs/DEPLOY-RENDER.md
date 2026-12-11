@@ -84,7 +84,15 @@ On Vercel (project `amal-atelier-gallery` → Settings → Environment Variables
 
 Then redeploy the website from a clean copy of `main` (see the deploy notes in HANDOFF).
 
-## 5. Before the reveal
+## 5. Protection on Vercel
+
+In the Vercel project → **Firewall**, switch on Vercel's bot protection rules. If the site is ever flooded, the same
+page has a challenge mode that asks every visitor's browser to prove itself for a while.
+
+After the first deploy, open a painting's image address twice and look for `x-vercel-cache: HIT` in the response
+headers: published images are then served from Vercel's cache, not fetched from Neon each time.
+
+## 6. Before the reveal
 
 - `REVEAL_PUBLISHED` stays `false` on Render. Until then visitors see nothing, while Amal can sign in, upload and
   arrange her room.

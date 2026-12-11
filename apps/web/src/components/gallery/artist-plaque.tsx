@@ -8,6 +8,7 @@ import type { GallerySettings, Language } from '@amal/shared';
 import { useTranslation } from 'react-i18next';
 import { pick } from '@/lib/locale';
 import { useBirthday } from '@/lib/birthday';
+import { EmailLink } from '../email-link';
 
 // The plaque is a mesh in the hall's 3D scene, which renders apart from the page's React tree: it asks with a page event.
 const opening = 'amal:artist-plaque';
@@ -58,7 +59,7 @@ export function ArtistPlaque({
   const close = () => card.current?.close();
   const links = [
     settings.instagram && { href: settings.instagram, label: 'Instagram', away: true },
-    settings.email && { href: `mailto:${settings.email}`, label: t('menu.sayHello'), away: false },
+    settings.email && { href: 'email', label: t('menu.sayHello'), away: false },
     settings.whatsapp && {
       href: `https://wa.me/${settings.whatsapp.replace(/\D/g, '')}`,
       label: 'WhatsApp',
@@ -90,7 +91,12 @@ export function ArtistPlaque({
             <PlaquePetals />
             {links.length > 0 && (
               <footer>
-                {links.map((link) => (
+                {links.map((link) => link.href === 'email' ? (
+                  <EmailLink key="email" address={settings.email}>
+                    {link.label}
+                    <ArrowUpRight size={13} />
+                  </EmailLink>
+                ) : (
                   <a
                     key={link.href}
                     href={link.href}

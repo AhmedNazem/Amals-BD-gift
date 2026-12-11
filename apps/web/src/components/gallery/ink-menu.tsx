@@ -7,6 +7,7 @@ import { useTranslation } from 'react-i18next';
 import { useLanguage } from '@/lib/i18n';
 import { InkPreview } from './ink-preview';
 import { LanguageSwitch } from '../language-switch';
+import { EmailLink } from '../email-link';
 export function InkMenu({
   room,
   artworks,
@@ -134,10 +135,10 @@ export function InkMenu({
             <span>Instagram · {t('menu.soon')}</span>
           )}
           {settings.email ? (
-            <a href={`mailto:${settings.email}`}>
+            <EmailLink address={settings.email}>
               {t('menu.sayHello')}
               <ArrowUpRight size={13} />
-            </a>
+            </EmailLink>
           ) : (
             <span>{t('menu.contactSoon')}</span>
           )}
