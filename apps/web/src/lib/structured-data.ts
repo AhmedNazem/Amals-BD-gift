@@ -1,6 +1,7 @@
 import type { Artwork } from '@amal/shared';
 import { localePath, type Locale } from './locale';
 import { pick } from './seo';
+import { parseDimensions } from '@amal/shared/dimensions';
 
 const context = 'https://schema.org';
 
@@ -12,6 +13,9 @@ export function serializeJsonLd(data: object): string {
 /** A painting page. Real works are also a Product with an Offer; sample studies are never offered. */
 export function artworkStructuredData(art: Artwork, locale: Locale, site: string, artist: string) {
   const url = site + localePath(locale, `/gallery/${art.slug}`);
+  // Width and height as schema.org Distances, only when the size was written as width × height with a unit.
+  const size = parseDimensions(art.dimensions);
+  const distance = (value: number | undefined) => size && value ? { '@type': 'Distance', name: `${value} ${size.unit}` } : undefined;
   return {
     '@context': context,
     '@type': art.sample ? 'VisualArtwork' : ['VisualArtwork', 'Product'],
@@ -22,6 +26,8 @@ export function artworkStructuredData(art: Artwork, locale: Locale, site: string
     image: site + art.image.detail,
     inLanguage: locale,
     artMedium: pick(locale, art.medium, art.mediumAr) || undefined,
+    width: distance(size?.width),
+    height: distance(size?.height),
     creator: { '@type': 'Person', '@id': `${site}/#artist`, name: artist },
     offers: art.sample
       ? undefined

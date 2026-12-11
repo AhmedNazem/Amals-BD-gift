@@ -21,7 +21,7 @@ export function ArtworkQuote({ art, settings, preview = false }: {
           {t('collector.size')}
           <select value={size} onChange={(e) => setSize(Number(e.target.value))}>
             {options.map((v, i) => (
-              <option key={v.dimensions} value={i}>{v.dimensions || t('collector.originalSize')}</option>
+              <option key={v.dimensions} value={i}>{v.dimensions ? `\u2066${v.dimensions}\u2069` : t('collector.originalSize')}</option>
             ))}
           </select>
         </label>

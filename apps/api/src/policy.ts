@@ -12,17 +12,8 @@ export function isOwnerAddress(email: unknown, owner: string | undefined) {
   const tidy = (value: unknown) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
   return !!tidy(owner) && tidy(email) === tidy(owner);
 }
-export function validPrice(value: string, currency: string) {
-  if (!/^(0|[1-9]\d{0,10})(\.\d{1,4})?$/.test(value)) return false;
-  if (!Intl.supportedValuesOf('currency').includes(currency)) return false;
-  const digits = ['BHD', 'IQD', 'JOD', 'KWD', 'LYD', 'OMR', 'TND'].includes(currency)
-    ? 3
-    : ['CLF', 'UYW'].includes(currency)
-      ? 4
-      : (new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions()
-          .maximumFractionDigits ?? 2);
-  return (value.split('.')[1]?.length || 0) <= digits;
-}
+// Shared with the editor, which applies the same rule while she types.
+export { validPrice } from '@amal/shared/price';
 export function publicArtwork<T extends { status: string; published: unknown; order: number; createdAt?: Date }>(
   record: T,
 ) {

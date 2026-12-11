@@ -4,6 +4,9 @@ import type { Draft } from './artwork-draft';
 import { ArtworkSizeOptions } from './artwork-size-options';
 import { useLanguage } from '@/lib/i18n';
 import { ArabicField } from './arabic-field';
+import { validPrice } from '@amal/shared/price';
+import { DimensionsField } from './dimensions-field';
+import { SizePreview } from './size-preview';
 
 export function ArtworkEditorFields({draft, change, setDraft, saving}: {
   draft: Draft;
@@ -35,8 +38,11 @@ export function ArtworkEditorFields({draft, change, setDraft, saving}: {
             inputMode="decimal"
             placeholder="180"
             value={draft.price}
+            aria-invalid={!!draft.price && !validPrice(draft.price, draft.currency)}
             onChange={(e) => change('price', e.target.value)}
           />
+          {!!draft.price && !validPrice(draft.price, draft.currency) && <small className="field-note" role="alert">
+            {t('A plain amount, like 180 or 180.50, without commas.', 'رقم فقط، مثل 180 أو 180.50، دون فواصل.')}</small>}
         </label>
         <label>
           {t('Currency', 'العملة')}
@@ -54,15 +60,9 @@ export function ArtworkEditorFields({draft, change, setDraft, saving}: {
         </label>
         <ArabicField label={t('Medium · Arabic', 'الخامة · عربي')} value={draft.mediumAr} onChange={(v) => change('mediumAr', v)} maxLength={200} />
       </div>
+      <DimensionsField label={t('Dimensions', 'الأبعاد')} value={draft.dimensions} onChange={(v) => change('dimensions', v)} />
       <ArtworkSizeOptions draft={draft} setDraft={setDraft} />
-      <label>
-        {t('Dimensions', 'الأبعاد')}
-        <input
-          placeholder="40 × 60 cm"
-          value={draft.dimensions}
-          onChange={(e) => change('dimensions', e.target.value)}
-        />
-      </label>
+      <SizePreview draft={draft} />
       <label>
         {t('The story', 'الحكاية · إنجليزي')}
         <textarea

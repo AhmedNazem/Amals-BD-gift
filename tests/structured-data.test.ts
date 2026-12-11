@@ -39,6 +39,20 @@ describe('serializeJsonLd', () => {
 });
 
 describe('artworkStructuredData', () => {
+  it('gives search engines the physical size in standard units when it can be read', () => {
+    const data = artworkStructuredData(artwork({ dimensions: '40 × 60 cm' }), 'en', site, 'Amal');
+    expect(data.width).toEqual({ '@type': 'Distance', name: '40 cm' });
+    expect(data.height).toEqual({ '@type': 'Distance', name: '60 cm' });
+    const inches = artworkStructuredData(artwork({ dimensions: '8 × 10 in' }), 'en', site, 'Amal');
+    expect(inches.width).toEqual({ '@type': 'Distance', name: '8 in' });
+  });
+
+  it('says nothing about size when it was written freely', () => {
+    const data = artworkStructuredData(artwork({ dimensions: 'Large' }), 'en', site, 'Amal');
+    expect(data.width).toBeUndefined();
+    expect(data.height).toBeUndefined();
+  });
+
   it('offers a real work for sale at its page URL', () => {
     const data = artworkStructuredData(artwork(), 'en', site, 'Amal');
     expect(data['@type']).toEqual(['VisualArtwork', 'Product']);

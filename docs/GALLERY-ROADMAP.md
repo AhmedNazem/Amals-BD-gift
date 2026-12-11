@@ -41,7 +41,7 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 
 - [ ] Add versioned exhibition and artwork presentation settings, inherited defaults and migration coverage for existing works. Preserve private drafts and publishing revisions.
 - [ ] Check entrance editing on a physical phone. The local walkthrough uses Chrome touch emulation.
-- [ ] Extend the phone editor with lore, structured physical dimensions and approved commission sizes. Validate pricing and show a preview of each size and price.
+- [x] Extend the phone editor with lore, structured physical dimensions and approved commission sizes. Validate pricing and show a preview of each size and price. 11 December: the story (lore) and extra sizes were already there and the API already refused bad prices. Sizes are now width × height (optional depth) in cm or in, written as "60 × 40 cm" (sizes written freely before stay as written); prices are checked as she types with the API's own rule (now shared); a preview shows every size and price as visitors read them, drawn to scale. Paintings also give search engines their width and height.
 - [ ] Build the wall preview, size comparison and live reveal player. Support replay, focal point, spread, direction, softness, duration, accent and final coverage.
 - [x] Review four representative reveals and deliver the approved 24-preset library. Preserve the original three as classic options for old works.
 - [ ] Verify size and price consistency after reload, publish, replacement and unpublish. Test email, WhatsApp and Instagram individually with test contacts.
