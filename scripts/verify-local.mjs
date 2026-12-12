@@ -52,7 +52,7 @@ try {
   const homeHtml = await page.request.get(base + '/').then((r) => r.text());
   assert(!homeHtml.includes(privateLetter.letter));
   check('Email-verified artist can retrieve letter; public HTML omits it');
-  await page.getByRole('button', { name: 'A note for you', exact: true }).click();
+  await page.getByRole('link', { name: 'A note for you', exact: true }).click();
   await page.getByRole('button', { name: 'Edit private note', exact: true }).click();
   await page.getByLabel('Letter', { exact: true }).fill('A private QA note for Amal.');
   await page.getByRole('button', { name: 'Save private note', exact: true }).click();

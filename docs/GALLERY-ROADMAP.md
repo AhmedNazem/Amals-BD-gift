@@ -57,7 +57,7 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 ## Round 5 · Collection scale and launch
 
 - [ ] Seed staging with 100 and 250 sample works. Test indexing, pagination, search, gallery sections, stable ordering, thumbnails, nearby texture loading and memory after repeated room changes. 12 December, local: 100 works measured (see HANDOFF `release-far-textures`), which found and fixed GPU textures never being released; the 250-work run was stopped by the machine running low on memory and still needs a run (`npm run scale:seed -w @amal/api -- 250`, then `npm run verify:scale`, then `-- --remove`).
-- [ ] Test concurrent visits, uploads and publication. Record workload, latency, error rate, transferred bytes and memory. Tune from measurements.
+- [x] Test concurrent visits, uploads and publication. Record workload, latency, error rate, transferred bytes and memory. Tune from measurements. 12 December, local (`npm run verify:concurrency`, see HANDOFF `concurrency-check`): found and fixed connection resets between the website and the API; image delivery is the API's ceiling and is fronted by the edge cache in production.
 - [ ] Run the device matrix and motion budgets from the blueprint on physical iPhone, Android and tablet as available. Record untested combinations explicitly.
 - [ ] Configure live mail, private database/media, HTTPS, backups, monitoring and recovery. Verify privacy and publication revocation at the deployed origin and edge.
 - [ ] Replace studies with approved works, real prices and owner-approved contacts. Have Amal complete upload → price → private preview → publish → enquiry on her phone. Reveal the portfolio only after approval.

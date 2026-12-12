@@ -11,6 +11,7 @@ import { GalleryService } from './gallery.service.js';
 import { GalleryController } from './gallery.controller.js';
 import { NotesController } from './notes.controller.js';
 import { prepareStorage } from './media.js';
+import { holdIdleConnections } from './keep-alive.js';
 @Module({ controllers: [GalleryController, NotesController], providers: [GalleryService] })
 class AppModule {}
 async function bootstrap() {
@@ -57,6 +58,7 @@ async function bootstrap() {
     next();
   });
   app.enableShutdownHooks();
+  holdIdleConnections(app.getHttpServer());
   await app.listen(Number(process.env.PORT || 4000), local ? '127.0.0.1' : '0.0.0.0');
 }
 bootstrap().catch(() => {
