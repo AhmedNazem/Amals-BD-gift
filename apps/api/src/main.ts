@@ -12,6 +12,7 @@ import { GalleryController } from './gallery.controller.js';
 import { NotesController } from './notes.controller.js';
 import { prepareStorage } from './media.js';
 import { holdIdleConnections } from './keep-alive.js';
+import { startupReason } from './startup-reason.js';
 @Module({ controllers: [GalleryController, NotesController], providers: [GalleryService] })
 class AppModule {}
 async function bootstrap() {
@@ -61,7 +62,8 @@ async function bootstrap() {
   holdIdleConnections(app.getHttpServer());
   await app.listen(Number(process.env.PORT || 4000), local ? '127.0.0.1' : '0.0.0.0');
 }
-bootstrap().catch(() => {
+bootstrap().catch((error: unknown) => {
   console.error('API startup failed. Check database, storage and private environment configuration.');
+  console.error(`Reason: ${startupReason(error)}`);
   process.exit(1);
 });
