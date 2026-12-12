@@ -9,7 +9,7 @@ export function llmsText({ settings, artworks }: GalleryData, site: string) {
   const page = (path: string, lang: 'en' | 'ar' = 'en') => site + localePath(lang, path);
   const works = artworks.filter((art) => !art.sample);
   const contact = [
-    'Each painting page has an "Enquire" link that writes to Amal directly.',
+    (settings.email || settings.whatsapp) && 'Each painting page has an "Enquire" link that writes to Amal directly.',
     settings.whatsapp && 'She also answers on WhatsApp.',
     settings.instagram && `Instagram: ${settings.instagram}`,
   ].filter(Boolean);

@@ -26,6 +26,11 @@ describe('the plain summary AI assistants read', () => {
     expect(text).toContain('30 × 40 cm, 180 USD');
     expect(text).toContain('50 × 70 cm, 260 USD');
   });
+  it('promises an Enquire link only once an email or WhatsApp number is set', () => {
+    const bare = llmsText({ settings: { ...settings, email: null, whatsapp: null }, artworks: [art({})], total: 1 }, 'https://x.test');
+    expect(bare).not.toContain('Enquire');
+    expect(bare).toContain('https://instagram.com/amal');
+  });
   it('leaves sample studies out', () => {
     expect(text).not.toContain('Study');
   });
