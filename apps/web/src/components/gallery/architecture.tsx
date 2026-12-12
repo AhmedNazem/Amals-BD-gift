@@ -10,12 +10,12 @@ import { galleryFrameSpacing, strideLength } from '@/lib/scene-motion';
 import type { RuntimeRef } from './types';
 
 type Finish = 'atelier'|'plaster'|'oak'|'drawers'|'window'|'court'|'stone';
-export function FinishMaterial({finish, u=1, v=1, tint='#ffffff'}:{finish:Finish;u?:number;v?:number;tint?:string}) {
+export function FinishMaterial({finish, u=1, v=1, tint='#ffffff', offset=0}:{finish:Finish;u?:number;v?:number;tint?:string;offset?:number}) {
   const source=useTexture('/rooms/'+finish+'.webp');
   const map=useMemo(()=>{
     const t=source.clone(); t.colorSpace=THREE.SRGBColorSpace;
-    t.wrapS=t.wrapT=finish==='plaster'||finish==='oak'||finish==='stone'?THREE.MirroredRepeatWrapping:THREE.RepeatWrapping; t.repeat.set(u,v); t.anisotropy=4;t.needsUpdate=true;return t;
-  },[source,u,v,finish]);
+    t.wrapS=t.wrapT=finish==='plaster'||finish==='oak'||finish==='stone'?THREE.MirroredRepeatWrapping:THREE.RepeatWrapping; t.repeat.set(u,v); t.offset.set(offset,0); t.anisotropy=4;t.needsUpdate=true;return t;
+  },[source,u,v,finish,offset]);
   useEffect(()=>()=>map.dispose(),[map]);
   return <meshBasicMaterial map={map} color={tint} toneMapped={false}/>;
 }
@@ -73,15 +73,20 @@ export function Atrium({ extension,plan }: { extension: number;plan:RoomLayout }
     </mesh>
   </group>;
 }
+/** The low stone stage the court's paintings stand above, set against a wall whose face is at z = back. */
+export function StoneStage({x,length,back}:{x:number;length:number;back:number}) {
+  const baseHeight=.35, capThickness=.05, u=length/3;
+  return <group>
+    <mesh position={[x,(stageToe+baseHeight)/2,back+.48]}><boxGeometry args={[length,baseHeight-stageToe,.54]}/><FinishMaterial finish="stone" u={u}/></mesh>
+    <mesh position={[x,baseHeight+capThickness/2,back+.485]}><boxGeometry args={[length,capThickness,.61]}/><FinishMaterial finish="stone" u={u} tint="#eee3d3"/></mesh>
+    <StageEdge x={x} length={length} front={back+.75} height={baseHeight} depth={.54}/>
+  </group>;
+}
 export function StoneCourt({count,wall}:{count:number;wall:number}) {
   const bays=Math.max(1,count)+12;
-  const stageHeight = .4, capThickness = .05;
-  const baseHeight = stageHeight - capThickness;
   return <group>
     <Panel p={[wall/2,3.65,-1.47]} s={[bays * galleryFrameSpacing,7.3]} finish="court" u={bays}/>
-    <mesh position={[wall/2,(stageToe+baseHeight)/2,-.99]}><boxGeometry args={[wall+10,baseHeight-stageToe,.54]}/><FinishMaterial finish="stone" u={(wall+10)/3}/></mesh>
-    <mesh position={[wall/2,baseHeight+capThickness/2,-.985]}><boxGeometry args={[wall+10,capThickness,.61]}/><FinishMaterial finish="stone" u={(wall+10)/3} tint="#eee3d3"/></mesh>
-    <StageEdge x={wall/2} length={wall+10} front={-.72} height={baseHeight} depth={.54}/>
+    <StoneStage x={wall/2} length={wall+10} back={-1.47}/>
     <Flowers position={[-2.35,.41,-1]} scale={.22} foliage/>
     <Flowers position={[wall+2.25,.41,-1]} scale={.24}/>
   </group>;

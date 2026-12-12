@@ -1,4 +1,5 @@
 'use client';
+import type { Artwork } from '@amal/shared';
 import { useEffect, useMemo } from 'react';
 import { useThree, type ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
@@ -52,7 +53,9 @@ export function CrescentShell({
   onDown,
   onFloor,
   low,
+  art,
 }: {
+  art?: Artwork;
   maps: THREE.Texture[];
   onDown: (e: ThreeEvent<PointerEvent>) => void;
   onFloor: (e: ThreeEvent<MouseEvent>, passage?: boolean) => void;
@@ -112,7 +115,7 @@ export function CrescentShell({
     }`}
         />
       </mesh>
-      <CrescentPortal wallMap={maps[0]} floorMap={maps[1]} onDown={onDown} onFloor={onFloor}/>
+      <CrescentPortal art={art} wallMap={maps[0]} floorMap={maps[1]} onDown={onDown} onFloor={onFloor}/>
       <primitive object={floor} onPointerDown={onDown} onClick={onFloor} />
     </>
   );

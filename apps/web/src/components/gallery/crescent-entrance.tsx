@@ -59,6 +59,7 @@ export function CrescentEntrance(props: SceneProps) {
         <>
           <HallLights warm={birthday} reduced={reduced} />
           <CrescentShell
+            art={props.artworks[0]}
             maps={maps}
             low={gl.capabilities.maxTextureSize < 8192}
             onDown={(e) => {

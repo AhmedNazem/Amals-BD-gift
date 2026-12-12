@@ -1,6 +1,11 @@
 import type { Room } from './journey';
 export const galleryFrameSpacing = 4.1;
 export const menuOffset = 4.2;
+/** How the court's niche texture repeats across a wall of this width so a niche is centred on the wall. */
+export function courtNiches(width: number) {
+  const repeat = width / galleryFrameSpacing;
+  return { repeat, offset: 0.5 - repeat / 2 };
+}
 export function wallEnd(total: number) {
   return Math.max(0, (total - 1) * galleryFrameSpacing);
 }

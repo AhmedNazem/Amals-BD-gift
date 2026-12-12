@@ -4,6 +4,8 @@ import type { ThreeEvent } from '@react-three/fiber';
 import * as THREE from 'three';
 import { atArc, exitAngle, passageLength, inner, outer } from '@/lib/crescent';
 import { height } from './crescent-wall';
+import type { Artwork } from '@amal/shared';
+import { PassageView, bayStart } from './passage-view';
 
 function portalProfile(inset: number) {
   const half = 2.16 - inset;
@@ -23,7 +25,8 @@ function portalProfile(inset: number) {
   profile.closePath();
   return profile;
 }
-export function CrescentPortal({wallMap, floorMap, onDown, onFloor}: {
+export function CrescentPortal({art, wallMap, floorMap, onDown, onFloor}: {
+  art?: Artwork;
   wallMap: THREE.Texture;
   floorMap: THREE.Texture;
   onDown: (event: ThreeEvent<PointerEvent>) => void;
@@ -43,24 +46,11 @@ export function CrescentPortal({wallMap, floorMap, onDown, onFloor}: {
           <extrudeGeometry args={[surround, { depth: .07, bevelEnabled: true, bevelThickness: .009, bevelSize: .009, bevelSegments: 2, curveSegments: 16 }]}/>
           <meshStandardMaterial map={wallMap} color="#e2c8a4" metalness={.12} roughness={.49}/>
         </mesh>
-        <mesh position={[0,.005,-3.5]} rotation-x={-Math.PI/2} onPointerDown={onDown} onClick={(e) => { e.stopPropagation(); onFloor(e, true); }}>
-          <planeGeometry args={[6.8,7.2]}/>
+        <mesh position={[0,.005,(.1+bayStart)/2]} rotation-x={-Math.PI/2} onPointerDown={onDown} onClick={(e) => { e.stopPropagation(); onFloor(e, true); }}>
+          <planeGeometry args={[6.8,.1-bayStart]}/>
           <meshStandardMaterial map={floorMap} color="#e8dfcf"/>
         </mesh>
-        {[-1, 1].map(side => (
-          <mesh key={side} position={[side * 3.36, height / 2, -5.1]}>
-            <boxGeometry args={[.12, height, 4.2]}/>
-            <meshStandardMaterial map={wallMap} color="#cabfae" roughness={.86}/>
-          </mesh>
-        ))}
-        <mesh position={[0, height / 2, -7.15]}>
-          <boxGeometry args={[6.85, height, .14]}/>
-          <meshStandardMaterial map={wallMap} color="#d6cec0"/>
-        </mesh>
-        <mesh position={[0, .17, -6.72]}>
-          <boxGeometry args={[6.7, .34, .7]}/>
-          <meshStandardMaterial map={floorMap} color="#aea396"/>
-        </mesh>
+        <PassageView art={art} wallMap={wallMap} floorMap={floorMap} onDown={onDown} onFloor={onFloor}/>
         <pointLight position={[-1.4, 3.5, -4.8]} intensity={20} distance={8} color="#fff1d8"/>
       </group>
   );
