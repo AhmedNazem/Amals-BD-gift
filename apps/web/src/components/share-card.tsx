@@ -10,7 +10,7 @@ import { ShareActions } from './share-actions';
 import { ShareStamp } from './share-stamp';
 
 /** The painting as a keepsake on cotton paper, with the code that opens its page. */
-export default function ShareCard({ art, onClose }: { art: Artwork; onClose: () => void }) {
+export default function ShareCard({ art, whatsapp, onClose }: { art: Artwork; whatsapp?: string | null; onClose: () => void }) {
   const { lang } = useLanguage();
   const { t } = useTranslation('visitor');
   const [copies, setCopies] = useState(0);
@@ -45,7 +45,7 @@ export default function ShareCard({ art, onClose }: { art: Artwork; onClose: () 
           </div>
           {copies > 0 && <span key={copies} className="share-seal" aria-hidden="true">{t('artwork.share.copied')}</span>}
         </article>
-        <ShareActions card={card} onCopied={() => setCopies((count) => count + 1)} />
+        <ShareActions card={card} whatsapp={whatsapp} onCopied={() => setCopies((count) => count + 1)} />
       </div>
     </FullScreenDialog>
   );

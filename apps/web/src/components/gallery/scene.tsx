@@ -10,6 +10,7 @@ import { watchLoadProgress } from './load-progress';
 import { portraitAtlas } from './avatar';
 import type { RuntimeRef, Snapshot } from './types';
 import { WarmRoom } from './warm-room';
+import { useSharing } from '@/lib/share-open';
 import { World } from './world';
 
 export function resetSceneTextures(artworks: Artwork[]) {
@@ -43,12 +44,14 @@ export type SceneProps = {
 export default function GalleryScene(props: SceneProps) {
   const { t } = useTranslation('visitor');
   const [dpr, setDpr] = useStateDpr();
+  // A share card covers the room: drawing it underneath only slows the phone down.
+  const sharing = useSharing();
   const mounted = useRef(false);
   const roomMounted = useCallback(() => { mounted.current = true; }, []);
   return (
     <Canvas
       dpr={dpr}
-      frameloop={props.paused ? 'demand' : 'always'}
+      frameloop={props.paused || sharing ? 'demand' : 'always'}
       camera={{ position: [0, 4, 12.3], fov: 43, near: 0.1, far: 80 }}
       gl={{ antialias: true, alpha: false, powerPreference: 'high-performance' }}
       onCreated={({ gl }) => {

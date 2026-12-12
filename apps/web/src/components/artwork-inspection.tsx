@@ -32,7 +32,7 @@ export function ArtworkInspection({
         )}
         <div className="inspection-language">
           <LanguageSwitch />
-          {!preview && <SharePainting art={art} />}
+          {!preview && <SharePainting art={art} whatsapp={settings.whatsapp} />}
         </div>
         <div
           key={art.id}

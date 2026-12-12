@@ -17,8 +17,10 @@ const load = (src: string) => new Promise<HTMLImageElement>((resolve, reject) =>
   image.src = src;
 });
 
-/** Draws the card at twice 1080 by 1440, sharp enough to print. */
-export async function drawShareCard(card: CardText): Promise<Blob> {
+/** Twice 1080 by 1440 is sharp enough to print; a phone draws it at 1080 by 1440, which keeps the tap quick. */
+export const cardScale = (touch: boolean) => (touch ? 1 : 2);
+
+export async function drawShareCard(card: CardText, scale = 2): Promise<Blob> {
   const rtl = card.lang === 'ar';
   const display = rtl ? "'Aref Ruqaa'" : "'Bodoni Moda'";
   const body = "'Noto Sans Arabic', Arial, sans-serif";
@@ -30,10 +32,10 @@ export async function drawShareCard(card: CardText): Promise<Blob> {
   ]);
 
   const canvas = document.createElement('canvas');
-  canvas.width = width * 2;
-  canvas.height = height * 2;
+  canvas.width = width * scale;
+  canvas.height = height * scale;
   const ctx = canvas.getContext('2d')!;
-  ctx.scale(2, 2);
+  ctx.scale(scale, scale);
   drawPaper(ctx, width, height, edge);
   ctx.direction = rtl ? 'rtl' : 'ltr';
   const start = rtl ? width - edge - inner : edge + inner;

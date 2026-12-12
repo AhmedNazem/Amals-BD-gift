@@ -2,27 +2,31 @@
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { cardFileName } from '@/lib/share-card';
-import { drawShareCard, type CardText } from '@/lib/share-card-image';
+import { cardScale, drawShareCard, type CardText } from '@/lib/share-card-image';
 
-type Props = { card: CardText & { slug: string }; onCopied: () => void };
+type Props = { card: CardText & { slug: string }; whatsapp?: string | null; onCopied: () => void };
 
 /** Send, copy the link, and save the card as a picture. */
-export function ShareActions({ card, onCopied }: Props) {
+export function ShareActions({ card, whatsapp, onCopied }: Props) {
   const { t } = useTranslation('visitor');
   const [saved, setSaved] = useState<{ file: File; url: string } | null>(null);
   const [state, setState] = useState<'idle' | 'copied' | 'manual'>('idle');
   const [failed, setFailed] = useState(false);
   const { slug, link, lang } = card;
 
-  // Drawn as soon as the card opens: a phone only opens its share menu straight from the tap.
+  // Drawn ahead of the tap (a phone only opens its share menu straight from it), but only once the card has
+  // settled: drawing it during the opening animation froze phones for a second. Until then Send shares the link.
   useEffect(() => {
     let url = '', gone = false;
-    drawShareCard(card).then((blob) => {
-      if (gone) return;
-      url = URL.createObjectURL(blob);
-      setSaved({ file: new File([blob], cardFileName(slug), { type: blob.type }), url });
-    }).catch(() => setFailed(true));
-    return () => { gone = true; URL.revokeObjectURL(url); };
+    const touch = matchMedia('(pointer: coarse)').matches;
+    const wait = setTimeout(() => {
+      drawShareCard(card, cardScale(touch)).then((blob) => {
+        if (gone) return;
+        url = URL.createObjectURL(blob);
+        setSaved({ file: new File([blob], cardFileName(slug), { type: blob.type }), url });
+      }).catch(() => setFailed(true));
+    }, 1600);
+    return () => { gone = true; clearTimeout(wait); URL.revokeObjectURL(url); };
     // The card's words follow from its painting and language, so those two are enough to redraw it.
   }, [slug, lang]);
 
@@ -44,9 +48,10 @@ export function ShareActions({ card, onCopied }: Props) {
 
   return (
     <div className="share-actions">
+      {/* Without a share menu, WhatsApp is offered only once the artist has put her number in Gallery details. */}
       {native ? (
         <button type="button" className="share-main" onClick={send}>{t('artwork.share.send')}</button>
-      ) : (
+      ) : whatsapp && (
         <a className="share-main" target="_blank" rel="noreferrer" href={`https://wa.me/?text=${encodeURIComponent(`${card.title}\n${link}`)}`}>
           {t('artwork.share.whatsapp')}
         </a>
