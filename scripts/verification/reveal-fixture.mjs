@@ -1,4 +1,6 @@
-export async function revealFixture(page, gallery) {
+import { returningArtist } from './returning-artist.mjs';
+export async function revealFixture(page, gallery, { firstVisit = false } = {}) {
+  if (!firstVisit) await returningArtist(page);
   const state = { saved: null };
   const works = gallery.artworks.map((art, index) => {
     const legacy = { ...art, imageId: art.image.id, status: 'PUBLISHED', revision: 1, hasUnpublishedChanges: false };

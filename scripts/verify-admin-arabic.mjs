@@ -1,3 +1,4 @@
+import { returningArtist } from './verification/returning-artist.mjs';
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 // Artist space with fixture data (no sign-in, no writes): Arabic fields save, switch, artist link.
@@ -17,12 +18,14 @@ const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const pass = (name) => console.log('PASS ' + name);
 try {
   const page = await browser.newPage({ viewport: { width: 1366, height: 900 } });
+  await returningArtist(page);
   await page.route('**/api/v1/admin/**', (route) => {
     const request = route.request();
     const key = new URL(request.url()).pathname.split('/').pop();
     if (request.method() !== 'GET') {
       saved.push({ path: new URL(request.url()).pathname, body: request.postDataJSON() });
-      return route.fulfill({ json: key === 'settings' ? fixtures.settings : items[0] });
+      // Like the API, a save answers with what was saved, so the editor knows nothing is left unsaved.
+      return route.fulfill({ json: key === 'settings' ? fixtures.settings : { ...items[0], ...request.postDataJSON(), revision: items[0].revision + 1 } });
     }
     return fixtures[key] ? route.fulfill({ json: fixtures[key] }) : route.fulfill({ status: 404, json: { message: 'fixture missing' } });
   });
@@ -32,8 +35,9 @@ try {
   pass('Artist space offers Arabic');
 
   await page.locator('.admin-thumbnail').first().click();
-  assert.equal(await page.locator('.admin-sidebar a[hreflang="ar"]').count(), 0);
-  pass('Switch is hidden while a painting is open');
+  // The switch stays while a painting is open; leaving a changed draft asks first (verify-editor-language).
+  assert.equal(await page.locator('.admin-sidebar a[hreflang="ar"]').count(), 1);
+  pass('Switch stays available while a painting is open');
   const title = page.getByLabel('Title · Arabic');
   assert.equal(await title.getAttribute('dir'), 'rtl');
   await title.fill('وردة للاختبار');
@@ -46,7 +50,7 @@ try {
   pass('Arabic painting text is saved with the draft');
 
   await page.goto(base + '/en/admin', { waitUntil: 'networkidle' });
-  await page.locator('.admin-sidebar nav button', { hasText: 'Gallery details' }).click();
+  await page.locator('.admin-sidebar nav a', { hasText: 'Gallery details' }).click();
   await page.getByLabel('Exhibition title · Arabic').fill('غرفة لأمل');
   await page.getByRole('button', { name: /Save gallery details/ }).click();
   await page.waitForTimeout(800);

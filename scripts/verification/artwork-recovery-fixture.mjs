@@ -1,4 +1,6 @@
+import { returningArtist } from './returning-artist.mjs';
 export async function recoveryFixture(page, gallery) {
+  await returningArtist(page);
   const state={tickets:0,transfers:0,completions:0,failSave:true,saved:null,signedOut:false,holdTransfer:false,releaseTransfer:null,holdSave:false,releaseSave:null};
   const art={...gallery.artworks[0],imageId:gallery.artworks[0].image.id,status:'PUBLISHED',revision:1,hasUnpublishedChanges:false};
   await page.route('**/qa-image-transfer/*',route=>{

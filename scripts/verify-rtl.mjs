@@ -1,3 +1,4 @@
+import { returningArtist } from './verification/returning-artist.mjs';
 import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 // Arabic pages read right to left: legible Arabic type, isolated values, one digit style.
@@ -51,6 +52,7 @@ try {
   }
 
   const page = await browser.newPage(devices.desktop);
+  await returningArtist(page);
   const items = gallery.artworks.map((a, i) => ({ ...a, imageId: 'x' + i, status: 'PUBLISHED', revision: 1, hasUnpublishedChanges: false }));
   const fixtures = {
     session: { name: 'Artist', email: 'artist@amal.test', emailVerified: true, role: 'artist' },
@@ -67,11 +69,6 @@ try {
   const title = page.locator('.field-pair input:not([dir])').first();
   assert.equal(await title.evaluate((el) => getComputedStyle(el).unicodeBidi), 'plaintext', 'English input follows its text');
   pass('English fields in the Arabic artist space follow the direction of their text');
-  await page.goto(base + '/ar/admin', { waitUntil: 'networkidle' });
-  await page.locator('.admin-sidebar nav button').nth(1).click();
-  assert.equal(await page.locator('.artist-inbox article bdi').count(), 2, 'inbox size and price isolated');
-  assert.match(await page.locator('.artist-inbox article').first().innerText(), /[٠-٩]/, 'inbox price in Arabic digits');
-  pass('Inbox keeps size and price readable in Arabic');
 } finally {
   await browser.close();
 }

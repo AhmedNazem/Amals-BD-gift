@@ -19,8 +19,11 @@ try {
     assert.equal(await page.getByLabel(copy.title,{exact:true}).inputValue(),'Unsaved language test');
     await link.click();await page.locator('.leave-draft').waitFor();
     await page.getByRole('button',{name:copy.discard,exact:true}).click();
-    const other=lang==='en'?'ar':'en';await page.waitForURL('**/'+other+'/admin');
-    await page.locator('.artwork-list').waitFor();assert.equal(nativePrompts,0,'Confirmed language changes must not ask twice');
+    const other=lang==='en'?'ar':'en';await page.waitForURL(new RegExp('/'+other+'/admin/works/'));
+    // The same painting opens in the other language, as last saved: the discarded title is gone.
+    const otherTitle=page.getByLabel(other==='en'?'Title':'العنوان · إنجليزي',{exact:true});
+    await otherTitle.waitFor();assert.notEqual(await otherTitle.inputValue(),'Unsaved language test');
+    assert.equal(nativePrompts,0,'Confirmed language changes must not ask twice');
     assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
     await page.close();console.log(`PASS editor language visibility and draft guard ${lang} ${width}px`);
   }

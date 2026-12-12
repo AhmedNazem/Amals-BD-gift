@@ -1,3 +1,4 @@
+import { returningArtist } from './verification/returning-artist.mjs';
 import { verifyArtworkPublication } from './verification/verifyArtworkPublication.mjs';
 import { verifyGallerySettings } from './verification/verifyGallerySettings.mjs';
 import { chromium, request as playwrightRequest } from '@playwright/test';
@@ -19,6 +20,7 @@ const context = await browser.newContext({
   hasTouch: mobile,
   isMobile: mobile,
 });
+await returningArtist(context);
 const page = await context.newPage();
 await page.addLocatorHandler(page.locator('.note-later'), async button => { await button.click(); });
 const report = {
@@ -64,7 +66,7 @@ try {
   await page.getByLabel('Letter', { exact: true }).fill(privateLetter.letter);
   await page.getByRole('button', { name: 'Save private note', exact: true }).click();
   await page.waitForTimeout(300);
-  await page.getByRole('button', { name: 'Your collection', exact: true }).click();
+  await page.getByRole('link', { name: 'Your collection', exact: true }).click();
   check('Private letter editing persists and never reaches public HTML; original sample restored');
   await page.screenshot({
     path: mobile ? '.preview-logs/artist-dashboard-mobile.png' : '.preview-logs/artist-dashboard-desktop.png',

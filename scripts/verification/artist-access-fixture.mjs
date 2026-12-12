@@ -1,4 +1,6 @@
+import { returningArtist } from './returning-artist.mjs';
 export async function mockArtistAccess(page) {
+  await returningArtist(page);
   const state = { mode: 'anonymous', otp: 'wrong', signOutFails: false };
   const owner = { name:'Artist', email:'artist@amal.test', emailVerified:true, role:'artist' };
   const settings = { title:'Test studio', titleAr:'', statement:'Test', statementAr:'', email:null, whatsapp:null, instagram:null, revision:1 };

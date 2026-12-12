@@ -19,6 +19,7 @@ import { ownerSession } from './owner.js';
 import { db } from './db.js';
 import { beginUpload, processImage, mediaObject } from './media.js';
 import { mediaCache } from './image-variants.js';
+import { revisionFrom } from './request-shape.js';
 @Controller('v1')
 export class GalleryController {
   constructor(@Inject(GalleryService) private readonly gallery: GalleryService) {}
@@ -77,9 +78,9 @@ export class GalleryController {
     @Body() body: { revision: number; publish: boolean },
   ) {
     const { user } = await ownerSession(req);
-    if (!Number.isInteger(body.revision) || typeof body.publish !== 'boolean')
-      throw new BadRequestException();
-    return this.gallery.publish(id, body.revision, body.publish, user.id);
+    const revision = revisionFrom(body);
+    if (typeof body.publish !== 'boolean') throw new BadRequestException();
+    return this.gallery.publish(id, revision, body.publish, user.id);
   }
   @Post('admin/reorder') async reorder(@Req() req: Request, @Body() body: unknown) {
     const { user } = await ownerSession(req);
@@ -91,7 +92,7 @@ export class GalleryController {
     @Body() body: { revision: number },
   ) {
     const { user } = await ownerSession(req);
-    return this.gallery.remove(id, body.revision, user.id);
+    return this.gallery.remove(id, revisionFrom(body), user.id);
   }
   @Patch('admin/settings') async settings(@Req() req: Request, @Body() body: unknown) {
     const { user } = await ownerSession(req);

@@ -21,7 +21,7 @@ try{
     await page.route('**/api/v1/admin/notes/review',route=>route.fulfill({json:{notes}}));
     await page.route('**/api/v1/admin/letter',route=>route.fulfill({json:{letter:'A private letter.',letterAr:'رسالة خاصة.',signature:'S',revision:1}}));
     await page.goto(base+'/'+lang+'/admin');
-    await page.locator('.admin-sidebar button').filter({hasText:lang==='ar'?'رسالة لكِ':'A note for you'}).click();
+    await page.getByRole('link',{name:lang==='ar'?'رسالة لكِ':'A note for you',exact:true}).first().click();
     const opener=page.locator('.note-review-entry button');await opener.click();
     const modal=page.getByRole('dialog'),seal=modal.locator('.envelope-seal');await expect(seal).toBeFocused();
     await seal.press('Enter');await expect(modal.locator('.note-letter')).toBeVisible();

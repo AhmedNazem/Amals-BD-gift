@@ -20,7 +20,8 @@ try {
     const state = await revealFixture(page, gallery), text = words[lang];
     const button = name => page.getByRole('button', { name, exact: true });
     const panel = page.locator('.artwork-reveal');
-    const slider = panel.getByRole('slider');
+    // Edge-and-flow sliders sit beside it; this check is about the duration.
+    const slider = panel.locator('.reveal-duration input[type=range]');
     await page.goto(base + '/' + lang + '/admin');
     await page.locator('.admin-thumbnail').first().click();
     assert.equal(await slider.inputValue(), '3.4');

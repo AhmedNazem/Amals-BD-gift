@@ -23,12 +23,13 @@ try{
   await button(t.close).click();await page.locator('.leave-draft').waitFor();
   await page.keyboard.press('Escape');await page.locator('.leave-draft').waitFor({state:'detached'});
   assert.equal(await title().inputValue(),'Unsaved test title');
-  await page.locator('.admin-sidebar > nav button').nth(1).click();
+  await page.locator('.admin-sidebar > nav a').nth(1).click();
   await page.locator('.leave-draft').waitFor();await button(t.keep).click();
   assert.equal(new URL(page.url()).searchParams.get('tab'),null);
   await page.locator('.sidebar-bottom > a:not(.language-switch)').click();
   await page.locator('.leave-draft').waitFor();await button(t.keep).click();
-  assert(page.url().endsWith('/admin'));
+  // Kept: she stays in the painting she was editing, which has its own address.
+  assert.match(new URL(page.url()).pathname, /\/admin\/works\/[^/]+$/);
   const beforeUnload=new Promise(resolve=>page.once('dialog',async dialog=>{
     assert.equal(dialog.type(),'beforeunload');await dialog.dismiss();resolve();
   }));
@@ -37,7 +38,10 @@ try{
   const oldImage=await page.locator('.upload-surface img').getAttribute('src');
   await page.locator('input[type=file]').setInputFiles('assets/studies/rose-study.png');
   await button(t.retry).waitFor();assert.equal(state.tickets,1);
-  assert.equal(await page.locator('.upload-surface img').getAttribute('src'),oldImage);
+  // The chosen picture stays in view to retry, dimmed: until it uploads, the painting still has its old image.
+  assert.match(await page.locator('.upload-surface img').getAttribute('src'),/^blob:/);
+  assert.equal(await page.locator('.upload-surface img').getAttribute('class'),'pending');
+  assert.notEqual(oldImage,null);
   await button(t.retry).click();
   await page.waitForFunction(()=>!!document.querySelector('.editor-media .form-error'));
   assert.equal(state.tickets,2);assert.equal(state.transfers,2);assert.equal(state.completions,1);
@@ -52,7 +56,7 @@ try{
   assert(await button(t.discard).isDisabled(),'Leaving during a save is blocked');
   await button(t.keep).click();
   state.releaseSave();state.holdSave=false;
-  await page.locator('.editor-fields .form-error').waitFor();
+  await page.locator('.editor-save-bar[data-state="error"] .save-hint').waitFor();
   assert(!(await title().isDisabled()));
   assert.equal(await title().inputValue(),'Unsaved test title');
   state.failSave=false;await button(t.save).click();

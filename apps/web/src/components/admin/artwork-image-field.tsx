@@ -33,7 +33,7 @@ export function ArtworkImageField({image, preview, dropping, alt, title, busy, p
       >
         {image || preview ? (
           <>
-            <img src={preview || image!.detail} className={preview && busy ? 'pending' : undefined}
+            <img src={preview || image!.detail} className={preview && (busy || retryable) ? 'pending' : undefined}
               alt={alt || t('Artwork preview', 'معاينة العمل')} />
             <span>
               <UploadCloud size={16} />

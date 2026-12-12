@@ -46,7 +46,8 @@ try {
     await page.locator('.admin-shell').waitFor();
     state.signOutFails = true;
     await button(t.signout).click();
-    await page.locator('.admin-message.error').waitFor();
+    // Inside the studio a failure arrives as a toast with Reload; the sign-in screen keeps its inline message.
+    await page.locator('.dashboard-toast.error').waitFor();
     state.mode = 'anonymous';
     await button(t.reload).click();
     await page.locator('.artist-login').waitFor();

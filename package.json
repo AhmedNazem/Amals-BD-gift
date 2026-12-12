@@ -48,6 +48,7 @@
     "verify:unique-note-scenes": "node scripts/verify-unique-note-scenes.mjs",
     "verify:daily-note-visits": "node scripts/verify-daily-note-visits.mjs",
     "verify:note-folio": "node scripts/verify-note-folio.mjs",
+    "verify:studio-welcome": "node scripts/verify-studio-welcome.mjs",
     "verify:note-review-private": "node scripts/verify-note-review-private.mjs",
     "verify:reveal-picker": "node scripts/verify-reveal-picker.mjs",
     "verify:reveal-focus": "node scripts/verify-reveal-focus.mjs",
