@@ -64,6 +64,7 @@ describe('artworkStructuredData', () => {
       price: '180',
       priceCurrency: 'USD',
       availability: 'https://schema.org/InStock',
+      seller: { '@id': 'https://amal.art/#artist' },
     });
     expect(data.creator).toEqual({ '@type': 'Person', '@id': 'https://amal.art/#artist', name: 'Amal' });
   });
@@ -97,7 +98,14 @@ describe('siteStructuredData', () => {
   it('names the site and the artist', () => {
     expect(siteStructuredData('en', site, 'Amal', 'Amal')['@graph']).toEqual([
       { '@type': 'WebSite', '@id': 'https://amal.art/#website', url: 'https://amal.art/en', name: 'Amal', inLanguage: 'en' },
-      { '@type': 'Person', '@id': 'https://amal.art/#artist', name: 'Amal', url: 'https://amal.art/en' },
+      { '@type': 'Person', '@id': 'https://amal.art/#artist', name: 'Amal', url: 'https://amal.art/en', jobTitle: 'Artist' },
     ]);
+  });
+  it('describes the artist and links her Instagram, ignoring anything that is not a web address', () => {
+    const person = siteStructuredData('ar', site, 'Amal', 'أمل', { about: 'Drawings.', instagram: 'https://instagram.com/amal' })['@graph'][1];
+    expect(person).toMatchObject({ jobTitle: 'فنانة تشكيلية', description: 'Drawings.', sameAs: ['https://instagram.com/amal'] });
+    const handle = siteStructuredData('en', site, 'Amal', 'Amal', { about: '', instagram: '@amal' })['@graph'][1];
+    expect(handle).not.toHaveProperty('sameAs');
+    expect(handle).not.toHaveProperty('description');
   });
 });

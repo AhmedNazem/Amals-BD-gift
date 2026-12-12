@@ -37,6 +37,8 @@ export function artworkStructuredData(art: Artwork, locale: Locale, site: string
           price: art.price,
           priceCurrency: art.currency,
           availability: 'https://schema.org/InStock',
+          // Sold by the artist herself, so search and AI shopping results know whom to buy from.
+          seller: { '@id': `${site}/#artist` },
         },
   };
 }
@@ -61,14 +63,22 @@ export function collectionStructuredData(artworks: Artwork[], locale: Locale, si
   };
 }
 
+type Profile = { about?: string; instagram?: string | null };
+
 /** The site and its artist, referenced by @id from each artwork. */
-export function siteStructuredData(locale: Locale, site: string, siteName: string, artist: string) {
+export function siteStructuredData(locale: Locale, site: string, siteName: string, artist: string, profile: Profile = {}) {
   const url = site + localePath(locale, '/');
+  const instagram = profile.instagram && /^https?:\/\//.test(profile.instagram) ? [profile.instagram] : undefined;
   return {
     '@context': context,
     '@graph': [
       { '@type': 'WebSite', '@id': `${site}/#website`, url, name: siteName, inLanguage: locale },
-      { '@type': 'Person', '@id': `${site}/#artist`, name: artist, url },
+      {
+        '@type': 'Person', '@id': `${site}/#artist`, name: artist, url,
+        jobTitle: locale === 'ar' ? 'فنانة تشكيلية' : 'Artist',
+        ...(profile.about && { description: profile.about }),
+        ...(instagram && { sameAs: instagram }),
+      },
     ],
   };
 }

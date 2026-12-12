@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import type { GalleryData, Artwork } from '@amal/shared';
 import { previewCollection } from './preview-collection';
 import { storefrontPreview } from './storefront-mode';
@@ -5,7 +6,9 @@ import { apiHeaders } from './api-proxy';
 import { hideEmail } from './contact-email';
 import { withExhibitionDefaults } from './exhibition-defaults';
 const internal = process.env.API_INTERNAL_URL || 'http://127.0.0.1:4000';
-export async function getGallery(): Promise<GalleryData | null> {
+// One request per page view: the page and its link preview both read the gallery.
+export const getGallery = cache(loadGallery);
+async function loadGallery(): Promise<GalleryData | null> {
   if (storefrontPreview) return previewCollection;
   try {
     const res = await fetch(`${internal}/v1/gallery`, {
