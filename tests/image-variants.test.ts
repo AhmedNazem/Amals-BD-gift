@@ -2,10 +2,10 @@ import { describe, it, expect } from 'vitest';
 import { imageVariants, mediaCache } from '../apps/api/src/image-variants';
 
 describe('how long copies of a painting may be kept', () => {
-  it('lets the host keep published images for a day and browsers for an hour', () => {
+  it('keeps published images for ten minutes at most, so a painting taken down is gone everywhere soon after', () => {
     const headers = mediaCache(false);
-    expect(headers['Cache-Control']).toBe('public, max-age=3600');
-    expect(headers['CDN-Cache-Control']).toBe('public, max-age=86400');
+    expect(headers['Cache-Control']).toBe('public, max-age=600');
+    expect(headers['CDN-Cache-Control']).toBe('public, max-age=600');
   });
   it('never lets anything keep the studio’s private images', () => {
     const headers = mediaCache(true);
