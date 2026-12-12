@@ -13,10 +13,13 @@ import { NotesController } from './notes.controller.js';
 import { prepareStorage } from './media.js';
 import { holdIdleConnections } from './keep-alive.js';
 import { startupReason } from './startup-reason.js';
+import { ensureSettings } from './ensure-settings.js';
+import { db } from './db.js';
 @Module({ controllers: [GalleryController, NotesController], providers: [GalleryService] })
 class AppModule {}
 async function bootstrap() {
   await prepareStorage();
+  await ensureSettings(db);
   const app = await NestFactory.create(AppModule, { bodyParser: false });
   app.use(helmet({ contentSecurityPolicy: false, crossOriginResourcePolicy: { policy: 'same-site' } }));
   const server = app.getHttpAdapter().getInstance();
