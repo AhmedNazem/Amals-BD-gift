@@ -56,6 +56,8 @@ const open = async (path) => {
     }
   });
   page.on('pageerror', (error) => errors.push(error.message.slice(0, 160)));
+  // A crashed tab never answers again: stop at once and say how far the walk got.
+  page.on('crash', () => { console.error('The tab crashed. Last progress:', JSON.stringify(report.progress?.at(-1) ?? null)); process.exit(2); });
   const textures = new Set();
   page.on('request', (request) => /\/media\/[^/]+\/texture/.test(request.url()) && textures.add(request.url()));
   const response = await page.goto(base + path, { waitUntil: 'load', timeout: 240000 });
@@ -104,6 +106,12 @@ const heap = async (page) => {
     while (seconds ? elapsed < seconds : quiet < 10 && elapsed < 240) {
       for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, direction * 600); await page.waitForTimeout(100); }
       elapsed++; quiet = textures.size === seen ? quiet + 1 : 0; seen = textures.size;
+      if (elapsed % 10 === 0) {
+        const step = { direction, elapsed, fetched: textures.size, gpu: await page.evaluate(() => window.__gpu()),
+          heapMb: Math.round(await page.evaluate(() => performance.memory?.usedJSHeapSize ?? 0) / 1048576) };
+        (report.progress ??= []).push(step);
+        if (process.env.SCALE_VERBOSE) console.error(JSON.stringify(step));
+      }
     }
     const fps = await page.evaluate(() => Math.round(window.__frames.n / ((performance.now() - window.__frames.start) / 1000)));
     return { fps, seconds: elapsed };
