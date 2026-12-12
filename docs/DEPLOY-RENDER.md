@@ -11,10 +11,11 @@ The gallery runs in three places:
 
 `render.yaml` at the root of the repository describes the API service. Render reads it when you create a Blueprint.
 
-## Why the Starter plan, not Free
+## The Free plan, kept awake
 
-- **Free services cannot send email over SMTP** (ports 465 and 587 are blocked). Amal's sign-in codes are sent by email, so on Free she could not sign in.
-- **Free services fall asleep when idle.** The website waits five seconds for the gallery; a sleeping API takes far longer to wake, so visitors would see an empty gallery.
+- **Sleep.** A free service sleeps after 15 minutes without requests, and a sleeping API takes far longer to wake than the website waits. An uptime monitor (UptimeRobot, HTTP(s), every 5 minutes) calls `https://<your-service>.onrender.com/v1/health`, which answers `{"ok":true}` without touching the database. One service awake all month uses about 744 of the 750 free hours, so keep it the only free service in the workspace.
+- **Email.** Free services cannot use SMTP ports 25, 465 and 587. Resend also listens on 2465 (TLS), which the Blueprint sets.
+- **No Shell.** Run `owner:provision` from a computer instead, with `DATABASE_URL` and `OWNER_EMAIL` set to the live values.
 
 ## 1. Gather the values first
 
@@ -38,7 +39,7 @@ The simplest choice without a domain of your own is a Gmail account kept for the
 1. Turn on 2-Step Verification for that Google account.
 2. Create an App Password (Google Account → Security → App passwords).
 3. Use `SMTP_HOST=smtp.gmail.com`, `SMTP_USER=` that Gmail address, `SMTP_PASSWORD=` the app password,
-   `MAIL_FROM=Amal Gallery <that Gmail address>`. The Blueprint already sets port 465 with TLS.
+   `MAIL_FROM=Amal Gallery <that Gmail address>`. The Blueprint sets port 2465 with TLS, which Resend accepts and Gmail does not, so on the Free plan use Resend.
 
 With a domain of your own, Resend works too: `SMTP_HOST=smtp.resend.com`, `SMTP_USER=resend`, `SMTP_PASSWORD=` the
 API key, and `MAIL_FROM` at the verified domain.

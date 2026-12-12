@@ -5,9 +5,9 @@ services:
   - type: web
     name: amal-gallery-api
     runtime: node
-    # Starter, not free: free services sleep when idle (the gallery would load empty) and cannot send
-    # email over SMTP, which is how Amal's sign-in codes arrive.
-    plan: starter
+    # Free: an uptime monitor calls /v1/health every 5 minutes so it never sleeps (one service fits the
+    # 750 free hours a month). Free blocks SMTP ports 25, 465 and 587, so mail goes to Resend on 2465.
+    plan: free
     region: frankfurt
     buildCommand: npm ci && npm run db:generate && npm run build -w @amal/api
     startCommand: npm run start -w @amal/api
@@ -43,7 +43,7 @@ services:
       - key: SMTP_HOST
         sync: false
       - key: SMTP_PORT
-        value: "465"
+        value: "2465"
       - key: SMTP_SECURE
         value: "true"
       - key: SMTP_USER
