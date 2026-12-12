@@ -4,7 +4,6 @@ import { expect, it } from 'vitest';
 /** Room Studio keeps its words in i18n/locales/{en,ar}/admin-room.json, so Arabic gets all of them. */
 const files = [
   'components/admin/room-studio.tsx',
-  'components/admin/room-layout-fields.tsx',
   'components/admin/room-floor-plan.tsx',
   'components/admin/entrance-fields.tsx',
   'components/admin/crescent-stations.tsx',

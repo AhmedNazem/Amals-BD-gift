@@ -50,7 +50,7 @@ export function EntranceFields({layout, works, change, onActive, picking, setPic
     back(position);
   };
   return <fieldset className="studio-group">
-    <legend><span>02</span>{t('entrancePaintings')}</legend>
+    <legend><span>01</span>{t('entrancePaintings')}</legend>
     {slots.map((id, position) => {
       const work = id ? works.find((w) => w.id === id) : undefined;
       const open = picking === position;
