@@ -28,7 +28,7 @@ Keep these in a password manager. Never put them in Git or in a chat.
 | `S3_ACCESS_KEY_ID` | Neon storage credential, starts with `nak_live_`. |
 | `S3_SECRET_ACCESS_KEY` | Neon storage secret, starts with `nsk_live_`. Shown once. |
 | `SITE_URL` | The website's address with no slash at the end: `https://amal-atelier-gallery.vercel.app` (or her own domain later). |
-| `OWNER_EMAIL` | Amal's private sign-in address. Keep it different from the public contact email. |
+| `OWNER_EMAIL` | Amal's private sign-in address. Keep it different from the public contact email. To give someone else the same studio access, list both, separated by a comma (Amal's first). |
 | `SMTP_HOST`, `SMTP_USER`, `SMTP_PASSWORD`, `MAIL_FROM` | The email account that sends her codes, below. |
 
 ### The email that sends her codes
@@ -67,7 +67,7 @@ In Render, open the service → **Shell**, then run:
 npm run owner:provision -w @amal/api
 ```
 
-It reads `OWNER_EMAIL` and answers "Invited artist created. Sign in using an email code." Running it again changes
+It creates an account for each address in `OWNER_EMAIL` and answers "Invited studio account created. Sign in using an email code." Running it again changes
 nothing. Amal then signs in at `/en/admin` with a code sent to that address.
 
 ## 4. Point the website at the API

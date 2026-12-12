@@ -4,18 +4,27 @@ import path from 'node:path';
 import { db } from './db.js';
 import { createAuth } from './auth.js';
 import { local, siteUrl } from './config.js';
-const email = process.env.OWNER_EMAIL;
-if (!email) throw new Error('Set OWNER_EMAIL in the private .env file.');
-if (await db.user.findUnique({ where: { email } })) {
-  console.log('This identity already exists. Its credentials and verification were not changed.');
+import { ownerAddresses } from './policy.js';
+// Every address in OWNER_EMAIL gets a studio account; the first is Amal's. Existing ones are left alone.
+const addresses = ownerAddresses(process.env.OWNER_EMAIL);
+if (!addresses.length) throw new Error('Set OWNER_EMAIL in the private .env file.');
+const password = process.env.OWNER_INITIAL_PASSWORD || randomBytes(20).toString('base64url');
+let email = '';
+for (const [index, address] of addresses.entries()) {
+  if (await db.user.findUnique({ where: { email: address } })) {
+    console.log('This identity already exists. Its credentials and verification were not changed.');
+    continue;
+  }
+  const result = await createAuth(true).api.signUpEmail({
+    body: { name: index ? 'Studio' : 'Amal', email: address, password, callbackURL: `${siteUrl}/admin` },
+  });
+  await db.owner.create({ data: { userId: result.user.id, role: 'artist' } });
+  email ||= address;
+}
+if (!email) {
   await db.$disconnect();
   process.exit(0);
 }
-const password = process.env.OWNER_INITIAL_PASSWORD || randomBytes(20).toString('base64url');
-const result = await createAuth(true).api.signUpEmail({
-  body: { name: 'Amal', email, password, callbackURL: `${siteUrl}/admin` },
-});
-await db.owner.create({ data: { userId: result.user.id, role: 'artist' } });
 if (local) {
   const folder = path.resolve('../../.data');
   await mkdir(folder, { recursive: true });
@@ -27,5 +36,5 @@ if (local) {
   console.log(
     'Local test identity provisioned. Credentials saved to .data/owner-access.txt. Request the sign-in code and read it in Mailpit.',
   );
-} else console.log('Invited artist created. Sign in using an email code.');
+} else console.log('Invited studio account created. Sign in using an email code.');
 await db.$disconnect();

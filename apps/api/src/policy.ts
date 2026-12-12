@@ -7,10 +7,15 @@ export function canManage(
   return user.id === ownerId && session.userId === ownerId && user.emailVerified &&
     !!session.emailOtpVerifiedAt && Number.isFinite(new Date(session.emailOtpVerifiedAt).getTime());
 }
-// The artist address set on the server: a second key next to the enabled owner record.
+const tidy = (value: unknown) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
+// The studio addresses set on the server, comma-separated: Amal's first, then anyone she trusts.
+export function ownerAddresses(owner: string | undefined) {
+  return (owner ?? '').split(',').map(tidy).filter(Boolean);
+}
+// A second key next to the enabled owner record: the address must be one set on the server.
 export function isOwnerAddress(email: unknown, owner: string | undefined) {
-  const tidy = (value: unknown) => (typeof value === 'string' ? value.trim().toLowerCase() : '');
-  return !!tidy(owner) && tidy(email) === tidy(owner);
+  const address = tidy(email);
+  return !!address && ownerAddresses(owner).includes(address);
 }
 // Shared with the editor, which applies the same rule while she types.
 export { validPrice } from '@amal/shared/price';
