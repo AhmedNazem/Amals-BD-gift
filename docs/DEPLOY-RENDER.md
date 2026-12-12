@@ -79,8 +79,13 @@ On Vercel (project `amal-atelier-gallery` → Settings → Environment Variables
 | `API_INTERNAL_URL` | `https://<your-service>.onrender.com` |
 | `API_PROXY_SECRET` | The value copied from Render. Must match exactly, or the gallery and dashboard load nothing. |
 | `SITE_URL` | Same value as on Render |
-| `NEXT_PUBLIC_STOREFRONT_PREVIEW` | Remove it (sample mode off) |
 | `SITE_INDEXABLE` | `false` until the reveal |
+
+Sample mode is not a Vercel setting: `apps/web/vercel.json` sets `NEXT_PUBLIC_STOREFRONT_PREVIEW=1` for every build,
+which shows the sample gallery and the "coming soon" card at `/admin`. Remove both `env` entries from that file in a
+commit on `main`, only once the API above answers, or the dashboard will open with nothing to talk to. Leave
+`EDGE_ORIGIN_SECRET` unset on Vercel: it belongs to a CloudFront setup this deployment does not use, and set alone it
+turns every visitor away.
 
 Then redeploy the website from a clean copy of `main` (see the deploy notes in HANDOFF).
 
