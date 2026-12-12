@@ -18,9 +18,9 @@ Working plan for review, 4 December 2026. See the [product blueprint and 24 reve
 
 ## Round 1 · A continuous visit
 
-- [ ] Replace the corridor image with a real connecting bay and an actual view into the adjacent gallery. Test sideways movement and parallax, a slow crossing, reversing and tapping the far floor.
+- [ ] Replace the corridor image with a real connecting bay and an actual view into the adjacent gallery. Test sideways movement and parallax, a slow crossing, reversing and tapping the far floor. Found 12 December: the bay itself was modelled on 5 December (`crescent-portal.tsx`: reveal, side walls, end wall, low stage, light, walkable floor; the old `crescent-passage.webp` is no longer used); the view still ends at the bay's own wall rather than showing the gallery beyond.
 - [x] Move the Gallery shortcut to the header. Keyboard and touch checked in Chrome on 10 December; doorway labels through walls were not re-tested.
-- [ ] Clarify the stage edge and floor junction. Review from entry, side view and phone height.
+- [x] Clarify the stage edge and floor junction. Review from entry, side view and phone height. 12 December: a dark recessed toe, a tight contact shadow and the cap's shadow on the riser (`stage-edge.tsx`); reviewed from the entry and the stage's end at 1366 × 607 and phone height.
 - [x] Preserve menu search, selection, scroll and focus when returning from a painting. Restore the room or catalog when those were the origins. Checked 11 December: `npm run verify:journey` (menu in the room, desktop keyboard and phone touch, the room not rebuilt) and `npm run verify:catalog-return` (the catalog page and the menu's All works, browser Back and Close, both languages, 1366 × 607 and phone: 54/54).
 - [x] (Looping checked on the buttons on 10 December; swipe, keyboard and the cases below were not re-tested.) Wrap detail navigation in both directions, including swipe, buttons, keyboard and deep links. Cover empty, one-work, two-work, filtered and removed-work cases. Proposed menu behavior follows its filtered results while the unfiltered catalog cycles all published works.
 - [x] Keep the current inspection visible until the next painting decodes. Chrome checks covered overlapping selections, failed images and Back during a pending decode at desktop and phone viewport sizes, including reduced motion.

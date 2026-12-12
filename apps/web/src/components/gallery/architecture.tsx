@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { useTexture } from '@react-three/drei';
 import type { RoomLayout } from '@amal/shared';
 import { Flowers } from './flowers';
+import { StageEdge, stageToe } from './stage-edge';
 import { galleryFrameSpacing, strideLength } from '@/lib/scene-motion';
 import type { RuntimeRef } from './types';
 
@@ -78,13 +79,9 @@ export function StoneCourt({count,wall}:{count:number;wall:number}) {
   const baseHeight = stageHeight - capThickness;
   return <group>
     <Panel p={[wall/2,3.65,-1.47]} s={[bays * galleryFrameSpacing,7.3]} finish="court" u={bays}/>
-    <mesh position={[wall/2,baseHeight/2,-.99]}><boxGeometry args={[wall+10,baseHeight,.54]}/><FinishMaterial finish="stone" u={(wall+10)/3}/></mesh>
+    <mesh position={[wall/2,(stageToe+baseHeight)/2,-.99]}><boxGeometry args={[wall+10,baseHeight-stageToe,.54]}/><FinishMaterial finish="stone" u={(wall+10)/3}/></mesh>
     <mesh position={[wall/2,baseHeight+capThickness/2,-.985]}><boxGeometry args={[wall+10,capThickness,.61]}/><FinishMaterial finish="stone" u={(wall+10)/3} tint="#eee3d3"/></mesh>
-    <mesh position={[wall/2,.012,-.69]} rotation-x={-Math.PI/2}>
-      <planeGeometry args={[wall+10,.25]}/>
-      <shaderMaterial transparent depthWrite={false} vertexShader="varying vec2 p;void main(){p=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}"
-        fragmentShader="varying vec2 p;void main(){gl_FragColor=vec4(.16,.12,.09,.24*smoothstep(0.,1.,p.y));}"/>
-    </mesh>
+    <StageEdge x={wall/2} length={wall+10} front={-.72} height={baseHeight} depth={.54}/>
     <Flowers position={[-2.35,.41,-1]} scale={.22} foliage/>
     <Flowers position={[wall+2.25,.41,-1]} scale={.24}/>
   </group>;
