@@ -1,3 +1,4 @@
+import { contactLink } from './verification/contact-link.mjs';
 import { verifyCatalogReturn } from './verification/verifyCatalogReturn.mjs';
 import { verifyVisitorFallback } from './verification/verifyVisitorFallback.mjs';
 import { measureVisitorTour } from './verification/measureVisitorTour.mjs';
@@ -5,8 +6,7 @@ import { chromium } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const base = process.env.GALLERY_VERIFY_URL || 'http://127.0.0.1:3000';
-const settings = (await (await fetch(base + '/api/v1/gallery')).json()).settings;
-const contact = settings.email ? 'Enquire about this piece' : settings.whatsapp ? 'Enquire on WhatsApp' : null;
+const contact = await contactLink(base);
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await context.newPage();
@@ -98,14 +98,8 @@ try {
   await page.locator('.folio-music[aria-pressed="false"]').waitFor();
   check('Music can be turned on and off in the room');
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
-  for (const size of [
-    { width: 360, height: 800 },
-    { width: 390, height: 844 },
-    { width: 768, height: 1024 },
-    { width: 1024, height: 768 },
-    { width: 1440, height: 900 },
-    { width: 844, height: 390 },
-  ]) {
+  for (const [width, height] of [[360, 800], [390, 844], [768, 1024], [1024, 768], [1440, 900], [844, 390]]) {
+    const size = { width, height };
     await page.setViewportSize(size);
     await page.goto(base + '/?room=gallery', { waitUntil: 'networkidle' });
     await page.locator('.entrance-cover').waitFor({ state: 'detached', timeout: 20000 });
