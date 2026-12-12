@@ -37,7 +37,8 @@ export default async function Page({ params, searchParams }: Props) {
         <main className="recovery-page">
           <span className="wordmark">Amal</span>
           <h1>{tv('recovery.atelierNotReady')}</h1>
-          <p>{tv('recovery.startApi')}</p>
+          {/* Visitors see an invitation to come back; only a developer's own machine is told to start the API. */}
+          <p>{tv(process.env.NODE_ENV === 'production' ? 'recovery.comeBack' : 'recovery.startApi')}</p>
           <a className="button dark" href={localePath(lang)}>
             {tv('recovery.tryAgain')}
           </a>

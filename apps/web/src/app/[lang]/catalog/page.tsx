@@ -34,6 +34,7 @@ export default async function CatalogPage({ params }: Props) {
     return (
       <main className="recovery-page">
         <h1>{tv('recovery.collectionNotReady')}</h1>
+        <p>{tv('recovery.comeBack')}</p>
         <a href={localePath(lang, '/catalog')}>{tv('recovery.tryAgain')}</a>
       </main>
     );

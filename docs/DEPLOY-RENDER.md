@@ -81,9 +81,10 @@ On Vercel (project `amal-atelier-gallery` → Settings → Environment Variables
 | `SITE_URL` | Same value as on Render |
 | `SITE_INDEXABLE` | `false` until the reveal |
 
-Sample mode is not a Vercel setting: `apps/web/vercel.json` sets `NEXT_PUBLIC_STOREFRONT_PREVIEW=1` for every build,
-which shows the sample gallery and the "coming soon" card at `/admin`. Remove both `env` entries from that file in a
-commit on `main`, only once the API above answers, or the dashboard will open with nothing to talk to. Leave
+Sample mode (the sample gallery, and a "coming soon" card at `/admin`) switches itself off: on Vercel it stays on
+while `API_INTERNAL_URL` is unset and ends with the first deploy after it is set (`apps/web/src/lib/preview-switch.ts`).
+No code change is needed to go live. Set `API_INTERNAL_URL` only once the API above answers, or the dashboard will
+open with nothing to talk to. Leave
 `EDGE_ORIGIN_SECRET` unset on Vercel: it belongs to a CloudFront setup this deployment does not use, and set alone it
 turns every visitor away.
 

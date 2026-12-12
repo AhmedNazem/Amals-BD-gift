@@ -112,6 +112,7 @@
     "backToCollection": "Back to the collection",
     "atelierNotReady": "The atelier is getting ready.",
     "startApi": "Start the local gallery API, then refresh this page.",
+    "comeBack": "The gallery opens soon. Please come back a little later.",
     "collectionNotReady": "The collection is getting ready."
   },
   "wall": {
