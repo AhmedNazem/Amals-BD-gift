@@ -23,12 +23,20 @@ try {
   await page.locator('.entrance-cover').waitFor({ state: 'detached' });
   const cdp = await context.newCDPSession(page);
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 310, y: 650 }] });
-  await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 120, y: 650 }] });
+  // A quick swipe in a few steps, as a finger moves. One 190 px jump leaves Chrome's tap recogniser holding the
+  // gesture, so the next tap anywhere only clears it and never becomes a click.
+  for (let i = 1; i <= 6; i++) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 310 - (190 * i) / 6, y: 650 }] });
+    await page.waitForTimeout(16);
+  }
   await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
   await page.locator('#approach-the-way-leaves-listen').waitFor();
   check('Dragging moves along the wall to the next painting');
   await page.getByRole('button', { name: 'Menu', exact: true }).tap();
   const url = page.url();
+  // A person taps a title once the menu has opened, not while it is still unfolding.
+  await page.getByRole('dialog').waitFor();
+  await page.waitForTimeout(700);
   await page.getByRole('button', { name: /A little nocturne/ }).tap();
   await page.waitForTimeout(900);
   assert.equal(page.url(), url);
@@ -86,14 +94,15 @@ try {
   const lost = await lostContext.newPage();
   await lost.goto(base + '/', { waitUntil: 'networkidle' });
   await lost.locator('.entrance-cover').waitFor({ state: 'detached' });
-  await lost.locator('canvas').evaluate((canvas) => {
+  // The 3D scene's canvas; the plaque's falling roses draw on a small canvas of their own.
+  await lost.locator('canvas:not(.rose-fall)').evaluate((canvas) => {
     const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
     gl.getExtension('WEBGL_lose_context').loseContext();
   });
   await lost.getByRole('button', { name: 'Retry 3D', exact: true }).waitFor();
   assert.equal(await lost.locator('.catalog-work').count(), 3);
   await lost.getByRole('button', { name: 'Retry 3D', exact: true }).click();
-  await lost.locator('canvas').waitFor();
+  await lost.locator('canvas:not(.rose-fall)').waitFor();
   await lost.locator('.entrance-cover').waitFor({ state: 'detached' });
   await lostContext.close();
   check('Context loss recovers to catalog and Retry creates a usable scene');

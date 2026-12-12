@@ -3,6 +3,7 @@ import { chromium } from '@playwright/test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { signInWithEmailCode } from './verification/email-code.mjs';
+import { returningArtist } from './verification/returning-artist.mjs';
 
 const base = process.env.GALLERY_VERIFY_URL || 'http://127.0.0.1:3000';
 if (!['127.0.0.1', 'localhost'].includes(new URL(base).hostname)) throw new Error('Use a local CMS instance.');
@@ -10,6 +11,8 @@ const credentials = await readFile(process.env.GALLERY_VERIFY_OWNER_FILE || '.da
 const email = credentials.match(/^Email: (.+)$/m)[1];
 const browser = await chromium.launch({ channel: 'chrome' });
 const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce' });
+// The studio's first-visit welcome is checked on its own (verify:studio-welcome).
+await returningArtist(context);
 const page = await context.newPage();
 await page.addLocatorHandler(page.locator('.note-later'), button => button.click());
 const endpoint = '/api/v1/admin/artworks';
@@ -49,16 +52,16 @@ try {
   const row = () => page.locator('.admin-artwork-row').filter({ hasText: work.title });
   await row().getByRole('button', { name: 'Edit work', exact: true }).click();
   const panel = page.locator('.artwork-reveal');
-  assert.equal(await panel.getByRole('slider').inputValue(), '6.4');
+  assert.equal(await panel.locator('.reveal-duration input[type=range]').inputValue(), '6.4');
   await revealPicker(panel).selectOption('rose-unfurl');
   await page.getByLabel('From left (%)',{exact:true}).fill('20');await page.getByLabel('From left (%)',{exact:true}).press('Enter');
-  await panel.getByRole('slider').focus(); await page.keyboard.press('End');
+  await panel.locator('.reveal-duration input[type=range]').focus(); await page.keyboard.press('End');
   await page.getByLabel('From top (%)',{exact:true}).fill('70');
   await page.getByRole('button', { name: 'Save draft', exact: true }).click();
   await row().waitFor();
   await page.reload();
   await row().getByRole('button', { name: 'Edit work', exact: true }).click();
-  assert.equal(await panel.getByRole('slider').inputValue(), '8');
+  assert.equal(await panel.locator('.reveal-duration input[type=range]').inputValue(), '8');
   assert.equal(await revealPicker(panel).inputValue(), 'rose-unfurl');
   assert.equal(await page.getByLabel('From left (%)',{exact:true}).inputValue(),'20');
   assert.equal(await page.getByLabel('From top (%)',{exact:true}).inputValue(),'70');

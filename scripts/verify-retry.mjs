@@ -11,7 +11,7 @@ try {
   failing = false;
   await page.getByRole('button', { name: 'Retry 3D', exact: true }).click();
   await page.waitForTimeout(2000);
-  assert.equal(await page.locator('canvas').count(), 1);
+  assert.equal(await page.locator('canvas:not(.rose-fall)').count(), 1);
   assert.equal(await page.locator('.catalog-work').count(), 0);
   await writeFile(
     '.preview-logs/retry-verification.json',

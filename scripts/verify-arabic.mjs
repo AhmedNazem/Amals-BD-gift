@@ -20,22 +20,26 @@ try {
   pass('Catalog reads in neutral Arabic with a switch to English');
 
   await page.goto(`${base}/ar/gallery/${slug}`);
-  await page.getByRole('button', { name: 'السؤال عن هذا العمل' }).click();
-  await page.getByLabel('البريد الإلكتروني').waitFor();
+  await page.getByRole('button', { name: 'تأمّل التفاصيل' }).waitFor();
+  // Visitors write to the artist outside the site; the links appear once she has set her email or WhatsApp.
+  const contact = gallery.settings.email ? 'الاستفسار عن هذا العمل' : gallery.settings.whatsapp ? 'الاستفسار عبر واتساب' : null;
+  if (contact) await page.getByRole('link', { name: contact }).waitFor();
   assert.doesNotMatch(await visibleText(), feminine);
-  pass('Artwork page and enquiry form are in Arabic');
+  pass(`Artwork page is in Arabic${contact ? ', with the Arabic enquiry link' : ' (no contact set, so no enquiry link)'}`);
 
   await page.goto(base + '/ar?room=gallery');
   await page.locator('.entrance-cover').waitFor({ state: 'detached', timeout: 90000 });
   await page.getByRole('button', { name: 'القائمة', exact: true }).click();
   const menu = page.getByRole('dialog', { name: 'استكشاف مجموعة أمل' });
   await menu.waitFor();
-  assert.equal(await menu.locator('a[hreflang="en"]').getAttribute('href'), '/en?room=gallery');
+  // The link is aimed at the room as it is at the moment of the click.
+  await menu.locator('a[hreflang="en"]').click();
+  await page.waitForURL((url) => url.pathname === '/en' && url.searchParams.get('room') === 'gallery');
   pass('3D menu is in Arabic and switches to the same room in English');
 
   const missing = await page.goto(base + '/ar/no-such-wall');
   assert.equal(missing.status(), 404);
-  await page.getByRole('heading', { name: 'هذا الجدار فارغ.' }).waitFor();
+  await page.getByRole('heading', { name: 'إطارٌ فارغ.' }).waitFor();
   pass('404 page is in Arabic');
 
   await page.goto(base + '/en/catalog');

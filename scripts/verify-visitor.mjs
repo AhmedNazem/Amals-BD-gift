@@ -5,6 +5,8 @@ import { chromium } from '@playwright/test';
 import { mkdir, writeFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 const base = process.env.GALLERY_VERIFY_URL || 'http://127.0.0.1:3000';
+const settings = (await (await fetch(base + '/api/v1/gallery')).json()).settings;
+const contact = settings.email ? 'Enquire about this piece' : settings.whatsapp ? 'Enquire on WhatsApp' : null;
 const browser = await chromium.launch({ channel: 'chrome', headless: true });
 const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
 const page = await context.newPage();
@@ -39,8 +41,10 @@ try {
     ),
     network: 'Local loopback, cold browser context',
   };
-  assert.equal(await page.locator('canvas').count(), 1);
-  const canvas = await page.locator('canvas').elementHandle();
+  // One 3D scene; the plaque's falling roses draw on a small canvas of their own.
+  const scene = page.locator('canvas:not(.rose-fall)');
+  assert.equal(await scene.count(), 1);
+  const canvas = await scene.elementHandle();
   await page.screenshot({ path: '.preview-logs/home-production-1440.png' });
   await page.locator('.scene-surface').focus();
   await page.keyboard.down('ArrowRight');
@@ -74,8 +78,11 @@ try {
   await page.getByRole('button', { name: 'Open this work' }).click();
   await page.waitForTimeout(850);
   assert(page.url().endsWith('/gallery/a-little-nocturne'));
+  // The next work follows the collection's own order, wrapping after the last.
+  const order = (await (await fetch(base + '/api/v1/gallery')).json()).artworks.map((work) => work.slug);
+  const after = order[(order.indexOf('a-little-nocturne') + 1) % order.length];
   await page.getByRole('button', {name: 'Next work'}).click();
-  await page.waitForURL('**/gallery/a-rose-in-the-quiet');
+  await page.waitForURL('**/gallery/' + after);
   await page.keyboard.press('ArrowLeft');
   await page.waitForURL('**/gallery/a-little-nocturne');
   await page.goBack();
@@ -110,7 +117,9 @@ try {
     assert(image.width < size.width);
     assert(image.height < size.height);
     await page.locator('.collector-enquiry').scrollIntoViewIfNeeded();
-    assert(await page.getByRole('button', { name: 'Ask about this work' }).isVisible());
+    assert(await page.locator('.quote-price').isVisible());
+    // Visitors write to the artist outside the site; the link appears once she has set her email or WhatsApp.
+    if (contact) assert(await page.getByRole('link', { name: contact }).isVisible());
     await page.getByRole('button', { name: 'Close painting' }).scrollIntoViewIfNeeded();
     assert(await page.getByRole('button', { name: 'Close painting' }).isVisible());
     await page.screenshot({ path: `.preview-logs/detail-${size.width}x${size.height}.png`, fullPage: true });

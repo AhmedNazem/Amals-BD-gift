@@ -48,7 +48,11 @@ export async function verifyVisitorFallback({ browser, base, report, check }) {
     }))),
   };
   assert.equal(report.coldDetail.webglCanvas, 0);
-  assert(await cold.getByRole('button', { name: 'Ask about this work' }).isVisible());
+  // The price always shows; the enquiry link once the artist has set her email or WhatsApp.
+  assert(await cold.locator('.quote-price').isVisible());
+  const { settings } = await (await fetch(base + '/api/v1/gallery')).json();
+  const contact = settings.email ? 'Enquire about this piece' : settings.whatsapp ? 'Enquire on WhatsApp' : null;
+  if (contact) assert(await cold.getByRole('link', { name: contact }).isVisible());
   await slow.close();
   check(
     'Cold direct artwork under mobile throttling renders artwork and enquiry independently of the 3D bundle',
