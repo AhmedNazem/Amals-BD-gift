@@ -3,11 +3,14 @@ import type {NoteStudyProps} from './note-study-types';
 export function NoteStudyKeepsakes({scene,id}:NoteStudyProps){
   if(scene==='keepsake-locket')return <>
     <ellipse className="scene-light" cx="162" cy="235" rx="120" ry="140" fill={`url(#${id}-halo)`}/>
+    <clipPath id={`${id}-photo`}><ellipse cx="188" cy="258" rx="41" ry="55"/></clipPath>
     <path d="M73 61q-10 90 82 130M249 61q10 90-82 130" fill="none" stroke={`url(#${id}-metal)`} strokeWidth="3" strokeDasharray="3 3"/>
     <circle cx="161" cy="189" r="9" fill="none" stroke="#d5ba91" strokeWidth="4"/>
     <g className="study-locket"><ellipse cx="111" cy="258" rx="47" ry="65" fill={`url(#${id}-metal)`}/><ellipse cx="111" cy="258" rx="38" ry="55" fill="#9a8290"/>
-      <ellipse cx="188" cy="258" rx="51" ry="65" fill={`url(#${id}-metal)`}/><ellipse cx="188" cy="258" rx="41" ry="55" fill="#e4c8c0"/>
-      <path d="M188 281q-40-26-23-45q15-14 23 4q9-18 24-4q17 19-24 45Z" fill="#ac6c80"/>
+      <ellipse cx="188" cy="258" rx="51" ry="65" fill={`url(#${id}-metal)`}/>
+      <g clipPath={`url(#${id}-photo)`}><path d="M140 200h100v120H140Z" fill="#ecd3bf"/><circle cx="202" cy="240" r="9" fill="#f3c98c"/>
+        <path d="M140 284q22-26 46-10q20-16 54 4v42H140Z" fill="#8fa08a"/><path d="M140 300q30-14 58-2t42 0v22H140Z" fill="#b98394"/>
+      </g>
       <path d="M141 231v53" stroke="#a98e79" strokeWidth="5"/><path d="M91 235q28-19 34 9M86 274q28 25 44-1" fill="none" stroke="#d4bfa6"/>
     </g>
     <g className="scene-sparks" fill="#f8e6c3"><circle cx="67" cy="203" r="2"/><circle cx="260" cy="272" r="2"/><circle cx="220" cy="165" r="1.5"/></g>

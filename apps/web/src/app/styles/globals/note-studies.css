@@ -43,8 +43,13 @@
 .study-chimes { transform-origin:50% 0!important; animation:study-chimes 3s ease-in-out both; }
 .study-chime-leaf { transform-origin:50% 0!important; animation:study-chime-leaf 3s ease-in-out both; }
 .study-breeze { animation:study-breeze 3s ease-out both; }
-.study-heart { animation:study-heart 3.2s ease-out both; }
-.study-heart-stitch { stroke-dasharray:3 4; animation:study-heart-stitch 3s ease-out both; }
+.study-sketch-line { stroke-dasharray:1; stroke-dashoffset:0; animation:study-sketch 2.6s .3s ease-in-out both; }
+.study-pencil { animation:study-pencil 2.6s .3s ease-in-out both; }
+.study-lens { animation:study-lens 2.4s var(--ease) both; }
+.study-lens-detail { animation:study-lens-detail 3s ease-out both; }
+.study-hush { opacity:0; animation:study-hush 3s ease-in both; }
+.study-mute { animation:study-mute 3s ease-out both; }
+.study-then-now { animation:study-conversation 3s 1.6s ease-out both; }
 .study-lamp-light,.study-lamp-glow { animation:study-lamp 3s ease-out both; }
 .study-garland { animation:study-garland 3.5s ease-in-out both; }
 @keyframes study-sun { from { opacity:.4; transform:translateY(22px); } }
@@ -88,10 +93,14 @@
 @keyframes study-bouquet { from { transform:translateY(12px) rotate(-5deg); } }
 @keyframes study-spectrum { from { opacity:0; transform:scaleX(.2); } }
 @keyframes study-glass-glint { from { opacity:0; transform:translateX(-8px); } }
-@keyframes study-chimes { 0% { transform:rotate(-3deg); } 45% { transform:rotate(3deg); } 75% { transform:rotate(-1deg); } }
+@keyframes study-chimes { 0% { transform:rotate(-5deg); } 20% { transform:rotate(4deg); } 40% { transform:rotate(-2deg); } 60% { transform:rotate(.8deg); } 80% { transform:rotate(-.3deg); } }
 @keyframes study-chime-leaf { 0% { transform:rotate(-8deg); } 50% { transform:rotate(9deg); } }
 @keyframes study-breeze { from { opacity:0; transform:translateX(-15px); } }
-@keyframes study-heart { from { transform:scale(.94); } 45% { transform:scale(1.02); } }
-@keyframes study-heart-stitch { from { stroke-dashoffset:35; } to { stroke-dashoffset:0; } }
+@keyframes study-sketch { from { stroke-dashoffset:1; } }
+@keyframes study-pencil { from { transform:translate(-30px,34px); } 35% { transform:translate(-26px,-6px); } 70% { transform:translate(-8px,12px); } }
+@keyframes study-lens { from { opacity:0; transform:translate(58px,70px) rotate(8deg); } 30% { opacity:1; } }
+@keyframes study-lens-detail { 0%,60% { opacity:0; transform:scale(.6); } }
+@keyframes study-hush { 0%,55% { opacity:1; } }
+@keyframes study-mute { 0%,55% { opacity:0; } }
 @keyframes study-lamp { from { opacity:.05; } }
 @keyframes study-garland { 0% { transform:rotate(-2deg); } 45% { transform:rotate(1.5deg); } }

@@ -26,11 +26,11 @@ export function NoteStudyArrival({scene,id}:NoteStudyProps){
     <ellipse cx="162" cy="333" rx="119" ry="13" fill="#80747b" opacity=".15"/>
     <path d="M41 231l116-28 119 35-4 88-115-16-112 13Z" fill="#786674"/>
     <g className="study-book"><path d="M48 217q60-17 109 11q51-28 112-7v93q-57-19-112-2q-51-22-109-3Z" fill={`url(#${id}-paper)`}/>
-      <path d="M157 228v84M62 244q37-8 75 9M62 260q38-7 75 10M178 250q38-13 75-2M178 267q38-12 75-2" fill="none" stroke="#b59c91" strokeWidth="1.6"/>
+      <path d="M157 228v84M66 246q30-7 60 6M66 262q22-4 44 4M66 278q30-6 58 6" fill="none" stroke="#b59c91" strokeWidth="1.6"/>
       <path d="M148 226v-32l13 8 13-8v33" fill="#bd8791"/>
     </g>
-    <g className="study-conversation" fill="#f1dfcb" stroke="#b59689"><path d="M90 117h67q13 0 13 13v25q0 13-13 13h-20l-17 17v-17H90q-13 0-13-13v-25q0-13 13-13Z"/><path d="M184 157h45q12 0 12 12v18q0 12-12 12h-12v13l-16-13h-17q-12 0-12-12v-18q0-12 12-12Z"/></g>
-    <path d="M96 139h52M190 178h33" stroke="#a28083" strokeWidth="2" strokeLinecap="round"/>
+    <path className="study-sketch-line" pathLength={1} d="M214 300q-5-20 0-40M214 260q-17-6-12-21q13-2 12 21q2-21 15-18q3 15-15 18M214 282q10-12 21-8" fill="none" stroke="#7c6472" strokeWidth="1.8" strokeLinecap="round"/>
+    <g transform="translate(236 274)"><g className="study-pencil"><path d="M0 0l5-15 42-44 10 10-42 44Z" fill="#d7a46b"/><path d="M0 0l5-15 10 10Z" fill="#f0d9b5"/><path d="M0 0l2-6 4 4Z" fill="#5d5060"/><path d="M47-59l10 10 6-6-10-10Z" fill="#c48b97"/></g></g>
   </>;
   if(scene==='umbrella-bench')return <>
     <path d="M36 345q124-41 248 0" fill="none" stroke="#d7c4b0" strokeWidth="12"/>

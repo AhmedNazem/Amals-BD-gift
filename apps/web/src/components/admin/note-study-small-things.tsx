@@ -2,13 +2,18 @@ import type {NoteStudyProps} from './note-study-types';
 
 export function NoteStudySmallThings({scene,id}:NoteStudyProps){
   if(scene==='ribbon-parcel')return <>
-    <ellipse cx="160" cy="341" rx="104" ry="12" fill="#8c6b77" opacity=".17"/>
-    <path d="M67 222h186v105H67Z" fill="#bc9b8d"/><path d="M65 210h190v28H65Z" fill={`url(#${id}-paper)`}/>
-    <path d="M146 210h28v117h-28Z" fill="#a86d83"/><path d="M67 273h186v18H67Z" fill="#b8798d" opacity=".5"/>
-    <g className="study-ribbon" fill="none" stroke="#c5919f" strokeWidth="12"><path d="M160 209q-91-11-53-46q34-19 53 46q21-65 53-46q37 34-53 46Z"/></g>
-    <path d="M158 211l-36 47 24-6 12 14 7-53M166 211l40 43-27-4-7 15-12-52" fill="#bb8195"/>
-    <path d="M222 247l24-7 9 27-25 8Z" fill="#ebd9bd"/><path d="M236 247q-3-19-12-20" fill="none" stroke="#826c77"/>
-    <g className="study-gift-spark" stroke="#f2d8a6" strokeWidth="2"><path d="M80 142v18m-9-9h18M247 165v14m-7-7h14"/></g>
+    <ellipse cx="150" cy="330" rx="104" ry="12" fill="#8c6b77" opacity=".17"/>
+    <clipPath id={`${id}-lens`}><circle cx="176" cy="178" r="31"/></clipPath>
+    <path d="M56 116h184v196H56Z" fill={`url(#${id}-wood)`}/><path d="M68 128h160v172H68Z" fill="#ead6c0"/>
+    <circle cx="104" cy="168" r="14" fill="#f3cf98"/><path d="M68 252q40-40 82-14q38-26 78 6v56H68Z" fill="#93a48d"/><path d="M68 276q50-18 92 0t68-4v28H68Z" fill="#b98394"/>
+    <path d="M171 178l5 3 5-3" fill="none" stroke="#6f5d68" strokeWidth="1.2"/>
+    <g className="study-lens"><g clipPath={`url(#${id}-lens)`}><circle cx="176" cy="178" r="31" fill="#efe0cc"/>
+        <g className="study-lens-detail" fill="none" stroke="#6f5d68" strokeWidth="2.6" strokeLinecap="round"><path d="M161 180q8-9 15 2q7-11 15-2"/><circle cx="176" cy="184" r="2" fill="#c48b5f" stroke="none"/></g>
+      </g>
+      <circle cx="176" cy="178" r="31" fill="none" stroke={`url(#${id}-metal)`} strokeWidth="7"/><path d="M198 200l38 38" stroke="#5b4c5c" strokeWidth="11" strokeLinecap="round"/>
+      <path d="M160 160q8-7 18-7" fill="none" stroke="#fff6e6" strokeWidth="2" opacity=".7"/>
+    </g>
+    <g className="study-gift-spark" stroke="#f2d8a6" strokeWidth="2"><path d="M224 140v14m-7-7h14M142 146v10m-5-5h10"/></g>
   </>;
   if(scene==='songbird')return <>
     <path d="M17 338q113-89 287-62" fill="none" stroke="#8b766b" strokeWidth="9" strokeLinecap="round"/>
