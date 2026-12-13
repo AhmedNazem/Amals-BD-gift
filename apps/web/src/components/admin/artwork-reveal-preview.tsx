@@ -11,6 +11,7 @@ import { RevealPresetPicker } from './reveal-preset-picker';
 import { RevealFocusStage } from './reveal-focus-stage';
 import { RevealFocusControls } from './reveal-focus-controls';
 import { RevealStyleControls } from './reveal-style-controls';
+import { revealMark } from '../gallery/reveal-presentation';
 
 export function ArtworkRevealPreview({ art, draft, setDraft, saving, onPendingChange, inherited }: {
   art: Artwork | null;
@@ -46,7 +47,7 @@ export function ArtworkRevealPreview({ art, draft, setDraft, saving, onPendingCh
         <RevealPresetPicker {...{ art, draft, setDraft }} onSelect={()=>{setPositioning(false);setResetKey(current=>current+1);}}/>
         <RevealFocusControls {...{draft,setDraft,editing,resetKey,onPendingChange}} hasImage={!!art} onReset={resetFocus}
           onToggle={()=>{setPositioning(current=>!current);setResetKey(current=>current+1);}}/>
-        <RevealStyleControls value={draft.revealStyle} inherited={inherited}
+        <RevealStyleControls value={draft.revealStyle} inherited={inherited} marked={revealMark(draft)}
           onChange={revealStyle => setDraft(current => ({ ...current, revealStyle }))} />
         <label className="reveal-duration">
           <span>{t('duration')}<output>{t('seconds', { count: draft.revealDuration, value: seconds })}</output></span>

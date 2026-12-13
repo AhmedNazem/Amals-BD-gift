@@ -7,9 +7,11 @@ import { useLanguage } from '@/lib/i18n';
  * Softness, spread and direction over whichever effect is chosen. For a painting, `inherited` is the exhibition's
  * default: the controls start from it, and only a painting that differs stores a style of its own.
  */
-export function RevealStyleControls({ value, onChange, inherited, scope = 'painting' }: {
+export function RevealStyleControls({ value, onChange, inherited, scope = 'painting', marked = true }: {
   value: RevealStyle | null; onChange: (next: RevealStyle | null) => void;
   inherited?: RevealStyle | null; scope?: 'painting' | 'exhibition';
+  /** Whether this painting's effect leaves a mark where it starts, the only thing an accent colours. */
+  marked?: boolean;
 }) {
   const { t } = useTranslation('adminReveal');
   const { lang } = useLanguage();
@@ -26,6 +28,9 @@ export function RevealStyleControls({ value, onChange, inherited, scope = 'paint
     </label>
   );
   const resettable = scope === 'painting' ? !!value : !isDefaultRevealStyle(value);
+  // An accent with nothing to colour would look broken, so a painting offers it only when its effect shows a mark.
+  const accentNote = scope === 'exhibition' ? 'style.accentWhich' : !marked ? 'style.accentNone' : style.direction === 'in' ? 'style.accentInward' : null;
+  const accentShown = scope === 'exhibition' || !accentNote;
   return (
     <section className="reveal-style-controls" aria-labelledby={`reveal-style-heading-${scope}`}>
       <div className="reveal-focus-heading"><span id={`reveal-style-heading-${scope}`}>{t('style.heading')}</span>
@@ -42,14 +47,15 @@ export function RevealStyleControls({ value, onChange, inherited, scope = 'paint
             onClick={() => change({ direction })}>{t(`style.${direction}`)}</button>
         ))}
       </div>
-      <div className="reveal-style-accent" role="radiogroup" aria-label={t('style.accent')}>
+      {accentShown && <div className="reveal-style-accent" role="radiogroup" aria-label={t('style.accent')}>
         <span aria-hidden="true">{t('style.accent')}</span>
         {revealAccentIds.map(accent => (
           <button key={accent} type="button" role="radio" aria-checked={style.accent === accent} aria-label={t(`style.accents.${accent}`)}
             title={t(`style.accents.${accent}`)} data-accent={accent}
             style={accent === 'own' ? undefined : { background: revealAccents[accent] }} onClick={() => change({ accent })} />
         ))}
-      </div>
+      </div>}
+      {accentNote && <p className="fine-print reveal-style-accent-note">{t(accentNote)}</p>}
       <p className="fine-print">{t(scope === 'painting' ? 'style.hint' : 'style.exhibitionHint')}</p>
     </section>
   );

@@ -32,6 +32,12 @@ function effectPresentation(art: Artwork) {
   };
 }
 
+/** Whether the effect leaves a mark (drop, petals or glow) where it starts: the only thing an accent colours. */
+export function revealMark(art: Pick<Artwork, 'revealPreset' | 'revealVersion'>) {
+  const preset = getRevealPreset(art.revealPreset, art.revealVersion ?? 1);
+  return preset ? preset.impact !== 'none' : true;
+}
+
 export function revealPreviewKey(art: Artwork) {
   return [art.id, art.image.id, art.image.detail, art.revealPreset, art.revealVersion, art.motif, art.revealDuration, art.revealFocus?.x, art.revealFocus?.y,
     art.revealStyle?.softness, art.revealStyle?.spread, art.revealStyle?.direction, art.revealStyle?.accent].join(':');
