@@ -42,6 +42,7 @@ export function NoteEnvelope({ note, onOpened, onClose, navigation,initialLocale
             {birthday
               ? t('birthdayArrived') : t('arrived')}
           </p>
+          {note.preview&&<p className="note-preview-badge">{t('previewOnly')}</p>}
           <div className="note-envelope">
             <div className="envelope-back" aria-hidden="true" />
             <div className="envelope-paper" aria-hidden="true" />

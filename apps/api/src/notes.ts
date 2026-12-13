@@ -36,6 +36,20 @@ export async function todaysNote(now = new Date()) {
   return { ...view((await today(now))!), total };
 }
 
+/** What Amal sees today, for another studio account: reads only, so nothing is delivered or marked opened. */
+export async function previewNote(now = new Date()) {
+  const written = await db.dailyNote.findMany({ select: { position: true, text: true, textAr: true } });
+  const total = written.filter((n) => n.text.trim() || n.textAr.trim()).length;
+  const found = await today(now);
+  if (found) return { ...view(found), openedAt: null, total, preview: true };
+  const delivered = await db.noteDelivery.findMany({ select: { position: true } });
+  const position = nextPosition(written, delivered.map((d) => d.position));
+  if (position === null) return null;
+  const note = await db.dailyNote.findUnique({ where: { position } });
+  if (!note) return null;
+  return { ...view({ position, day: noteDay(now, noteTimeZone), openedAt: null, note }), total, preview: true };
+}
+
 /** Marks today's envelope as opened, once. */
 export async function markOpened(now = new Date(),day=noteDay(now,noteTimeZone)) {
   await db.noteDelivery.updateMany({ where: { day, openedAt: null }, data: { openedAt: now } });

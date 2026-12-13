@@ -17,6 +17,11 @@ export function isOwnerAddress(email: unknown, owner: string | undefined) {
   const address = tidy(email);
   return !!address && ownerAddresses(owner).includes(address);
 }
+// The daily notes are Amal's: only the first studio address receives them. Others see a preview that records nothing.
+export function isNoteRecipient(email: unknown, owner: string | undefined) {
+  const address = tidy(email);
+  return !!address && ownerAddresses(owner)[0] === address;
+}
 // Shared with the editor, which applies the same rule while she types.
 export { validPrice } from '@amal/shared/price';
 export function publicArtwork<T extends { status: string; published: unknown; order: number; createdAt?: Date }>(

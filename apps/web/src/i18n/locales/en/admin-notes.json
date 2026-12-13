@@ -1,5 +1,6 @@
 {
   "arrived": "A letter arrived for you.",
+  "previewOnly": "Preview: this is Amal's note for today. Opening it here changes nothing for her.",
   "birthdayArrived": "A birthday letter arrived for you.",
   "open": "Open the letter",
   "hint": "Tap the seal to open it",

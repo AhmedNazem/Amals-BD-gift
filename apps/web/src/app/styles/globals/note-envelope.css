@@ -36,6 +36,16 @@
   color: var(--ink);
   text-align: center;
 }
+.note-preview-badge {
+  margin: -6px auto 0;
+  max-width: 34ch;
+  padding: 6px 14px;
+  border: 1px dashed color-mix(in srgb, var(--ink) 35%, transparent);
+  border-radius: 999px;
+  font-size: 13px;
+  color: color-mix(in srgb, var(--ink) 75%, transparent);
+  text-align: center;
+}
 .note-kicker:lang(ar),
 .note-salutation:lang(ar),
 .note-signature:lang(ar) {

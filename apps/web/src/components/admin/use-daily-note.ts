@@ -13,6 +13,8 @@ export type DailyNote = {
   signature: string;
   signatureAr: string;
   openedAt: string | null;
+  /** Another studio account sees Amal's note for today without receiving or opening it. */
+  preview?: boolean;
 };
 
 /** Refreshes for the signed-in artist, including returning to a tab or crossing midnight. */
