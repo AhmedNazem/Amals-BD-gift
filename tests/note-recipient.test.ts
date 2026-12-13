@@ -43,3 +43,15 @@ describe('a preview for the other studio account',()=>{
     expect(await previewNote(new Date('2026-12-14T09:00:00Z'))).toBeNull();
   });
 });
+
+it('lets the other studio account read every written note in order, recording nothing',async()=>{
+  vi.clearAllMocks();
+  db.dailyNote.findMany.mockResolvedValue([note(1),{...note(2),text:'',textAr:''},note(3)]);
+  const {previewCollection}=await import('../apps/api/src/notes');
+  const all=await previewCollection(new Date('2026-12-14T09:00:00Z'));
+  expect(all.map(n=>n.position)).toEqual([1,3]);
+  expect(all[0]).toMatchObject({text:'Note 1',total:2,day:'2026-12-14',openedAt:null,preview:true});
+  expect(db.dailyNote.findMany).toHaveBeenCalledWith(expect.objectContaining({orderBy:{position:'asc'}}));
+  expect(db.noteDelivery.create).not.toHaveBeenCalled();
+  expect(db.noteDelivery.updateMany).not.toHaveBeenCalled();
+});

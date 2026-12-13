@@ -50,6 +50,14 @@ export async function previewNote(now = new Date()) {
   return { ...view({ position, day: noteDay(now, noteTimeZone), openedAt: null, note }), total, preview: true };
 }
 
+/** Every written note, in order, for another studio account to check. Reads only; never sent to Amal's account. */
+export async function previewCollection(now = new Date()) {
+  const all = await db.dailyNote.findMany({ orderBy: { position: 'asc' } });
+  const written = all.filter((n) => n.text.trim() || n.textAr.trim());
+  const day = noteDay(now, noteTimeZone);
+  return written.map((note) => ({ ...view({ position: note.position, day, openedAt: null, note }), total: written.length, preview: true }));
+}
+
 /** Marks today's envelope as opened, once. */
 export async function markOpened(now = new Date(),day=noteDay(now,noteTimeZone)) {
   await db.noteDelivery.updateMany({ where: { day, openedAt: null }, data: { openedAt: now } });

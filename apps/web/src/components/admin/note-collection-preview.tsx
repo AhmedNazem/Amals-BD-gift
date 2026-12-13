@@ -11,8 +11,13 @@ export function NoteCollectionPreview(){
   const initial=useLanguage().lang,[locale,setLocale]=useState(initial);
   const {t:label}=useTranslation('adminNotes',{lng:locale});
   const trigger=useRef<HTMLButtonElement>(null);
-  const [local,setLocal]=useState(false);
-  useEffect(()=>setLocal(['127.0.0.1','localhost'].includes(location.hostname)),[]);
+  const [allowed,setAllowed]=useState(false);
+  useEffect(()=>{
+    // Amal's account never sees this on the live site; the server says whether this account may preview.
+    const controller=new AbortController();
+    request<{available:boolean}>('notes/review/available','GET',undefined,controller.signal).then(r=>setAllowed(r.available)).catch(()=>{});
+    return()=>controller.abort();
+  },[]);
   const [notes,setNotes]=useState<DailyNote[]>([]),[index,setIndex]=useState(0),[open,setOpen]=useState(false);
   const [busy,setBusy]=useState(false),[error,setError]=useState(false);
   const close=()=>{setOpen(false);requestAnimationFrame(()=>trigger.current?.focus({preventScroll:true}));};
@@ -22,7 +27,7 @@ export function NoteCollectionPreview(){
       setNotes(result.notes);setIndex(0);setOpen(true);
     }catch{setError(true);}finally{setBusy(false);}
   };
-  if(!local)return null;
+  if(!allowed)return null;
   return <section className="note-review-entry">
     <button ref={trigger} type="button" className="button dark" onClick={load} disabled={busy}>{t(busy?'loading':'review')}</button>
     <p className="fine-print">{t('reviewHint')}</p>{error&&<p role="alert">{t('reviewError')}</p>}
