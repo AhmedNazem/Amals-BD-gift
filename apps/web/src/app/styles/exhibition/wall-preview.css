@@ -20,9 +20,9 @@
 .wall-preview svg { display: block; width: 100%; height: auto; max-height: calc(100dvh - 260px); }
 .wall-preview-painting {
   transition: transform 0.7s var(--ease);
-  filter: drop-shadow(0 4px 6px #2a20251f);
+  filter: drop-shadow(0 6px 9px #2a202538) drop-shadow(0 1px 2px #2a202530);
 }
-.wall-preview-scale text { font: 13px var(--body); fill: #5d5357; }
+.wall-preview-scale text { font: 9px var(--body); fill: #5d5357; }
 .wall-preview p { margin: 12px 0 0; font: 13px/1.5 var(--body); color: #6c6266; }
 .wall-preview-sizes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
 .wall-preview-sizes button {

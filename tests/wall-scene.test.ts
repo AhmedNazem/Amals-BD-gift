@@ -27,6 +27,16 @@ describe('wallScene', () => {
     const scene = wallScene(size(100, 260));
     expect(scene.painting.y + scene.painting.height).toBeLessThanOrEqual(scene.floor - 20);
     expect(scene.painting.y).toBeGreaterThanOrEqual(20);
-    expect(scene.painting.x + scene.painting.width).toBeLessThanOrEqual(scene.width - 40);
+    expect(scene.painting.x + scene.painting.width).toBeLessThanOrEqual(scene.width - 30);
+  });
+  it('frames the wall closely, so a small painting is not lost on a wide empty wall', () => {
+    const scene = wallScene(size(40, 80));
+    expect(scene.width - (scene.painting.x + scene.painting.width)).toBe(30);
+    expect(Math.min(scene.painting.y, scene.figure.y)).toBe(35);
+    expect(scene.painting.x - (scene.figure.x + scene.figure.width)).toBe(45);
+  });
+
+  it('keeps room on the floor for the one-metre scale', () => {
+    expect(wallScene(size(10, 10)).width).toBeGreaterThanOrEqual(180);
   });
 });

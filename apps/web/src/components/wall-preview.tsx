@@ -47,15 +47,29 @@ export function WallPreview({ art, title, options, size, onSize }: {
           <svg viewBox={`0 0 ${view.width} ${view.height}`} role="img" aria-label={t('wall.caption')}>
             <defs>
               <linearGradient id="wall-light" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#f4efe6" /><stop offset="1" stopColor="#e4ddd1" />
+                <stop offset="0" stopColor="#eee7dc" /><stop offset="1" stopColor="#e2d9cb" />
+              </linearGradient>
+              <radialGradient id="wall-spot">
+                <stop offset="0" stopColor="#fffaf0" stopOpacity=".95" /><stop offset="1" stopColor="#fffaf0" stopOpacity="0" />
+              </radialGradient>
+              <linearGradient id="wall-floor" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stopColor="#b9a68c" /><stop offset="1" stopColor="#a8957b" />
               </linearGradient>
             </defs>
             <rect width={view.width} height={view.height - 24} fill="url(#wall-light)" />
-            <rect y={view.height - 24} width={view.width} height="24" fill="#cbbfae" />
-            <rect y={view.height - 30} width={view.width} height="6" fill="#ddd3c4" />
+            {/* A gallery light washes the wall around the painting. */}
+            <ellipse cx={painting.x + painting.width / 2} cy={painting.y + bottom + painting.height * 0.45}
+              rx={Math.max(painting.width, 60)} ry={Math.max(painting.height * 0.9, 60)} fill="url(#wall-spot)" />
+            <rect y={view.height - 24} width={view.width} height="24" fill="url(#wall-floor)" />
+            <rect y={view.height - 29} width={view.width} height="5" fill="#f3ede3" />
+            <rect y={view.height - 24} width={view.width} height=".6" fill="#8d7b63" opacity=".5" />
+            <ellipse cx={figure.x + figure.width / 2} cy={view.height - 23} rx={figure.width * 0.42} ry="2.4" fill="#3b2f2a" opacity=".22" />
             <image href="/characters/rose-portrait.webp" x={figure.x} y={figure.y + bottom} width={figure.width} height={figure.height} />
+            {/* The painting is drawn at its true size; the thin frame sits around it, the same width at any size. */}
             <g className="wall-preview-painting" style={hang}>
               <image href={art.image.detail} width="1" height="1" preserveAspectRatio="xMidYMid slice" />
+              <rect width="1" height="1" fill="none" stroke="#2e2729" strokeWidth="5" vectorEffect="non-scaling-stroke" />
+              <rect width="1" height="1" fill="none" stroke="#c9b48e" strokeWidth="1" vectorEffect="non-scaling-stroke" opacity=".7" />
             </g>
             <g className="wall-preview-scale" transform={`translate(${view.width - 140}, ${view.height - 12})`}>
               <line x2="100" stroke="#5d5357" strokeWidth="1.2" />
