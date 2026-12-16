@@ -29,7 +29,8 @@ nothing for a visitor to take over.
 - **Codes are short-lived.** Six digits, five minutes, three tries, used once, stored scrambled rather than in plain
   text.
 - **No new accounts, no passwords.** Sign-up and password sign-in are switched off.
-- **Sessions are capped.** A session lasts twelve hours, and dashboard actions need a session proved by an email code.
+- **Sessions end when unused.** A session lasts thirty days from the last visit, renewed at most once a day, and
+  dashboard actions need a session proved by an email code. Signing out ends it at once.
 - **Changes must come from the gallery's own site.** Another website cannot send a request using her signed-in
   browser.
 - **Keep the sign-in email private.** Use a different public contact email from the one in `OWNER_EMAIL`, so nobody

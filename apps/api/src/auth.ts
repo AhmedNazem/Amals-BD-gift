@@ -26,8 +26,9 @@ export function createAuth(provision = false) {
     trustedOrigins: [siteUrl],
     emailAndPassword: { enabled: provision, disableSignUp: !provision, minPasswordLength: 12 },
     session: {
-      expiresIn: 60 * 60 * 12,
-      updateAge: 60 * 30,
+      // Thirty days since the last visit, renewed at most once a day. owner.ts passes the new cookie on.
+      expiresIn: 60 * 60 * 24 * 30,
+      updateAge: 60 * 60 * 24,
       cookieCache: { enabled: false },
       additionalFields: { emailOtpVerifiedAt: { type: 'date', required: false, input: false } },
     },
