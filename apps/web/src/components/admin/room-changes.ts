@@ -13,7 +13,8 @@ export function roomChanges(live: RoomLayout | null, next: RoomLayout, works: Ad
   const now = live ?? initialLayout;
   const changes: RoomChange[] = [];
   if (now.shape !== next.shape) changes.push({ kind: 'shape', from: now.shape, to: next.shape });
-  const before = slotsFor(now, works), after = slotsFor(next, works);
+  // Both read on the next plan, so changing only the plan never looks like paintings moving.
+  const before = slotsFor({ ...now, shape: next.shape }, works), after = slotsFor(next, works);
   after.forEach((to, position) => {
     const from = before[position] ?? null;
     if (from !== to) changes.push({ kind: 'wall', position, from, to });

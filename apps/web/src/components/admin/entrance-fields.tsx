@@ -15,7 +15,7 @@ import { PicturePicker } from './picture-picker';
 import { RowPicture } from './row-picture';
 import { fliesIn, prepareFlight } from './room-flight';
 
-/** The three wall positions, each showing its painting; tapping one opens a sheet of her paintings to choose from. */
+/** The five wall positions, each showing its painting; tapping one opens a sheet of her paintings to choose from. */
 export function EntranceFields({layout, works, change, onActive, picking, setPicking}: {
   layout: RoomLayout;
   works: AdminArtwork[];

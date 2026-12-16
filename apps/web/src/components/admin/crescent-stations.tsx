@@ -5,7 +5,7 @@ import { useLanguage } from '@/lib/i18n';
 import { pick } from '@/lib/locale';
 import { stationOnPlan } from './room-stations';
 
-/** The three wall positions drawn on the crescent: her painting's thumbnail, or an empty frame. Tapping one opens its choice. */
+/** The five wall positions drawn on the crescent: her painting's thumbnail, or an empty frame. Tapping one opens its choice. */
 export function CrescentStations({ slots, works, active, choose }: {
   slots: (string | null)[];
   works: AdminArtwork[];

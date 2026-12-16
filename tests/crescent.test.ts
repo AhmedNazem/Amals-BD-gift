@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { atArc, walkArc, polar, floorPoint, inner, outer, pathCoordinates, pathFrame, walkPath, passageEnd, radius, exitAngle } from '../apps/web/src/lib/crescent';
+import { atArc, walkArc, polar, floorPoint, inner, outer, pathCoordinates, pathFrame, walkPath, passageEnd, radius, exitAngle, stations } from '../apps/web/src/lib/crescent';
 
 it('keeps the visitor within both curved walls and the exhibition threshold', () => {
   for (const a of [-1, 0, 0.6, exitAngle, 2]) {
@@ -25,4 +25,11 @@ it('continues into the passage and caps movement at its far threshold', () => {
     expect(pathCoordinates(position).r).toBeCloseTo(radius + .7);
   }
   expect(walkPath(passageEnd + 1, radius)).toEqual(pathFrame(passageEnd, radius));
+});
+
+it('spaces five paintings so the widest never touch each other or the doorway', () => {
+  const widest = 1.85 + 0.182, half = Math.asin(widest / 2 / (outer - 0.16));
+  expect(stations).toHaveLength(5);
+  for (let i = 1; i < stations.length; i++) expect(stations[i] - half - (stations[i - 1] + half)).toBeGreaterThan(0.04);
+  expect(stations[4] + half).toBeLessThan(exitAngle);
 });

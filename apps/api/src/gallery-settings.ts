@@ -3,11 +3,7 @@ import { db } from './db.js';
 import { Prisma } from './generated/prisma/client.js';
 import { z } from 'zod';
 import { settingsSchema, parseGalleryInput as parse } from './gallery-input.js';
-
-const slots = z.array(z.string().uuid().nullable()).length(3).refine(values => {
-  const assigned = values.filter(Boolean);
-  return new Set(assigned).size === assigned.length;
-}, 'Choose each entrance painting only once.');
+import { entranceSlotsSchema } from './entrance-slots-input.js';
 
 export async function studio() {
   return db.gallerySettings.findUniqueOrThrow({where:{id:'main'},select:{roomLayout:true,roomDraft:true,roomPrevious:true,roomRevision:true}});
@@ -17,7 +13,7 @@ export async function editStudio(body:unknown, actor:string) {
   const input=parse(z.object({revision:z.number().int().positive(), action:z.enum(['save','publish','restore']),
     layout:z.object({shape:z.enum(['crescent','wide','intimate']),cabinetX:z.number().min(-3.45).max(3.45),cabinetZ:z.number().min(-4).max(2),
       turned:z.boolean(),roseScale:z.number().min(.14).max(.31),featured:z.string().uuid().nullable(),
-      entranceSlots:slots.optional()})}),body);
+      entranceSlots:entranceSlotsSchema.optional()})}),body);
   return db.$transaction(async tx=>{
     const current=await tx.gallerySettings.findUniqueOrThrow({where:{id:'main'}});
     const fallback={shape:'crescent',cabinetX:-3.1,cabinetZ:-3.5,turned:false,roseScale:.23,featured:null};

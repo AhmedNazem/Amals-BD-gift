@@ -9,15 +9,15 @@ const room = (patch: Partial<RoomLayout>): RoomLayout => ({ ...initialLayout, sh
 
 describe('what publishing changes for visitors', () => {
   it('lists each wall position that changes, with what it held and what it will hold', () => {
-    const live = room({ entranceSlots: ['a', 'b', 'c'] });
-    const next = room({ entranceSlots: ['a', 'd', null] });
+    const live = room({ entranceSlots: ['a', 'b', 'c', null, null] });
+    const next = room({ entranceSlots: ['a', 'd', null, null, null] });
     expect(roomChanges(live, next, works)).toEqual([
       { kind: 'wall', position: 1, from: 'b', to: 'd' },
       { kind: 'wall', position: 2, from: 'c', to: null },
     ]);
   });
   it('notices a swap as two changes', () => {
-    const changes = roomChanges(room({ entranceSlots: ['a', 'b', null] }), room({ entranceSlots: ['b', 'a', null] }), works);
+    const changes = roomChanges(room({ entranceSlots: ['a', 'b', null, null, null] }), room({ entranceSlots: ['b', 'a', null, null, null] }), works);
     expect(changes).toEqual([
       { kind: 'wall', position: 0, from: 'a', to: 'b' },
       { kind: 'wall', position: 1, from: 'b', to: 'a' },
@@ -28,6 +28,14 @@ describe('what publishing changes for visitors', () => {
     const shown = roomChanges(live, room({ entranceSlots: [null, null, null] }), works);
     expect(shown.every((change) => change.kind === 'wall' && change.to === null && change.from !== null)).toBe(true);
     expect(shown.length).toBeGreaterThan(0);
+  });
+  it('lists only the added painting when a room of three gains a fourth', () => {
+    const next = room({ entranceSlots: ['a', 'd', 'b', null, 'c'] });
+    expect(roomChanges(room({ entranceSlots: ['a', 'b', 'c'] }), next, works)).toEqual([{ kind: 'wall', position: 1, from: null, to: 'd' }]);
+  });
+  it('does not report paintings as moved when only the floor plan changes', () => {
+    const slots = { entranceSlots: ['a', 'b', 'c'] };
+    expect(roomChanges(room(slots), room({ ...slots, shape: 'wide' }), works)).toEqual([{ kind: 'shape', from: 'crescent', to: 'wide' }]);
   });
   it('names a new floor plan first', () => {
     const changes = roomChanges(room({ entranceSlots: ['a', null, null] }), room({ shape: 'wide', entranceSlots: ['a', null, null] }), works);

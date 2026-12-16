@@ -7,7 +7,8 @@ export const center = { x: 6.2, z: 4.1 },
   outer = 8.55;
 export const exitAngle = 1.57,
   arcStart = -1.5;
-export const stations = [0.15, 0.78, 1.34];
+// Five paintings, evenly spaced from the entrance to the doorway.
+export const stations = [0.15, 0.4475, 0.745, 1.0425, 1.34];
 export function polar(p: Pose) {
   return { a: Math.atan2(center.z - p.z, center.x - p.x), r: Math.hypot(center.x - p.x, center.z - p.z) };
 }

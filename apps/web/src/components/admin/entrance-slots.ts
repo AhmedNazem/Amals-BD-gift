@@ -1,9 +1,10 @@
 import type { AdminArtwork, RoomLayout } from '@amal/shared';
-import { entranceWorks } from '../../lib/entrance-works';
+import { entranceWorks, hallPositions } from '../../lib/entrance-works';
 
-/** The three wall positions: her choice once made; before that, the published paintings the room would hang. */
+/** The five wall positions: her choice once made; before that, the published paintings the room would hang. */
 export function slotsFor(layout: RoomLayout, works: AdminArtwork[]): (string | null)[] {
-  if (layout.entranceSlots) return layout.entranceSlots;
-  const hung = entranceWorks(works.filter(work => work.image && (work.status === 'PUBLISHED' || work.id === layout.featured)), layout);
-  return [0, 1, 2].map(i => hung[i]?.id ?? null);
+  const hung = layout.entranceSlots ?? entranceWorks(works.filter(work =>
+    work.image && (work.status === 'PUBLISHED' || work.id === layout.featured)), layout).map(work => work?.id ?? null);
+  // The ateliers hang paintings in order along their walls, so only the hall spreads a room of three.
+  return layout.shape === 'crescent' ? hallPositions(hung) : [0, 1, 2, 3, 4].map(i => hung[i] ?? null);
 }

@@ -4,7 +4,7 @@ import { useThree } from '@react-three/fiber';
 import { useTexture } from '@react-three/drei';
 import * as THREE from 'three';
 import type { SceneProps } from './scene';
-import { entranceWorks } from '@/lib/entrance-works';
+import { entranceWorks, hallPositions } from '@/lib/entrance-works';
 import { Avatar } from './avatar';
 import { Footprints } from './architecture';
 import { CrescentShell, crescentMaps } from './crescent-materials';
@@ -40,16 +40,17 @@ export function CrescentEntrance(props: SceneProps) {
     [textures],
   );
   useEffect(() => () => maps.forEach((m) => m.dispose()), [maps]);
-  const works = useMemo(() => entranceWorks(props.artworks, props.settings.roomLayout).slice(0, 3),
+  const works = useMemo(() => hallPositions(entranceWorks(props.artworks, props.settings.roomLayout)),
     [props.artworks, props.settings.roomLayout]);
   useCrescentMovement(props, works);
   useHallIntro(props);
   const down = useRef({ x: 0, y: 0 });
   // On a slim (portrait) screen, judged as the camera judges it, the plaque beside the entrance falls outside the view.
-  // There it hangs a little larger between the first two paintings, clear of the visitor, where she meets it walking in.
+  // There it takes the second position, a little larger, where she meets it walking in; with a painting in that
+  // position it hangs above the first two instead.
   const plaque = size.width / size.height < 0.8
-    ? { a: (stations[0] + stations[1]) / 2, scale: 1.3 }
-    : { a: -0.075, scale: 1 };
+    ? works[1] ? { a: (stations[0] + stations[1]) / 2, y: 3.08, scale: 1 } : { a: stations[1], y: 1.57, scale: 1.3 }
+    : { a: -0.075, y: 1.57, scale: 1 };
   const label = atArc(plaque.a, outer - 0.036);
   const birthday = useBirthday();
   return (
@@ -83,7 +84,7 @@ export function CrescentEntrance(props: SceneProps) {
             />
           ))}
           {/* The plaque opens as a card of her name and words, like a painting opens; a drag stays a walk. */}
-          <group position={[label.x, 1.57, label.z]} rotation-y={Math.PI / 2 - plaque.a} scale={plaque.scale}
+          <group position={[label.x, plaque.y, label.z]} rotation-y={Math.PI / 2 - plaque.a} scale={plaque.scale}
             onClick={(e) => { e.stopPropagation(); if (e.delta <= 8) openArtistPlaque({ x: e.clientX, y: e.clientY }); }}
             onPointerOver={() => { document.body.style.cursor = 'pointer'; }}
             onPointerOut={() => { document.body.style.cursor = ''; }}>

@@ -1,4 +1,4 @@
-/* Room Studio: the three wall positions on the crescent drawing. */
+/* Room Studio: the five wall positions on the crescent drawing. */
 
 /* The drawing and its stations share one box of the drawing's own shape, so percentages land on the drawing. */
 .admin-shell .crescent-plan .crescent-map {
@@ -15,7 +15,7 @@
 .admin-shell .plan-station.empty { border: 1.5px dashed #8b7d6c; background: #ece5d9cc; box-shadow: none; }
 .admin-shell .plan-station > img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 1px; }
 .admin-shell .plan-station > span {
-  position: absolute; top: -9px; inset-inline-end: -9px; min-width: 20px; height: 20px; border-radius: 10px;
+  position: absolute; top: -13px; left: 50%; translate: -50% 0; min-width: 20px; height: 20px; border-radius: 10px;
   display: grid; place-items: center; background: var(--ink); color: var(--paper); font: 500 12px/1 var(--body);
 }
 .admin-shell .plan-station:hover, .admin-shell .plan-station.active { scale: 1.08; }
