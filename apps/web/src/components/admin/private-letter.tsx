@@ -1,7 +1,8 @@
 'use client';
 import { useEffect, useState, type FormEvent } from 'react';
-import { Check, LockKeyhole, Pencil } from 'lucide-react';
+import { Flower2, Check, LockKeyhole, Pencil } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
+import { useAdmin } from './admin-context';
 import { request } from './api';
 import { ArabicField } from './arabic-field';
 import { SaveLabel } from './save-label';
@@ -13,6 +14,7 @@ import {NoteCollectionPreview} from './note-collection-preview';
 type Letter = { letter: string; letterAr: string; signature: string; revision: number };
 
 export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
+  const { openKeepsake } = useAdmin();
   const { t, lang } = useLanguage();
   // `saved` is what the studio holds; `letter` is what she is typing. Cancel goes back to `saved`.
   const [saved, setSaved] = useState<Letter | null>(null);
@@ -47,6 +49,12 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
   };
   return (
     <section className="letter-admin">
+      {saved && !edit && <button type="button" className="bloom-entry" onClick={()=>openKeepsake({
+        text:saved.letter, textAr:saved.letterAr, signature:saved.signature, signatureAr:saved.signature,
+        day:'2026-11-30', position:1, openedAt:null,
+      })}>
+        <Flower2 size={23} strokeWidth={1.4}/>{t('A rose for Amal','وردة لأمل')}
+      </button>}
       <NoteCollectionPreview/>
       <div className="letter-private-label">
         <LockKeyhole size={12} />

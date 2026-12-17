@@ -1,4 +1,12 @@
 {
+  "bloom": {
+    "title": "A rose for Amal",
+    "hold": "Hold to bloom",
+    "holding": "Keep holding…",
+    "again": "Bloom again",
+    "read": "Read the letter",
+    "back": "Return to the rose"
+  },
   "arrived": "A letter arrived for you.",
   "previewOnly": "Preview: this is Amal's note for today. Opening it here changes nothing for her.",
   "birthdayArrived": "A birthday letter arrived for you.",

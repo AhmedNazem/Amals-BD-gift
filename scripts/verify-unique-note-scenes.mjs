@@ -16,11 +16,13 @@ try{
     const page=await browser.newPage({viewport:{width,height},hasTouch:width<600,reducedMotion});
     const errors=[];page.on('pageerror',error=>errors.push(error.message));await revealFixture(page,gallery);
     let writes=0;page.on('request',request=>{if(request.method()!=='GET'&&request.url().includes('/notes/'))writes++;});
+    await page.route('**/api/v1/admin/notes/review/available',r=>r.fulfill({json:{available:true}}));
     await page.route('**/api/v1/admin/notes/review',r=>r.fulfill({json:{notes}}));
     await page.route('**/api/v1/admin/letter',r=>r.fulfill({json:{letter:'',letterAr:'',signature:'',revision:1}}));
     await page.goto(base+'/'+lang+'/admin?tab=letter');await page.locator('.note-review-entry button').click();
     for(let i=0;i<30;i++){
       await page.locator('.envelope-seal').press('Enter');
+      if(reducedMotion!=='reduce')await page.locator('.bloom-read').click();
       const art=page.locator('.note-illustration'),svg=art.locator('svg');await expect(art).toHaveAttribute('data-scene',uniqueNoteScenes[i]);
       await expect(svg.locator('[data-note-study]')).toHaveAttribute('data-note-study',uniqueNoteScenes[i]);
       const details=await svg.evaluate(node=>{

@@ -1,6 +1,7 @@
 'use client';
 import { createContext, useContext } from 'react';
 import type { AdminArtwork, GallerySettings } from '@amal/shared';
+import type { DailyNote } from './use-daily-note';
 import type { Owner } from './dashboard-types';
 import type { StatusCounts } from './collection-filter';
 
@@ -21,6 +22,7 @@ export type AdminContextValue = {
   setNotice: (message: string) => void;
   setError: (message: string) => void;
   /** A page says when a painting editor fills it, so the menu and the day's note step aside. */
+  openKeepsake: (letter: DailyNote) => void;
   setEditing: (editing: boolean) => void;
 };
 

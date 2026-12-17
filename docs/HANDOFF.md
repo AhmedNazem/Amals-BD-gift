@@ -252,3 +252,11 @@ The owner requested individual meaning-matched artwork for all thirty messages. 
 The shared registry contains thirty new IDs plus six earlier IDs. An exhaustive renderer map dispatches to six modules of five subjects, with separate geometry and finite motion details. SVGs share the established arch/paper framing and small gradient definitions. Only the current scene renders, with no bitmap requests, canvas or new package. Reduced motion remains a still composition; existing keyboard/touch replay and viewport bounds are reused.
 
 Apply migration 202612080006_unique_note_scenes to extend the database constraint before using new IDs. Keep all older IDs renderable. The generic contact sheet is committed under references/note-illustrations; it contains no message text. verify:unique-note-scenes checks all thirty against the private study, while verify:note-folio exercises the original six and long-message paging. When changing note wording later, review the explicit illustration assignment as well.
+
+## A rose for Amal · 17 December 2026
+
+NoteEnvelope now has a bloom stage. The recipient marks a daily note opened only upon entering the reader. Closing during bloom leaves it unread. Already opened letters go straight to reading, as do seal activations with reduced motion. Study and preview modes do not mark deliveries. DashboardFrame defers auto-open while the saved private letter is on screen.
+
+The permanent entry on /en/admin/letter and /ar/admin/letter uses the existing saved bilingual letter and signature. The rose is a layered SVG with a single animation clock. Hold with a pointer for 1.9 seconds or use Enter or Space. Early release closes the bud. The prints use only the three built-in studies and load their large images on demand. No personal copy or photographs belong in the bundle.
+
+Run npm run verify:note-bloom against the web app with Chrome. It intercepts CMS requests using synthetic data. The folio and unique-scene checks also mock review availability and take the direct reading shortcut. Daily delivery checks still cover rollover and session expiry.

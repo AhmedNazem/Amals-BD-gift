@@ -9,7 +9,7 @@ import { useDashboardData } from './use-dashboard-data';
 import { DashboardAuth } from './dashboard-auth';
 import { DashboardSidebar } from './dashboard-sidebar';
 import { NoteEnvelope } from './note-envelope';
-import { useDailyNote } from './use-daily-note';
+import { useDailyNote, type DailyNote } from './use-daily-note';
 import { DashboardToasts } from './dashboard-toasts';
 import { useViewScroll } from './use-view-scroll';
 import { StudioGreeting } from './studio-greeting';
@@ -42,10 +42,12 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
   }, [section, setError]);
   // The welcome comes first on her first visit; the day's note waits until she has looked around.
   const welcome = useStudioWelcome();
-  const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editing && !welcome.open,load);
+  const [keepsake,openKeepsake] = useState<DailyNote|null>(null);
+  const daily = useDailyNote(owner?.role==='artist'?owner.email:null,!editing && !welcome.open && !keepsake,load);
   const shared = useMemo<AdminContextValue | null>(() => owner && {
-    owner, works, total, counts, pagingAll, settings, checking, load, loadMore, loadRest, setNotice, setError, setEditing,
+    owner, works, total, counts, pagingAll, settings, checking, load, loadMore, loadRest, setNotice, setError, setEditing, openKeepsake,
   }, [owner, works, total, counts, pagingAll, settings, checking, load, loadMore, loadRest, setError]);
+  useEffect(()=>{if(!owner || section!=='letter') openKeepsake(null);},[owner,section]);
   if (!shared) return <DashboardAuth {...{owner, checking, load, signOut, error}} />;
   return (
     <StudioMotion>
@@ -66,6 +68,7 @@ export function DashboardFrame({ children }: { children: ReactNode }) {
       </section>
       <DashboardToasts notice={notice} clearNotice={() => setNotice('')} error={error} clearError={() => setError('')} reload={load} signOut={signOut} />
       <AnimatePresence>{welcome.open && <StudioWelcome key="welcome" onClose={welcome.close} />}</AnimatePresence>
+      {keepsake && <NoteEnvelope key="keepsake" note={keepsake} keepsake onOpened={()=>{}} onClose={()=>openKeepsake(null)}/>}
       {daily.note && daily.open && (
         <NoteEnvelope note={daily.note} onOpened={daily.markOpened} onClose={() => daily.setOpen(false)} />
       )}

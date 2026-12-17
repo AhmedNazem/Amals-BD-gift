@@ -24,7 +24,7 @@ function date(day: string, lang: string) {
 }
 
 /** The opened letter. Words arrive one after another; the signature is written last. Earlier notes can be re-read. */
-export function NoteLetter({ note: today, onClose,locale,study=false }: { note: DailyNote; onClose: () => void;locale:'en'|'ar';study?:boolean }) {
+export function NoteLetter({ note: today, onClose,locale,keepsake=false,study=false }: { note: DailyNote; onClose: () => void;locale:'en'|'ar';keepsake?:boolean;study?:boolean }) {
   const lang=locale,{t}=useTranslation('adminNotes',{lng:lang});
   const [received, setReceived] = useState<DailyNote[] | null>(null);
   const [index, setIndex] = useState(-1);
@@ -33,7 +33,7 @@ export function NoteLetter({ note: today, onClose,locale,study=false }: { note: 
   const dir = arabic.test(body) ? 'rtl' : 'ltr';
   const total = today.total ?? note.position;
   // The last note of the set closes the series: petals, and an invitation from its last paragraph.
-  const finale = !note.illustration && ((!!today.total && note.position === today.total) || previewingFinale());
+  const finale = !keepsake && !note.illustration && ((!!today.total && note.position === today.total) || previewingFinale());
   const tokens=useMemo(()=>{const parts=letterParts(body,finale);return noteTokens(parts.paragraphs,signature,parts.invitation);},[body,signature,finale]);
   const reading=useNotePages(tokens,`${note.position}:${lang}`);
   const browse = async (step: number) => {
@@ -49,7 +49,7 @@ export function NoteLetter({ note: today, onClose,locale,study=false }: { note: 
     <article className="note-letter" key={note.position} dir={dir} lang={dir === 'rtl' ? 'ar' : 'en'} data-finale={finale || undefined} data-illustrated={isNoteScene(note.illustration)||undefined}>
       <header>
         <span className="note-number">
-          {t(study?'reviewPosition':'number',{position:number(note.position,lang),total:number(total,lang)})}
+          {keepsake?t('bloom.title'):t(study?'reviewPosition':'number',{position:number(note.position,lang),total:number(total,lang)})}
         </span>
         <span>{date(note.day, lang)}</span>
       </header>
