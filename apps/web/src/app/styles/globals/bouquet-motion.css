@@ -1,0 +1,49 @@
+@media(prefers-reduced-motion:no-preference) {
+  .bouquet-green,.bouquet-head,.bouquet-part,.bouquet-tulip,.bouquet-pollen {
+    transform-origin:0 0; transform-box:view-box;
+  }
+  .bouquet-green { transform-origin:210px 324px; animation:gather-stems 1.45s both; }
+  .bouquet-head { animation:lift-flower 1.35s var(--start) both; }
+  .bouquet-part { animation:open-petal 1.32s cubic-bezier(.18,.66,.25,1) calc(var(--start) + var(--lag)) both; }
+  [data-bouquet="sakura"] .bouquet-head { animation-name:branch-bloom; }
+  [data-bouquet="lily"] .bouquet-part,[data-bouquet="magnolia"] .bouquet-part { animation-name:unfold-lily; }
+  [data-bouquet="sunflower"] .bouquet-head,[data-bouquet="daisy"] .bouquet-head { animation-name:follow-light; }
+  [data-bouquet="poppy"] .bouquet-part,[data-bouquet="cosmos"] .bouquet-part { animation-name:paper-petal; }
+  .bouquet-glint { animation:glaze-sheen 1.8s .24s ease-in-out both; }
+  .bouquet-tulip { animation:open-tulip 1.6s ease-out var(--start) both; }
+  .bouquet-pollen { animation:catch-light 1.35s ease-out both; }
+  .letter-bouquet:hover .bouquet-art { transform:rotate(1.4deg); }
+  .bouquet-art { transition:transform .9s var(--ease); transform-origin:50% 95%; }
+  .note-letter[data-floral] .note-page-live[data-page="0"],[data-bouquet-paper] .letter-copy {
+    animation:letter-appears 1.15s .82s var(--ease) both;
+  }
+  .note-letter[data-floral] .note-illustration { animation:print-arrives .9s .55s both; }
+  .note-visual .note-illustration[aria-expanded=true] { animation:print-arrives .4s both; }
+}
+@keyframes glaze-sheen { 45% { opacity:.28; } to { transform:translateX(240px); opacity:0; } }
+@keyframes branch-bloom {
+  from { opacity:0; transform:translate(-9px,18px) rotate(22deg) scale(.1); }
+  65% { transform:rotate(-4deg) scale(1.05); }
+}
+@keyframes follow-light {
+  from { opacity:0; transform:rotate(-34deg) scale(.45,.16); }
+  74% { transform:rotate(3deg) scale(1,1.03); }
+}
+@keyframes unfold-lily { from { transform:scale(.15,.24); } 65% { transform:scale(.8,.96); } }
+@keyframes paper-petal {
+  from { transform:skewX(20deg) scale(.12,.56); }
+  60% { transform:skewX(-6deg) scale(.95,.96); }
+}
+@keyframes gather-stems { from { transform:scale(.66,.75); opacity:.1; } 70% { transform:scale(1.025,1); } }
+@keyframes lift-flower {
+  0% { transform:translateY(23px) scale(.35) rotate(-16deg); opacity:0; }
+  48% { opacity:1; } 77% { transform:translateY(-3px) rotate(2deg); }
+}
+@keyframes open-petal {
+  from { transform:scale(.26,.36) rotate(-21deg); }
+  82% { transform:scale(1.02,1.035) rotate(1deg); }
+}
+@keyframes open-tulip { from { transform:rotate(23deg) scaleX(.72); } 76% { transform:rotate(-3deg); } }
+@keyframes catch-light { 0%,30% { opacity:0; transform:scale(.55); } }
+@keyframes letter-appears { from { opacity:0; transform:translateY(12px); } }
+@keyframes print-arrives { from { opacity:0; translate:0 13px; } }

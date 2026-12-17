@@ -260,3 +260,11 @@ NoteEnvelope now has a bloom stage. The recipient marks a daily note opened only
 The permanent entry on /en/admin/letter and /ar/admin/letter uses the existing saved bilingual letter and signature. The rose is a layered SVG with a single animation clock. Hold with a pointer for 1.9 seconds or use Enter or Space. Early release closes the bud. The prints use only the three built-in studies and load their large images on demand. No personal copy or photographs belong in the bundle.
 
 Run npm run verify:note-bloom against the web app with Chrome. It intercepts CMS requests using synthetic data. The folio and unique-scene checks also mock review availability and take the direct reading shortcut. Daily delivery checks still cover rollover and session expiry.
+
+## Integrated bouquets · 17 December 2026
+
+Supersedes the separate daily bloom step above. Daily and review envelopes go straight to the letter on seal activation. The new bouquet opens automatically and remains alongside the message. Touch it to replay. The original illustrated scene sits by the vase as a small print that expands in place. On narrow screens, artwork sits above the copy. Very short screens prioritize measured text pages. Reduced motion presents the finished arrangement immediately.
+
+The private saved letter shows peonies inline and keeps the optional full-screen rose interaction on the bouquet. The ten SVG arrangements share four glazed vessels. bouquet-catalog.ts pairs all current and legacy illustration IDs explicitly with flowers. The fallback for unillustrated notes is peonies. This is presentation only, with no new storage, private assets, API or delivery settings.
+
+Run npm run verify:bouquets for all 30 notes in both languages with synthetic data and for the comparison sheet in .preview-logs/bouquets. Run npm run verify:note-bloom for animated delivery and the optional keepsake. Also check verify:note-folio and verify:daily-note-visits.

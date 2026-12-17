@@ -22,7 +22,6 @@ try{
     await page.goto(base+'/'+lang+'/admin?tab=letter');await page.locator('.note-review-entry button').click();
     for(let i=0;i<30;i++){
       await page.locator('.envelope-seal').press('Enter');
-      if(reducedMotion!=='reduce')await page.locator('.bloom-read').click();
       const art=page.locator('.note-illustration'),svg=art.locator('svg');await expect(art).toHaveAttribute('data-scene',uniqueNoteScenes[i]);
       await expect(svg.locator('[data-note-study]')).toHaveAttribute('data-note-study',uniqueNoteScenes[i]);
       const details=await svg.evaluate(node=>{

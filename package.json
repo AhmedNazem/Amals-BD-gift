@@ -47,6 +47,7 @@
     "verify:reveal-failures": "node scripts/verify-reveal-failures.mjs",
     "verify:unique-note-scenes": "node scripts/verify-unique-note-scenes.mjs",
     "verify:daily-note-visits": "node scripts/verify-daily-note-visits.mjs",
+    "verify:bouquets": "node scripts/verify-bouquets.mjs",
     "verify:note-bloom": "node scripts/verify-note-bloom.mjs",
     "verify:note-folio": "node scripts/verify-note-folio.mjs",
     "verify:studio-welcome": "node scripts/verify-studio-welcome.mjs",

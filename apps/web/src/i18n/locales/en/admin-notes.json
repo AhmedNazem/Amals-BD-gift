@@ -23,6 +23,8 @@
   "keep": "Back to studio",
   "invitation": "And an invitation",
   "invitationPlaceholder": "Your personal invitation goes here.",
+  "enlargeScene": "Enlarge and animate {{scene}}",
+  "shrinkScene": "Return {{scene}} to the bouquet",
   "animateScene": "Animate {{scene}}",
   "touchScene": "Touch to bring this moment to life",
   "review": "Read the month’s notes",

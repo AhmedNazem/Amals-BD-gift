@@ -1,6 +1,7 @@
 'use client';
 import { useEffect, useState, type FormEvent } from 'react';
-import { Flower2, Check, LockKeyhole, Pencil } from 'lucide-react';
+import { LetterBouquet } from './letter-bouquet';
+import { Check, LockKeyhole, Pencil } from 'lucide-react';
 import { useLanguage } from '@/lib/i18n';
 import { useAdmin } from './admin-context';
 import { request } from './api';
@@ -49,12 +50,6 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
   };
   return (
     <section className="letter-admin">
-      {saved && !edit && <button type="button" className="bloom-entry" onClick={()=>openKeepsake({
-        text:saved.letter, textAr:saved.letterAr, signature:saved.signature, signatureAr:saved.signature,
-        day:'2026-11-30', position:1, openedAt:null,
-      })}>
-        <Flower2 size={23} strokeWidth={1.4}/>{t('A rose for Amal','وردة لأمل')}
-      </button>}
       <NoteCollectionPreview/>
       <div className="letter-private-label">
         <LockKeyhole size={12} />
@@ -67,7 +62,12 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
       )}
       {letter ? (
         <>
-          <div className="letter-paper">
+          <div className="letter-paper" data-bouquet-paper={!edit||undefined}>
+            {!edit && <LetterBouquet lang={lang} onOpen={()=>openKeepsake({
+              text:letter.letter, textAr:letter.letterAr, signature:letter.signature, signatureAr:letter.signature,
+              day:'2026-11-30', position:1, openedAt:null,
+            })}/>}
+            <div className="letter-copy">
             <span className="eyebrow">{t('NOVEMBER 30, 2026', '٣٠ نوفمبر ٢٠٢٦')}</span>
             <h1>
               {t('A little note,', 'رسالة صغيرة،')}
@@ -106,6 +106,7 @@ export function PrivateLetter({ onSaved }: { onSaved: () => void }) {
                 <span className="letter-signature">{letter.signature}</span>
               </>
             )}
+            </div>
           </div>
           <footer>
             <span>

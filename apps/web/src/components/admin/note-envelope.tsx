@@ -34,7 +34,7 @@ export function NoteEnvelope({ note, onOpened, onClose, keepsake=false, navigati
     if (stage !== 'sealed') return;
     if(prefersReducedMotion()) return read();
     setStage('opening');
-    timer.current = setTimeout(() => setStage('bloom'), 1500);
+    timer.current = setTimeout(read, 1500);
   };
   return (
     <div className="note-overlay" dir={lang==='ar'?'rtl':'ltr'} lang={lang} data-stage={stage} data-occasion={birthday ? 'birthday' : undefined} role="dialog" aria-modal="true" aria-labelledby="note-title">

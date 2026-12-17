@@ -5,6 +5,7 @@ import {useNotePages} from './use-note-pages';
 import {NotePageContent} from './note-page-content';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import {useTranslation} from 'react-i18next';
+import {LetterBouquet} from './letter-bouquet';
 import {NoteIllustration} from './note-illustration';
 import {isNoteScene} from '@amal/shared/note-scenes';
 import { request } from './api';
@@ -46,14 +47,19 @@ export function NoteLetter({ note: today, onClose,locale,keepsake=false,study=fa
   return (
     <>
     {finale && <NotePetals />}
-    <article className="note-letter" key={note.position} dir={dir} lang={dir === 'rtl' ? 'ar' : 'en'} data-finale={finale || undefined} data-illustrated={isNoteScene(note.illustration)||undefined}>
+    <article className="note-letter" key={note.position} dir={dir} lang={dir === 'rtl' ? 'ar' : 'en'} data-finale={finale || undefined} data-illustrated data-floral>
       <header>
         <span className="note-number">
           {keepsake?t('bloom.title'):t(study?'reviewPosition':'number',{position:number(note.position,lang),total:number(total,lang)})}
         </span>
         <span>{date(note.day, lang)}</span>
       </header>
-      <div className="note-folio">{isNoteScene(note.illustration)&&<div className="note-visual"><NoteIllustration scene={note.illustration} lang={lang}/></div>}<div className="note-reading">
+      <div className="note-folio">
+      <div className="note-visual">
+        <LetterBouquet scene={note.illustration} lang={lang}/>
+        {isNoteScene(note.illustration)&&<NoteIllustration scene={note.illustration} lang={lang}/>}
+      </div>
+      <div className="note-reading">
       <h2 id="note-title" tabIndex={-1} data-modal-autofocus className="sr-only note-reading-title">{t('readingTitle')}</h2>
       <div ref={reading.box} className="note-page-box" onKeyDown={event=>{
         if(event.key==='PageDown'||event.key==='PageUp'){event.preventDefault();reading.setIndex(current=>Math.max(0,Math.min(reading.pages.length-1,current+(event.key==='PageDown'?1:-1))));}

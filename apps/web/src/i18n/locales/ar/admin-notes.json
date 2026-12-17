@@ -23,6 +23,8 @@
   "keep": "رجوع للمرسم",
   "invitation": "ودعوة صغيرة",
   "invitationPlaceholder": "هنا مكان دعوتچ الخاصة.",
+  "enlargeScene": "كبّري الصورة وحرّكيها، {{scene}}",
+  "shrinkScene": "رجّعي الصورة يمّ الباقة، {{scene}}",
   "animateScene": "حرّكي مشهد {{scene}}",
   "touchScene": "المسي المشهد وخلي اللحظة تتحرّك",
   "review": "رسائل الشهر",

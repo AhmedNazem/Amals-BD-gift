@@ -25,8 +25,25 @@ try {
     await page.goto(base+'/'+lang+'/admin/letter');
     const grow=page.locator('.bloom-grow'),flower=page.locator('.note-bloom'),read=page.locator('.bloom-read');
     await page.locator('.envelope-seal').press('Enter');
+    const visual=page.locator('.note-visual');
+    await expect(page.locator('.note-letter')).toBeVisible();
+    await expect(page.locator('.note-reading-title')).toBeFocused();
+    await expect(flower).toHaveCount(0);
     if(!reduced){
-      await expect(grow).toBeFocused();
+      await expect(visual.locator('.bouquet-art')).toHaveAttribute('data-bouquet','peony');
+      await expect(visual.locator('.bouquet-head').first()).toHaveCSS('animation-name','lift-flower');
+      await expect(page.locator('.note-page-live')).toHaveCSS('animation-name','letter-appears');
+      await visual.locator('.note-illustration').click();
+      await expect(visual.locator('.note-illustration')).toHaveAttribute('aria-expanded','true');
+      await visual.locator('.note-illustration').click();
+      await expect(visual.locator('.letter-bouquet')).toBeVisible();
+    }
+    await expect.poll(()=>writes.length).toBe(1);
+    await page.keyboard.press('Escape');
+    const entry=page.locator('.bloom-entry');
+    await entry.click();
+    await expect(grow).toBeFocused();
+    if(!reduced){
       const box=await page.locator('.bloom-label').boundingBox();
       const pt={x:box.x+box.width/2,y:box.y+box.height/2};
       const cdp=await page.context().newCDPSession(page);
@@ -50,14 +67,9 @@ try {
       }
       await expect(read).toBeInViewport({ratio:1});
       await grow.click();await expect.poll(value).toBe(0);
-      assert.deepEqual(writes,[]);
-      await read.click();
+      assert.equal(writes.length,1);
     }
-    await expect(page.locator('.note-letter')).toBeVisible();
-    await expect.poll(()=>writes.length).toBe(1);
-    await page.keyboard.press('Escape');
-    const entry=page.locator('.bloom-entry');
-    await entry.click();await grow.press('Enter');
+    await grow.press('Enter');
     await expect(flower).toHaveAttribute('data-phase','open');
     await page.locator('.note-modal-tools button').first().click();
     await read.click();

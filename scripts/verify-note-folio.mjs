@@ -18,7 +18,6 @@ try{
     const page=await browser.newPage({viewport:{width,height},hasTouch:width<600,reducedMotion:width===320?'reduce':'no-preference'});
     const errors=[];page.on('pageerror',e=>errors.push(e.message));await revealFixture(page,gallery);
     let writes=0;page.on('request',request=>{if(request.method()!=='GET'&&request.url().includes('/notes/'))writes++;});
-    const read=async()=>{if(width!==320)await page.locator('.bloom-read').click();};
     await page.route('**/api/v1/admin/notes/review/available',route=>route.fulfill({json:{available:true}}));
     await page.route('**/api/v1/admin/notes/review',route=>route.fulfill({json:{notes}}));
     await page.route('**/api/v1/admin/letter',route=>route.fulfill({json:{letter:'A private letter.',letterAr:'رسالة خاصة.',signature:'S',revision:1}}));
@@ -26,7 +25,7 @@ try{
     await page.getByRole('link',{name:lang==='ar'?'رسالة لكِ':'A note for you',exact:true}).first().click();
     const opener=page.locator('.note-review-entry button');await opener.click();
     const modal=page.getByRole('dialog'),seal=modal.locator('.envelope-seal');await expect(seal).toBeFocused();
-    await seal.press('Enter');await read();await expect(modal.locator('.note-letter')).toBeVisible();
+    await seal.press('Enter');await expect(modal.locator('.note-letter')).toBeVisible();
     await expect(modal.locator('#note-title')).toBeFocused();
     await expect(modal.locator('.note-illustration')).toHaveAttribute('data-scene','dawn');
     if(height>=480||width>620){
@@ -44,7 +43,7 @@ try{
     assert.equal(await modal.locator('.note-salutation').count(),0);
     await modal.locator('.note-modal-tools button').first().click();await expect(modal).toHaveAttribute('lang',lang==='ar'?'en':'ar');
     await page.screenshot({path:`.preview-logs/note-folio/${lang}-${width}-${height}.png`});
-    await modal.locator('.note-study-nav button').last().click();await expect(modal.locator('.envelope-seal')).toBeFocused();await modal.locator('.envelope-seal').click();await read();
+    await modal.locator('.note-study-nav button').last().click();await expect(modal.locator('.envelope-seal')).toBeFocused();await modal.locator('.envelope-seal').click();
     await expect(modal.locator('.note-illustration')).toHaveAttribute('data-scene','lantern');
     await expect(modal).toHaveAttribute('lang',lang==='ar'?'en':'ar');
     const paper=modal.locator('.note-letter');await page.evaluate(()=>document.fonts.ready);
@@ -66,14 +65,14 @@ try{
     assert.equal(await modal.evaluate(el=>el.scrollWidth>el.clientWidth),false);
     await page.screenshot({path:`.preview-logs/note-folio/${lang}-${width}-${height}-long.png`});
     if(lang==='en'&&width===1440)for(const scene of noteScenes.slice(2)){
-      await modal.locator('.note-study-nav button').last().click();await modal.locator('.envelope-seal').click();await read();
+      await modal.locator('.note-study-nav button').last().click();await modal.locator('.envelope-seal').click();
       await expect(modal.locator('.note-illustration')).toHaveAttribute('data-scene',scene);
     }
     await modal.locator('.note-modal-tools button').first().focus();await page.keyboard.press('Shift+Tab');
     await expect(modal.locator('.note-letter footer button').last()).toBeFocused();
     await page.keyboard.press('Tab');await expect(modal.locator('.note-modal-tools button').first()).toBeFocused();
     await page.keyboard.press('Escape');await expect(modal).toHaveCount(0);await expect(opener).toBeFocused();
-    await opener.click();await modal.locator('.envelope-seal').click();await read();await expect(modal.locator('.note-letter')).toBeVisible();
+    await opener.click();await modal.locator('.envelope-seal').click();await expect(modal.locator('.note-letter')).toBeVisible();
     await page.screenshot({path:`.preview-logs/note-folio/${lang}-${width}-${height}.png`});
     await page.keyboard.press('Escape');assert.equal(writes,0);assert.deepEqual(errors,[]);await page.close();
     console.log(`PASS illustrated notes, language, paged copy, no scrolling, keyboard and private study ${lang} ${width}x${height}px`);

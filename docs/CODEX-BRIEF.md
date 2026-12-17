@@ -137,3 +137,7 @@ The owner then requested a distinct infographic per message. The study now has t
 ## Private rose · 17 December 2026
 
 In the CMS, the daily seal leads to a hold-to-bloom rose with a direct reading option. The private letter page also has a permanent “A rose for Amal” button. It replays the flower and shows the existing saved letter, independent of daily deliveries. The three prints are the bundled gallery studies. No upload, schema change, new recipient or external service. Use npm run verify:note-bloom with a running web app.
+
+## Bouquets beside the letter · 17 December 2026
+
+The rose screen is now optional. Opening the seal reveals a bouquet, followed by the text beside it. The private page shows the saved letter and peonies together, with the original hold-to-bloom keepsake available from that bouquet. The monthly review and daily reader share the same ten arrangements. See bouquet-catalog.ts and run npm run verify:bouquets.

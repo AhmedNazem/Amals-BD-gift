@@ -8,11 +8,13 @@ import {NoteStudyArtwork,nightNoteScenes} from './note-study-artwork';
 
 export function NoteIllustration({scene,lang}:{scene?:string|null;lang:string}){
   const {t}=useTranslation('adminNotes',{lng:lang}),id=useId(),[replay,setReplay]=useState(0);
+  const [large,expand]=useState(false);
   if(!isNoteScene(scene))return null;
   const night=nightNoteScenes.has(scene);
-  return <button type="button" className="note-illustration" data-scene={scene} onClick={()=>setReplay(n=>n+1)}
+  return <button type="button" className="note-illustration" data-scene={scene} aria-expanded={large}
+    onClick={()=>{expand(v=>!v);setReplay(n=>n+1);}}
     onPointerEnter={event=>{if(event.pointerType==='mouse')setReplay(n=>n+1);}}
-    aria-label={t('animateScene',{scene:t(`scenes.${scene}.title`)})}>
+    aria-label={t(large?'shrinkScene':'enlargeScene',{scene:t(`scenes.${scene}.title`)})}>
     <svg key={replay} viewBox="0 0 320 400" aria-hidden="true" className="note-scene-art">
       <defs>
         <linearGradient id={id+'-sky'} x2="0" y2="1"><stop stopColor={night?'#232940':'#d8b8af'}/><stop offset="1" stopColor={night?'#697084':'#f3e4c9'}/></linearGradient>
